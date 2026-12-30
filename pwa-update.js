@@ -23,6 +23,7 @@
   const style = document.createElement('style');
   style.textContent = `
     #rw-pwa-update-layer{position:fixed;inset:auto 14px calc(14px + env(safe-area-inset-bottom)) 14px;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;font-family:inherit;color:#f8f7fc}
+    #rw-pwa-update-layer[hidden]{display:none!important}
     #rw-pwa-update-card{box-sizing:border-box;width:min(100%,460px);padding:18px 18px 16px;border:1px solid #60459b;border-radius:22px;background:#191720;box-shadow:0 18px 50px #0009;pointer-events:auto}
     #rw-pwa-update-card .rw-update-eyebrow{margin:0 0 7px;color:#c5afff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
     #rw-pwa-update-card h2{margin:0;color:#fff;font-size:19px;line-height:1.25}

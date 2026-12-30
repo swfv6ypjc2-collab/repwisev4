@@ -107,7 +107,7 @@ function mockClient(url, safe) {
 }
 
 check('new worker build includes every required app asset', () => {
-  assert.match(swSource, /const BUILD='v26'/);
+  assert.match(swSource, /const BUILD='v27'/);
   const block = swSource.match(/const ASSETS=\[([^\]]+)\]/)?.[1] || '';
   for (const asset of requiredAssets) assert.ok(block.includes(`'${asset}'`), `missing ${asset}`);
   assert.ok(block.includes('repwise_grouped_muscles.glb'));
@@ -119,6 +119,7 @@ check('update notification and launch/resume checks are present', () => {
   assert.match(updateSource, /A new REPWISE version is available/);
   assert.match(updateSource, /Update REPWISE/);
   assert.match(updateSource, /Maybe later/);
+  assert.match(updateSource, /#rw-pwa-update-layer\[hidden\]\{display:none!important\}/);
   assert.match(indexSource, /rel="icon" type="image\/svg\+xml" href="repwise-logo\.svg"/);
   assert.match(updateSource, /registration\.update\(\)/);
   assert.match(updateSource, /visibilitychange/);
@@ -146,8 +147,8 @@ check('worker waits for explicit approval and checks every scoped client', () =>
   await invokeWaitUntil(worker.listeners.install[0]);
   check('install fills a separate complete cache without activating early', () => {
     assert.equal(worker.skipped, 0);
-    assert.ok(worker.stores.has('repwise-v26'));
-    assert.equal(worker.stores.get('repwise-v26').size, requiredAssets.length);
+    assert.ok(worker.stores.has('repwise-v27'));
+    assert.equal(worker.stores.get('repwise-v27').size, requiredAssets.length);
   });
   await invokeWaitUntil(worker.listeners.activate[0]);
   check('activation claims pages and removes only old REPWISE caches', () => {
@@ -159,7 +160,7 @@ check('worker waits for explicit approval and checks every scoped client', () =>
   const failed = createWorker({ failInstall: true, cacheNames: ['repwise-v25'] });
   await assert.rejects(invokeWaitUntil(failed.listeners.install[0]), /network unavailable/);
   check('failed precache deletes only the incomplete new cache', () => {
-    assert.deepEqual(failed.deleted, ['repwise-v26']);
+    assert.deepEqual(failed.deleted, ['repwise-v27']);
     assert.ok(failed.stores.has('repwise-v25'));
     assert.equal(failed.skipped, 0);
   });
