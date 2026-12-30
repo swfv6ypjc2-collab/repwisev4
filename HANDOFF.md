@@ -2,20 +2,20 @@
 
 ## Project and version
 
-REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is the **v28 code baseline** with Stage 1 GitHub Pages setup in progress. Keep the supplied v23 baseline and v24 continuation archives intact. v25 through v28 remain preserved as ZIPs outside this repository. Do not start Stage 2.
+REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is the **v28 application-code baseline** with a verified GitHub Pages staging preview at `/staging/`; the root Pages site continues to use `main`. The setup added CI/deployment configuration and updated handoff notes; it did not change application features. The v23–v28 ZIP archives are preserved in `C:\Users\aidan\Documents\Codex\REPWISE-DEV\archives`, and a v28 source snapshot is preserved in `C:\Users\aidan\Documents\Codex\REPWISE-DEV\snapshot-v28`. Stage 2 has not started.
 
 Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 ## Project structure
 
-- `index.html` â€” application shell, styles, initial app logic, and base views.
-- `body.js` â€” packed application data / exercise catalogue payload.
-- `anatomy.js` â€” WebGL loader, renderer, selection, and camera controls for the bundled model.
-- `enhancements.js`, `upgrade.js`, `extra.js`, `v17.js` â€” layered features and navigation/data enhancements.
-- `repwise_grouped_muscles.glb` â€” the anatomy model used by the renderer.
-- `manifest.json`, `sw.js`, `icon-*.png`, `repwise-logo.svg` â€” PWA configuration and branding assets.
-- `tests/` â€” inherited regression checks, anatomy depth / hit-test checks, and RIR choice / migration checks.
-- `README-REPWISE-v16.md`, `IMPLEMENTATION-STATUS-v16.md`, `REPWISE-CHECKLIST.md` â€” inherited notes; treat old completion claims as historical unless reverified.
+- `index.html` — application shell, styles, initial app logic, and base views.
+- `body.js` — packed application data / exercise catalogue payload.
+- `anatomy.js` — WebGL loader, renderer, selection, and camera controls for the bundled model.
+- `enhancements.js`, `upgrade.js`, `extra.js`, `v17.js` — layered features and navigation/data enhancements.
+- `repwise_grouped_muscles.glb` — the anatomy model used by the renderer.
+- `manifest.json`, `sw.js`, `icon-*.png`, `repwise-logo.svg` — PWA configuration and branding assets.
+- `tests/` — inherited regression checks, anatomy depth / hit-test checks, and RIR choice / migration checks.
+- `README-REPWISE-v16.md`, `IMPLEMENTATION-STATUS-v16.md`, `REPWISE-CHECKLIST.md` — inherited notes; treat old completion claims as historical unless reverified.
 
 ## Changes in v25
 
@@ -34,6 +34,8 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 ## Stage 1 environment checkpoint (v27)
 
+> Historical checkpoint: the access and preview blockers below were resolved in the later Stage 1 access and deployment checkpoint.
+
 - Confirmed the working project directory is `C:\Users\aidan\Documents\Codex\2026-12-30\new-chat\work\repwise`; compared it with v25 and confirmed v26's RIR changes are present. v23, v24, v25 and v26 ZIPs are preserved.
 - [x] Compared the current source tree against v26: application, assets, and tests match v26; only `HANDOFF.md` and `REPWISE-CHECKLIST.md` differ for this v27 environment checkpoint.
 - [x] Confirmed source/assets/tests and v26 baseline files are present.
@@ -43,22 +45,25 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 - [ ] No Git remote, commit, GitHub push, staging deployment, or public website URL has been established.
 - The project is a static app, but the ZIP contains no GitHub Actions, Pages, Netlify, Vercel, or other deployment configuration. Do not infer a deployment from the app's PWA service worker.
 
-## Stage 1 access checkpoint (v28)
+## Stage 1 access and deployment checkpoint (v28 code baseline)
 
-- [x] The user confirmed that `https://github.com/swfv6ypjc2-collab/repwisev4` is the intended repository.
-- [x] Cloned the existing repository and retained both existing commits. `main` remains at `0cd9fc3` (`Add files via upload`), with `fb2d5ab` (`Initial commit`) in its history.
-- [x] Created and pushed `codex/reconcile-v28` at commit `9d57dfb` from `origin/main`. `main` remains unchanged at `0cd9fc3`; no force-push occurred.
-- [x] Compared the current app and test contents with the v28 snapshot. App/source/assets match after normalizing line endings. The four identical regression scripts were moved from the repository root into `tests/` to match the preserved v28 project layout. The repository's `README.md` was retained.
-- [x] Git for Windows 2.56.1.2 and Node.js 26.15.1 LTS are installed on the host. This shell does not have them on PATH, so the installed executables were invoked by absolute path.
-- [x] Re-ran `verify-v16-1.cjs` (**10/10**), `verify-v16-2.cjs` (**17/17**), `anatomy-hit-test.cjs` (**11/11**), and `rir-options.cjs` (**8/8**); all passed.
-- [x] GitHub Pages currently reports a built site using the legacy source `main` at `/`. The public URL `https://swfv6ypjc2-collab.github.io/repwisev4/` returns HTTP 200.
-- [x] Created local `staging` from `codex/reconcile-v28` and added `.github/workflows/repwise.yml`. It runs all four regression checks on pushes and PRs to `main`/`staging`, and deploys Pages only from `staging` after checks pass.
-- [ ] Switch the Pages build type from legacy to GitHub Actions, then push `staging` and verify the staging deployment. The same Pages URL will serve the staging branch; this repository has one Pages URL.
-- [x] Opened the live site at 390px width. Home, Training, and History rendered; no horizontal overflow, no browser console warnings/errors, and the 3D model rendered.
-- [ ] Physical iPhone, PWA installation, offline behavior, and broader workout workflow testing remain outstanding.
-- Stage 1 remains incomplete until the staging workflow succeeds. Do not start Stage 2.
+- [x] Confirmed the intended repository: `https://github.com/swfv6ypjc2-collab/repwisev4`.
+- [x] Preserved existing Git history: `fb2d5ab` (`Initial commit`) and `0cd9fc3` (`Add files via upload`). `main` remains unchanged at `0cd9fc3`.
+- [x] Reconciled v28 app source/assets with the repository, retained the remote `README.md`, and moved the four existing test scripts into `tests/`. Reconciliation commit `9d57dfb` is on `codex/reconcile-v28`.
+- [x] Created and pushed `staging` from `codex/reconcile-v28`. Commit `b51c957` added the initial workflow; `727c37a` updates it to preserve the root site and add a separate staging path.
+- [x] GitHub Actions runs all four regression scripts on `staging` pushes and pull requests. A staging push deploys only after the test job succeeds.
+- [x] GitHub Pages now uses the Actions workflow. The `github-pages` environment permits `main` and the exact `staging` branch.
+- [x] Actions run `52810314634` completed successfully. Both `test` and `deploy-staging` concluded `success`.
+- [x] The root Pages URL `https://swfv6ypjc2-collab.github.io/repwisev4/` and separate staging preview `https://swfv6ypjc2-collab.github.io/repwisev4/staging/` returned HTTP 200 with the expected REPWISE title. The staging service worker and bundled GLB also returned HTTP 200.
+- [x] Browser review of the staging path showed Home, Training, and History. Home includes the recovery and Most trained anatomy views. An earlier 390px review found no horizontal overflow and observed the 3D model render.
+- [x] The workflow assembles the root site from `main` and places the v28 app files from `staging` under `/staging/`. The prior root Pages content is preserved; the preview has a distinct path.
+- [x] No force push was used. `main` remains unchanged at `0cd9fc3`.
 
 ## Verification completed
+
+- [x] The four regression scripts passed on the reconciled v28 code and in GitHub Actions run 52810314634: `verify-v16-1.cjs` **10/10**, `verify-v16-2.cjs` **17/17**, `anatomy-hit-test.cjs` **11/11**, and `rir-options.cjs` **8/8**.
+- [x] The main page, staging page, staging service worker, and bundled model returned HTTP 200. Browser review confirmed Home, Training, and History load at `/staging/`.
+- [x] The Actions workflow and deployment are configured on the pushed staging branch; the source branch main was not modified.
 
 - Bundled static regressions: `verify-v16-1.cjs` **10/10 passed**; `verify-v16-2.cjs` **17/17 passed**.
 - New `anatomy-hit-test.cjs`: **11/11 passed**. It reads the actual GLB, confirms the chest/trapezius depth direction, compiles the anatomy module, runs its picker against sampled chest and back geometry at front/back angles, and checks the rotation settling threshold.
@@ -69,11 +74,11 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 ## Remaining work and limits
 
-This is **not a completed acceptance build**. Full workflow verification and the rest of the master specification remain outstanding: review the full exercise catalogue's primary, secondary, and stabilizer mappings; validate workload/recovery math; test routine and weekly-plan edits, workout completion and discard, history, statistics, measurements, unit conversion, persistence/migration, timers, swipe actions, responsive layouts, PWA installation, and offline behavior. Existing screens and inherited checklists are not proof that all of these work end-to-end.
+Stage 1 GitHub setup and deployment are complete. REPWISE is **not a completed acceptance build**: the master specification still needs its full audit and end-to-end testing. Remaining checks include exercise catalogue primary/secondary/stabilizer mappings; workload and recovery calculations; routine and weekly-plan edits; workout completion and discard; history, statistics, measurements, unit conversion, persistence and migration; timers; swipe actions; responsive layouts; PWA installation; and offline behavior.
 
-The GLB has 13 named meshes: `SHOULDERS`, `BICEPS`, `TRICEPS`, `FOREARMS`, `CHEST`, `ABS`, `TRAPS`, `LATS`, `LOWER_BACK`, `QUADS`, `HAMSTRINGS`, `CALVES`, and `BODY_REMAINDER`. It has no separate glutes mesh. This batch did not edit the GLB. Accurate glute segmentation cannot be claimed from the existing named meshes; do not map the whole remainder mesh to glutes. A reviewed geometry segmentation or an appropriate separate source mesh is still needed for individual glute selection.
+The GLB has 13 named meshes: `SHOULDERS`, `BICEPS`, `TRICEPS`, `FOREARMS`, `CHEST`, `ABS`, `TRAPS`, `LATS`, `LOWER_BACK`, `QUADS`, `HAMSTRINGS`, `CALVES`, and `BODY_REMAINDER`. It has no separate glutes mesh. This setup did not edit the GLB. Accurate glute segmentation cannot be claimed from the existing named meshes; do not map the whole remainder mesh to glutes. A reviewed geometry segmentation or an appropriate separate source mesh is still needed for individual glute selection.
 
-The live web app received a limited browser review at 390px: Home, Training, and History rendered, the body model loaded, horizontal width matched the viewport, and no console warnings/errors were observed. Do not claim a physical iPhone test, PWA install test, offline test, or full workflow acceptance. The v28 reconciliation branch is pushed; `main` remains unchanged. The current public site is built from legacy Pages source `main`; the new staging workflow is not pushed or deployed yet.
+Browser coverage remains limited to the documented desktop/in-app browser checks. A physical iPhone test, Home Screen/PWA installation test, offline test, and full workflow acceptance have not been completed. Stage 2 has not started. Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 ## Assets and configuration
 
@@ -81,10 +86,10 @@ The model, app icons, and logo files are present. Reference screenshots were sup
 
 ## Next steps
 
-1. Switch GitHub Pages to GitHub Actions, push the `staging` branch, and confirm the workflow test and deployment jobs succeed.
-2. Verify the staging URL and app assets, then continue full workflow, PWA, and offline checks.
-3. Stop for the user's explicit approval before Stage 2.
+1. Continue the remaining master-spec audit and end-to-end checks on `staging`, committing and pushing major updates so the regression gate runs.
+2. Review staging at `https://swfv6ypjc2-collab.github.io/repwisev4/staging/`; the root `https://swfv6ypjc2-collab.github.io/repwisev4/` remains sourced from `main`.
+3. Do not start Stage 2 until the user explicitly approves it.
 
 ## Publication status
 
-The public Pages site is currently live from `main`. Stage 1 is **incomplete** because the new `staging` workflow has not yet been pushed or run. Continue from the staging branch, preserve local data and identifiers, and keep cloud synchronization deferred.
+The production/root Pages path `https://swfv6ypjc2-collab.github.io/repwisev4/` is assembled from `main`; the review preview `https://swfv6ypjc2-collab.github.io/repwisev4/staging/` is assembled from `staging`. Actions run `52810314634` passed tests and deployment. `main` remains unchanged at `0cd9fc3`; the staging workflow update is pushed at `727c37a`. Preserve local data and identifiers, and keep cloud synchronization deferred.

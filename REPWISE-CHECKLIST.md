@@ -44,23 +44,22 @@ Some may already exist in the code from earlier versions; audit before changing.
 - [ ] Interactive workflow testing and the full master specification remain outstanding.
 
 ## Stage 1 environment checkpoint (development archive v27)
+Historical checkpoint; see the completed Stage 1 access and deployment section below for current status.
 - [x] Confirmed `work/repwise` is the v26 continuation and the v26 archive is preserved.
 - [!] Local preview attempted on 4173/8765 and 49152. 4173/8765 were unavailable; a high-port process was not reachable across execution sessions. Browser interaction remains unavailable.
 - [!] A GitHub repository candidate was seen in Chrome but not verified because the tab showed an active upload state and recent user input.
 - [ ] Git CLI / GitHub access, repository history inspection, push, staging deployment, public URL, console/network inspection, and desktop/mobile interactive tests remain outstanding.
 - [ ] Stage 1 is incomplete; do not begin Stage 2.
 
-## Stage 1 access checkpoint (development archive v28)
-- [x] User confirmed the intended repository URL: `https://github.com/swfv6ypjc2-collab/repwisev4`.
-- [x] Cloned the existing repository; preserved its history (`fb2d5ab` and `0cd9fc3`). `main` remains unchanged at `0cd9fc3`.
-- [x] Created local branch `codex/reconcile-v28` from `origin/main`.
-- [x] App/source/assets match the v28 snapshot after line-ending normalization. The four identical test files were moved under `tests/`; remote-only `README.md` was retained.
-- [x] Git 2.56.1.2 and Node.js 26.15.1 LTS are available via absolute paths.
-- [x] Automated regressions passed: `verify-v16-1.cjs` 10/10, `verify-v16-2.cjs` 17/17, `anatomy-hit-test.cjs` 11/11, `rir-options.cjs` 8/8.
-- [x] Reconciliation branch `codex/reconcile-v28` is pushed at `9d57dfb`; `main` remains at `0cd9fc3`.
-- [x] GitHub Pages is already built from legacy source `main` at `/`; the public URL returns HTTP 200.
-- [x] Local `staging` branch created from the reconciliation branch. Added `.github/workflows/repwise.yml` for regression checks and staging deployment.
-- [x] Limited 390px browser review passed: Home, Training, and History render; no horizontal overflow, console warnings/errors, and anatomy model rendered.
-- [ ] Switch Pages to GitHub Actions, push `staging`, and verify the staging workflow run and deployed URL.
-- [ ] Physical iPhone/PWA install/offline/full workout workflow checks remain outstanding.
-- [ ] Stage 1 is incomplete. Do not start Stage 2.
+## Stage 1 access and deployment (v28 application baseline; completed)
+- [x] Confirmed repository `swfv6ypjc2-collab/repwisev4`; kept original history. `main` remains at `0cd9fc3`.
+- [x] Reconciled the v28 application baseline; pushed `codex/reconcile-v28` at `9d57dfb`.
+- [x] Pushed `staging` with `.github/workflows/repwise.yml`; the separate staging-path assembly is at `727c37a`.
+- [x] Four regression scripts pass locally and in Actions: 10/10, 17/17, 11/11, and 8/8.
+- [x] Switched Pages publishing to GitHub Actions and added `staging` to the existing `github-pages` branch allowlist.
+- [x] Actions run `52810314634`: test and deploy-staging both succeeded.
+- [x] Root app at `https://swfv6ypjc2-collab.github.io/repwisev4/` remains sourced from `main`; staging preview at `https://swfv6ypjc2-collab.github.io/repwisev4/staging/` is sourced from `staging`.
+- [x] The root app, staging app, staging service worker, and bundled 3D model returned HTTP 200; browser review showed staging Home, Training, and History.
+- [x] `main` remains unchanged at `0cd9fc3`; no force push occurred.
+- [ ] Full master-spec audit, complete workflow validation, physical iPhone, PWA installation, and offline testing remain outstanding.
+- [ ] Do not begin Stage 2 without the user's explicit approval.
