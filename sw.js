@@ -1,13 +1,67 @@
-const CACHE='repwise-v25';
-const ASSETS=['./','index.html','body.js','anatomy.js','repwise_grouped_muscles.glb','extra.js','upgrade.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
-self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(ASSETS);await self.skipWaiting();})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(key=>key.startsWith('repwise-')&&key!==CACHE).map(key=>caches.delete(key)));await self.clients.claim();})()));
+const BUILD='v26';
+const CACHE=`repwise-${BUILD}`;
+const ASSETS=['./','index.html','pwa-update.js','body.js','anatomy.js','repwise_grouped_muscles.glb','extra.js','upgrade.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
+const APP_SCOPE=new URL(self.registration.scope);
+const APP_PATHS=new Set(ASSETS.map(asset=>new URL(asset,APP_SCOPE).pathname));
+
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+  const existed=(await caches.keys()).includes(CACHE);
+  if(existed)throw new Error(`Build cache ${CACHE} already exists; increment BUILD before deploying another worker.`);
+  try{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(asset=>new Request(new URL(asset,APP_SCOPE),{cache:'reload'})));}
+  catch(error){await caches.delete(CACHE);throw error;}
+})()));
+
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(key=>key.startsWith('repwise-')&&key!==CACHE).map(key=>caches.delete(key)));
+  await self.clients.claim();
+})()));
+
+async function askClientToPrepare(client){
+  return new Promise(resolve=>{
+    const channel=new MessageChannel();let done=false;
+    const finish=value=>{if(done)return;done=true;clearTimeout(timer);channel.port1.close();resolve(value)};
+    const timer=setTimeout(()=>finish({safe:false,reason:'no response'}),1800);
+    channel.port1.onmessage=event=>finish(event.data||{safe:false,reason:'empty response'});
+    channel.port1.onmessageerror=()=>finish({safe:false,reason:'message error'});
+    channel.port1.start?.();
+    try{client.postMessage({type:'REPWISE_UPDATE_SAFETY_CHECK',build:BUILD},[channel.port2]);}
+    catch(error){finish({safe:false,reason:'message failed'});}
+  });
+}
+
+self.addEventListener('message',event=>{
+  const type=event.data?.type,port=event.ports?.[0];
+  if(type==='REPWISE_GET_BUILD'){port?.postMessage({build:BUILD});return;}
+  if(type!=='REPWISE_ACTIVATE_UPDATE')return;
+  event.waitUntil((async()=>{
+    const openClients=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(client=>{try{return new URL(client.url).origin===APP_SCOPE.origin&&new URL(client.url).pathname.startsWith(APP_SCOPE.pathname);}catch(error){return false;}});
+    if(!openClients.length){port?.postMessage({ok:false,reason:'No open REPWISE page could confirm it is safe.'});return;}
+    const checks=await Promise.all(openClients.map(askClientToPrepare));
+    if(checks.some(check=>!check?.safe)){
+      for(const client of openClients)client.postMessage({type:'REPWISE_CANCEL_UPDATE_HOLD'});
+      port?.postMessage({ok:false,reason:'A REPWISE page has a workout or unsaved changes. Save or finish it, close older REPWISE tabs, then try again.'});
+      return;
+    }
+    try{await self.skipWaiting();port?.postMessage({ok:true,build:BUILD});}
+    catch(error){for(const client of openClients)client.postMessage({type:'REPWISE_CANCEL_UPDATE_HOLD'});port?.postMessage({ok:false,reason:'The new version could not be activated.'});}
+  })());
+});
+
 self.addEventListener('fetch',event=>{
- const request=event.request;if(request.method!=='GET')return;
- const url=new URL(request.url);if(url.origin!==self.location.origin)return;
- if(request.mode==='navigate'){
-  event.respondWith((async()=>{try{const response=await fetch(request);const cache=await caches.open(CACHE);cache.put('index.html',response.clone());return response;}catch(error){return (await caches.match(request))||(await caches.match('index.html'))||Response.error();}})());
-  return;
- }
- event.respondWith((async()=>{const cached=await caches.match(request);if(cached)return cached;try{const response=await fetch(request);if(response.ok){const cache=await caches.open(CACHE);cache.put(request,response.clone());}return response;}catch(error){return cached||Response.error();}})());
+  const request=event.request;if(request.method!=='GET')return;
+  const url=new URL(request.url);if(url.origin!==APP_SCOPE.origin)return;
+  const knownAsset=APP_PATHS.has(url.pathname);
+  if(request.mode==='navigate'||knownAsset){
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE);
+      const key=request.mode==='navigate'?new URL('index.html',APP_SCOPE):request;
+      const cached=await cache.match(key,{ignoreSearch:request.mode==='navigate'});
+      if(cached)return cached;
+      if(knownAsset||request.mode==='navigate')return Response.error();
+      return fetch(request);
+    })());
+    return;
+  }
+  event.respondWith(fetch(request));
 });

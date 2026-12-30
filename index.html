@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>REPWISE — Training, Recovery & Progress</title>
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="repwise-logo.svg">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-title" content="REPWISE">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -330,9 +331,11 @@ const base={now:null,past:[],notes:'',bw:'',goal:'',week:[0,1,2,3,4,5,-1],days:[
 const LIB={Chest:'Bench Press,Incline Press,Incline Dumbbell Fly,Cable Fly,Chest Press Machine,Push Up',Shoulders:'Shoulder Press,Dumbbell Shoulder Press,Lateral Raise,Rear Delt Fly,Face Pull',Triceps:'Tricep Extension,Pushdown,Close Grip Dumbbell Press,Dips,Skull Crusher',Back:'Lat Pulldown,Barbell Row,Cable Row,Pull Up,Chest Supported Row',Biceps:'Barbell Curl,Hammer Curl,Incline Curl,Preacher Curl,Cable Curl',Quads:'Squat,Hack Squat,Leg Press,Leg Extension,Lunge',Hamstrings:'Deadlift,Romanian Deadlift,Leg Curl',Glutes:'Hip Thrust,Glute Bridge,Cable Kickback',Calves:'Calf Raise,Seated Calf Raise',Abs:'Cable Crunch,Leg Raise,Plank'};
 let pm='Chest',sel='';
 let rest=0,d=base,tab='Home',edit=null,month=new Date(),subScreen=null,isDark=true,units='kg';
+let repwiseSaveRevision=0;const repwiseDirtyFields=new Set();
 try{const s=JSON.parse(localStorage.getItem('wl'));if(s&&s.past){d={...base,...s};if(Array.isArray(d.now))d.now=null}}catch(e){}
 units=d.unit||'kg';isDark=d.theme!=='light';document.documentElement.dataset.theme=isDark?'dark':'light';
-const save=()=>{try{localStorage.setItem('wl',JSON.stringify(d))}catch(e){}};
+const save=()=>{try{localStorage.setItem('wl',JSON.stringify(d));repwiseSaveRevision++;window.dispatchEvent(new Event('repwise:statechange'))}catch(e){}};
+window.RepwiseUpdateBridge={revision:()=>repwiseSaveRevision,markDirty:el=>repwiseDirtyFields.add(el),clearDirty:el=>{repwiseDirtyFields.delete(el);window.dispatchEvent(new Event('repwise:statechange'))},clearDirtyScope:scope=>{for(const el of repwiseDirtyFields)if(scope&&(scope===el||scope.contains?.(el)))repwiseDirtyFields.delete(el);window.dispatchEvent(new Event('repwise:statechange'))},state:()=>{let persisted=null,storageReadable=true;try{persisted=JSON.parse(localStorage.getItem('wl')||'null')}catch(e){storageReadable=false}const activeWorkout=!!d.now||!!(persisted?.now&&typeof persisted.now==='object'&&!Array.isArray(persisted.now));const a=document.activeElement,focusedField=!!a&&(a.matches?.('input,textarea,select,[contenteditable="true"]')||a.isContentEditable);const unsavedChanges=repwiseDirtyFields.size>0;return{safe:storageReadable&&!activeWorkout&&!unsavedChanges&&!focusedField,activeWorkout,unsavedChanges,focusedField,storageReadable}}};
 const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;background:${c}"></i></div>`;
 const BASE={Chest:48,Shoulders:40,Triceps:36,Back:48,Biceps:36,Quads:60,Hamstrings:60,Glutes:54,Calves:30,Abs:28};
@@ -402,6 +405,7 @@ function draw(){
   if($('a3d'))A3D.mount($('a3d'),d);
   if($('sw'))$('sw').scrollLeft=x;
   $('n').innerHTML=['Home','Training','History'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab,${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'}[t]}"/></svg>${t}</button>`).join('');
+  window.dispatchEvent(new Event('repwise:statechange'));
 }
 document.addEventListener('input',e=>{const t=e.target;
   if(t.hasAttribute('data-nm'))d.days[edit].n=t.value;
@@ -449,12 +453,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   save();draw()});
 draw();
 requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rw-startup')?.classList.add('is-hidden'),850));
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script src="extra.js"></script>
 <script src="upgrade.js"></script>
 <script src="enhancements.js"></script>
 <script src="v17.js"></script>
+<script src="pwa-update.js"></script>
 <style id="rw-layout-fixes">
 body .rx-search-results{display:flex;flex-direction:column;gap:8px;overflow-x:hidden}
 body .rx-search-results>.rw-list-row{display:flex;flex:0 0 auto;width:100%;box-sizing:border-box;margin:0;min-height:52px;padding:10px 12px;text-align:left;gap:10px}
