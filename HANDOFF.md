@@ -2,9 +2,24 @@
 
 ## Project and version
 
-REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is the **v28 application-code baseline** with a verified GitHub Pages staging preview at `/staging/`; the root Pages site continues to use `main`. The setup added CI/deployment configuration and updated handoff notes; it did not change application features. The v23–v28 ZIP archives are preserved in `C:\Users\aidan\Documents\Codex\REPWISE-DEV\archives`, and a v28 source snapshot is preserved in `C:\Users\aidan\Documents\Codex\REPWISE-DEV\snapshot-v28`. Stage 2 has not started.
+REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. The current Stage 1 app source is at `49dd3f55e556060c678076a9020e4f0a186143c8` on `staging`; the GitHub Pages staging preview is at `/staging/`, and the root Pages site remains sourced from `main`. Stage 1 added GitHub Actions checks and a separate staging deployment, fixed the daily Statistics date-key regression, and refreshed the service-worker cache. The v23–v28 archives remain preserved in `C:\Users\aidan\Documents\Codex\REPWISE-DEV\archives`. Stage 1.5 and Stage 2 have not started.
 
 Cloud sync, accounts, Supabase, and native iOS features remain deferred.
+
+## Current Stage 1 closeout (2026-12-30)
+
+This section is the current Stage 1 record; older checkpoints below are retained as history and may describe earlier test status.
+
+- Repository: `https://github.com/swfv6ypjc2-collab/repwisev4`; branch `staging`; the verified app baseline is `49dd3f55e556060c678076a9020e4f0a186143c8`. The local and remote `staging` heads matched during inspection. `main` remains `0cd9fc36978c2b6cc2a259480a6cf535a8349678`.
+- Staging: `https://swfv6ypjc2-collab.github.io/repwisev4/staging/`. The root Pages URL remains `https://swfv6ypjc2-collab.github.io/repwisev4/` and is sourced from `main`.
+- Existing v29 archive: `C:\Users\aidan\Documents\Codex\2026-12-30\new-chat\outputs\REPWISE-dev-v29.zip`, 2,569,950 bytes, SHA-256 `DC93CA31A44408B0F6AEB344EB952F88E3AFB3AA1EAD161728C5DCBB81D9C6A0`. It opens and extracts; all 25 extracted files match commit `49dd3f5`. This archive and v23–v28 were preserved unchanged. The separate final Stage 1 archive is recorded in the delivery report.
+- Interactive review used Chrome responsive emulation at exactly 390 × 844 CSS pixels. The startup screen appeared and transitioned to Home. Home, Training, History, and Settings opened; Recovery and Most Trained rendered with the GLB, switched front/back, rotated/reset, and accepted muscle selection. Chest selection displayed its no-sets detail; the existing Triceps training data remained visible. This is viewport emulation, not physical iPhone 13 or iOS Safari testing.
+- Browser network review recorded 12 requests: 11 returned HTTP 200 and the service-worker revalidation returned HTTP 304. No failed requests were observed. The app page, scripts, manifest, icons, and 4.3 MB GLB loaded. A direct byte comparison confirmed all 14 published app assets match the blobs at the verified staging commit.
+- DevTools Console showed 0 messages during the review. DevTools Issues showed 0 page errors, 0 breaking changes, and 287 possible improvements, including the finding “A form field element should have an id or name attribute.” This is an outstanding markup/accessibility improvement; it is not a console error.
+- All five local regression scripts passed: `verify-v16-1.cjs` 10/10, `verify-v16-2.cjs` 17/17, `anatomy-hit-test.cjs` 11/11, `rir-options.cjs` 8/8, and `stats-date-key.cjs` 4/4 (50/50 total). `node --check` passed for `anatomy.js`, `enhancements.js`, `extra.js`, `upgrade.js`, `v17.js`, and `sw.js`. GitHub Actions run `52816674789` passed both `test` and `deploy-staging` for app baseline `49dd3f5`; the documentation-only closeout commit has its own workflow result in the delivery report.
+- The iPhone 8 is available to the user but was not connected to this Windows computer during inspection; Windows reported no present Apple/iPhone device. No physical iPhone 8 Safari, touch, layout, Home Screen, offline, console, or network result is claimed. The user can open staging manually in Safari to test touch, drag rotation, muscle selection, scrolling, navigation, and PWA behavior. USB connection does not give this session control of the iPhone.
+- Apple’s supported Safari Web Inspector workflow requires Safari on a connected Mac: enable iPhone Settings > Apps > Safari > Advanced > Web Inspector, connect and trust the Mac, then choose the iPhone page in Safari on macOS under Develop. The inspected page and Home Screen web app can then expose DOM, console, and network details. A Windows Apple Devices pairing is not a substitute for this Mac Safari inspector. Until a Mac is available or the user supplies screenshots/recordings and inspector results, the physical-device checks stay pending.
+- Stage 1 does not complete the master specification. Full exercise mapping/calculation and workout-flow acceptance, physical iPhone/Safari, Home Screen installation, offline behavior, and broad persistence/migration checks remain outstanding. The iPhone 13 390 × 844 CSS viewport remains the primary design target; iPhone 8 is supplemental. Do not start Stage 1.5 or Stage 2 without explicit approval.
 
 ## Project structure
 
@@ -45,7 +60,7 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 - [ ] No Git remote, commit, GitHub push, staging deployment, or public website URL has been established.
 - The project is a static app, but the ZIP contains no GitHub Actions, Pages, Netlify, Vercel, or other deployment configuration. Do not infer a deployment from the app's PWA service worker.
 
-## Stage 1 access and deployment checkpoint (v28 code baseline)
+## Historical Stage 1 access and deployment checkpoint (v28 code baseline; superseded above)
 
 - [x] Confirmed the intended repository: `https://github.com/swfv6ypjc2-collab/repwisev4`.
 - [x] Preserved existing Git history: `fb2d5ab` (`Initial commit`) and `0cd9fc3` (`Add files via upload`). `main` remains unchanged at `0cd9fc3`.
@@ -78,7 +93,7 @@ Stage 1 GitHub setup and deployment are complete. REPWISE is **not a completed a
 
 The GLB has 13 named meshes: `SHOULDERS`, `BICEPS`, `TRICEPS`, `FOREARMS`, `CHEST`, `ABS`, `TRAPS`, `LATS`, `LOWER_BACK`, `QUADS`, `HAMSTRINGS`, `CALVES`, and `BODY_REMAINDER`. It has no separate glutes mesh. This setup did not edit the GLB. Accurate glute segmentation cannot be claimed from the existing named meshes; do not map the whole remainder mesh to glutes. A reviewed geometry segmentation or an appropriate separate source mesh is still needed for individual glute selection.
 
-Browser coverage remains limited to the documented desktop/in-app browser checks. A physical iPhone test, Home Screen/PWA installation test, offline test, and full workflow acceptance have not been completed. Stage 2 has not started. Cloud sync, accounts, Supabase, and native iOS features remain deferred.
+Chrome responsive review at 390 × 844 CSS pixels is now recorded above. It does not establish physical iPhone 13 or iOS Safari compatibility. Physical iPhone 8 testing, Home Screen/PWA installation, offline behavior, and full workflow acceptance have not been completed. Stage 1.5 and Stage 2 have not started. Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 ## Assets and configuration
 
@@ -86,10 +101,11 @@ The model, app icons, and logo files are present. Reference screenshots were sup
 
 ## Next steps
 
-1. Continue the remaining master-spec audit and end-to-end checks on `staging`, committing and pushing major updates so the regression gate runs.
-2. Review staging at `https://swfv6ypjc2-collab.github.io/repwisev4/staging/`; the root `https://swfv6ypjc2-collab.github.io/repwisev4/` remains sourced from `main`.
-3. Do not start Stage 2 until the user explicitly approves it.
+1. User manually reviews the staging URL in iPhone 8 Safari and records iOS version, touch/model behavior, layout, navigation, Home Screen launch, and any failures. For console/network capture, use the Apple-supported connected Mac Safari Web Inspector workflow described above.
+2. Continue only the remaining Stage 1 audit and end-to-end checks on `staging`, committing and pushing major updates so the regression gate runs.
+3. Keep iPhone 13 at 390 × 844 CSS pixels as the primary layout target and iPhone 8 as additional real-device coverage.
+4. Do not start Stage 1.5 or Stage 2 until the user explicitly approves it.
 
-## Publication status
+## Historical publication checkpoint (superseded by Current Stage 1 closeout)
 
 The production/root Pages path `https://swfv6ypjc2-collab.github.io/repwisev4/` is assembled from `main`; the review preview `https://swfv6ypjc2-collab.github.io/repwisev4/staging/` is assembled from `staging`. Actions run `52810314634` passed tests and deployment. `main` remains unchanged at `0cd9fc3`; the staging workflow update is pushed at `727c37a`. Preserve local data and identifiers, and keep cloud synchronization deferred.

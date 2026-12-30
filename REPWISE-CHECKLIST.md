@@ -1,7 +1,22 @@
 # REPWISE master spec checklist (NOT ready to release; do not publish)
 Rule: one final release after all sections and a full test pass.
 
-## Changed this session (sw cache v21)
+## Current Stage 1 closeout (2026-12-30)
+
+This section is authoritative for the current status. Entries under earlier batches are historical checkpoints.
+
+- [x] Existing v29 ZIP verified at `C:\Users\aidan\Documents\Codex\2026-12-30\new-chat\outputs\REPWISE-dev-v29.zip`: 2,569,950 bytes, SHA-256 `DC93CA31A44408B0F6AEB344EB952F88E3AFB3AA1EAD161728C5DCBB81D9C6A0`; opens/extracts and all 25 files match `49dd3f5`. v23–v28 and this archive were preserved.
+- [x] Confirmed repository `swfv6ypjc2-collab/repwisev4`, current branch `staging`, app baseline `49dd3f55e556060c678076a9020e4f0a186143c8`; local and remote `staging` matched during inspection. `main` remains `0cd9fc36978c2b6cc2a259480a6cf535a8349678`.
+- [x] Interactive Chrome responsive review at exactly 390 × 844 CSS pixels: startup to Home; Home, Training, History, Settings; Recovery and Most Trained front/back; model rotation/reset; Chest selection. The GLB rendered. This does not verify physical iPhone 13 or iOS Safari.
+- [x] DevTools network review: 12 requests, 11 HTTP 200 and one expected service-worker HTTP 304; no failed requests. Direct byte comparison matched all 14 published app assets to the staging commit.
+- [x] DevTools Console: 0 messages. DevTools Issues: 0 page errors, 0 breaking changes, 287 possible improvements; the listed finding is “A form field element should have an id or name attribute.”
+- [x] Local regression checks: 10/10, 17/17, 11/11, 8/8, and 4/4 (50/50 total). Syntax checks passed for `anatomy.js`, `enhancements.js`, `extra.js`, `upgrade.js`, `v17.js`, and `sw.js`.
+- [x] GitHub Actions run `52816674789` passed `test` and `deploy-staging` for app baseline `49dd3f5`. The documentation-only closeout commit’s Actions result is recorded in the final delivery report.
+- [ ] iPhone 8 is available to the user, but Windows device enumeration found no connected iPhone. Physical Safari touch, 3D rotation/selection, scrolling, navigation, layout, Safari compatibility, Home Screen/PWA, and offline checks are pending. This session cannot control the phone.
+- [ ] Optional remote inspection requires Safari on a connected Mac: enable iPhone Settings > Apps > Safari > Advanced > Web Inspector, connect and trust the Mac, then select the iPhone page in macOS Safari > Develop. Windows Apple Devices pairing alone does not expose Safari Web Inspector.
+- [ ] Full master-spec audit and end-to-end acceptance. Stage 1.5 and Stage 2 have not started; wait for explicit user approval before either.
+
+## Historical checkpoint: changed this session (sw cache v21)
 - [~] 1.1 Supplied logo cropped into icon-180/192/512. repwise-logo.svg still old art.
 - [~] 9.3 Weekly Plan: 7 columns fit at 390px (measured)
 - [~] 18 Exercise search result rows no longer shrink/overlap (screenshot)
@@ -11,7 +26,7 @@ Rule: one final release after all sections and a full test pass.
 Sections 1.2, 2-8, 9.1-9.2, 10-17, rest of 18, 19-26.
 Some may already exist in the code from earlier versions; audit before changing.
 
-## Notes
+## Historical notes (superseded by Current Stage 1 closeout)
 - Seen in testing: Workout notes section still in active workout (11.7 asks to remove).
 - Existing tests/ not run (v16-2 expects an old cache name).
 - Not tested on a physical iPhone; Chromium at 390x844 only.
@@ -51,7 +66,7 @@ Historical checkpoint; see the completed Stage 1 access and deployment section b
 - [ ] Git CLI / GitHub access, repository history inspection, push, staging deployment, public URL, console/network inspection, and desktop/mobile interactive tests remain outstanding.
 - [ ] Stage 1 is incomplete; do not begin Stage 2.
 
-## Stage 1 access and deployment (v28 application baseline; completed)
+## Historical Stage 1 access and deployment (v28 application baseline; superseded by Current Stage 1 closeout)
 - [x] Confirmed repository `swfv6ypjc2-collab/repwisev4`; kept original history. `main` remains at `0cd9fc3`.
 - [x] Reconciled the v28 application baseline; pushed `codex/reconcile-v28` at `9d57dfb`.
 - [x] Pushed `staging` with `.github/workflows/repwise.yml`; the separate staging-path assembly is at `727c37a`.
