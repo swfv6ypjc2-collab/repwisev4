@@ -68,7 +68,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PAGES_ARTIFACT_NAME: repwise-pages-${{ github.run_attempt }}
-        run: node scripts/wait-for-pages-artifact.cjs
+        run: node staging-source/scripts/wait-for-pages-artifact.cjs
       - name: Deploy site with staging preview
         id: deployment
         uses: actions/deploy-pages@v4

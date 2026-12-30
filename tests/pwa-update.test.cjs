@@ -120,6 +120,7 @@ check('Pages deployment waits for one unique artifact', () => {
   assert.match(workflowSource, /name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
   assert.match(workflowSource, /artifact_name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
   assert.match(workflowSource, /wait-for-pages-artifact\.cjs/);
+  assert.match(workflowSource, /node staging-source\/scripts\/wait-for-pages-artifact\.cjs/);
   assert.match(artifactWaitSource, /actions\/runs\/\$\{runId\}\/artifacts/);
   assert.match(artifactWaitSource, /item\.name === expectedName/);
   assert.match(artifactWaitSource, /const attempts = 30/);
