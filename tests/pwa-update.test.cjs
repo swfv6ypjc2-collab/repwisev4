@@ -8,6 +8,7 @@ const swSource = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const updateSource = fs.readFileSync(path.join(root, 'pwa-update.js'), 'utf8');
 const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const workflowSource = fs.readFileSync(path.join(root, '.github/workflows/repwise.yml'), 'utf8');
+const artifactWaitSource = fs.readFileSync(path.join(root, 'scripts/wait-for-pages-artifact.cjs'), 'utf8');
 
 let passed = 0;
 function check(name, fn) {
@@ -113,8 +114,15 @@ check('new worker build includes every required app asset', () => {
   assert.ok(block.includes('repwise_grouped_muscles.glb'));
   assert.match(workflowSource, /pwa-update\.js/);
   assert.match(workflowSource, /pwa-update\.test\.cjs/);
+});
+
+check('Pages deployment waits for one unique artifact', () => {
   assert.match(workflowSource, /name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
   assert.match(workflowSource, /artifact_name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
+  assert.match(workflowSource, /wait-for-pages-artifact\.cjs/);
+  assert.match(artifactWaitSource, /actions\/runs\/\$\{runId\}\/artifacts/);
+  assert.match(artifactWaitSource, /item\.name === expectedName/);
+  assert.match(artifactWaitSource, /const attempts = 30/);
 });
 
 check('update notification and launch/resume checks are present', () => {
@@ -196,5 +204,5 @@ check('worker waits for explicit approval and checks every scoped client', () =>
     assert.ok(unsafe.messages.includes('REPWISE_CANCEL_UPDATE_HOLD'));
   });
 
-  console.log(`PWA update checks: ${passed}/9 passed`);
+  console.log(`PWA update checks: ${passed}/10 passed`);
 })().catch(error => { console.error(`PWA update test harness error: ${error.stack || error}`); process.exitCode = 1; });

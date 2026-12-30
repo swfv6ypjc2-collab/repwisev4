@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
       pages: write
       id-token: write
     environment:
@@ -58,10 +59,16 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files
+        id: upload-pages
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
           name: repwise-pages-${{ github.run_attempt }}
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_NAME: repwise-pages-${{ github.run_attempt }}
+        run: node scripts/wait-for-pages-artifact.cjs
       - name: Deploy site with staging preview
         id: deployment
         uses: actions/deploy-pages@v4
