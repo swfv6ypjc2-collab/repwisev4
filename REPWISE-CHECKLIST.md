@@ -42,3 +42,20 @@ Some may already exist in the code from earlier versions; audit before changing.
 - [x] Completed workout detail labels and recovery effort handling use the normalized 4+ value.
 - [x] Added RIR regression coverage (8/8 checks passed).
 - [ ] Interactive workflow testing and the full master specification remain outstanding.
+
+## Stage 1 environment checkpoint (development archive v27)
+- [x] Confirmed `work/repwise` is the v26 continuation and the v26 archive is preserved.
+- [!] Local preview attempted on 4173/8765 and 49152. 4173/8765 were unavailable; a high-port process was not reachable across execution sessions. Browser interaction remains unavailable.
+- [!] A GitHub repository candidate was seen in Chrome but not verified because the tab showed an active upload state and recent user input.
+- [ ] Git CLI / GitHub access, repository history inspection, push, staging deployment, public URL, console/network inspection, and desktop/mobile interactive tests remain outstanding.
+- [ ] Stage 1 is incomplete; do not begin Stage 2.
+
+## Stage 1 access checkpoint (development archive v28)
+- [x] User confirmed the intended repository URL: `https://github.com/swfv6ypjc2-collab/repwisev4`.
+- [x] Cloned the existing repository; preserved its history (`fb2d5ab` and `0cd9fc3`). `main` remains unchanged at `0cd9fc3`.
+- [x] Created local branch `codex/reconcile-v28` from `origin/main`.
+- [x] App/source/assets match the v28 snapshot after line-ending normalization. The four identical test files were moved under `tests/`; remote-only `README.md` was retained.
+- [x] Git 2.56.1.2 and Node.js 26.15.1 LTS are available via absolute paths.
+- [x] Automated regressions passed: `verify-v16-1.cjs` 10/10, `verify-v16-2.cjs` 17/17, `anatomy-hit-test.cjs` 11/11, `rir-options.cjs` 8/8.
+- [ ] Branch commit/push, staging deployment, public URL, and interactive browser checks remain outstanding.
+- [ ] Stage 1 is incomplete. Do not start Stage 2.

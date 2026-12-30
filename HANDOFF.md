@@ -1,21 +1,21 @@
-# REPWISE development handoff
+﻿# REPWISE development handoff
 
 ## Project and version
 
-REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is development archive **v26**, continued from v25. Keep the supplied v23 baseline and v24 continuation archives intact. Do not publish this build.
+REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is the **v28 reconciliation branch**, continued from the v26 code baseline. Keep the supplied v23 baseline and v24 continuation archives intact. v25 through v28 remain preserved as ZIPs outside this repository. Do not publish this build yet.
 
 Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 ## Project structure
 
-- `index.html` — application shell, styles, initial app logic, and base views.
-- `body.js` — packed application data / exercise catalogue payload.
-- `anatomy.js` — WebGL loader, renderer, selection, and camera controls for the bundled model.
-- `enhancements.js`, `upgrade.js`, `extra.js`, `v17.js` — layered features and navigation/data enhancements.
-- `repwise_grouped_muscles.glb` — the anatomy model used by the renderer.
-- `manifest.json`, `sw.js`, `icon-*.png`, `repwise-logo.svg` — PWA configuration and branding assets.
-- `tests/` — inherited regression checks, anatomy depth / hit-test checks, and RIR choice / migration checks.
-- `README-REPWISE-v16.md`, `IMPLEMENTATION-STATUS-v16.md`, `REPWISE-CHECKLIST.md` — inherited notes; treat old completion claims as historical unless reverified.
+- `index.html` â€” application shell, styles, initial app logic, and base views.
+- `body.js` â€” packed application data / exercise catalogue payload.
+- `anatomy.js` â€” WebGL loader, renderer, selection, and camera controls for the bundled model.
+- `enhancements.js`, `upgrade.js`, `extra.js`, `v17.js` â€” layered features and navigation/data enhancements.
+- `repwise_grouped_muscles.glb` â€” the anatomy model used by the renderer.
+- `manifest.json`, `sw.js`, `icon-*.png`, `repwise-logo.svg` â€” PWA configuration and branding assets.
+- `tests/` â€” inherited regression checks, anatomy depth / hit-test checks, and RIR choice / migration checks.
+- `README-REPWISE-v16.md`, `IMPLEMENTATION-STATUS-v16.md`, `REPWISE-CHECKLIST.md` â€” inherited notes; treat old completion claims as historical unless reverified.
 
 ## Changes in v25
 
@@ -32,6 +32,30 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 - Completed workout details display the normalized RIR label, and editing uses the same constrained select control.
 - Added `tests/rir-options.cjs`; updated earlier checks to expect the required choice set. Bumped the service-worker cache name to `repwise-v24`.
 
+## Stage 1 environment checkpoint (v27)
+
+- Confirmed the working project directory is `C:\Users\aidan\Documents\Codex\2026-12-30\new-chat\work\repwise`; compared it with v25 and confirmed v26's RIR changes are present. v23, v24, v25 and v26 ZIPs are preserved.
+- [x] Compared the current source tree against v26: application, assets, and tests match v26; only `HANDOFF.md` and `REPWISE-CHECKLIST.md` differ for this v27 environment checkpoint.
+- [x] Confirmed source/assets/tests and v26 baseline files are present.
+- [!] Interactive local preview is still blocked. The in-app browser request to `127.0.0.1:4173` timed out. Port 8765 could not be bound (Windows reported address in use). High loopback ports bind in one PowerShell process, but a Python server kept in a long-running execution session could not be reached from a separate PowerShell request; a short-lived server responded only inside the same command and was gone on the next call. This points to execution-session/process network isolation plus the original port conflict; the app itself has not been shown to fail to serve.
+- [!] Chrome CUA was blocked by detected live user input while Chrome showed a GitHub `/upload` page. The visible URL included `github.com/swfv6ypjc2-collab/repwisev4/upload`; this is only an unverified repository candidate. The page was not interacted with. Repository ownership, visibility, current branch, and history have not been verified.
+- [ ] No Git executable or GitHub CLI is available on PATH or at the checked common installation paths; this extracted folder has no `.git` metadata. No GitHub connector or deployment-provider tool is available in this session.
+- [ ] No Git remote, commit, GitHub push, staging deployment, or public website URL has been established.
+- The project is a static app, but the ZIP contains no GitHub Actions, Pages, Netlify, Vercel, or other deployment configuration. Do not infer a deployment from the app's PWA service worker.
+
+## Stage 1 access checkpoint (v28)
+
+- [x] The user confirmed that `https://github.com/swfv6ypjc2-collab/repwisev4` is the intended repository.
+- [x] Cloned the existing repository and retained both existing commits. `main` remains at `0cd9fc3` (`Add files via upload`), with `fb2d5ab` (`Initial commit`) in its history.
+- [x] Created `codex/reconcile-v28` from `origin/main`. No remote branch has been overwritten.
+- [x] Compared the current app and test contents with the v28 snapshot. App/source/assets match after normalizing line endings. The four identical regression scripts were moved from the repository root into `tests/` to match the preserved v28 project layout. The repository's `README.md` was retained.
+- [x] Git for Windows 2.56.1.2 and Node.js 26.15.1 LTS are installed on the host. This shell does not have them on PATH, so the installed executables were invoked by absolute path.
+- [x] Re-ran `verify-v16-1.cjs` (**10/10**), `verify-v16-2.cjs` (**17/17**), `anatomy-hit-test.cjs` (**11/11**), and `rir-options.cjs` (**8/8**); all passed.
+- [ ] The reconciliation branch is local and not yet committed or pushed. `main` is unchanged.
+- [ ] No staging host or Pages deployment has been configured. No staging URL exists.
+- [!] Interactive browser testing remains outstanding. The prior in-app preview attempts timed out or were blocked; no REPWISE screen was reviewed in a browser during this reconciliation.
+- Stage 1 is still incomplete. Finish the branch review/push and staging/browser work before asking for approval to start Stage 2.
+
 ## Verification completed
 
 - Bundled static regressions: `verify-v16-1.cjs` **10/10 passed**; `verify-v16-2.cjs` **17/17 passed**.
@@ -39,6 +63,7 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 - New `rir-options.cjs`: **8/8 passed**. It checks the allowed choices, history and active editing, the legacy normalization, and recovery effort handling.
 - JavaScript syntax compilation passed for the inline application script and standalone scripts after these changes.
 - v23, v24, and v25 backups remain preserved. The v26 archive is `REPWISE-dev-backup-v26.zip`. Its file listing and embedded HANDOFF / service-worker cache version were checked. The archive checksum is provided with the download link.
+- v26 results above were historical until this reconciliation. The four scripts were successfully rerun on the v28 reconciliation branch, with the results recorded in the Stage 1 checkpoint.
 
 ## Remaining work and limits
 
@@ -46,7 +71,7 @@ This is **not a completed acceptance build**. Full workflow verification and the
 
 The GLB has 13 named meshes: `SHOULDERS`, `BICEPS`, `TRICEPS`, `FOREARMS`, `CHEST`, `ABS`, `TRAPS`, `LATS`, `LOWER_BACK`, `QUADS`, `HAMSTRINGS`, `CALVES`, and `BODY_REMAINDER`. It has no separate glutes mesh. This batch did not edit the GLB. Accurate glute segmentation cannot be claimed from the existing named meshes; do not map the whole remainder mesh to glutes. A reviewed geometry segmentation or an appropriate separate source mesh is still needed for individual glute selection.
 
-Interactive browser testing was not completed. A loopback preview server could not be reached by the available in-app browser; the host Chrome CUA address-bar setter rejected an attempted navigation before the tab changed. Do not claim a browser-emulated iPhone test, physical iPhone test, PWA install test, offline test, or visual sign-off. No Git executable/history is available in this workspace, so branch and commit are not applicable. No production deployment occurred.
+Interactive browser testing was not completed. Do not claim a browser-emulated iPhone test, physical iPhone test, PWA install test, offline test, or visual sign-off. The user-confirmed GitHub repository and its history were inspected; reconciliation is on local branch `codex/reconcile-v28`, based on `main` commit `0cd9fc3`. No staging or production deployment occurred.
 
 ## Assets and configuration
 
@@ -54,13 +79,11 @@ The model, app icons, and logo files are present. Reference screenshots were sup
 
 ## Next steps
 
-1. Start a host-local preview in an isolated browser session that can access the workspace and verify 390 × 844 and desktop flows.
-2. Verify the corrected 3D rendering visually from front, side, and back, and test every visible muscle by pointer. The automated test covers depth ordering, representative front/back points, and the yaw settling helper, not all mesh boundaries or touch behavior.
-3. Complete end-to-end tests at 390 × 844 CSS pixels and desktop size, including data persistence and the full requested workflows.
-4. Audit and correct every exercise mapping, then validate recovery/calculation behavior using actual records without resetting user data.
-5. Investigate glute segmentation with an anatomically reviewed method; retain the current honest limitation unless accurate boundaries can be produced from the authorized model.
-6. Update this handoff with observed evidence and create a final archive only after the remaining specification is addressed. Keep production unpublished until then.
+1. Review the complete `codex/reconcile-v28` diff, then commit and push that branch without force-pushing or changing `main`.
+2. Configure a `staging` branch and GitHub Pages Actions workflow after confirming Pages settings access and repository plan/visibility. Publish the directory containing `index.html`.
+3. Test the local HTTP preview and staging URL: app startup/navigation, GLB and script requests, console errors, desktop and 390 × 844 layouts, PWA install, and offline behavior.
+4. Stop for the user's explicit approval before Stage 2.
 
 ## Publication status
 
-Not published. Continue from v26, preserve local data and identifiers, and keep cloud synchronization deferred.
+Not published. Stage 1 is **incomplete**. The existing repository was cloned and the v28 reconciliation branch was prepared locally; its changes are not yet committed or pushed. Continue from this branch, preserve local data and identifiers, and keep cloud synchronization deferred.
