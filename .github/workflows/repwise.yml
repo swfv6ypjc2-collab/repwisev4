@@ -37,16 +37,28 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: https://swfv6ypjc2-collab.github.io/repwisev4/staging/
     steps:
-      - name: Check out repository
+      - name: Check out production site from main
         uses: actions/checkout@v6
+        with:
+          ref: main
+          path: site
+      - name: Check out staging app
+        uses: actions/checkout@v6
+        with:
+          ref: staging
+          path: staging-source
+      - name: Assemble main site and staging preview
+        run: |
+          mkdir -p site/staging
+          cp staging-source/index.html staging-source/body.js staging-source/anatomy.js staging-source/enhancements.js staging-source/extra.js staging-source/upgrade.js staging-source/v17.js staging-source/manifest.json staging-source/repwise-logo.svg staging-source/icon-180.png staging-source/icon-192.png staging-source/icon-512.png staging-source/repwise_grouped_muscles.glb staging-source/sw.js site/staging/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files
         uses: actions/upload-pages-artifact@v4
         with:
-          path: .
-      - name: Deploy staging site
+          path: site
+      - name: Deploy site with staging preview
         id: deployment
         uses: actions/deploy-pages@v4
