@@ -57,5 +57,10 @@ Some may already exist in the code from earlier versions; audit before changing.
 - [x] App/source/assets match the v28 snapshot after line-ending normalization. The four identical test files were moved under `tests/`; remote-only `README.md` was retained.
 - [x] Git 2.56.1.2 and Node.js 26.15.1 LTS are available via absolute paths.
 - [x] Automated regressions passed: `verify-v16-1.cjs` 10/10, `verify-v16-2.cjs` 17/17, `anatomy-hit-test.cjs` 11/11, `rir-options.cjs` 8/8.
-- [ ] Branch commit/push, staging deployment, public URL, and interactive browser checks remain outstanding.
+- [x] Reconciliation branch `codex/reconcile-v28` is pushed at `9d57dfb`; `main` remains at `0cd9fc3`.
+- [x] GitHub Pages is already built from legacy source `main` at `/`; the public URL returns HTTP 200.
+- [x] Local `staging` branch created from the reconciliation branch. Added `.github/workflows/repwise.yml` for regression checks and staging deployment.
+- [x] Limited 390px browser review passed: Home, Training, and History render; no horizontal overflow, console warnings/errors, and anatomy model rendered.
+- [ ] Switch Pages to GitHub Actions, push `staging`, and verify the staging workflow run and deployed URL.
+- [ ] Physical iPhone/PWA install/offline/full workout workflow checks remain outstanding.
 - [ ] Stage 1 is incomplete. Do not start Stage 2.

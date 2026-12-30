@@ -2,7 +2,7 @@
 
 ## Project and version
 
-REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is the **v28 reconciliation branch**, continued from the v26 code baseline. Keep the supplied v23 baseline and v24 continuation archives intact. v25 through v28 remain preserved as ZIPs outside this repository. Do not publish this build yet.
+REPWISE is a local-first workout tracking progressive web app intended primarily for Safari and Home Screen installation on iPhone 13, with a responsive desktop view. This is the **v28 code baseline** with Stage 1 GitHub Pages setup in progress. Keep the supplied v23 baseline and v24 continuation archives intact. v25 through v28 remain preserved as ZIPs outside this repository. Do not start Stage 2.
 
 Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
@@ -47,14 +47,16 @@ Cloud sync, accounts, Supabase, and native iOS features remain deferred.
 
 - [x] The user confirmed that `https://github.com/swfv6ypjc2-collab/repwisev4` is the intended repository.
 - [x] Cloned the existing repository and retained both existing commits. `main` remains at `0cd9fc3` (`Add files via upload`), with `fb2d5ab` (`Initial commit`) in its history.
-- [x] Created `codex/reconcile-v28` from `origin/main`. No remote branch has been overwritten.
+- [x] Created and pushed `codex/reconcile-v28` at commit `9d57dfb` from `origin/main`. `main` remains unchanged at `0cd9fc3`; no force-push occurred.
 - [x] Compared the current app and test contents with the v28 snapshot. App/source/assets match after normalizing line endings. The four identical regression scripts were moved from the repository root into `tests/` to match the preserved v28 project layout. The repository's `README.md` was retained.
 - [x] Git for Windows 2.56.1.2 and Node.js 26.15.1 LTS are installed on the host. This shell does not have them on PATH, so the installed executables were invoked by absolute path.
 - [x] Re-ran `verify-v16-1.cjs` (**10/10**), `verify-v16-2.cjs` (**17/17**), `anatomy-hit-test.cjs` (**11/11**), and `rir-options.cjs` (**8/8**); all passed.
-- [ ] The reconciliation branch is local and not yet committed or pushed. `main` is unchanged.
-- [ ] No staging host or Pages deployment has been configured. No staging URL exists.
-- [!] Interactive browser testing remains outstanding. The prior in-app preview attempts timed out or were blocked; no REPWISE screen was reviewed in a browser during this reconciliation.
-- Stage 1 is still incomplete. Finish the branch review/push and staging/browser work before asking for approval to start Stage 2.
+- [x] GitHub Pages currently reports a built site using the legacy source `main` at `/`. The public URL `https://swfv6ypjc2-collab.github.io/repwisev4/` returns HTTP 200.
+- [x] Created local `staging` from `codex/reconcile-v28` and added `.github/workflows/repwise.yml`. It runs all four regression checks on pushes and PRs to `main`/`staging`, and deploys Pages only from `staging` after checks pass.
+- [ ] Switch the Pages build type from legacy to GitHub Actions, then push `staging` and verify the staging deployment. The same Pages URL will serve the staging branch; this repository has one Pages URL.
+- [x] Opened the live site at 390px width. Home, Training, and History rendered; no horizontal overflow, no browser console warnings/errors, and the 3D model rendered.
+- [ ] Physical iPhone, PWA installation, offline behavior, and broader workout workflow testing remain outstanding.
+- Stage 1 remains incomplete until the staging workflow succeeds. Do not start Stage 2.
 
 ## Verification completed
 
@@ -71,7 +73,7 @@ This is **not a completed acceptance build**. Full workflow verification and the
 
 The GLB has 13 named meshes: `SHOULDERS`, `BICEPS`, `TRICEPS`, `FOREARMS`, `CHEST`, `ABS`, `TRAPS`, `LATS`, `LOWER_BACK`, `QUADS`, `HAMSTRINGS`, `CALVES`, and `BODY_REMAINDER`. It has no separate glutes mesh. This batch did not edit the GLB. Accurate glute segmentation cannot be claimed from the existing named meshes; do not map the whole remainder mesh to glutes. A reviewed geometry segmentation or an appropriate separate source mesh is still needed for individual glute selection.
 
-Interactive browser testing was not completed. Do not claim a browser-emulated iPhone test, physical iPhone test, PWA install test, offline test, or visual sign-off. The user-confirmed GitHub repository and its history were inspected; reconciliation is on local branch `codex/reconcile-v28`, based on `main` commit `0cd9fc3`. No staging or production deployment occurred.
+The live web app received a limited browser review at 390px: Home, Training, and History rendered, the body model loaded, horizontal width matched the viewport, and no console warnings/errors were observed. Do not claim a physical iPhone test, PWA install test, offline test, or full workflow acceptance. The v28 reconciliation branch is pushed; `main` remains unchanged. The current public site is built from legacy Pages source `main`; the new staging workflow is not pushed or deployed yet.
 
 ## Assets and configuration
 
@@ -79,11 +81,10 @@ The model, app icons, and logo files are present. Reference screenshots were sup
 
 ## Next steps
 
-1. Review the complete `codex/reconcile-v28` diff, then commit and push that branch without force-pushing or changing `main`.
-2. Configure a `staging` branch and GitHub Pages Actions workflow after confirming Pages settings access and repository plan/visibility. Publish the directory containing `index.html`.
-3. Test the local HTTP preview and staging URL: app startup/navigation, GLB and script requests, console errors, desktop and 390 × 844 layouts, PWA install, and offline behavior.
-4. Stop for the user's explicit approval before Stage 2.
+1. Switch GitHub Pages to GitHub Actions, push the `staging` branch, and confirm the workflow test and deployment jobs succeed.
+2. Verify the staging URL and app assets, then continue full workflow, PWA, and offline checks.
+3. Stop for the user's explicit approval before Stage 2.
 
 ## Publication status
 
-Not published. Stage 1 is **incomplete**. The existing repository was cloned and the v28 reconciliation branch was prepared locally; its changes are not yet committed or pushed. Continue from this branch, preserve local data and identifiers, and keep cloud synchronization deferred.
+The public Pages site is currently live from `main`. Stage 1 is **incomplete** because the new `staging` workflow has not yet been pushed or run. Continue from the staging branch, preserve local data and identifiers, and keep cloud synchronization deferred.

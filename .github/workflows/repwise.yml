@@ -1,0 +1,52 @@
+name: REPWISE checks and staging
+
+on:
+  push:
+    branches: [main, staging]
+  pull_request:
+    branches: [main, staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - name: Run REPWISE regression checks
+        run: |
+          node tests/verify-v16-1.cjs
+          node tests/verify-v16-2.cjs
+          node tests/anatomy-hit-test.cjs
+          node tests/rir-options.cjs
+
+  deploy-staging:
+    if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: .
+      - name: Deploy staging site
+        id: deployment
+        uses: actions/deploy-pages@v4
