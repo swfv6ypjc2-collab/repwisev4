@@ -3,6 +3,7 @@
 'use strict';
 const rxEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rxToday=()=>{const x=new Date();return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
+const rxLocalISO=value=>{const x=new Date(value);return isNaN(x)?'':`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;};
 const rxDateKey=value=>{const d0=new Date(value);return isNaN(d0)?'':d0.toDateString()};
 const rxFmtDate=value=>{const d0=new Date(value);return isNaN(d0)?'':d0.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
 const rxWorking=s=>!s.w&&!s.warmup;

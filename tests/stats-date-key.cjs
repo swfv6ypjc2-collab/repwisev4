@@ -1,0 +1,15 @@
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert');
+const source=fs.readFileSync(path.join(__dirname,'..','enhancements.js'),'utf8');
+const start=source.indexOf('const rxLocalISO=');
+assert(start>=0,'daily statistics date helper is defined');
+const end=source.indexOf('\n',start);
+assert(end>start,'daily statistics date helper declaration is complete');
+const rxLocalISO=vm.runInNewContext(`${source.slice(start,end)}\nrxLocalISO`);
+assert.strictEqual(rxLocalISO(new Date(2026,11,30,12)),'2026-12-30','date key uses local calendar date and zero padding');
+assert.strictEqual(rxLocalISO('not a date'),'','invalid dates produce an empty key');
+assert(source.includes('function rxDailySeries(){const ws=rxRangeWorkouts(),map=new Map();ws.forEach(w=>{const k=rxLocalISO(w.date);'),'daily statistics uses the defined date helper');
+console.log('PASS daily statistics date helper is defined');
+console.log('PASS date key uses local calendar date and zero padding');
+console.log('PASS invalid dates produce an empty key');
+console.log('PASS daily statistics uses the defined date helper');
+console.log('\n4/4 statistics date regression checks passed.');
