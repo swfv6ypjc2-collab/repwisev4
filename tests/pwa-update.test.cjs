@@ -113,6 +113,8 @@ check('new worker build includes every required app asset', () => {
   assert.ok(block.includes('repwise_grouped_muscles.glb'));
   assert.match(workflowSource, /pwa-update\.js/);
   assert.match(workflowSource, /pwa-update\.test\.cjs/);
+  assert.match(workflowSource, /name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
+  assert.match(workflowSource, /artifact_name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
 });
 
 check('update notification and launch/resume checks are present', () => {

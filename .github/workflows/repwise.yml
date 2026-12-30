@@ -61,6 +61,9 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: site
+          name: repwise-pages-${{ github.run_attempt }}
       - name: Deploy site with staging preview
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: repwise-pages-${{ github.run_attempt }}
