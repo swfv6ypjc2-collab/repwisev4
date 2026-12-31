@@ -147,3 +147,12 @@ The user reported that the update popup returned after Check for updates, they p
 [ ] Stage 7 history and insights work remains pending.
 [ ] Stage 8 nutrition — DEFERRED — NOT STARTED. No nutrition work is authorized.
 [ ] Stage 9 mobile acceptance and performance verification remain pending. Physical iPhone and camera checks require the device.
+## Anatomy source audit — staging v42
+
+The deployed v41 staging site loaded repwise_grouped_muscles.glb through anatomy.js. Its SHA-256 was 88AAAC79A8E65E5047FDA04F77A11ED6DE8A5561F89C2EB27718753E139AEE5B, matching the repository file at 08d6f671f25f39d1669d852fd4a0115602890946. The model was already present at commit 0cd9fc36978c2b6cc2a259480a6cf535a8349678. Its original source ZIP is not established by Git history.
+
+The bundled model has 13 meshes, 14 nodes, one material and no glTF animation clips. Rotation is driven by the WebGL renderer. It supports grouped selection, not individual head or separate left/right selection. If loading or WebGL fails, the renderer displays an error.
+
+The supplied C:\Users\aidan\Downloads\REPWISE-anatomy-v32-WIP-r4.zip (SHA-256 7EF4F12F3EFF9BB8BE5B87E54EA01F18FE3F5BCEE7C576D4B729DE4340F75EE4) was extracted separately under work/anatomy-r4-inspection. Its GLB has SHA-256 B5DCE18CD6F0B1731A6D931F201690949C246F8C153243D24856840A3936293B, 34 meshes and 33 selectable IDs. It has one material and no animation clips. This provisional WIP is not Claude's final handoff. Its geometry and IDs are not loaded by deployed staging. Paused experimental integration is preserved in the original local repository only.
+
+The staging-only label appears after the bundled model loads successfully. No geometry, materials, update behavior or production files were changed. Final integration requires the reviewed Claude handoff, ID compatibility review and visual and interaction checks.

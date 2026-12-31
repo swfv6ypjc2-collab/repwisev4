@@ -84,6 +84,9 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
 }
 const live=new Map();
 window.A3D={mount(el,data,worked,onSelect){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
-getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,worked,onSelect);}).catch(err=>{el.innerHTML='<p class="m">The 3D model could not be shown: '+String(err.message||err)+'</p>';});}};
+getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,worked,onSelect);
+if(/\/staging(?:\/|$)/.test(window.location.pathname)){
+ const badge=document.createElement('p');badge.className='m';badge.textContent='Staging anatomy · grouped model · SHA-256 88aaac79';el.append(badge);
+}}).catch(err=>{el.innerHTML='<p class="m">The 3D model could not be shown: '+String(err.message||err)+'</p>';});}};
 window.REPWISE_ANATOMY_AUDIT={getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,parseGLB};
 })();
