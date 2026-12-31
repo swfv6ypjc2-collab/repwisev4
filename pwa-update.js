@@ -19,6 +19,7 @@
   let dismissedThisSession = '';
   let panel;
   let statusTimer = 0;
+  let manualCheckUntil = 0;
 
   const style = document.createElement('style');
   style.textContent = `
@@ -52,6 +53,7 @@
     </section>`;
     document.body.append(layer);
     layer.querySelector('#rw-pwa-update-later').addEventListener('click', () => {
+      manualCheckUntil = 0;
       if (waitingBuild) {
         dismissedThisSession = waitingBuild;
         try { localStorage.setItem(DISMISSED_KEY, waitingBuild); } catch (error) {}
@@ -251,7 +253,7 @@
     }
     waitingWorker = worker;
     waitingBuild = candidate;
-    if (updateDismissed(candidate)) {
+    if (updateDismissed(candidate) && Date.now() > manualCheckUntil) {
       hidePanel();
       return;
     }
@@ -394,6 +396,35 @@
     } finally {
       checking = false;
     }
+  }
+
+  if (APP_PREFIX.endsWith('/staging/')) {
+    window.checkRepwiseUpdate = async () => {
+      clearFailure();
+      if (!registration || !navigator.onLine) {
+        showFailure('Connect to the internet to check for updates.');
+        return;
+      }
+      manualCheckUntil = Date.now() + 15000;
+      try {
+        await registration.update();
+        if (registration.installing) {
+          const worker = registration.installing;
+          await new Promise(resolve => {
+            if (worker.state === 'installed' || worker.state === 'redundant') return resolve();
+            const timer = setTimeout(resolve, 10000);
+            worker.addEventListener('statechange', () => {
+              if (worker.state === 'installed' || worker.state === 'redundant') { clearTimeout(timer); resolve(); }
+            });
+          });
+        }
+        await considerWaitingWorker();
+        if (!registration.waiting) showFailure('No update is waiting. REPWISE is up to date on this device.');
+        else if (!safeState().safe) showFailure('Finish your workout or save your changes before updating.');
+      } catch (error) {
+        showFailure('Could not check for updates. Try again when online.');
+      }
+    };
   }
 
   async function start() {
