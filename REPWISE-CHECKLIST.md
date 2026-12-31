@@ -1,3 +1,19 @@
+## Current acceptance — v50 / v34
+
+- [x] Verify supplied v34 archive SHA-256 and extract separately.
+- [x] Install approved GLB verbatim and validate 33 selectable IDs against the registry.
+- [x] Keep app features and PWA update lifecycle; increment cache to v50.
+- [x] Compact routine cards, preview, active selection and historical snapshot isolation.
+- [x] Section navigation, shared anatomy viewer, head-detail routes and compact muscle picker.
+- [x] Responsive shell, settings/bodyweight spacing, two-band 365-day calendar.
+- [x] Twelve Node regression suites pass.
+- [ ] Browser sweep and deployment verification pending final results.
+- [ ] Physical iPhone 13 standalone/Safari acceptance, touch feel and real safe areas.
+- [ ] Numerical head-specific estimates require defensible quantitative exercise contributions; qualitative targets only today.
+- [x] Stage 8 remains DEFERRED — NOT STARTED. Production and cloud sync untouched.
+
+---
+
 # REPWISE master spec checklist (NOT ready to release; do not publish)
 Rule: one final release after all sections and a full test pass.
 

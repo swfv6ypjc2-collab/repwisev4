@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "source": "REPWISE-anatomy-v32-WIP-r4",
-  "status": "provisional",
-  "notes": "Mesh metadata only. Meshes cover both sides; no independent left/right IDs.",
+  "source": "REPWISE-anatomy-v34",
+  "status": "approved",
+  "notes": "Mesh metadata for the approved v34 model. Meshes cover both sides; no independent left/right IDs.",
   "muscles": [
     {
       "id": "muscle.abs",

@@ -30,9 +30,10 @@ jobs:
           node tests/pwa-update.test.cjs
           node tests/settings-pwa.test.cjs
           node tests/exercise-catalog.test.cjs
-          node tests/anatomy-r4.test.cjs
+          node tests/anatomy-v34.test.cjs
           node tests/anatomy-gestures.test.cjs
           node tests/performance.test.cjs
+          node tests/polish.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'

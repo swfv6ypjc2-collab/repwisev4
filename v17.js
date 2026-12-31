@@ -1,32 +1,28 @@
-/* v18: two-card swipe (Recovery, Most Trained) sharing one 3D model, plus workout clock. */
+/* Home anatomy shares the same renderer as the full-screen anatomy views.
+   Only one WebGL context is mounted on Home at a time. */
 (()=>{
-let page=0;
-slides=()=>`<div class="rw-car" id="car"><section class="c"><b>Recovery</b><div class="rw-3d" id="a3d"></div><button class="rw-secondary-action" data-rx="open|recovery">Open Recovery</button></section><section class="c"><b>Most trained · 7 days</b><div class="rw-3d" id="a3d-mt"></div><div id="mt-list"></div><button class="rw-secondary-action" data-rx="open|most-trained">Open Most Trained</button></section></div><div class="rw-dots">${['Recovery','Most trained'].map((n,i)=>`<button data-page="${i}" aria-label="${n}" class="${i===page?'on':''}"></button>`).join('')}</div>`;
-const css=document.createElement('style');
-css.textContent=`.rw-car{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rw-car>section{flex:0 0 100%;scroll-snap-align:start;margin:0;min-width:0}
-.rw-3d canvas{height:340px!important;max-height:340px!important;width:100%;touch-action:pan-y}.rw-3d .seg{margin:8px 0}.rw-3d p{margin:6px 0;font-size:12px}.rw-3d .f{padding:4px 0}
-.rw-turns{display:flex;justify-content:center;gap:6px;margin:6px 0}.rw-turns button{font-size:12px;padding:6px 12px;min-height:36px}
-.rw-dots{display:flex;justify-content:center;margin:2px 0 8px}.rw-dots button{width:32px;height:32px;padding:0;background:none}.rw-dots button::after{content:'';display:block;width:8px;height:8px;margin:auto;border-radius:9px;background:#3f3f4a}.rw-dots button.on::after{background:#8B5CF6}
-#mt-list{display:flex;flex-wrap:wrap;gap:6px}#mt-list span{background:#1F1F2A;border-radius:99px;padding:5px 10px;font-size:12px}
-#v>.f:has(#rx-session-clock){position:sticky;top:0;z-index:20;background:#09090D;padding:10px 0;box-shadow:0 -34px 0 #09090D,0 -68px 0 #09090D}
-#rx-session-clock{font-size:22px!important;white-space:nowrap;font-weight:700;color:#C4B5FD!important;font-variant-numeric:tabular-nums}`;
-document.head.append(css);
-/* primary muscles count 1 set, secondary muscles count their exercise weighting; warm-ups excluded */
-function trained(){return (window.RX_TRAINING_DISTRIBUTION?.('7')||[]).map(r=>[r.name,r.stimulus,r.group,r.sets])}
+let mode='recovery';
+slides=()=>`<section class="c rx-home-anatomy" id="car">
+ <div class="seg" role="group" aria-label="Home anatomy mode">
+  <button data-home-anatomy="recovery" class="${mode==='recovery'?'on':''}" aria-pressed="${mode==='recovery'}">Recovery</button>
+  <button data-home-anatomy="trained" class="${mode==='trained'?'on':''}" aria-pressed="${mode==='trained'}">Most Trained</button>
+ </div><div id="a3d" class="rw-3d"></div>
+ <button class="rw-secondary-action" data-rx="open|${mode==='trained'?'most-trained':'recovery'}">Open ${mode==='trained'?'Most Trained':'Recovery'}</button>
+ </section>`;
 function mount(){
- const car=$('car');if(!car)return;
- A3D.mount($('a3d'),d);
- const top=trained(),max=top[0]?.[1]||1,worked={};
- for(const[m,c,group,sets]of top)if(group)worked[group]={sets:+sets.toFixed(1),ratio:c/max,name:m};
- A3D.mount($('a3d-mt'),d,worked);
- $('mt-list').innerHTML=top.slice(0,4).map(([m,c])=>`<span>${esc(m)} ${+c.toFixed(1)}</span>`).join('')||'<p class="m">Finish a workout to see this.</p>';
- car.scrollLeft=page*(car.clientWidth+10);
- car.onscroll=()=>{page=Math.round(car.scrollLeft/(car.clientWidth+10));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('on',+b.dataset.page===page))};
+ const el=$('car')&&$('a3d');if(!el)return;
+ let worked=null;
+ if(mode==='trained'){
+  const rows=window.RX_TRAINING_DISTRIBUTION?.('7')||[],max=rows[0]?.stimulus||1;worked={};
+  for(const r of rows)if(r.group)worked[r.group]={sets:r.sets.toFixed(1),ratio:r.stimulus/max,name:r.name};
+ }
+ A3D.mount(el,d,worked);
 }
-/* the earlier draw() code mounts #a3d itself, so mount both cards after it runs */
-const base=draw;draw=function(){base.apply(this,arguments);mount()};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-page]'),car=$('car');if(b&&car)car.scrollTo({left:+b.dataset.page*(car.clientWidth+10),behavior:'smooth'})});
-const clock=()=>{if(d.now&&d.now.runningSince===undefined){d.now.runningSince=d.now.start||Date.now();d.now.elapsedMs=0;save();draw()}};
-document.addEventListener('click',()=>setTimeout(clock,0));
-draw();clock();
+const base=draw;draw=function(){base.apply(this,arguments);A3D.prune();mount();};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-home-anatomy]');
+ if(b){if(mode===b.dataset.homeAnatomy)return;mode=b.dataset.homeAnatomy;const y=$('v').scrollTop;draw();$('v').scrollTop=y;}
+ setTimeout(()=>{if(d.now&&d.now.runningSince===undefined){d.now.runningSince=d.now.start||Date.now();d.now.elapsedMs=0;save();draw();}},0);
+});
+draw();
 })();

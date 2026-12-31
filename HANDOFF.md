@@ -1,3 +1,18 @@
+## Current checkpoint — v50 / approved anatomy v34
+
+- Staging only. The approved `REPWISE-anatomy-v34.zip` SHA-256 is `15e7d3a5ee8362124b7d8a5a82eb03deccc13c27a69d3b046b137b195d62a2cf`. The archive was extracted separately and preserved.
+- The GLB is copied verbatim to `anatomy/model.glb` and the legacy asset path. Its SHA-256 is `14a9edd6cb9c91866b7bbdf7622b2735de2e1b1fe860afa74aeab548c51437dd`. The registry retains the 33 selectable IDs and the viewer uses the v34 connected-component calf partition. No source geometry was edited.
+- Home uses one shared WebGL viewer. All views share camera and gesture behavior, frame-scheduled drag rendering, cached color uploads and disposal of detached contexts. Two-finger zoom/tilt and Ctrl-wheel zoom are supported. Horizontal drag does not select a muscle.
+- Routine cards lead to previews with expandable exercise lists, edit/reorder/start controls and a collapsed weekly plan. Selecting a routine does not change the active routine until explicitly requested. Completed workouts retain their original routine snapshots.
+- Bottom tabs retain section state and return one level when pressed inside their section. Root presses do nothing. The activity calendar uses two consecutive bands of 365 total days without horizontal scrolling.
+- The mobile app shell uses a dynamic viewport and a separate navigation row with safe-area padding. Settings and bodyweight spacing were refined. Physical iPhone Safari and Home Screen behavior remain unverified.
+- Exercise catalog head targets are qualitative. No numerical head weights are present, so head-level activation and recovery estimates are unavailable. The interface shows logged qualitative targets without inventing estimates. Unmodeled deep anatomy is identified in the viewer.
+- Stage 8 remains deferred. Production, cloud sync and Supabase remain untouched.
+
+Automated regression: all 12 Node suites passed. Browser interaction and deployment verification are recorded in the final verification section when complete.
+
+---
+
 # REPWISE development handoff
 
 ## Project and version

@@ -76,7 +76,8 @@ const shotYaw=(face,side,turn)=>face-Math.sign(Math.cos(face)||1)*side*turn*DEG;
 const HEAD_DETAIL={
  chest:[
   {id:'chest_upper',short:'Upper',label:'Upper Chest (clavicular)',tint:[.68,.48,1],shot:{turn:20,tilt:14},note:'Starts on the collarbone. It helps raise the arm forward and across the body.'},
-  {id:'chest_sternocostal',short:'Sternocostal',label:'Sternocostal Chest',tint:[.36,.62,1],shot:{turn:20,tilt:2},note:'Starts on the breastbone and ribs. It pulls the arm across the body and down.'}],
+  {id:'chest_mid',short:'Middle',label:'Middle Chest',tint:[.36,.62,1],shot:{turn:20,tilt:2},note:'The middle sternocostal region helps bring the upper arm across the body.'},
+  {id:'chest_lower',short:'Lower',label:'Lower Chest',tint:[.96,.5,.82],shot:{turn:20,tilt:-8},note:'The lower sternocostal region helps bring the upper arm down and across the body.'}],
  shoulders:[
   {id:'delt_anterior',short:'Anterior',tint:[.68,.48,1],shot:{turn:20,tilt:8},note:'The front of the shoulder. It raises the arm forward.'},
   {id:'delt_lateral',short:'Lateral',tint:[.36,.62,1],shot:{turn:68,tilt:10},note:'The side of the shoulder. It raises the arm out to the side.'},
@@ -115,21 +116,19 @@ const HEAD_DETAIL={
   {id:'soleus',short:'Soleus',tint:[.96,.5,.82],shot:{turn:26,tilt:2},note:'Lies under the gastrocnemius and shows low on the calf. It points the foot.'}]};
 Object.values(HEAD_DETAIL).flat().forEach(h=>{if(h.label)LABEL[h.id]=h.label;});
 /* Viewer-only head keys. Mesh names, mesh IDs and the GLB are untouched. */
-const MERGED={chest_mid:'chest_sternocostal',chest_lower:'chest_sternocostal'};
+const MERGED={};
 const keyOf=m=>m.head||MERGED[m.group]||m.group;
 /* The calf is one mesh: split a copy of its triangles down the middle of each calf. */
 function splitCalf(m){
  if(m.group!=='gastrocnemius')return [m];
- const P=m.positions,ix=m.indices,N=12,ys=[],band=[];for(let i=1;i<P.length;i+=3)ys.push(P[i]);
- const lo=Math.min(...ys),span=Math.max(...ys)-lo;
- for(let i=0;i<P.length;i+=3){const k=Math.min(N-1,(P[i+1]-lo)/span*N|0),ax=Math.abs(P[i]),b=band[k]||(band[k]=[ax,ax]);b[0]=Math.min(b[0],ax);b[1]=Math.max(b[1],ax);}
- /* straight line fitted to the band midpoints, shared by both legs */
- const pts=band.flatMap((b,k)=>[[lo+(k+.5)*span/N,(b[0]+b[1])/2]]),my=pts.reduce((a,p)=>a+p[0],0)/pts.length,mx=pts.reduce((a,p)=>a+p[1],0)/pts.length;
- const slope=pts.reduce((a,p)=>a+(p[0]-my)*(p[1]-mx),0)/pts.reduce((a,p)=>a+(p[0]-my)**2,0);
+ const P=m.positions,ix=m.indices,par=Array.from({length:P.length/3},(_,i)=>i);
+ const find=i=>{while(par[i]!==i)i=par[i]=par[par[i]];return i;};
+ for(let t=0;t<ix.length;t+=3){par[find(ix[t+1])]=find(ix[t]);par[find(ix[t+2])]=find(ix[t]);}
+ const sum=new Map();for(let t=0;t<ix.length;t+=3){const r=find(ix[t]),s=sum.get(r)||[0,0,0];s[0]+=Math.abs(P[ix[t]*3]);s[1]++;s[2]=Math.sign(P[ix[t]*3]);sum.set(r,s);}
+ const medial=new Set([1,-1].map(leg=>[...sum].filter(e=>e[1][2]===leg).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1])[0]?.[0]));
  return ['medial','lateral'].map(side=>{const map=new Map(),pos=[],nor=[],idx=[];
-  for(let t=0;t<ix.length;t+=3){const v=[ix[t],ix[t+1],ix[t+2]],x=v.reduce((a,i)=>a+Math.abs(P[i*3]),0)/3,y=v.reduce((a,i)=>a+P[i*3+1],0)/3;
-   if((x<mx+slope*(y-my))!==(side==='medial'))continue;
-   for(const i of v){if(!map.has(i)){map.set(i,map.size);for(let k=0;k<3;k++){pos.push(P[i*3+k]);nor.push(m.normals[i*3+k]);}}idx.push(map.get(i));}}
+  for(let t=0;t<ix.length;t+=3){if(medial.has(find(ix[t]))!==(side==='medial'))continue;
+   for(const i of [ix[t],ix[t+1],ix[t+2]]){if(!map.has(i)){map.set(i,map.size);for(let k=0;k<3;k++){pos.push(P[i*3+k]);nor.push(m.normals[i*3+k]);}}idx.push(map.get(i));}}
   return {...m,head:'gastrocnemius_'+side,positions:new Float32Array(pos),normals:new Float32Array(nor),indices:new m.indices.constructor(idx)};});
 }
 /* Head figures come only from window.RX_HEAD_ESTIMATE(headId,data), which must work from
@@ -195,18 +194,24 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vs));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'Shader link failed');gl.useProgram(program);
  const loc={p:gl.getAttribLocation(program,'aPosition'),n:gl.getAttribLocation(program,'aNormal'),c:gl.getAttribLocation(program,'aColor'),rot:gl.getUniformLocation(program,'uRot'),target:gl.getUniformLocation(program,'uTarget'),aspect:gl.getUniformLocation(program,'uAspect'),zoom:gl.getUniformLocation(program,'uZoom')};
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(.035,.035,.055,1);
- /* Home recovery stays whole-muscle only. */
- const detail=!el.closest('#car,#sw');
+ /* Every view uses the same camera and head interaction behavior. */
+ const detail=true;
  const headsFor=id=>detail?HEAD_DETAIL[id]:undefined;
  const gpu=meshData.meshes.flatMap(splitCalf).map(m=>{const color=new Float32Array(m.positions.length);for(let i=0;i<color.length;i+=3)color.set(BASE,i);const make=(target,arr)=>{const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,arr,gl.STATIC_DRAW);return b;};return {...m,color,pb:make(gl.ARRAY_BUFFER,m.positions),nb:make(gl.ARRAY_BUFFER,m.normals),cb:make(gl.ARRAY_BUFFER,color),ib:make(gl.ELEMENT_ARRAY_BUFFER,m.indices),count:m.indices.length,indexType:m.indices instanceof Uint32Array?gl.UNSIGNED_INT:m.indices instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE};});
  const uintExt=gl.getExtension('OES_element_index_uint');if(gpu.some(m=>m.indexType===gl.UNSIGNED_INT)&&!uintExt)throw Error('This browser does not support the model index format');
  const view={yaw:0,pitch:0,zoom:1,tx:0,ty:0,tz:0},tweens={};
- let targetYaw=0,selected=null,repeatGroup=null,head=null,side=1,drag=null,dragged=false,raf=0,resizeObserver=null;
+ let targetYaw=0,selected=null,repeatGroup=null,head=null,side=1,drag=null,dragged=false,raf=0,inputFrame=0,resizeObserver=null;
  const setAttr=(m)=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.enableVertexAttribArray(loc.c);gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);};
  function resize(){const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;} }
  /* Detailed groups tint each head; a focused head stays bright and its neighbours dim. */
  function lit(g){const heads=headsFor(selected);if(!heads)return worked?[.92,.86,1]:SELECTED;const h=heads.find(x=>x.id===g);return head&&head!==g?h.tint.map((v,i)=>BASE[i]+(v-BASE[i])*.28):h.tint;}
- function paintColors(){gpu.forEach(m=>{const s=recoveryFor(PARENT[m.group]||m.group,data),w=worked&&worked[PARENT[m.group]||m.group],tone=worked?(w?BASE.map((v,i)=>v+(SELECTED[i]-v)*(.3+.7*w.ratio)):BASE):statusColor(s),color=new Float32Array(m.positions.length);for(let i=0;i<color.length;i+=3)color.set(selected&&selected===groupOf(m.group)?lit(keyOf(m)):tone,i);m.color=color;gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.bufferData(gl.ARRAY_BUFFER,color,gl.DYNAMIC_DRAW);});}
+ const tones=new Map();
+ function paintColors(){gpu.forEach(m=>{const group=PARENT[m.group]||m.group;if(!tones.has(group)){const state=recoveryFor(group,data),w=worked&&worked[group];tones.set(group,worked?(w?BASE.map((v,i)=>v+(SELECTED[i]-v)*(.3+.7*w.ratio)):BASE):statusColor(state));}
+  const tone=selected&&selected===groupOf(m.group)?lit(keyOf(m)):tones.get(group),key=tone.join(',');
+  if(m.toneKey===key)return;m.toneKey=key;
+  for(let i=0;i<m.color.length;i+=3)m.color.set(tone,i);
+  gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.color);
+ });}
  const aspectNow=()=>canvas.height/canvas.width*.96;
  function draw(){resize();gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
   const c=Math.cos(view.yaw),n=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
@@ -235,7 +240,7 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  function go(ms=950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
  function markView(back){el.querySelectorAll('[data-anatomy-view]').forEach(b=>{const on=(b.dataset.anatomyView==='back')===back;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
  function select(id){repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;} /* undo the close-up's turn */
-  selected=id;head=null;if(id){targetYaw=facingYaw(gpu,id,targetYaw);}if(musclePicker)musclePicker.value=id||'';paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
+  selected=id;head=null;if(id){targetYaw=facingYaw(gpu,id,targetYaw);}if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
  function focusHead(id){repeatGroup=null;head=id;paintColors();showInfo();go(800);markView(Math.cos(targetYaw)<0);}
  function setView(back){const b0=back?Math.PI:0;targetYaw=b0+Math.PI*2*Math.round((targetYaw-b0)/(Math.PI*2));markView(back);select(null);}
  function pointHit(clientX,clientY){const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)/rect.width*2-1,y=1-(clientY-rect.top)/rect.height*2;return pickHit(gpu,x/view.zoom,y/view.zoom,aspectNow(),view.yaw,view.pitch,[view.tx,view.ty,view.tz]);}
@@ -275,57 +280,66 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   select(g);repeatGroup=g;
   if(window.RX_HAPTIC)window.RX_HAPTIC(8);
  }
- const pointers=new Set();
+ const pointers=new Set(),points=new Map();let pinch=null;
+ canvas.style.touchAction='pan-y';
+ function queueDraw(){if(!raf&&!inputFrame)inputFrame=requestAnimationFrame(()=>{inputFrame=0;if(!raf)draw();});}
  canvas.addEventListener('pointerdown',e=>{
   e.preventDefault();
-  pointers.add(e.pointerId);
-  if(pointers.size>1){drag=null;repeatGroup=null;dragged=true;return;}
+  pointers.add(e.pointerId);points.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pointers.size>1){const [a,b]=[...points.values()];pinch={distance:Math.hypot(a[0]-b[0],a[1]-b[1])||1,zoom:view.zoom,y:(a[1]+b[1])/2};canvas.setPointerCapture?.(e.pointerId);drag=null;repeatGroup=null;dragged=true;return;}
   if(e.button!==0&&e.pointerType==='mouse')return;
   drag={id:e.pointerId,x:e.clientX,y:e.clientY,last:e.clientX,time:e.timeStamp,start:e.timeStamp,velocity:0};
   dragged=false;canvas.setPointerCapture?.(e.pointerId);canvas.style.cursor='grabbing';
  });
  canvas.addEventListener('pointermove',e=>{
+  if(points.has(e.pointerId))points.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&points.size>=2){const [a,b]=[...points.values()],distance=Math.hypot(a[0]-b[0],a[1]-b[1])||1,y=(a[1]+b[1])/2;delete tweens.zoom;delete tweens.pitch;view.zoom=Math.max(1,Math.min(5,pinch.zoom*distance/pinch.distance));view.pitch=Math.max(-1,Math.min(1,view.pitch+(y-pinch.y)*.006));pinch.y=y;queueDraw();return;}
   if(!drag||drag.id!==e.pointerId)return;
   const dx=e.clientX-drag.last,dt=Math.max(1,e.timeStamp-drag.time);
-  if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>7){dragged=true;repeatGroup=null;}
-  if(dragged){const step=dx*.009;delete tweens.yaw;view.yaw+=step;targetYaw=view.yaw;drag.velocity=drag.velocity*.62+(step/dt)*.38;if(!raf)draw();}
+  if(!dragged&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>4){dragged=true;repeatGroup=null;drag.last=drag.x;}
+  if(dragged){const step=(e.clientX-drag.last)*.009;delete tweens.yaw;view.yaw+=step;targetYaw=view.yaw;drag.velocity=drag.velocity*.62+(step/dt)*.38;queueDraw();}
   drag.last=e.clientX;drag.time=e.timeStamp;
  });
  canvas.addEventListener('pointerup',e=>{
-  const multiple=pointers.size>1;pointers.delete(e.pointerId);
+  const multiple=pointers.size>1;pointers.delete(e.pointerId);points.delete(e.pointerId);if(pinch){pinch=null;drag=null;repeatGroup=null;canvas.style.cursor='grab';return;}
   if(drag&&drag.id===e.pointerId){
    if(!dragged&&gestureIsTap(e.clientX-drag.x,e.clientY-drag.y,e.timeStamp-drag.start,multiple))choose(e.clientX,e.clientY);
-   else{repeatGroup=null;if(dragged){targetYaw+=Math.max(-.45,Math.min(.45,drag.velocity*45));targetYaw=settleYaw(targetYaw);move({yaw:targetYaw},450,easeOut);}}
+   else{repeatGroup=null;if(dragged){targetYaw+=Math.max(-.35,Math.min(.35,drag.velocity*35));move({yaw:targetYaw},300,easeOut);}}
   }
   drag=null;canvas.style.cursor='grab';
  });
- canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);drag=null;repeatGroup=null;canvas.style.cursor='grab';});
- canvas.addEventListener('wheel',()=>{repeatGroup=null;},{passive:true});
+ canvas.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);points.delete(e.pointerId);pinch=null;drag=null;repeatGroup=null;canvas.style.cursor='grab';});
+ canvas.addEventListener('wheel',e=>{repeatGroup=null;if(!e.ctrlKey)return;e.preventDefault();delete tweens.zoom;view.zoom=Math.max(1,Math.min(5,view.zoom*Math.exp(-e.deltaY*.008)));queueDraw();},{passive:false});
 canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){repeatGroup=null;targetYaw+=(e.key==='ArrowLeft'?.12:-.12);delete tweens.yaw;view.yaw=targetYaw;draw();e.preventDefault();}});
  el.innerHTML='<div class="seg" role="group" aria-label="Anatomy view"><button type="button" data-anatomy-view="front" class="on" aria-pressed="true">Front</button><button type="button" data-anatomy-view="back" aria-pressed="false">Back</button></div>';
  const turns=document.createElement('div');turns.className='rw-turns';turns.innerHTML='<button type="button" aria-label="Rotate left" data-turn="-1">↺ 90°</button><button type="button" data-turn="0">Reset</button><button type="button" aria-label="Rotate right" data-turn="1">↻ 90°</button>';
  turns.onclick=e=>{const b=e.target.closest('[data-turn]');if(!b)return;repeatGroup=null;const k=+b.dataset.turn,T=Math.PI*2;if(k)targetYaw+=k*Math.PI/2;else{const back=el.querySelector('[data-anatomy-view="back"]').classList.contains('on')?Math.PI:0;targetYaw=back+T*Math.round((targetYaw-back)/T);select(null);return;}move({yaw:targetYaw},700);};
  const pickerDetails=document.createElement('details');pickerDetails.className='rw-muscle-picker';
  const pickerSummary=document.createElement('summary');pickerSummary.textContent='Choose a muscle from the list';pickerDetails.append(pickerSummary);
- const musclePicker=document.createElement('select');musclePicker.setAttribute('aria-label','Select muscle group');
+ const musclePicker=document.createElement('select');musclePicker.hidden=true;musclePicker.setAttribute('aria-label','Select muscle group');
+ const pickerList=document.createElement('div');pickerList.className='rw-muscle-list';pickerList.setAttribute('role','group');pickerList.setAttribute('aria-label','Muscle groups');
  musclePicker.add(new Option('Full anatomy',''));
  for(const group of [...new Set(gpu.map(m=>groupOf(m.group)).filter(Boolean))].sort((a,b)=>(LABEL[a]||a).localeCompare(LABEL[b]||b))){
   musclePicker.add(new Option(LABEL[group]||group,group));
  }
  musclePicker.addEventListener('change',()=>select(musclePicker.value||null));
- pickerDetails.append(musclePicker);
+ for(const opt of [...musclePicker.options].filter(o=>o.value)){
+  const b=document.createElement('button');b.type='button';b.dataset.group=opt.value;b.textContent=opt.textContent;b.setAttribute('aria-pressed','false');
+  b.addEventListener('click',()=>{if(selected===opt.value)openMuscle(opt.value);else select(opt.value);});pickerList.append(b);
+ }
+ pickerDetails.append(musclePicker,pickerList);
  el.append(canvas,turns,info,pickerDetails);el.querySelectorAll('[data-anatomy-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.anatomyView==='back')));
  el.addEventListener('pointerup',e=>{if(e.target===canvas||e.target.closest('button,.rw-heads'))return;select(null);});
  paintColors();showInfo();draw();if(window.ResizeObserver){let last='';resizeObserver=new ResizeObserver(()=>{const size=canvas.clientWidth+'x'+canvas.clientHeight;if(size!==last&&selected&&last){const g=shot();g.yaw=targetYaw;move(g,0);}else draw();last=size;});resizeObserver.observe(el);}
  return {state:()=>({selected,head,side,repeatGroup,...view,highlighted:[...new Set(gpu.filter(m=>selected&&groupOf(m.group)===selected).map(m=>m.group))],bright:[...new Set(gpu.filter(m=>head&&keyOf(m)===head).map(keyOf))],detail,busy:!!raf}),focusHead,
  /* canvas position (0-1) of a model-space point under the current camera, for tests */
- project:p=>{const v=toView([p[0]-view.tx,p[1]-view.ty,p[2]-view.tz],view.yaw,view.pitch);return [(v[0]*aspectNow()*view.zoom+1)/2,(1-v[1]*view.zoom)/2];},destroy(){if(raf)cancelAnimationFrame(raf);resizeObserver?.disconnect();gpu.forEach(m=>{gl.deleteBuffer(m.pb);gl.deleteBuffer(m.nb);gl.deleteBuffer(m.cb);gl.deleteBuffer(m.ib);});gl.getExtension('WEBGL_lose_context')?.loseContext();}};
+ project:p=>{const v=toView([p[0]-view.tx,p[1]-view.ty,p[2]-view.tz],view.yaw,view.pitch);return [(v[0]*aspectNow()*view.zoom+1)/2,(1-v[1]*view.zoom)/2];},destroy(){if(raf)cancelAnimationFrame(raf);if(inputFrame)cancelAnimationFrame(inputFrame);resizeObserver?.disconnect();gpu.forEach(m=>{gl.deleteBuffer(m.pb);gl.deleteBuffer(m.nb);gl.deleteBuffer(m.cb);gl.deleteBuffer(m.ib);});gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }
 const live=new Map();
-window.A3D={mount(el,data,worked,onSelect){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
+window.A3D={prune(){for(const [id,inst] of live)if(!inst.el.isConnected){inst.renderer?.destroy();live.delete(id);}},mount(el,data,worked,onSelect){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
 getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,worked,onSelect);
 if(/\/staging(?:\/|$)/.test(window.location.pathname)){
- const badge=document.createElement('p');badge.className='m';badge.textContent='Staging anatomy · Claude v32 WIP r4 · SHA-256 b5dce18c';el.append(badge);
+ const badge=document.createElement('p');badge.className='m';badge.textContent='Staging anatomy · Claude v34 · 14a9edd6';el.append(badge);
 }}).catch(err=>{el.innerHTML='<p class="m">The 3D model could not be shown: '+String(err.message||err)+'</p>';});}};
 window.REPWISE_ANATOMY_AUDIT={getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
 })();

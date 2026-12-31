@@ -62,7 +62,8 @@ try{
   const fixtures=await ev("(async()=>await(await fetch('tests/anatomy-pick-points.json')).json())()");
   for(const mode of ['recovery','most-trained']){
    await ev("document.querySelector('[data-a=\"tab,Home\"]').click()");await sleep(250);
-   await ev("document.querySelector('[data-rx=\"open|"+mode+"\"]').click()");await waitModel('a3d');
+   const tab=mode==='recovery'?'Recovery':'Most Trained';
+   await ev("document.querySelector('[data-a=\"tab,"+tab+"\"]').click()");await waitModel('a3d');
    for(const group of groups){
     try{
      const side=fixtures['front|'+group]?.length?'front':'back';
@@ -71,8 +72,15 @@ try{
      check(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').selected==="+JSON.stringify(group)),mode+' mesh select '+group);
      await tapMuscle(group);
      check(await ev("!!document.querySelector('[data-rx=\"anatomy-return|"+mode+"\"]')"),mode+' mesh repeat '+group);
+     const heads=await ev("Array.from(document.querySelectorAll('[data-rx^=\"head-open|\"]')).map(b=>b.dataset.rx)");
+     for(const head of heads){
+      await ev("Array.from(document.querySelectorAll('[data-rx^=\"head-open|\"]')).find(b=>b.dataset.rx==="+JSON.stringify(head)+").click()");
+      check(await ev("!!document.querySelector('[data-rx^=\"head-switch|\"]')"),mode+' head detail '+head);
+      await ev("document.querySelector('[data-rx^=\"head-switch|\"]:last-child')?.click()");
+      await ev("Array.from(document.querySelectorAll('button[data-rx=\"back\"]')).at(-1).click()");await sleep(180);
+     }
      await ev("document.querySelector('[data-rx=\"anatomy-return|"+mode+"\"]').click()");await waitModel('a3d');
-     await ev("(()=>{const e=document.querySelector('#a3d select[aria-label=\"Select muscle group\"]');e.value="+JSON.stringify(group)+";e.dispatchEvent(new Event('change',{bubbles:true}))})()");
+     await ev("(()=>{const e=Array.from(document.querySelectorAll('#a3d .rw-muscle-list button')).find(b=>b.dataset.group==="+JSON.stringify(group)+");e.click()})()");
      check(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').selected==="+JSON.stringify(group)),mode+' list selection '+group);
      await ev("document.querySelector('#a3d .muscle-detail button.rw-secondary-action').click()");
      check(await ev("!!document.querySelector('[data-rx=\"anatomy-return|"+mode+"\"]')"),mode+' details '+group);

@@ -3,7 +3,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'anatomy.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '..', 'anatomy', 'viewer.js'), 'utf8');
 const glb = fs.readFileSync(path.join(__dirname, '..', 'repwise_grouped_muscles.glb'));
 assert.equal(glb.readUInt32LE(0), 0x46546c67, 'bundled model has a GLB header');
 const jsonLength = glb.readUInt32LE(12);
@@ -18,8 +18,8 @@ const meshDepth = name => {
   for (let i = 0; i < accessor.count; i++) values.push(glb.readFloatLE(start + i * stride + 8));
   return { min: Math.min(...values), max: Math.max(...values) };
 };
-assert.ok(meshDepth('CHEST').max > 0, 'chest is on the model +Z anterior side');
-assert.ok(meshDepth('TRAPS').max < 0, 'trapezius is on the model -Z posterior side');
+assert.ok(meshDepth('CHEST_UPPER').max > 0, 'chest is on the model +Z anterior side');
+assert.ok(meshDepth('TRAPS_MIDDLE').max < 0, 'trapezius is on the model -Z posterior side');
 const context = { window: {}, TextDecoder };
 vm.runInNewContext(source, context, { filename: 'anatomy.js' });
 const audit = context.window.REPWISE_ANATOMY_AUDIT;
@@ -29,7 +29,7 @@ assert.ok(audit, 'anatomy audit hooks are initialized');
 // back vertices at negative Z. The front-facing surface must win at yaw 0.
 assert.equal(audit.isNearerDepth(0.1421, -0.1203), true, 'anterior surface wins from the front');
 assert.equal(audit.isNearerDepth(-0.1203, 0.1421), false, 'posterior surface cannot cover anterior surface');
-assert.match(source, /gl_Position=vec4\(q\.x\*uAspect,q\.y\*1\.0,-q\.z\*\.42,1\.0\)/, 'renderer maps model +Z to near depth');
+assert.ok(source.includes('gl_Position=vec4(q.x*uAspect*uZoom,q.y*uZoom,-q.z*.42,1.0)'), 'renderer maps model +Z to near depth');
 assert.match(source, /if\(isNearerDepth\(z,best\)\)/, 'mesh hit testing uses the renderer depth order');
 const modelArray = glb.buffer.slice(glb.byteOffset, glb.byteOffset + glb.byteLength);
 const parsed = audit.parseGLB(modelArray);
@@ -47,8 +47,8 @@ const samplePoint = (group, yaw) => {
   }
   return point;
 };
-assert.equal(audit.pickProjectedMesh(parsed.meshes, samplePoint('chest', 0).x, samplePoint('chest', 0).y, 0.82, 0), 'chest', 'front chest geometry selects Chest');
-assert.equal(audit.pickProjectedMesh(parsed.meshes, samplePoint('traps', Math.PI).x, samplePoint('traps', Math.PI).y, 0.82, Math.PI), 'traps', 'back trapezius geometry selects Traps');
+assert.equal(audit.groupOf(audit.pickProjectedMesh(parsed.meshes, samplePoint('chest_upper', 0).x, samplePoint('chest_upper', 0).y, 0.82, 0)), 'chest', 'front chest geometry selects Chest');
+assert.equal(audit.groupOf(audit.pickProjectedMesh(parsed.meshes, samplePoint('traps_middle', Math.PI).x, samplePoint('traps_middle', Math.PI).y, 0.82, Math.PI)), 'traps', 'back trapezius geometry selects Traps');
 assert.equal(audit.settleYaw(Math.PI / 2 + 0.05), Math.PI / 2, 'rotation settles when already near a quarter-turn');
 assert.equal(audit.settleYaw(0.25), 0.25, 'rotation remains free when not near a viewing angle');
 assert.equal(audit.settleYaw(-0.03), 0, 'rotation settles smoothly toward the front view');
