@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('upgrade.js', 'utf8');
-const start = source.indexOf('function rwSettingsView()');
+const start = source.indexOf('function rwRestDurationRow(');
 const end = source.indexOf('// Add the prototype', start);
 assert.ok(start >= 0 && end > start);
 function render(url) {

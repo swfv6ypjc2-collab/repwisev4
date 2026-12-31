@@ -279,3 +279,7 @@ Version is the static app label v16.2. Staging Tools provides update checks and 
 Native settings selects no longer trigger an unrelated full redraw on click. The default rest duration is fixed when recommendations are off and scales suggested periods relative to the 180-second baseline when on. Offline availability uses aligned, responsive spacing. Production and stored workout records are unchanged.
 
 Verification included all six duration values in Edge at desktop and 390 × 844 in both themes, checking that the select remained connected and values persisted. The regression test executes the working-set completion handler and checks the timer duration. Physical iPhone testing remains unverified.
+
+## v56 Custom rest duration
+
+Recommended Rest Periods now precedes Default Rest Duration. The duration controls are dimmed and disabled while recommendations are enabled. When off, choose a preset or Custom and enter whole seconds (minimum 30). The fixed duration is preserved when recommendations are toggled. Recommended times use the independent exercise and history calculation. Manual rest restart also recalculates when recommendations are on.

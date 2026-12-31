@@ -37,6 +37,12 @@ function rwStrengthView(){
     <h2>Best estimated 1RM</h2>${lifts.length?lifts.map(([name,v])=>`<div class="rw-list-row"><div><b>${esc(name)}</b><small>${v.value.toFixed(1)} ${v.unit}</small></div><span class="rw-best-pill">BEST</span></div>`).join(''):rwEmpty('↗','No strength data yet','Log weights and reps during workouts. REPWISE will calculate estimated 1RM values from your sets.')}
     <section class="c"><b>How this is calculated</b><p class="m">Estimated 1RM = weight × (1 + reps ÷ 30). This is an estimate, not a tested maximum. Values are based only on recorded workouts.</p></section>`;
 }
+function rwRestDurationRow(row){
+  const presets=[60,90,120,150,180,240],seconds=Math.max(30,Number(d.restDuration)||180),custom=!presets.includes(seconds),disabled=d.recommendedRestEnabled!==false;
+  const options=presets.map(n=>'<option value="'+n+'" '+(seconds===n?'selected':'')+'>'+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+'</option>').join('');
+  const controls='<div class="rw-rest-controls"><select class="rw-setting-select" aria-label="Default Rest Duration" data-rw="rest-duration" '+(disabled?'disabled':'')+'>'+options+'<option value="custom" '+(custom?'selected':'')+'>Custom</option></select><label data-rest-custom-label '+(custom?'':'hidden')+'>Seconds<input type="number" min="30" step="1" inputmode="numeric" data-rest-custom value="'+seconds+'" '+(disabled?'disabled':'')+'></label><small data-rest-message role="status"></small></div>';
+  return row('Default Rest Duration','Used when recommended rest periods are off. Minimum 30 seconds.',controls).replace('class="rw-setting-row"','class="rw-setting-row rw-rest-duration-row '+(disabled?'is-disabled':'')+'"');
+}
 function rwSettingsView(){
   const row=(name,desc,control)=>`<div class="rw-setting-row"><div class="rw-setting-copy"><span>${name}</span><small>${desc}</small></div>${control}</div>`;
   const toggle=(key,on)=>`<button class="rw-switch ${on?'enabled':''}" data-rw="${key}" role="switch" aria-checked="${!!on}"><i></i></button>`;
@@ -49,7 +55,7 @@ function rwSettingsView(){
     </section>
     <div class="rw-settings-section-title">TRAINING PREFERENCES</div><section class="rw-settings-card">
       ${row('Automatic Rest Time','Start a rest timer when you complete a set',toggle('auto',d.auto!==false))}
-      ${row('Default Rest Duration','Fixed time when recommendations are off; otherwise scales suggested rests.',`<select class="rw-setting-select" aria-label="Default Rest Duration" data-rw="rest-duration"><option value="60" ${+(d.restDuration||180)===60?'selected':''}>1:00</option><option value="90" ${+(d.restDuration||180)===90?'selected':''}>1:30</option><option value="120" ${+(d.restDuration||180)===120?'selected':''}>2:00</option><option value="150" ${+(d.restDuration||180)===150?'selected':''}>2:30</option><option value="180" ${+(d.restDuration||180)===180?'selected':''}>3:00</option><option value="240" ${+(d.restDuration||180)===240?'selected':''}>4:00</option></select>`)}
+      ${rwRestDurationRow(row)}
     </section>
     <div class="rw-settings-section-title">YOUR DATA</div><section class="rw-settings-card">
       ${row('Export Data','Download your workouts, routines and measurements',`<button class="rw-value" data-rw="export">Export JSON ↗</button>`)}
@@ -137,7 +143,16 @@ document.addEventListener('click',e=>{
   if(action!=='rest-duration')save();
   draw();
 });
-document.addEventListener('change',e=>{const t=e.target.closest('[data-rw="rest-duration"]');if(!t)return;d.restDuration=+t.value;save();});
+document.addEventListener('change',e=>{
+  const t=e.target,box=t.closest('.rw-rest-controls');if(!box||t.disabled)return;
+  const label=box.querySelector('[data-rest-custom-label]'),input=box.querySelector('[data-rest-custom]'),message=box.querySelector('[data-rest-message]');
+  if(t.matches('[data-rw="rest-duration"]')){
+    message.textContent='';
+    if(t.value==='custom'){label.hidden=false;save();input.focus();try{input.select()}catch{}return;}
+    label.hidden=true;d.restDuration=+t.value;input.value=t.value;save();return;
+  }
+  if(t===input){const value=Number(input.value);if(!Number.isSafeInteger(value)||value<30){message.textContent='Enter a whole number of seconds, at least 30.';input.value=String(d.restDuration||180);save();return;}message.textContent='';d.restDuration=value;save();}
+});
 
 // Add a screen-level shortcut from Settings without duplicating the native tab bar.
 
