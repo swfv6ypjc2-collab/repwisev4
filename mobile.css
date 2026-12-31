@@ -131,3 +131,9 @@
 .rw-muscle-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .rw-muscle-list button { text-align: left; min-width: 0; padding: 8px 9px; overflow-wrap: anywhere; }
 .rw-muscle-list button.on, .rx-head-list button[aria-pressed=true] { color: var(--rw-lilac); background: rgba(139,92,246,.16); }
+
+#v .rx-insights-modes { margin: 8px 0; }
+#rx-insights-period:not([hidden]) { display: flex; gap: 5px; flex-wrap: wrap; margin: 6px 0; }
+#rx-insights-period button { font-size: 12px; padding: 5px 8px; min-height: 32px; }
+#rx-insights-period button[aria-pressed=true] { color: var(--rw-lilac); }
+#rx-insights-panel .rw-muscle-stat { width: 100%; }

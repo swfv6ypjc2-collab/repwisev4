@@ -35,6 +35,7 @@ jobs:
           node tests/performance.test.cjs
           node tests/polish.test.cjs
           node tests/head-targeting.test.cjs
+          node tests/unified-insights.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'

@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const app=fs.readFileSync('enhancements.js','utf8'),viewer=fs.readFileSync('anatomy/viewer.js','utf8');
+assert.match(app,/const icons=\{Home:.*Insights:.*History:/);
+assert.match(app,/\['Home','Training','Insights','History'\]/);
+assert.match(app,/chest_sternocostal/);
+assert.match(app,/function rxSternocostalSummary/);
+assert.match(viewer,/detail=mode==="trained"/);
+assert.match(viewer,/tones\.clear\(\)/);
+assert.match(viewer,/matchesHead\(keyOf\(m\)\)/);
+const a=app.indexOf('function rxHomeProgress()'),b=app.indexOf('function rxHomeCompact()',a);
+const context={d:{weightLogs:[],past:[]},units:'kg',rxEsc:String};vm.runInNewContext(app.slice(a,b),context);
+const html=context.rxHomeProgress();
+for(const label of ['Body Weight','Strength Index','Exercise Library','Statistics'])assert.ok(html.includes(label));
+assert.equal((html.match(/class="rw-shortcut"/g)||[]).length,4);
+console.log('PASS unified Insights navigation, mode controls, chest grouping and four Home progress cards');

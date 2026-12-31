@@ -251,3 +251,13 @@ Stage 9 includes viewport and safe-area adjustments, reduced-motion-aware naviga
 ### v49 verification results
 The isolated Edge mesh sweep passed all 32 group/mode combinations, using visible projected triangle points and actual browser pointer events. The sweep also checked the accessible muscle picker and mode-specific detail button for every group. Automated tests cover switching between every pair of groups and rejecting drag, long press and multiple pointers. Geometry, muscle IDs and model SHA-256 are unchanged from r4. The picker also provides access when a surface is difficult to tap.
 The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotation, service-worker control, offline reload and local storage. It cannot verify iOS Safari, actual Home Screen installation, Safari chrome or physical touch ergonomics. Final Claude anatomy and physical iPhone acceptance remain open.
+
+## v52 staging — Unified Insights
+
+- Home Progress cards restore the four-card structure from the supplied Claude v34 implementation, including icons and labels.
+- Bottom navigation now has Home, Training, Insights and History. Recovery and Most Trained share one persistent canvas. Mode changes retain the canvas and camera.
+- Recovery shows overall muscle estimates only. Most Trained shows section tags and logged working-set exposure. Chest presents clavicular and sternocostal groups using the existing meshes without changing geometry. Missing mappings remain unavailable.
+- Desktop Edge at 390 × 844 passed navigation, all 16 group picker routes, section selection, recovery expansion/collapse, canvas persistence and emulated touch rotation. Physical iPhone standalone and touch feel remain unverified.
+- Production and local data were not modified. Stage 8 remains deferred.
+
+---

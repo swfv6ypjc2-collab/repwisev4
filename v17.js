@@ -7,7 +7,7 @@ slides=()=>`<section class="c rx-home-anatomy" id="car">
   <button data-home-anatomy="recovery" class="${mode==='recovery'?'on':''}" aria-pressed="${mode==='recovery'}">Recovery</button>
   <button data-home-anatomy="trained" class="${mode==='trained'?'on':''}" aria-pressed="${mode==='trained'}">Most Trained</button>
  </div><div id="a3d" class="rw-3d"></div>
- <button class="rw-secondary-action" data-rx="open|${mode==='trained'?'most-trained':'recovery'}">Open ${mode==='trained'?'Most Trained':'Recovery'}</button>
+ <button class="rw-secondary-action" data-rx="open|${mode==='trained'?'most-trained':'recovery'}">Open Insights</button>
  </section>`;
 function mount(){
  const el=$('car')&&$('a3d');if(!el)return;

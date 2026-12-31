@@ -229,3 +229,14 @@ Stage 9 includes viewport and safe-area adjustments, reduced-motion-aware naviga
 ### v49 verification results
 The isolated Edge mesh sweep passed all 32 group/mode combinations, using visible projected triangle points and actual browser pointer events. The sweep also checked the accessible muscle picker and mode-specific detail button for every group. Automated tests cover switching between every pair of groups and rejecting drag, long press and multiple pointers. Geometry, muscle IDs and model SHA-256 are unchanged from r4. The picker also provides access when a surface is difficult to tap.
 The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotation, service-worker control, offline reload and local storage. It cannot verify iOS Safari, actual Home Screen installation, Safari chrome or physical touch ergonomics. Final Claude anatomy and physical iPhone acceptance remain open.
+
+## v52 Unified Insights
+
+- [x] One Insights destination and persistent model across modes.
+- [x] Recovery has no section controls. Most Trained exposes section targeting and counts.
+- [x] Restore four Home Progress cards from the v34 reference.
+- [x] Desktop browser emulation checks all 16 group pickers, section controls, expansion and navigation.
+- [ ] Physical iPhone 13 standalone touch and safe-area verification.
+- [x] Stage 8 deferred. Production untouched.
+
+---

@@ -16,7 +16,7 @@ assert.match(source,/grid\.slice\(182\)/);
 assert.match(source,/function rxHeadLinks\(group,mode\)/);
 assert.match(source,/function rxSwitchSection\(next\)/);
 const viewer=fs.readFileSync('anatomy/viewer.js','utf8'),home=fs.readFileSync('v17.js','utf8');
-assert.match(viewer,/const detail=true/);
+assert.match(viewer,/let detail=insights\?insights.mode==="trained":true/);
 assert.match(viewer,/requestAnimationFrame/);
 assert.match(viewer,/bufferSubData/);
 assert.equal((home.match(/A3D\.mount\(/g)||[]).length,1);

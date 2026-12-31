@@ -120,6 +120,68 @@ function rxTrainingDistribution(period='30'){
  return [...rows.values()].map(r=>({...r,sessions:r.sessions.size,exercises:[...r.exercises]})).sort((a,b)=>b.stimulus-a.stimulus);
 }
 window.RX_TRAINING_DISTRIBUTION=rxTrainingDistribution;
+
+let rxUnifiedMode='recovery',rxUnifiedGroup=null,rxUnifiedHead=null,rxUnifiedExpanded=false;
+function rxUnifiedWorked(){
+ if(rxUnifiedMode!=='trained')return null;
+ const rows=rxTrainingDistribution(rxTrainingPeriod),max=rows[0]?.stimulus||1,out={};
+ for(const r of rows)if(r.group)out[r.group]={sets:r.sets.toFixed(1),ratio:r.stimulus/max,name:r.name};
+ return out;
+}
+function rxUnifiedView(){
+ return '<h1>Insights</h1><div class="seg rx-insights-modes" role="group" aria-label="Insights mode">'+
+ [['recovery','Recovery'],['trained','Most Trained']].map(([id,label])=>'<button data-insights-mode="'+id+'" aria-pressed="'+(rxUnifiedMode===id)+'" class="'+(rxUnifiedMode===id?'on':'')+'">'+label+'</button>').join('')+
+ '</div><div id="rx-insights-period" '+(rxUnifiedMode==='trained'?'':'hidden')+'>'+[['week','This week'],['previous','Last week'],['30','30 days'],['90','90 days'],['all','All time']].map(([id,label])=>'<button data-insights-period="'+id+'" aria-pressed="'+(rxTrainingPeriod===id)+'">'+label+'</button>').join('')+'</div><div id="a3d" class="rw-3d"></div><div id="rx-insights-panel" aria-live="polite"></div><button class="rw-secondary-action" data-rx="open|insights">Exercise insights</button>';
+}
+function rxSternocostalSummary(rows){
+ const parts=rows.filter(x=>['chest_mid','chest_lower'].includes(x.id)),exercises=new Map();
+ for(const p of parts)for(const e of p.exercises)exercises.set(e.id,e);
+ const list=[...exercises.values()];return {supported:parts.some(x=>x.supported),sets:list.reduce((n,e)=>n+e.sets,0),sessions:'—',exercises:list};
+}
+function rxUnifiedPanel(){
+ const node=$('rx-insights-panel');if(!node)return;
+ const group=rxUnifiedGroup,trained=rxUnifiedMode==='trained';
+ if(!group){node.innerHTML='<p class="m">Select a muscle on the model or from the muscle list.</p>';return;}
+ const name=rxAnatomyName(group),rawHeads=window.REPWISE_ANATOMY_AUDIT.HEAD_DETAIL[group]||[],heads=group==='chest'?[{id:'chest_upper',label:'Clavicular chest',note:rawHeads[0].note},{id:'chest_sternocostal',label:'Sternocostal chest',note:'The sternocostal portion spans the middle and lower chest regions.'}]:rawHeads;
+ let html='<section class="c"><button class="rw-muscle-stat" data-insights-expand aria-expanded="'+rxUnifiedExpanded+'"><b>'+rxEsc(name)+'</b><span>'+(rxUnifiedExpanded?'Collapse −':'Details +')+'</span></button>';
+ if(rxUnifiedExpanded&&!trained){
+  const r=rxRecoveryForMuscle(name),status=!r.hasData?'No recorded training':r.p>=85?'Recovered':r.p>=50?'Partially recovered':'Needs recovery';
+  html+='<div class="rw-detail-value">'+(r.hasData?r.p+'%':'—')+' <small>estimated recovery</small></div><p class="m">'+status+'</p>'+
+   (r.hasData?'<p class="m">'+(r.h?'About '+r.h+' hours remaining in this estimate.':'No additional recovery time estimated.')+' · '+r.weeklySets+' effective sets in 7 days</p>':'<p class="m">No completed sets attributed to this muscle.</p>');
+ }
+ if(rxUnifiedExpanded&&trained){
+  const row=rxTrainingDistribution(rxTrainingPeriod).find(r=>r.group===group);
+  html+='<p class="m">'+(row?row.sets.toFixed(1)+' weighted sets · '+row.sessions+' sessions':'No mapped training in this period.')+'</p>';
+  if(heads.length){
+   const summary=rxHeadSummary(group);
+   const sectionRow=id=>id==='chest_sternocostal'?rxSternocostalSummary(summary.rows):summary.rows.find(x=>x.id===id);
+   html+='<div class="rx-head-list">'+heads.map(h=>{const r=sectionRow(h.id);return '<button data-insights-head="'+h.id+'" aria-pressed="'+(rxUnifiedHead===h.id)+'"><span>'+rxEsc(rxHeadLabel(h))+'</span><small>'+(r?.supported?r.sets+' mapped sets':'Mapping unavailable')+'</small></button>';}).join('')+'</div>';
+   const h=heads.find(x=>x.id===rxUnifiedHead),r=sectionRow(rxUnifiedHead);
+   if(h&&r)html+='<h3>'+rxEsc(rxHeadLabel(h))+'</h3><p class="m">'+rxEsc(h.note)+'</p>'+
+    (!r.supported?'<p class="m">Section mapping unavailable.</p>':'<p>'+r.sets+' mapped working sets</p>'+
+     r.exercises.map(x=>'<div class="rw-list-row"><span>'+rxEsc(x.name)+'</span><b>'+x.sets+' sets</b></div>').join(''))+
+    '<p class="m">'+(r.shared?'Shared calf mapping. ':'')+'Tagged sets indicate possible emphasis, not measured activation.</p>';
+  }
+ }
+ node.innerHTML=html+'</section>';
+}
+function rxMountUnified(){
+ const el=$('a3d');if(!el)return;
+ A3D.mount(el,d,rxUnifiedWorked(),group=>{rxUnifiedGroup=group;rxUnifiedHead=null;rxUnifiedExpanded=rxUnifiedMode==='trained';rxUnifiedPanel();},
+  {mode:rxUnifiedMode,initialGroup:rxUnifiedGroup,onOpen:group=>{rxUnifiedGroup=group;rxUnifiedExpanded=!rxUnifiedExpanded||rxUnifiedMode==='trained';rxUnifiedPanel();},
+   onHead:id=>{rxUnifiedHead=id;rxUnifiedExpanded=true;rxUnifiedPanel();}});
+ rxUnifiedPanel();
+}
+document.addEventListener('click',e=>{
+ const mode=e.target.closest('[data-insights-mode]'),expand=e.target.closest('[data-insights-expand]'),head=e.target.closest('[data-insights-head]'),period=e.target.closest('[data-insights-period]');
+ if(mode){if(rxUnifiedMode===mode.dataset.insightsMode)return;rxUnifiedMode=mode.dataset.insightsMode;rxUnifiedHead=null;rxUnifiedExpanded=rxUnifiedMode==='trained'&&!!rxUnifiedGroup;
+  A3D.setInsightsMode('a3d',rxUnifiedMode,rxUnifiedWorked());
+  document.querySelectorAll('[data-insights-mode]').forEach(b=>{const on=b.dataset.insightsMode===rxUnifiedMode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});if($('rx-insights-period'))$('rx-insights-period').hidden=rxUnifiedMode!=='trained';rxUnifiedPanel();}
+ else if(expand){rxUnifiedExpanded=!rxUnifiedExpanded;rxUnifiedPanel();}
+ else if(head){A3D.focusHead('a3d',head.dataset.insightsHead);rxUnifiedHead=head.dataset.insightsHead;rxUnifiedPanel();}
+ else if(period){rxTrainingPeriod=period.dataset.insightsPeriod;document.querySelectorAll('[data-insights-period]').forEach(b=>b.setAttribute('aria-pressed',String(b===period)));A3D.setInsightsMode('a3d','trained',rxUnifiedWorked());rxUnifiedHead=null;rxUnifiedPanel();}
+});
+
 function rxMostTrainedView(){
  const rows=rxTrainingDistribution(rxTrainingPeriod),periods=[['week','This week'],['previous','Last week'],['30','30 days'],['90','90 days'],['all','All time']];
  return `<div class="rw-page-head"><button class="rw-back" data-rx="back" aria-label="Back">‹</button><h1>Most Trained</h1></div>
@@ -179,7 +241,7 @@ function rxInsightCards(rows){
 }
 function rxInsightPreview(){
  const rows=rxInsightRows();
- return '<div class="f rx-section-head"><h2>Exercise Insights</h2><button data-rx="open|insights">View all ›</button></div>'+(rows.length?rxInsightCards(rows.slice(0,3)):'<section class="c"><p class="m">Complete a workout to see exercise insights.</p></section>');
+ return '<div class="f rx-section-head"><h2>Exercise Insights</h2><button data-rx="open|most-trained">Open Insights ›</button></div>'+(rows.length?rxInsightCards(rows.slice(0,3)):'<section class="c"><p class="m">Complete a workout to see exercise insights.</p></section>');
 }
 function rxInsightsView(){
  const rows=rxInsightRows();
@@ -213,6 +275,11 @@ function rxPreferenceRows(){
  return Object.entries(options).map(([key,values])=>'<div class="rw-setting-row"><div class="rw-setting-copy"><span>'+({goal:'Training goal',experience:'Experience level',equipment:'Available equipment',preference:'Exercise preference'}[key])+'</span></div><select class="rw-setting-select" data-rx-pref="'+key+'" aria-label="'+key+'">'+values.map(v=>'<option '+((prefs[key]||values[0])===v?'selected':'')+'>'+v+'</option>').join('')+'</select></div>').join('');
 }
 
+function rxHomeProgress(){
+ const last=(d.weightLogs||[]).at(-1),weight=last?(last.value*(units==='lb'?2.20462:1)).toFixed(1)+' '+units:d.bw?rxEsc(d.bw)+' '+units:'Log weight';
+ const cards=[['bodyweight','↗','Body Weight',weight],['strength','⌁','Strength Index',d.past?.length?'View progression':'Needs workout data'],['library','▤','Exercise Library','Browse movements'],['statistics','▥','Statistics','Volume &amp; balance']];
+ return '<h2>Progress</h2><div class="rw-shortcut-grid rx-home-progress">'+cards.map(([id,icon,label,value])=>'<button class="rw-shortcut" data-rx="open|'+id+'"><span class="rw-shortcut-icon">'+icon+'</span><span>'+label+'</span><b>'+value+'</b></button>').join('')+'</div>';
+}
 function rxHomeCompact(){
  const now=Date.now(),today=(new Date().getDay()+6)%7,monday=new Date();monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-today);
  const sessions=(d.past||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)),latest=sessions[0];
@@ -230,8 +297,7 @@ function rxHomeCompact(){
   '<h2>Past Sessions</h2>'+(latest?'<button class="rw-history-session" data-rx="workout|'+rxEsc(latest.id||latest.date)+'"><span><b>'+rxEsc(latest.name||'Workout')+'</b><small>'+rxFmtDate(latest.date)+' · '+(latest.sets||[]).filter(rxWorking).length+' working sets</small></span><span>›</span></button>':'<section class="c rx-empty-sessions"><b>No completed workouts yet</b><p class="m">Your recent sessions will appear here after you complete your first workout.</p></section>')+
   '<button class="rw-secondary-action" data-rx="open|sessions">View all sessions</button>'+
   '<div class="f rx-section-head"><h2>Muscle recovery map</h2><button class="rw-chevron" data-rx="open|recovery" aria-label="Open recovery">›</button></div>'+slides(rxRecovery(),[])+
-  rxInsightPreview()+'<h2>Progress</h2><div class="rw-shortcut-grid">'+
-  [['bodyweight','Bodyweight'],['statistics','Statistics'],['measurements','Measurements'],['library','Exercise library']].map(([id,label])=>'<button class="rw-shortcut" data-rx="open|'+id+'"><b>'+label+' ›</b></button>').join('')+'</div></div>';
+  rxHomeProgress()+rxInsightPreview()+'<button class="rw-secondary-action" data-rx="open|measurements">Body measurements</button></div>';
 }
 function rxCompactWeek(){
  const days=d.days||[];
@@ -439,7 +505,7 @@ function rxHaptic(pattern=10){try{if(typeof navigator!=='undefined'&&typeof navi
 window.RX_HAPTIC=rxHaptic;window.RX_MUSCLE_WEIGHTS=(name,group)=>rxWeights(rxMeta(name,group));
 function rxBack(fromPop=false){if(rxEditingWorkout){rxEditingWorkout=false;draw();return;}if(rxCreateOpen){rxCreateOpen=false;draw();return;}if(rxWeekModal){rxWeekModal=false;draw();return;}if(rxRoutineModal||rxRoutineMenu!=null){rxRoutineModal=false;rxRoutineMenu=null;draw();return;}if(rxStack.length){const s=rxStack.pop();rxScreen=s.rxScreen;tab=s.tab;view=s.view;rwScreen=s.rwScreen;subScreen=s.subScreen;sel=s.sel;edit=s.edit;rxRange=s.range;rxSearchTerm=s.search;rxLibraryFilter=s.libraryFilter||'All';rxMuscleFilter=s.muscleFilter||'';rxMeasurement=s.measurement||'Chest';if(s.month)month=s.month;rxSelectedExercise=s.selectedExercise||'';rxEditingWorkout=false;draw();requestAnimationFrame(()=>{$('v').scrollTop=s.scroll||0;});if(!fromPop&&rxHistoryEntries>0){rxIgnorePop=true;rxHistoryEntries--;window.history.back();}return;}if(rxScreen){const was=rxScreen;rxScreen='';if(was==='history'&&tab==='History')tab='Home';draw();if(!fromPop&&rxHistoryEntries>0){rxIgnorePop=true;rxHistoryEntries--;window.history.back();}return;}if(tab==='History'){tab='Home';draw();return;}if(rwScreen){rwScreen='';draw();return;}if(view){view='';draw();return;}if(tab!=='Home'){tab='Home';draw();}}
 function rxNavigate(screen){
- if(screen==='recovery'||screen==='most-trained'){rxSwitchSection(screen==='recovery'?'Recovery':'Most Trained');return;}if(tab==='Home'&&(!rxScreen||rxScreen==='dashboard'))window.RX_HOME_SCROLL=$('v')?.scrollTop||0;if(screen==='library')rxSearchContext='library';rxStack.push({rxScreen,tab,view,rwScreen,subScreen,sel,edit,range:rxRange,search:rxSearchTerm,libraryFilter:rxLibraryFilter,muscleFilter:rxMuscleFilter,measurement:rxMeasurement,month:new Date(month.getFullYear(),month.getMonth(),1),selectedExercise:rxSelectedExercise,scroll:$('v')?.scrollTop||0});rxScreen=screen;rwScreen='';subScreen=null;view='';rxCreateOpen=false;draw();requestAnimationFrame(()=>{$('v').scrollTop=0;});try{window.history.pushState({repwise:true},'','#'+screen);rxHistoryEntries++;}catch(e){}}
+ if(screen==='recovery'||screen==='most-trained'){const mode=screen==='recovery'?'recovery':'trained';if(tab==='Insights'&&rxScreen==='unified-insights'){document.querySelector('[data-insights-mode="'+mode+'"]')?.click();}else{rxUnifiedMode=mode;rxSwitchSection('Insights');}return;}if(tab==='Home'&&(!rxScreen||rxScreen==='dashboard'))window.RX_HOME_SCROLL=$('v')?.scrollTop||0;if(screen==='library')rxSearchContext='library';rxStack.push({rxScreen,tab,view,rwScreen,subScreen,sel,edit,range:rxRange,search:rxSearchTerm,libraryFilter:rxLibraryFilter,muscleFilter:rxMuscleFilter,measurement:rxMeasurement,month:new Date(month.getFullYear(),month.getMonth(),1),selectedExercise:rxSelectedExercise,scroll:$('v')?.scrollTop||0});rxScreen=screen;rwScreen='';subScreen=null;view='';rxCreateOpen=false;draw();requestAnimationFrame(()=>{$('v').scrollTop=0;});try{window.history.pushState({repwise:true},'','#'+screen);rxHistoryEntries++;}catch(e){}}
 function rxOpenWorkout(id){rxStack.push({rxScreen,tab,view,rwScreen,subScreen,sel,edit,range:rxRange,search:rxSearchTerm,libraryFilter:rxLibraryFilter,muscleFilter:rxMuscleFilter,measurement:rxMeasurement,month:new Date(month.getFullYear(),month.getMonth(),1),selectedExercise:rxSelectedExercise,scroll:$('v')?.scrollTop||0});rxScreen='workout-detail';rxSelectedExercise=String(id);rxEditingWorkout=false;draw();requestAnimationFrame(()=>{$('v').scrollTop=0;});try{window.history.pushState({repwise:true},'','#workout');rxHistoryEntries++;}catch(e){}}
 
 // Replace the old routine editor and active workout with explicit, per-set planning/logging controls.
@@ -486,7 +552,7 @@ const rxDrawOriginal=draw;
 draw=function(){
  if(!rxScreen)return rxDrawOriginal();
  let html='';
- if(rxScreen==='muscle-head')html=rxHeadView(rxSelectedExercise); else if(rxScreen==='dashboard')html=rxHomeCompact(); else if(rxScreen==='recovery-muscle')html=rxMuscleDetail(rxAnatomyName(rxSelectedExercise))+rxHeadLinks(rxSelectedExercise,'recovery')+rxAnatomyReturn('recovery'); else if(rxScreen==='trained-muscle')html=rxTrainedMuscleView(rxSelectedExercise)+rxHeadLinks(rxSelectedExercise,'trained'); else if(rxScreen==='recovery')html=rxRecoveryView();
+ if(rxScreen==='unified-insights')html=rxUnifiedView(); else if(rxScreen==='muscle-head')html=rxHeadView(rxSelectedExercise); else if(rxScreen==='dashboard')html=rxHomeCompact(); else if(rxScreen==='recovery-muscle')html=rxMuscleDetail(rxAnatomyName(rxSelectedExercise))+rxHeadLinks(rxSelectedExercise,'recovery')+rxAnatomyReturn('recovery'); else if(rxScreen==='trained-muscle')html=rxTrainedMuscleView(rxSelectedExercise)+rxHeadLinks(rxSelectedExercise,'trained'); else if(rxScreen==='recovery')html=rxRecoveryView();
  else if(rxScreen==='most-trained')html=rxMostTrainedView();
  else if(rxScreen==='muscle-detail')html=rxMuscleDetail(rxSelectedExercise);
  else if(rxScreen==='sets')html=rxSetsView();
@@ -504,7 +570,7 @@ draw=function(){
  else if(rxScreen==='statistics')html=rwStatsView();
  else html=rxHomeOriginal();
  $('v').innerHTML=html;
- if($('a3d')){
+ if(rxScreen==='unified-insights'){rxMountUnified();} else if($('a3d')){
   let worked=null,select=null;
   if(rxScreen==='recovery')select=group=>{const summary=$('rx-recovery-muscle-summary');if(summary)summary.innerHTML=rxRecoverySummary(group);};
   if(rxScreen==='most-trained'){
@@ -514,7 +580,7 @@ draw=function(){
   }
   A3D.mount($('a3d'),d,worked,select);
  }
- $('n').innerHTML=['Home','Training','Recovery','Most Trained','History'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab,${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Recovery:'M3 12h4l3-7 4 14 3-7h4','Most Trained':'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'}[t]}"/></svg>${t}</button>`).join('');
+ $('n').innerHTML=['Home','Training','Insights','History'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab,${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'}[t]}"/></svg>${t}</button>`).join('');
 };
 
 // Navigation and app interactions use one delegated handler; Home/History/Training all share the same records.
@@ -625,8 +691,9 @@ document.addEventListener('click',e=>{
 },true);
 let rxRoutineListScroll=0;
 function rxSwitchSection(next){
- if(!['Home','Training','Recovery','Most Trained','History'].includes(next))return;
+ if(!['Home','Training','Insights','History'].includes(next))return;
  if(next===tab){
+  if(next==='Insights'&&rxScreen==='unified-insights'){if(rxUnifiedGroup){rxUnifiedGroup=null;rxUnifiedHead=null;rxUnifiedExpanded=false;draw();$('v').scrollTop=0;}return;}
   if(rxStack.length){rxBack();return;}
   if(next==='Training'){
    if(edit!=null){edit=null;draw();$('v').scrollTop=0;return;}
@@ -637,7 +704,7 @@ function rxSwitchSection(next){
  rxTabStates[tab]={rxScreen,view,rwScreen,subScreen,sel,edit,range:rxRange,search:rxSearchTerm,libraryFilter:rxLibraryFilter,muscleFilter:rxMuscleFilter,measurement:rxMeasurement,month:new Date(month),selectedExercise:rxSelectedExercise,scroll:$('v')?.scrollTop||0,routine:rxRoutineReview,managing:rxRoutineManaging,starting:rxRoutineStarting,modal:rxRoutineModal,weekModal:rxWeekModal};
  rxTabStacks[tab]=rxStack;tab=next;rxStack=rxTabStacks[next]||[];
  const state=rxTabStates[next];
- rxScreen=state?.rxScreen??({Home:'dashboard',Training:'',Recovery:'recovery','Most Trained':'most-trained',History:'history'}[next]);
+ rxScreen=state?.rxScreen??({Home:'dashboard',Training:'',Insights:'unified-insights',History:'history'}[next]);
  view=state?.view||'';rwScreen=state?.rwScreen||'';subScreen=state?.subScreen||null;sel=state?.sel||'';edit=state?.edit??null;
  rxRange=state?.range||30;rxSearchTerm=state?.search||'';rxLibraryFilter=state?.libraryFilter||'All';rxMuscleFilter=state?.muscleFilter||'';rxMeasurement=state?.measurement||'Chest';if(state?.month)month=state.month;
  rxSelectedExercise=state?.selectedExercise||'';rxRoutineReview=state?.routine??null;rxRoutineManaging=state?.managing||false;rxRoutineStarting=state?.starting||false;rxRoutineModal=state?.modal||false;rxWeekModal=state?.weekModal||false;
@@ -682,6 +749,7 @@ window.REPWISE_AUDIT={getExerciseCount:()=>rxCatalog.filter(x=>!x.custom).length
 document.addEventListener('change',e=>{const t=e.target;if(!t.matches('[data-rx-current-routine]'))return;const id=+t.value;if(!d.routines.some(r=>r.id===id))return;rxSaveRoutineState();d.rid=id;link();rxRoutineReview=null;rxRoutineManaging=false;save();draw();});
 document.addEventListener('repwise-muscle-repeat',e=>{
  const {group,mode}=e.detail;if(!rxAnatomyNames[group])return;
+ if(tab!=='Insights'){rxUnifiedMode=mode;rxSwitchSection('Insights');rxUnifiedGroup=group;rxUnifiedExpanded=true;draw();return;}
  rxSelectedExercise=group;
  rxNavigate(mode==='trained'?'trained-muscle':'recovery-muscle');
 });
@@ -694,7 +762,7 @@ draw=function(){
  rxDrawWithTransitions();
  const nav=$('n');
  if(nav){
-  const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Recovery:'M3 12h4l3-7 4 14 3-7h4','Most Trained':'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'};
+  const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'};
   nav.innerHTML=Object.entries(icons).map(([name,icon])=>'<button class="'+(tab===name?'on':'')+'" data-a="tab,'+name+'" '+(tab===name?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg><span>'+name+'</span></button>').join('');
  }
  if(page!==rxLastPage){
