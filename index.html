@@ -289,7 +289,7 @@ body{overflow-x:hidden;}
 @keyframes rw-startup-load{from{transform:translateX(0)}to{transform:translateX(165%)}}
 @media(prefers-reduced-motion:reduce){#rw-startup{transition:none}.rw-startup-progress:after{animation:none;width:100%}}
 
-</style>
+.rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>
 </head>
 <body>
 <div id="rw-startup" role="status" aria-label="REPWISE is starting">
@@ -315,7 +315,7 @@ body{overflow-x:hidden;}
   <nav id="n" aria-label="Main navigation"></nav>
 </div>
 <script src="body.js"></script>
-<script src="anatomy.js"></script>
+<script src="anatomy/viewer.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -472,11 +472,11 @@ body [data-rw="unplanned"]{margin-bottom:12px}
 body .rx-add>summary,body .rx-ex-note>summary{padding:14px 4px;cursor:pointer;font-weight:700}
 body .rx-ex-note textarea{width:100%;box-sizing:border-box;margin-bottom:8px}
 body .rx-add>.rx-search-box>b{display:none}
-</style>
+.rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>
 </body>
 </html>
 
 <style>/* Current date is distinct from completed-workout and selected-day states. */
 #v .g button.today{outline:2px solid var(--rw-lilac);outline-offset:1px;font-weight:800}
 #v .rx-year-grid button.today{outline:2px solid var(--rw-lilac);outline-offset:1px}
-</style>
+.rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>

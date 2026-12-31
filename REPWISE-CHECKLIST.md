@@ -135,3 +135,22 @@ scripts/review-exercise-mapping.cjs records mechanics-based group assignments, q
 The review uses anatomical action references and selected squat, press, triceps and calf studies. It is a structured engineering review of typical execution, not an independent specialist certification or a measurement of muscle activation. Technique can change contributions. Source links are recorded per record.
 
 An isolated desktop Edge session passed library equipment filtering, search, detail, routine selection, active workout entry, saving the exact set and persistence after reload. No runtime exceptions were observed. This does not establish physical iPhone behavior. tests/browser-smoke.cjs reproduces the smoke test with a disposable profile. Set REPWISE_BROWSER to use another Chromium executable.
+
+## Stage 3 — provisional Claude r4 foundation, v44
+
+The active staging viewer is anatomy/viewer.js and the unchanged r4 GLB is
+anatomy/model.glb. Source and handoff instructions are in anatomy/README.md.
+The previous application and legacy anatomy files remain in the repository.
+No Claude source archive or working files were modified.
+
+The viewer supports whole-group Home selection, detail selection, camera
+framing and rotation. Recovery and Most Trained use logged sets and catalog
+contributions. Most Trained supports week, previous week, 30/90 days and all
+time. Head targets are qualitative. Numerical head estimates are unavailable.
+
+Desktop Edge smoke testing passed model load, source label, Home detail mode,
+Recovery, back view, real pointer hit testing, subdivision selection, library
+search/filter, workout save/reload, recovery and Most Trained attribution,
+and previous-week filtering. No runtime exceptions were observed. Regression
+checks include the r4 model hash and all 33 registry IDs. Physical iPhone,
+visual anatomy acceptance and final Claude geometry remain unverified.

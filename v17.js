@@ -1,7 +1,7 @@
 /* v18: two-card swipe (Recovery, Most Trained) sharing one 3D model, plus workout clock. */
 (()=>{
 let page=0;
-slides=()=>`<div class="rw-car" id="car"><section class="c"><b>Recovery</b><div class="rw-3d" id="a3d"></div></section><section class="c"><b>Most trained · 7 days</b><div class="rw-3d" id="a3d-mt"></div><div id="mt-list"></div></section></div><div class="rw-dots">${['Recovery','Most trained'].map((n,i)=>`<button data-page="${i}" aria-label="${n}" class="${i===page?'on':''}"></button>`).join('')}</div>`;
+slides=()=>`<div class="rw-car" id="car"><section class="c"><b>Recovery</b><div class="rw-3d" id="a3d"></div><button class="rw-secondary-action" data-rx="open|recovery">Open Recovery</button></section><section class="c"><b>Most trained · 7 days</b><div class="rw-3d" id="a3d-mt"></div><div id="mt-list"></div><button class="rw-secondary-action" data-rx="open|most-trained">Open Most Trained</button></section></div><div class="rw-dots">${['Recovery','Most trained'].map((n,i)=>`<button data-page="${i}" aria-label="${n}" class="${i===page?'on':''}"></button>`).join('')}</div>`;
 const css=document.createElement('style');
 css.textContent=`.rw-car{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rw-car>section{flex:0 0 100%;scroll-snap-align:start;margin:0;min-width:0}
 .rw-3d canvas{height:340px!important;max-height:340px!important;width:100%;touch-action:pan-y}.rw-3d .seg{margin:8px 0}.rw-3d p{margin:6px 0;font-size:12px}.rw-3d .f{padding:4px 0}
@@ -12,12 +12,12 @@ css.textContent=`.rw-car{display:flex;align-items:flex-start;gap:10px;overflow-x
 #rx-session-clock{font-size:22px!important;white-space:nowrap;font-weight:700;color:#C4B5FD!important;font-variant-numeric:tabular-nums}`;
 document.head.append(css);
 /* primary muscles count 1 set, secondary muscles count their exercise weighting; warm-ups excluded */
-function trained(){const n={};(d.past||[]).filter(w=>Date.now()-new Date(w.date)<6048e5).forEach(w=>(w.sets||[]).filter(s=>!s.w&&!s.warmup).forEach(s=>RX_WEIGHTS(s.ex,s.m).forEach(x=>n[x.m]=(n[x.m]||0)+x.w)));return Object.entries(n).sort((a,b)=>b[1]-a[1])}
+function trained(){return (window.RX_TRAINING_DISTRIBUTION?.('7')||[]).map(r=>[r.name,r.stimulus,r.group,r.sets])}
 function mount(){
  const car=$('car');if(!car)return;
  A3D.mount($('a3d'),d);
  const top=trained(),max=top[0]?.[1]||1,worked={};
- for(const[m,c]of top)for(const id of m==='Back'?['lats','traps','lower_back']:[m.toLowerCase()])worked[id]={sets:+c.toFixed(1),ratio:c/max,name:m};
+ for(const[m,c,group,sets]of top)if(group)worked[group]={sets:+sets.toFixed(1),ratio:c/max,name:m};
  A3D.mount($('a3d-mt'),d,worked);
  $('mt-list').innerHTML=top.slice(0,4).map(([m,c])=>`<span>${esc(m)} ${+c.toFixed(1)}</span>`).join('')||'<p class="m">Finish a workout to see this.</p>';
  car.scrollLeft=page*(car.clientWidth+10);
