@@ -91,3 +91,5 @@ Physical iPhone installation, Home Screen launch and update behavior remain unve
 The user reported physical iPhone diagnostics showing controlling v35, active v35, waiting None, update available No. The staging Tools heading now includes Test 1 and the worker build is v36. This is the first fresh automatic detection test. Physical popup timing, behavior and activation are pending the user's report. Do not advance to Test 2 or Stage 2 before approval. Production and anatomy are unchanged.
 ### Timing retry
 The user reported the Test 1 popup appeared and v36 was active afterward. Timing and the activation mechanism were not recorded. A new v37 staging build is prepared solely to measure automatic popup timing. Physical result pending. Stage 2 remains paused.
+### Test 1 timing and Test 2
+The user reported the v36 to v37 popup appeared in less than one second on iPhone. The user tapped Update REPWISE, observed an automatic reload and reported v37 in diagnostics. Waiting status was not separately reported. Test 3 uses a new v38 build to observe full closure without either button. Physical result pending.
