@@ -2,8 +2,8 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const app=fs.readFileSync('enhancements.js','utf8'),viewer=fs.readFileSync('anatomy/viewer.js','utf8');
 assert.match(app,/const icons=\{Home:.*Insights:.*History:/);
 assert.match(app,/\['Home','Training','Insights','History'\]/);
-assert.match(app,/chest_sternocostal/);
-assert.match(app,/function rxSternocostalSummary/);
+for(const id of ['chest_upper','chest_mid','chest_lower'])assert.ok(viewer.includes(id));
+assert.match(app,/const sectionRow=id=>summary.rows.find/);
 assert.match(viewer,/detail=mode==="trained"/);
 assert.match(viewer,/tones\.clear\(\)/);
 assert.match(viewer,/matchesHead\(keyOf\(m\)\)/);

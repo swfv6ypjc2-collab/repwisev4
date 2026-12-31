@@ -281,3 +281,12 @@ Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages 
 - [x] All 18 Node regression suites pass locally, including duplicate workout ID coverage.
 - [x] Desktop and 390 × 844 emulated settings/workout flows checked in both themes.
 - [ ] Physical iPhone and live WebGL interaction verification remain open.
+
+## Staging v60
+
+- [x] Compact statistics, grouped history, workout-scoped anatomy and three chest regions implemented.
+- [x] Rest timer visibility and two-step discard updated.
+- [ ] Physical iPhone verification of workout and 3D interactions.
+- [x] Edge emulation at 390 × 844 in both themes checked timer lifecycle, discard confirmation, workout insights, history grouping and viewport fit using isolated synthetic data.
+- [ ] On the installed iPhone app, check the Home indicator, bottom navigation and last scrollable card with no extra gap. Compare Safari tab behavior separately.
+- [ ] On a physical iPhone, verify workout-specific 3D selection, rotation and supported head targeting.

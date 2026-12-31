@@ -16,5 +16,5 @@ ctx.rxSaveCompletion(ctx.d.pendingCompletion);assert.equal(ctx.d.past.length,1);
 ctx.d.past[0].notes='saved';assert.equal(ctx.d.pendingCompletion.notes,'saved');
 ctx.act('completion-home');assert.equal(ctx.d.pendingCompletion,null);assert.equal(ctx.d.past.length,1);assert.equal(ctx.tab,'Home');
 const firstId=ctx.d.past[0].id;ctx.Date=class extends Date{static now(){return Number(firstId.slice(2))}};
-ctx.d.now={runningSince:Date.now(),elapsedMs:0,ex:[{n:'Bench Press',m:'Chest',sets:[{ok:true,wt:20,reps:8}]}]};ctx.rxFinish();assert.equal(ctx.d.past.length,2);ctx.act('discard-completion');assert.equal(ctx.d.past.length,1);assert.equal(ctx.d.past[0].notes,'saved');
+ctx.d.now={runningSince:Date.now(),elapsedMs:0,ex:[{n:'Bench Press',m:'Chest',sets:[{ok:true,wt:20,reps:8}]}]};ctx.rxFinish();assert.equal(ctx.d.past.length,2);ctx.act('discard-completion');assert.equal(ctx.d.past.length,2);ctx.act('cancel-discard');assert.equal(ctx.d.past.length,2);ctx.act('discard-completion');ctx.act('discard-completion');assert.equal(ctx.d.past.length,1);assert.equal(ctx.d.past[0].notes,'saved');
 console.log('PASS workout pause/resume, final-set timer, automatic history save, duplicate prevention and confirmed discard');

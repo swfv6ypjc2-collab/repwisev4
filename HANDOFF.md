@@ -302,3 +302,14 @@ Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages 
 - A regression caught duplicate workout IDs when two completions occur in the same millisecond. New workout IDs are now checked against history before saving.
 - All 18 Node regression suites pass locally. Desktop and 390 × 844 browser emulation checked settings and workout flows in both themes. WebGL was disabled for these automated UI checks; physical iPhone behavior and live 3D interaction remain unverified.
 - Staging only. Production and anatomy assets remain unchanged.
+
+## Staging v60 — workout review and statistics
+
+- Rest countdown is shown only in the running workout screen and cleared after the final set or finish. Paused countdown state is retained.
+- Workout details and insights use the selected session’s mapped muscles. Unmapped muscles cannot be selected. Section tags indicate qualitative emphasis and do not measure activation. Chest has upper, middle and lower regions.
+- Statistics shows three rows per section with expandable lists; priority muscles appear first in group statistics. Manually favorited exercises are omitted from training highlights. Trend curves interpolate recorded points.
+- History groups existing workouts by year and month. Production and the source anatomy geometry remain unchanged.
+- Physical iPhone verification remains open.
+- Mobile layout now puts the navigation in the viewport flex layout and applies the bottom safe area once. The installed display mode is detected separately from Safari browser mode. Keyboard resizing uses the visual viewport when an input is focused.
+- Workout model regions without a direct catalog-to-model match are identified in the workout insights panel. No geometry or stored workout data was changed.
+- Local Edge browser emulation at 390 × 844 passed light and dark workout, history, statistics and viewport checks with synthetic data. The light run simulated standalone detection. WebGL was disabled for these automated interaction tests, so physical Home Screen layout and live 3D interaction still need review.

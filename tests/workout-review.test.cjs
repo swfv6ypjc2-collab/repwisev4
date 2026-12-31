@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const app=fs.readFileSync('enhancements.js','utf8'),upgrade=fs.readFileSync('upgrade.js','utf8'),viewer=fs.readFileSync('anatomy/viewer.js','utf8');
+const catalog=require('../exercise-catalog.js'),targeting=require('../head-targeting.js');
+function cut(s,a,b){const i=s.indexOf(a),j=s.indexOf(b,i);assert.ok(i>=0&&j>i,a);return s.slice(i,j);}
+const hc={};vm.runInNewContext(cut(viewer,'const HEAD_DETAIL={','Object.values(HEAD_DETAIL)')+';globalThis.heads=HEAD_DETAIL;',hc);
+const workout={id:'w1',date:new Date().toISOString(),sets:[{ex:'Incline Barbell Bench Press',reps:8,wt:20},{ex:'Squat',w:true},{ex:'Dumbbell Curl',reps:8}]};
+const ctx={d:{past:[workout]},rxInsightWorkoutId:'w1',rxAnatomyNames:{chest:'Chest',shoulders:'Shoulders',triceps:'Triceps',biceps:'Biceps',forearms:'Forearms'},rxAnatomyName:x=>x,rxGroupKeys:{Chest:'chest',Biceps:'biceps'},rxWorking:s=>!s.w&&!s.warmup,window:{RepwiseExerciseCatalog:catalog,RepwiseHeadTargeting:targeting,REPWISE_ANATOMY_AUDIT:{HEAD_DETAIL:hc.heads}}};
+vm.runInNewContext(cut(app,'function rxInsightWorkout()','function rxWorkoutInsightView()'),ctx);
+const rows=ctx.rxWorkoutInsightRows();assert.ok(rows.has('chest'));assert.ok(rows.has('biceps'));assert.ok(!rows.has('quads'));
+assert.equal(rows.get('chest').exercises.get('Incline Barbell Bench Press').sets,1);
+const heads=ctx.rxReceiptHeads('chest');assert.equal(heads.length,3);assert.equal(heads.find(x=>x.id==='chest_upper').sets,1);assert.equal(heads.find(x=>x.id==='chest_lower').sets,0);
+assert.ok(Array.from(ctx.rxUnmappedWorkoutGroups({sets:[{ex:'External Rotation',reps:8}]})).includes('Rotator Cuff'));
+const setsCtx={d:{now:{ex:[{sets:[{ok:true}]},{sets:[{ok:false}]}]}}};
+vm.runInNewContext(cut(app,'function rxWorkoutSetsComplete()','function rxClearRest()'),setsCtx);
+assert.equal(setsCtx.rxWorkoutSetsComplete(),false);setsCtx.d.now.ex[1].sets[0].ok=true;assert.equal(setsCtx.rxWorkoutSetsComplete(),true);
+const chart={};vm.runInNewContext(cut(upgrade,'function rwSmoothPath(','function rwMiniChart(')+cut(upgrade,'function rwCompactRows(','rwStatsView=function()'),chart);
+const curve=chart.rwSmoothPath([1,4,2,5],320,112,12,1,4);assert.ok(curve.startsWith('M12 100'));assert.ok(curve.endsWith('308 12'));assert.ok(!curve.includes('NaN'));
+const compact=chart.rwCompactRows([1,2,3,4,5],x=>'<i>'+x+'</i>','items');assert.ok(compact.includes('See all items'));assert.equal((compact.match(/<details/g)||[]).length,1);
+const timer={d:{now:{runningSince:1}},tab:'Home',rxScreen:'',rest:Date.now()+15000,rwPausedRemaining:0,el:{innerHTML:'old'},$:()=>timer.el,rxClearRest(){},save(){},rxHaptic(){},bar:()=>'',restLen:15};
+vm.runInNewContext(cut(app,'tick=function(){','// Persist data migrations'),timer);timer.tick();assert.equal(timer.el.innerHTML,'');timer.tab='Training';timer.d.now.runningSince=0;timer.el.innerHTML='old';timer.tick();assert.equal(timer.el.innerHTML,'');timer.d.now.runningSince=1;timer.tick();assert.ok(timer.el.innerHTML.includes('rw-rest-card'));
+console.log('PASS workout-scoped mappings and heads, final sets, timer visibility, compact rows and smooth trends');

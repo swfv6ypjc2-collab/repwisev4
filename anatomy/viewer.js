@@ -190,7 +190,9 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(.035,.035,.055,1);
  /* Every view uses the same camera and head interaction behavior. */
  let detail=insights?insights.mode==="trained":true;
- const headsFor=id=>detail?HEAD_DETAIL[id]:undefined;
+ const displayGroup=g=>{const id=groupOf(g);return insights?.allowedGroups?.includes('upper_back')&&!insights.allowedGroups.includes(id)&&['traps','infraspinatus'].includes(id)?'upper_back':id;};
+ const headsOf=(meshes,id)=>meshes.filter(m=>displayGroup(m.group)===id);
+ const headsFor=id=>detail?(id==='upper_back'?HEAD_DETAIL.traps:HEAD_DETAIL[id]):undefined;
  const gpu=meshData.meshes.flatMap(splitCalf).map(m=>{const color=new Float32Array(m.positions.length);for(let i=0;i<color.length;i+=3)color.set(BASE,i);const make=(target,arr)=>{const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,arr,gl.STATIC_DRAW);return b;};return {...m,color,pb:make(gl.ARRAY_BUFFER,m.positions),nb:make(gl.ARRAY_BUFFER,m.normals),cb:make(gl.ARRAY_BUFFER,color),ib:make(gl.ELEMENT_ARRAY_BUFFER,m.indices),count:m.indices.length,indexType:m.indices instanceof Uint32Array?gl.UNSIGNED_INT:m.indices instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE};});
  const uintExt=gl.getExtension('OES_element_index_uint');if(gpu.some(m=>m.indexType===gl.UNSIGNED_INT)&&!uintExt)throw Error('This browser does not support the model index format');
  const view={yaw:0,pitch:0,zoom:1,tx:0,ty:0,tz:0},tweens={};
@@ -198,11 +200,12 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  const setAttr=(m)=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.enableVertexAttribArray(loc.c);gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);};
  function resize(){const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;} }
  /* Detailed groups tint each head; a focused head stays bright and its neighbours dim. */
- const matchesHead=g=>head===g||(insights&&head==="chest_sternocostal"&&["chest_mid","chest_lower"].includes(g));
- function lit(g){const heads=headsFor(selected);if(!heads)return worked?[.92,.86,1]:SELECTED;const h=heads.find(x=>x.id===g);const tint=insights&&selected==='chest'&&['chest_mid','chest_lower'].includes(g)?heads.find(x=>x.id==='chest_mid').tint:h.tint;return head&&!matchesHead(g)?tint.map((v,i)=>BASE[i]+(v-BASE[i])*.28):tint;}
+ const matchesHead=g=>head===g;
+ const allowed=g=>!insights?.allowedGroups||insights.allowedGroups.includes(g);
+ function lit(g){if(insights?.allowedHeads){const permitted=insights.allowedHeads[selected]||[];if(!permitted.length)return SELECTED;if(!permitted.includes(g))return BASE;}const heads=headsFor(selected);if(!heads)return worked?[.92,.86,1]:SELECTED;const h=heads.find(x=>x.id===g);const tint=h?.tint||SELECTED;return head&&!matchesHead(g)?tint.map((v,i)=>BASE[i]+(v-BASE[i])*.28):tint;}
  const tones=new Map();
- function paintColors(){gpu.forEach(m=>{const group=PARENT[m.group]||m.group;if(!tones.has(group)){const state=recoveryFor(group,data),w=worked&&worked[group];tones.set(group,worked?(w?BASE.map((v,i)=>v+(SELECTED[i]-v)*(.3+.7*w.ratio)):BASE):statusColor(state));}
-  const tone=selected&&selected===groupOf(m.group)?lit(keyOf(m)):tones.get(group),key=tone.join(',');
+ function paintColors(){gpu.forEach(m=>{const group=displayGroup(m.group)||m.group;if(!tones.has(group)){const state=recoveryFor(group,data),w=worked&&worked[group];tones.set(group,worked?(w?BASE.map((v,i)=>v+(SELECTED[i]-v)*(.3+.7*w.ratio)):BASE):statusColor(state));}
+  const tone=selected&&selected===displayGroup(m.group)?lit(keyOf(m)):tones.get(group),key=tone.join(',');
   if(m.toneKey===key)return;m.toneKey=key;
   for(let i=0;i<m.color.length;i+=3)m.color.set(tone,i);
   gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.color);
@@ -212,7 +215,7 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   const c=Math.cos(view.yaw),n=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
   /* column-major pitch * yaw */
   gl.uniformMatrix3fv(loc.rot,false,[c,sp*n,-cp*n,0,cp,sp,n,-sp*c,cp*c]);gl.uniform3f(loc.target,view.tx,view.ty,view.tz);gl.uniform1f(loc.aspect,aspectNow());gl.uniform1f(loc.zoom,view.zoom);
-  gpu.forEach(m=>{setAttr(m);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0);});
+  gpu.filter(m=>allowed(displayGroup(m.group))||m.group==='body_remainder').forEach(m=>{setAttr(m);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0);});
  }
  /* Timed, eased moves. Each property tweens on its own, so dragging can take over the turn mid-flight. */
  const still=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -234,11 +237,11 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  }
  function go(ms=950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
  function markView(back){el.querySelectorAll('[data-anatomy-view]').forEach(b=>{const on=(b.dataset.anatomyView==='back')===back;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
- function select(id){repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;} /* undo the close-up's turn */
-  selected=id;head=null;if(id){targetYaw=facingYaw(gpu,id,targetYaw);}if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
- function focusHead(id){repeatGroup=null;head=id;insights?.onHead?.(id);paintColors();showInfo();go(800);markView(Math.cos(targetYaw)<0);}
+ function select(id){if(id&&!allowed(id))return;repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;} /* undo the close-up's turn */
+  selected=id;head=null;if(id){targetYaw=facingYaw(gpu,id==='upper_back'?'traps':id,targetYaw);}if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
+ function focusHead(id){if(id&&(!headsFor(selected)?.some(h=>h.id===id)||(insights?.allowedHeads&&!insights.allowedHeads[selected]?.includes(id))))return;repeatGroup=null;head=id;insights?.onHead?.(id);paintColors();showInfo();go(800);markView(Math.cos(targetYaw)<0);}
  function setView(back){const b0=back?Math.PI:0;targetYaw=b0+Math.PI*2*Math.round((targetYaw-b0)/(Math.PI*2));markView(back);select(null);}
- function pointHit(clientX,clientY){const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)/rect.width*2-1,y=1-(clientY-rect.top)/rect.height*2;return pickHit(gpu,x/view.zoom,y/view.zoom,aspectNow(),view.yaw,view.pitch,[view.tx,view.ty,view.tz]);}
+ function pointHit(clientX,clientY){const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)/rect.width*2-1,y=1-(clientY-rect.top)/rect.height*2;return pickHit(gpu.filter(m=>allowed(displayGroup(m.group))||m.group==='body_remainder'),x/view.zoom,y/view.zoom,aspectNow(),view.yaw,view.pitch,[view.tx,view.ty,view.tz]);}
  const info=document.createElement('div');info.className='muscle-detail';info.setAttribute('aria-live','polite');info.setAttribute('aria-atomic','true');
  function openMuscle(group){
   if(!group)return;
@@ -263,7 +266,7 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  }
  info.addEventListener('click',e=>{const b=e.target.closest('[data-head]');if(!b)return;const id=b.dataset.head;focusHead(id||null);info.querySelector(`[data-head="${id}"]`)?.focus({preventScroll:true});});
  function choose(x,y){
-  const h=pointHit(x,y),g=h.bone?null:groupOf(h.group),intent=tapIntent(selected,repeatGroup,g,worked?'trained':'recovery');
+  const h=pointHit(x,y),g=h.bone?null:displayGroup(h.group);if(g&&!allowed(g))return;const intent=tapIntent(selected,repeatGroup,g,worked?'trained':'recovery');
   if(intent.startsWith('open-')){
    openMuscle(g);return;
   }
@@ -310,7 +313,7 @@ canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRigh
  const musclePicker=document.createElement('select');musclePicker.hidden=true;musclePicker.setAttribute('aria-label','Select muscle group');
  const pickerList=document.createElement('div');pickerList.className='rw-muscle-list';pickerList.setAttribute('role','group');pickerList.setAttribute('aria-label','Muscle groups');
  musclePicker.add(new Option('Full anatomy',''));
- for(const group of [...new Set(gpu.map(m=>groupOf(m.group)).filter(Boolean))].sort((a,b)=>(LABEL[a]||a).localeCompare(LABEL[b]||b))){
+ for(const group of [...new Set(gpu.map(m=>displayGroup(m.group)).filter(g=>g&&allowed(g)))].sort((a,b)=>(LABEL[a]||a).localeCompare(LABEL[b]||b))){
   musclePicker.add(new Option(LABEL[group]||group,group));
  }
  musclePicker.addEventListener('change',()=>select(musclePicker.value||null));
@@ -322,12 +325,12 @@ canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRigh
  el.append(canvas,turns,info,pickerDetails);el.querySelectorAll('[data-anatomy-view]').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.anatomyView==='back')));
  el.addEventListener('pointerup',e=>{if(e.target===canvas||e.target.closest('button,.rw-heads'))return;select(null);});
  paintColors();showInfo();draw();if(window.ResizeObserver){let last='';resizeObserver=new ResizeObserver(()=>{const size=canvas.clientWidth+'x'+canvas.clientHeight;if(size!==last&&selected&&last){const g=shot();g.yaw=targetYaw;move(g,0);}else draw();last=size;});resizeObserver.observe(el);}
- return {selectGroup:select,setInsightsMode(mode,values){if(!insights)return;insights.mode=mode;worked=values;detail=mode==="trained";head=null;repeatGroup=null;tones.clear();paintColors();showInfo();go();},state:()=>({selected,head,side,repeatGroup,...view,highlighted:[...new Set(gpu.filter(m=>selected&&groupOf(m.group)===selected).map(m=>m.group))],bright:[...new Set(gpu.filter(m=>head&&matchesHead(keyOf(m))).map(keyOf))],detail,busy:!!raf}),focusHead,
+ return {selectGroup:select,setInsightsMode(mode,values){if(!insights)return;insights.mode=mode;worked=values;detail=mode==="trained";head=null;repeatGroup=null;tones.clear();paintColors();showInfo();go();},state:()=>({selected,head,side,repeatGroup,...view,highlighted:[...new Set(gpu.filter(m=>selected&&displayGroup(m.group)===selected).map(m=>m.group))],bright:[...new Set(gpu.filter(m=>head&&matchesHead(keyOf(m))).map(keyOf))],detail,busy:!!raf}),focusHead,
  /* canvas position (0-1) of a model-space point under the current camera, for tests */
  project:p=>{const v=toView([p[0]-view.tx,p[1]-view.ty,p[2]-view.tz],view.yaw,view.pitch);return [(v[0]*aspectNow()*view.zoom+1)/2,(1-v[1]*view.zoom)/2];},destroy(){if(raf)cancelAnimationFrame(raf);if(inputFrame)cancelAnimationFrame(inputFrame);resizeObserver?.disconnect();gpu.forEach(m=>{gl.deleteBuffer(m.pb);gl.deleteBuffer(m.nb);gl.deleteBuffer(m.cb);gl.deleteBuffer(m.ib);});gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }
 const live=new Map();
-window.A3D={setInsightsMode(id,mode,values){const x=live.get(id);if(x?.insights)x.insights.mode=mode;if(x)x.worked=values;x?.renderer?.setInsightsMode(mode,values);},focusHead(id,head){live.get(id)?.renderer?.focusHead(head);},prune(){for(const [id,inst] of live)if(!inst.el.isConnected){inst.renderer?.destroy();live.delete(id);}},mount(el,data,worked,onSelect,insights=null){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null,insights,worked};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
+window.A3D={selectGroup(id,group){live.get(id)?.renderer?.selectGroup(group);},setInsightsMode(id,mode,values){const x=live.get(id);if(x?.insights)x.insights.mode=mode;if(x)x.worked=values;x?.renderer?.setInsightsMode(mode,values);},focusHead(id,head){live.get(id)?.renderer?.focusHead(head);},prune(){for(const [id,inst] of live)if(!inst.el.isConnected){inst.renderer?.destroy();live.delete(id);}},mount(el,data,worked,onSelect,insights=null){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null,insights,worked};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
 getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,inst.worked,onSelect,insights);if(insights?.initialGroup)inst.renderer.selectGroup(insights.initialGroup);
 if(/\/staging(?:\/|$)/.test(window.location.pathname)){
  const badge=document.createElement('p');badge.className='m';badge.textContent='Staging anatomy · Claude v34 · 14a9edd6';el.append(badge);

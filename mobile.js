@@ -2,6 +2,13 @@
 (function () {
   const viewport = window.visualViewport;
   const root = document.documentElement;
+  function syncDisplayMode() {
+    root.classList.toggle('rx-standalone', !!navigator.standalone || !!window.matchMedia?.('(display-mode: standalone)').matches);
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.content = root.dataset.theme === 'light' ? '#F4F4F7' : '#09090D';
+  }
+  syncDisplayMode();
+  new MutationObserver(syncDisplayMode).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   function sync() {
     const editing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '');
     const keyboard = !!viewport && editing && window.innerHeight - viewport.height > 100;
