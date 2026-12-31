@@ -25,8 +25,15 @@ jobs:
           failed=0
           run_check() {
             echo "Running $1"
-            if ! node "$1"; then
-              echo "::error title=REPWISE regression failed::$1"
+            if output=$(node "$1" 2>&1); then
+              printf '%s\n' "$output"
+            else
+              printf '%s\n' "$output"
+              detail=${output:0:1500}
+              detail=${detail//'%'/'%25'}
+              detail=${detail//$'\n'/'%0A'}
+              detail=${detail//$'\r'/'%0D'}
+              echo "::error title=REPWISE regression failed::$1: $detail"
               failed=1
             fi
           }
