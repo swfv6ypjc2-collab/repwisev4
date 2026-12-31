@@ -363,7 +363,7 @@ const r=recovery(),w=d.past[0],wk=d.past.filter(x=>Date.now()-new Date(x.date)<6
 wk.forEach(x=>x.sets.forEach(s=>{if(s.m)top[s.m]=(top[s.m]||0)+1}));const t=Object.entries(top).sort((a,b)=>b[1]-a[1]);
 const avg=w?Math.round(r.reduce((a,x)=>a+x.p,0)/r.length)+'%':'—';
 const k=(l,v)=>`<div class="c" style="margin:0"><span class="m">${l}</span><b>${v}</b></div>`;
-return `<div class="f" style="margin-bottom:12px"><div class="f"><img class="rw-home-logo" src="icon-180.png" alt="REPWISE logo" width="38" height="38"><div><h1 style="margin:0">REPWISE</h1><span class="m">Training, recovery &amp; progress</span></div></div><button data-a="settings" aria-label="Settings">⚙</button></div>
+return `<div class="f" style="margin-bottom:12px"><div class="f"><img class="rw-home-logo" src="icon-180.png" alt="REPWISE logo" width="38" height="38"><div><h1 style="margin:0">REPWISE</h1><span class="m">Training, recovery &amp; progress${location.pathname.includes("/staging/") ? " · Preview" : ""}</span></div></div><button data-a="settings" aria-label="Settings">⚙</button></div>
 
 <button class="go" data-a="menu">▶ Start Workout</button>${menu?`<div class="c">${d.days.map((x,i)=>`<button class="row" data-a="start,${i}">${esc(x.n)}</button>`).join('')}</div>`:''}
 <div class="kpis">${k('Recovery',avg)}${k('Sets, 7 days',wk.reduce((a,x)=>a+x.sets.length,0))}${k(`Bodyweight, ${units}`,esc(d.bw||'—'))}${k('Days since workout',w?Math.floor((Date.now()-new Date(w.date))/864e5):'—')}</div>
