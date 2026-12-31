@@ -1,4 +1,4 @@
-const BUILD='v58';
+const BUILD='v59';
 const CACHE=`repwise-${BUILD}`;
 const ASSETS=['./','index.html','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','mobile.css','mobile.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
 const APP_SCOPE=new URL(self.registration.scope);

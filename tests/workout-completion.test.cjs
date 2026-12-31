@@ -5,7 +5,7 @@ const ctx={d:{past:[],now:{runningSince:Date.now()-1000,elapsedMs:0,ex:[{n:'Benc
 ctx.rxSessionElapsed=()=>ctx.d.now?(ctx.d.now.elapsedMs||0)+(ctx.d.now.runningSince?Date.now()-ctx.d.now.runningSince:0):0;
 ctx.rxPersistRest=()=>{ctx.d.restState=ctx.rest?{endsAt:ctx.rest}:ctx.rwPausedRemaining?{pausedRemainingSec:ctx.rwPausedRemaining}:null;ctx.save()};
 vm.createContext(ctx);
-vm.runInContext(cut('function rxWorkoutSetsComplete()','function rxFinish()')+cut('function rxFinish()',String.fromCharCode(10)),ctx);
+vm.runInContext(cut('function rxWorkoutSetsComplete()','function rxFinish()')+cut('function rxNewWorkoutId()',String.fromCharCode(10))+String.fromCharCode(10)+cut('function rxFinish()',String.fromCharCode(10)),ctx);
 vm.runInContext('function act(a,v){'+cut("if(a==='session-pause')","if(a==='session-remove-set')")+cut("if(a==='set-done')","if(a==='rest-adjust')")+cut("if(a==='completion-home')","if(a==='save-weight')")+'}',ctx);
 ctx.act('set-done','0,0');assert.ok(ctx.rest>Date.now());
 ctx.act('session-pause');assert.equal(ctx.d.now.runningSince,0);assert.equal(ctx.rest,0);assert.ok(ctx.rwPausedRemaining>0);
@@ -15,5 +15,6 @@ ctx.rxFinish();assert.equal(ctx.d.now,null);assert.equal(ctx.d.past.length,1);as
 ctx.rxSaveCompletion(ctx.d.pendingCompletion);assert.equal(ctx.d.past.length,1);
 ctx.d.past[0].notes='saved';assert.equal(ctx.d.pendingCompletion.notes,'saved');
 ctx.act('completion-home');assert.equal(ctx.d.pendingCompletion,null);assert.equal(ctx.d.past.length,1);assert.equal(ctx.tab,'Home');
+const firstId=ctx.d.past[0].id;ctx.Date=class extends Date{static now(){return Number(firstId.slice(2))}};
 ctx.d.now={runningSince:Date.now(),elapsedMs:0,ex:[{n:'Bench Press',m:'Chest',sets:[{ok:true,wt:20,reps:8}]}]};ctx.rxFinish();assert.equal(ctx.d.past.length,2);ctx.act('discard-completion');assert.equal(ctx.d.past.length,1);assert.equal(ctx.d.past[0].notes,'saved');
 console.log('PASS workout pause/resume, final-set timer, automatic history save, duplicate prevention and confirmed discard');

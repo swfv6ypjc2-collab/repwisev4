@@ -293,3 +293,12 @@ Units now appears above Data Mode. Version and PWA diagnostic behavior are uncha
 Recommended rest displays Automatic and disables the fixed duration while enabled. Fixed durations accept 15 seconds or more. Training Profile selects have more room for their labels. Workout pause freezes the rest countdown, completing a set resumes the workout, and finishing clears the timer and saves the session to History. The completion screen offers workout-specific anatomy insights, Home and confirmed discard. Home shows the three most recent sessions. Filled purple actions use white text on deeper purple.
 
 Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages and muscle detail links are unchanged.
+
+## Staging v59 — workout completion and visual refinements
+
+- Default rest duration supports custom values from 15 seconds. Recommended rest periods disable the duration selector and show Automatic. Training profile selectors accommodate their full labels.
+- Pausing a workout pauses its rest timer; completing a set resumes the workout. The last set and workout completion clear the timer. Completion saves to history once and offers Return home, Workout insights and confirmed Discard workout.
+- Home Past Sessions shows the three most recent sessions. Filled lavender controls use white text. Muscle Balance uses a slim purple fill and theme-aware track.
+- A regression caught duplicate workout IDs when two completions occur in the same millisecond. New workout IDs are now checked against history before saving.
+- All 18 Node regression suites pass locally. Desktop and 390 × 844 browser emulation checked settings and workout flows in both themes. WebGL was disabled for these automated UI checks; physical iPhone behavior and live 3D interaction remain unverified.
+- Staging only. Production and anatomy assets remain unchanged.
