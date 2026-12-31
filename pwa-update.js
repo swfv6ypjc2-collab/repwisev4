@@ -185,7 +185,7 @@
       const card = document.createElement('section');
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-label', 'PWA diagnostics');
-      card.style.cssText = 'box-sizing:border-box;width:min(100%,420px);background:#191720;border:1px solid #60459b;border-radius:20px;padding:20px;font:15px/1.5 system-ui';
+      card.style.cssText = 'box-sizing:border-box;width:min(100%,420px);max-height:100%;overflow:auto;background:#191720;border:1px solid #60459b;border-radius:20px;padding:20px;font:15px/1.5 system-ui';
       const title = document.createElement('h2');
       title.textContent = 'PWA diagnostics';
       const details = document.createElement('div');
@@ -193,7 +193,21 @@
       const close = document.createElement('button');
       close.type = 'button'; close.textContent = 'Close';
       close.style.cssText = 'margin-top:16px;padding:10px 20px;border:0;border-radius:12px;background:#8b5cf6;color:white;font:inherit';
-      card.append(title, details, close); overlay.append(card); document.body.append(overlay);
+      card.append(title, details);
+      const measurements = window.repwiseViewportMeasurements?.();
+      if (measurements) {
+        const section = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = 'Viewport measurements';
+        section.append(summary);
+        for (const [label, value] of measurements) {
+          const line = document.createElement('p');
+          line.textContent = `${label}: ${value}`;
+          section.append(line);
+        }
+        card.append(section);
+      }
+      card.append(close); overlay.append(card); document.body.append(overlay);
       const render = async () => {
         try {
           const reg = await navigator.serviceWorker.getRegistration(document.baseURI);

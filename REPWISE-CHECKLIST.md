@@ -1,3 +1,14 @@
+## Current acceptance ? v62 adaptive floating navigation
+
+- [x] Floating pill stays over scrolling content and respects the safe area once.
+- [x] Intentional downward and upward scrolls compact and expand the bar without moving its bottom anchor.
+- [x] Reduced motion, browser mode, and simulated standalone viewport checks pass.
+- [x] All 20 Node regression suites pass.
+- [ ] Physical iPhone Home Screen and Safari bottom-edge behavior, touch responsiveness and safe-area appearance require device review.
+- [x] No workout data, anatomy geometry, production, cloud sync or nutrition changes.
+
+---
+
 ## Current acceptance — v51
 
 - [x] Preserve v34 geometry and overall muscle recovery.

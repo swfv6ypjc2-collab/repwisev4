@@ -56,6 +56,7 @@ jobs:
           run_check tests/settings-rest.test.cjs
           run_check tests/workout-completion.test.cjs
           run_check tests/workout-review.test.cjs
+          run_check tests/viewport-navigation.test.cjs
 
           exit "$failed"
 

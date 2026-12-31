@@ -1,3 +1,15 @@
+## Current checkpoint ? v62 adaptive floating navigation (staging only)
+
+- Restored edge-to-edge scrolling beneath the floating navigation. The mobile app shell fills the fixed viewport and uses the bottom safe-area inset once for navigation placement. Scroll clearance is reserved inside the scroll pane, not as an external footer.
+- Navigation subtly narrows and shortens on intentional downward scrolling and expands on upward scrolling or at the top. Transitions respect reduced-motion preferences. Destinations and branding are unchanged.
+- Removed the Apple black-translucent status-bar preference and duplicate root safe-area padding. A WebKit report describes a similar unreachable bottom strip in standalone mode with black-translucent, but the precise cause on the user's device is unconfirmed. Status-bar appearance may be managed by iOS.
+- Read-only staging PWA diagnostics now includes expandable viewport measurements. Open Settings ? Staging Tools ? PWA diagnostics ? Viewport measurements. Close and reopen to refresh measurements. No user data is read by this panel.
+- All 20 Node regression suites passed. Isolated Edge at 390 ? 844 with simulated safe areas passed navigation on Home, Training, Insights and History, scroll clearance, compact/expand, browser-mode positioning and reduced motion. This is browser emulation, not physical iOS testing.
+- Physical iPhone Home Screen and Safari verification remain open. If a gap persists, record the viewport measurements and iOS version. Do not clear site data or uninstall to force an update.
+- Reference https://bugs.webkit.org/show_bug.cgi?id=313800 and https://bugs.webkit.org/show_bug.cgi?id=317153. Production and local workout data are untouched. Stage 8 remains deferred.
+
+---
+
 ## Current checkpoint — v51 / anatomy v34
 
 - Staging only. The approved v34 GLB remains verbatim. Its source ZIP and hash are recorded in the previous checkpoint below.

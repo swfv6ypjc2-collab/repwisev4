@@ -1,26 +1,5 @@
-/* Safe-area spacing uses the browser's visible viewport in standalone and Safari. */
-@media (max-width: 600px) {
-  #v {
-    height: 100vh;
-    height: 100dvh;
-    padding-bottom: calc(78px + max(8px, env(safe-area-inset-bottom, 0px)));
-    scroll-padding-bottom: calc(78px + max(8px, env(safe-area-inset-bottom, 0px)));
-    overscroll-behavior-y: contain;
-  }
-  #n { bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
-  #r { bottom: calc(76px + max(8px, env(safe-area-inset-bottom, 0px))); }
-  input, textarea, select { font-size: 16px; }
-  .rx-keyboard #v {
-    top: var(--rx-visual-top, 0px);
-    height: var(--rx-visual-height, 100dvh);
-    padding-bottom: 20px;
-    scroll-padding-bottom: 20px;
-  }
-  .rx-keyboard #n, .rx-keyboard #r { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #v { scroll-behavior: auto !important; }
-}
+@media (max-width: 600px) { input, textarea, select { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { #v { scroll-behavior: auto !important; } }
 
 /* Compact layout based on the Claude r4 dashboard and workout-day cards. */
 .rx-compact-header, .rx-brand, .rx-routine-select {
@@ -64,32 +43,7 @@
   .rx-day-card button { padding-left: 10px; padding-right: 10px; }
 }
 
-/* The app shell owns the viewport. Navigation occupies a real row, so the
-   scrolling content never needs to compensate for an overlapping tab bar. */
-@media (max-width: 600px) {
-  html, body { width: 100%; height: 100%; min-height: 0; overflow: hidden; }
-  #app-stage {
-    position: fixed; inset: 0; display: flex; flex-direction: column;
-    width: 100%; height: 100vh; height: 100dvh; min-height: 0; padding: 0;
-  }
-  #v, .rx-keyboard #v {
-    position: relative; inset: auto; flex: 1 1 0; width: 100%; height: auto;
-    min-height: 0; max-width: none; margin: 0; overflow-x: hidden; overflow-y: auto;
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 16px;
-    scroll-padding-bottom: 16px;
-  }
-  #n {
-    position: relative; inset: auto; transform: none; flex: 0 0 auto;
-    width: 100%; max-width: none; height: auto; min-height: 0; margin: 0;
-    padding: 5px 7px max(6px, env(safe-area-inset-bottom, 0px));
-    border: 0; border-top: 1px solid var(--rw-border); border-radius: 0;
-    gap: 2px; background: var(--rw-bg);
-  }
-  #n button { min-width: 0; min-height: 44px; padding: 4px 1px; font-size: 10px; gap: 2px; }
-  #n svg { width: 19px; height: 19px; }
-  .rx-keyboard #n { display: none; }
-  .rx-keyboard #v { padding-bottom: 12px; }
-}
+
 #v .rx-routine-tile { padding: 11px 12px; }
 #v .rx-routine-title { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0; border: 0; background: transparent; text-align: left; }
 .rx-routine-title span:first-child { min-width: 0; overflow-wrap: anywhere; }
@@ -113,9 +67,7 @@
 #v .rx-year-band button.hit { background: var(--rw-purple); }
 #v .rx-year-band button.sel, #v .rx-year-band button.today { outline: 1px solid var(--rw-lilac); outline-offset: 0; }
 
-@media (max-width: 600px) {
-  .rx-keyboard #app-stage { top: var(--rx-visual-top, 0px); bottom: auto; height: var(--rx-visual-height, 100dvh); }
-}
+
 .rx-compact-training .rx-week-strip { margin-top: 8px; }
 #v .rw-setting-card + .rw-settings-section-title { margin-top: 14px; }
 #v .rw-settings-foot { margin: 8px 0 2px; }
@@ -280,80 +232,84 @@
 .rw-more-rows { margin-top:6px; }
 
 
-/* Restore the floating navigation from the pre-v60 layout. Content scrolls
-   behind the translucent pill, with enough end padding to reveal the last item. */
+/* The document paints the canvas to the viewport edge. The app shell owns
+   the viewport; safe-area values are used only for controls and scroll clearance. */
+html, body { background-color: var(--rw-bg); }
 #app-stage {
   position: fixed; inset: 64px 0 0; width: auto; height: auto; min-height: 0;
-  display: flex; flex-direction: column; margin: 0;
-  padding: 0; background: var(--rw-bg);
+  display: flex; flex-direction: column; margin: 0; padding: 0;
+  background: var(--rw-bg);
+  --rw-nav-bottom: 16px;
+  --rw-nav-height: 66px;
 }
 #v {
   position: relative; inset: auto; flex: 1 1 0; min-height: 0;
   width: 100%; height: auto; margin: 0 auto; overflow-x: hidden; overflow-y: auto;
-  padding-bottom: 102px; scroll-padding-bottom: 90px;
+  padding-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 12px);
+  scroll-padding-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 6px);
 }
 #n {
-  position: absolute; inset: auto auto 16px 50%; transform: translateX(-50%);
-  width: min(420px, calc(100% - 36px)); max-width: 420px; height: 66px;
-  padding: 7px 14px; border: 1px solid var(--rw-border); border-radius: 40px;
+  position: absolute; inset: auto auto var(--rw-nav-bottom) 50%; transform: translateX(-50%);
+  width: min(420px, calc(100% - 36px)); max-width: none; height: var(--rw-nav-height);
+  margin: 0; padding: 7px 14px; border: 1px solid var(--rw-border); border-radius: 40px;
   background: rgba(21,21,28,.84); box-shadow: 0 12px 38px #0007;
+  transition: width 260ms cubic-bezier(.22,.7,.22,1), height 260ms cubic-bezier(.22,.7,.22,1), padding 260ms cubic-bezier(.22,.7,.22,1);
 }
+#n.rx-nav-compact { width: min(390px, calc(100% - 60px)); height: 56px; padding: 4px 12px; }
+#n button { transition: background-color 220ms ease, color 220ms ease; }
+#n svg { transition: transform 260ms cubic-bezier(.22,.7,.22,1); }
+#n.rx-nav-compact svg { transform: scale(.92); }
 #n button.on { background: rgba(139,92,246,.13); color: var(--rw-lilac); }
-:root[data-theme="light"] #n {
-  background: rgba(244,244,247,.84); box-shadow: 0 6px 22px #36244926;
-}
+:root[data-theme="light"] #n { background: rgba(244,244,247,.84); box-shadow: 0 6px 22px #36244926; }
 :root[data-theme="light"] #n button.on { color: #6d28d9; }
-/* The timer occupies its own row above the scroll boundary. It cannot
-   cover Finish or any other workout control. */
 #r {
   position: relative; inset: auto; transform: none; flex: 0 0 auto;
-  width: min(520px, calc(100% - 28px)); max-width: 520px; margin: 0 auto 90px;
+  width: min(520px, calc(100% - 28px)); max-width: 520px;
+  margin: 0 auto calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 8px);
 }
 #app-stage:has(#r:not(:empty)) #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
 #r:empty { display: none; }
 #r .rw-rest-card { color: var(--rw-text); background: var(--rw-surface); }
 .rw-rest-track { height: 5px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: #34303f; }
 .rw-rest-track i { display: block; height: 100%; border-radius: inherit; background: #8b5cf6; }
-:root[data-theme="light"] #r .rw-rest-card {
-  background: #fff; color: #252033; border-color: #cbb9e9; box-shadow: 0 4px 16px #34234d20;
-}
+:root[data-theme="light"] #r .rw-rest-card { background: #fff; color: #252033; border-color: #cbb9e9; box-shadow: 0 4px 16px #34234d20; }
 :root[data-theme="light"] #r button { background: #f0eafa; color: #452079; border-color: #d8cbea; }
 :root[data-theme="light"] #r .rw-rest-track { background: #e5dcef; }
+
 @media (max-width: 600px) {
-  :root { padding: 0; }
   html, body { width: 100%; height: 100%; min-height: 0; margin: 0; overflow: hidden; }
+  .rw-showcase-header { display: none; }
   #app-stage {
-    position: fixed; inset: 0; width: auto; height: auto; min-height: 0;
-    display: flex; flex-direction: column; margin: 0;
-    /* The pill's background may extend into the safe area. Its controls
-       stay above the home indicator, with no second bottom inset. */
-    --rw-nav-bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px));
-    --rw-nav-height: 56px;
-    padding: 0;
-    background: var(--rw-bg);
+    position: fixed; inset: 0; width: auto; height: auto; min-height: 0; padding: 0;
+    --rw-nav-bottom: max(8px, env(safe-area-inset-bottom, 0px));
+    --rw-nav-height: 58px;
   }
   #v, .rx-keyboard #v {
-    position: relative; inset: auto; flex: 1 1 0; min-height: 0;
-    width: 100%; height: auto; margin: 0; overflow-x: hidden; overflow-y: auto;
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 12px);
+    position: relative; inset: auto; flex: 1 1 0; width: 100%; height: auto;
+    max-width: none; min-height: 0; margin: 0; overflow-x: hidden; overflow-y: auto;
+    padding: max(12px, env(safe-area-inset-top, 0px)) 14px calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 12px);
     scroll-padding-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 6px);
+    overscroll-behavior-y: contain;
   }
   #n {
-    position: absolute; inset: auto 12px var(--rw-nav-bottom) 12px;
-    transform: none; width: auto; height: var(--rw-nav-height); margin: 0; max-width: none;
-    padding: 3px 10px; border-radius: 30px;
+    inset: auto auto var(--rw-nav-bottom) 50%; transform: translateX(-50%);
+    width: calc(100% - 32px); height: var(--rw-nav-height); padding: 5px 10px; border-radius: 32px;
   }
-  #n button { min-height: 48px; }
-  #r { width: calc(100% - 24px); margin-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 6px); }
-  .rx-keyboard #app-stage {
-    top: var(--rx-visual-top, 0px); bottom: auto;
-    height: var(--rx-visual-height, 100dvh); padding-bottom: 0;
-  }
+  #n.rx-nav-compact { width: calc(100% - 60px); height: 52px; padding: 2px 8px; }
+  #n button { min-height: 44px; padding: 2px 4px; font-size: 10px; gap: 2px; }
+  #n svg { width: 20px; height: 20px; }
+  #r { width: calc(100% - 24px); }
+  .rx-keyboard #app-stage { top: var(--rx-visual-top, 0px); bottom: auto; height: var(--rx-visual-height, 100dvh); }
   .rx-keyboard #n, .rx-keyboard #r { display: none; }
+  .rx-keyboard #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
 }
-@media (display-mode: standalone) and (max-width: 600px) {
-  #app-stage { inset: 0; height: auto; }
-  .rw-showcase-header { display: none; }
+/* Fixed insets follow the available viewport in both Safari and standalone.
+   Dynamic units are a fallback for engines without fixed positioning. */
+@supports not (position: fixed) {
+  @media (max-width: 600px) {
+    #app-stage { height: 100vh; height: 100dvh; }
+  }
 }
-
-@media (max-width: 600px) { .rx-standalone #app-stage { inset: 0; height: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  #n, #n button, #n svg { transition: none !important; }
+}
