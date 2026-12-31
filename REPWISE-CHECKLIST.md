@@ -78,3 +78,11 @@ Historical checkpoint; see the completed Stage 1 access and deployment section b
 - [x] `main` remains unchanged at `0cd9fc3`; no force push occurred.
 - [ ] Full master-spec audit, complete workflow validation, physical iPhone, PWA installation, and offline testing remain outstanding.
 - [ ] Do not begin Stage 2 without the user's explicit approval.
+
+## Stage 1.5 PWA updates
+
+The staging baseline at afe78d62559e37a1f931458ce631b863984d736b contains the update popup, launch and resume checks, version comparison, per-build precaching and a safety check across open REPWISE pages. The worker waits for approval before activation. No anatomy model changes were made.
+
+Local regression results were 10/10, 17/17, 11/11, 8/8, 4/4 and 10/10 for the six scripts in the workflow. Desktop Chrome previously exercised successive worker activations, the update prompt, and protection of an active workout and an unsaved measurement. A dismissal display issue was fixed and covered by a regression check. Desktop browser testing used a separate guest profile.
+
+Physical iPhone installation, Home Screen launch and update behavior remain unverified. Offline recovery and storage preservation across all record types require further interactive verification. The automated worker tests cover failed precaching and retention of the old cache. Keep Stage 2, cloud sync and authentication deferred pending approval.

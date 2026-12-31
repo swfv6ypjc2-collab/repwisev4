@@ -109,3 +109,11 @@ The model, app icons, and logo files are present. Reference screenshots were sup
 ## Historical publication checkpoint (superseded by Current Stage 1 closeout)
 
 The production/root Pages path `https://swfv6ypjc2-collab.github.io/repwisev4/` is assembled from `main`; the review preview `https://swfv6ypjc2-collab.github.io/repwisev4/staging/` is assembled from `staging`. Actions run `52810314634` passed tests and deployment. `main` remains unchanged at `0cd9fc3`; the staging workflow update is pushed at `727c37a`. Preserve local data and identifiers, and keep cloud synchronization deferred.
+
+## Stage 1.5 PWA updates
+
+The staging baseline at afe78d62559e37a1f931458ce631b863984d736b contains the update popup, launch and resume checks, version comparison, per-build precaching and a safety check across open REPWISE pages. The worker waits for approval before activation. No anatomy model changes were made.
+
+Local regression results were 10/10, 17/17, 11/11, 8/8, 4/4 and 10/10 for the six scripts in the workflow. Desktop Chrome previously exercised successive worker activations, the update prompt, and protection of an active workout and an unsaved measurement. A dismissal display issue was fixed and covered by a regression check. Desktop browser testing used a separate guest profile.
+
+Physical iPhone installation, Home Screen launch and update behavior remain unverified. Offline recovery and storage preservation across all record types require further interactive verification. The automated worker tests cover failed precaching and retention of the old cache. Keep Stage 2, cloud sync and authentication deferred pending approval.

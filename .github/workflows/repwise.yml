@@ -50,7 +50,7 @@ jobs:
       - name: Check out staging app
         uses: actions/checkout@v6
         with:
-          ref: staging
+          ref: ${{ github.sha }}
           path: staging-source
       - name: Assemble main site and staging preview
         run: |
