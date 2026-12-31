@@ -296,8 +296,7 @@ function rxHomeCompact(){
   '<section class="c rx-home-week"><div class="f"><b>This week</b><button data-rx="open|history">Calendar ›</button></div><div class="rx-week-strip">'+strip+'</div></section>'+
   '<h2>Past Sessions</h2>'+(latest?'<button class="rw-history-session" data-rx="workout|'+rxEsc(latest.id||latest.date)+'"><span><b>'+rxEsc(latest.name||'Workout')+'</b><small>'+rxFmtDate(latest.date)+' · '+(latest.sets||[]).filter(rxWorking).length+' working sets</small></span><span>›</span></button>':'<section class="c rx-empty-sessions"><b>No completed workouts yet</b><p class="m">Your recent sessions will appear here after you complete your first workout.</p></section>')+
   '<button class="rw-secondary-action" data-rx="open|sessions">View all sessions</button>'+
-  '<div class="f rx-section-head"><h2>Muscle recovery map</h2><button class="rw-chevron" data-rx="open|recovery" aria-label="Open recovery">›</button></div>'+slides(rxRecovery(),[])+
-  rxHomeProgress()+rxInsightPreview()+'<button class="rw-secondary-action" data-rx="open|measurements">Body measurements</button></div>';
+  rxHomeProgress()+'<button class="rw-secondary-action rx-home-insights-link" data-rx="open|most-trained">Open Insights ›</button>'+rxInsightPreview()+'<button class="rw-secondary-action" data-rx="open|measurements">Body measurements</button></div>';
 }
 function rxCompactWeek(){
  const days=d.days||[];
@@ -371,9 +370,7 @@ function rxHome(){
  <section class="c"><div class="f"><b>This week</b><button data-rx="open|history">Calendar ›</button></div>
  <p class="m">${week.length} workouts · ${activeDays.size} training days</p>
  <div class="rx-week-strip">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((label,i)=>{const date=new Date(monday);date.setDate(date.getDate()+i);const done=activeDays.has(rxLocalISO(date));return `<div class="${i===today?'today':''}"><small>${label}</small><b>${done?'✓':date.getDate()}</b></div>`}).join('')}</div></section>
- <div class="f rx-section-head"><h2>Muscle recovery</h2><button class="rw-chevron" data-rx="open|recovery" aria-label="Open recovery">›</button></div>
- <p class="m">${avg===null?'No recovery estimates yet.':avg+'% average estimated recovery across trained muscles.'}</p>
- ${slides(rxRecovery(),[])}
+ <button class="rw-secondary-action" data-rx="open|recovery">Open Insights</button>
  <h2>Recent workout</h2>${latest?`<button class="rw-history-session" data-rx="workout|${rxEsc(latest.id||latest.date)}"><span><b>${rxEsc(latest.name||'Workout')}</b><small>${rxFmtDate(latest.date)} · ${(latest.sets||[]).filter(rxWorking).length} working sets</small></span><span>›</span></button>`:'<section class="c"><p class="m">Your completed workouts will appear here.</p></section>'}
  <button class="rw-secondary-action" data-rx="open|sessions">View all sessions</button>
  ${rxInsightPreview()}<h2>Progress</h2><div class="rw-shortcut-grid">

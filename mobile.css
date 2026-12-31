@@ -137,3 +137,21 @@
 #rx-insights-period button { font-size: 12px; padding: 5px 8px; min-height: 32px; }
 #rx-insights-period button[aria-pressed=true] { color: var(--rw-lilac); }
 #rx-insights-panel .rw-muscle-stat { width: 100%; }
+
+/* Home comparison variant. Keep the daily dashboard compact without a viewer slot. */
+#v .rx-compact-home .rx-compact-header { margin-bottom: 12px; }
+#v .rx-compact-home .rx-metric-grid { gap: 9px; }
+#v .rx-compact-home .rx-metric {
+  min-width: 0;
+  min-height: 90px;
+  padding: 11px 12px;
+  gap: 3px;
+  justify-content: center;
+  border: 1px solid var(--rw-border, #30303b);
+}
+#v .rx-compact-home .rx-metric b { line-height: 1.15; }
+#v .rx-compact-home .rx-home-week { padding: 12px; }
+#v .rx-compact-home .rx-home-week .f { gap: 8px; }
+#v .rx-compact-home .rx-home-progress { gap: 9px; margin-bottom: 8px; }
+#v .rx-compact-home .rx-home-progress .rw-shortcut { min-width: 0; min-height: 94px; }
+#v .rx-compact-home .rx-home-insights-link { margin: 4px 0 8px; }

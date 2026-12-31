@@ -32,6 +32,7 @@ try{
  const check=(v,msg)=>{if(!v)throw Error(msg);console.log('PASS '+msg);};
  await sleep(1500);
  await click('[data-a="tab,Home"]');
+ check(await ev("!document.querySelector('#v #a3d,#v #car,#v canvas')&&!!document.querySelector('.rx-week-strip')&&document.querySelectorAll('.rx-home-progress .rw-shortcut').length===4"),'Home has no anatomy and retains calendar and progress cards');
  await click('[data-rx="open|recovery"]');
  for(let i=0;i<100&&!await ev("!!REPWISE_ANATOMY_AUDIT.state('a3d')");i++)await sleep(150);
  console.log('NAV',await ev("({nav:document.querySelector('#n').innerText,view:document.querySelector('#v').innerText.slice(0,180),errors:document.querySelector('#n').innerHTML.slice(0,500)})"));

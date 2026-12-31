@@ -260,4 +260,8 @@ The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotatio
 - Desktop Edge at 390 × 844 passed navigation, all 16 group picker routes, section selection, recovery expansion/collapse, canvas persistence and emulated touch rotation. Physical iPhone standalone and touch feel remain unverified.
 - Production and local data were not modified. Stage 8 remains deferred.
 
+## v53 Home comparison
+
+Home omits the anatomy viewer and retains the weekly calendar, workout action, metrics, sessions, Progress cards and exercise insights. Open Insights remains available. The shared viewer and Insights implementation are unchanged. This is a staging comparison. The v52 commit preserves the previous Home layout for restoration.
+
 ---

@@ -239,4 +239,10 @@ The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotatio
 - [ ] Physical iPhone 13 standalone touch and safe-area verification.
 - [x] Stage 8 deferred. Production untouched.
 
+## v53 Home comparison
+
+- [x] Remove only the Home viewer and retain the weekly calendar and dashboard actions.
+- [x] Adjust Home card spacing and retain access to Insights.
+- [ ] User preference between the v52 and v53 Home layouts remains open.
+
 ---
