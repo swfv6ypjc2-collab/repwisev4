@@ -95,3 +95,5 @@ The user reported the Test 1 popup appeared and v36 was active afterward. Timing
 The user reported the v36 to v37 popup appeared in less than one second on iPhone. The user tapped Update REPWISE, observed an automatic reload and reported v37 in diagnostics. Waiting status was not separately reported. Test 3 uses a new v38 build to observe full closure without either button. Physical result pending.
 ### Test 3 result and Test 4 preparation
 The user reported no popup after fully closing and reopening the iPhone app. Diagnostics showed v38 and waiting None. The precise activation moment was not observed. Test 4 deploys v39 to test Maybe later and manual recovery. Physical result pending.
+### Test 4 dismissal and deferred update retry
+The user reported that the popup did not return after closing and reopening and that v39 loaded. Natural activation after closure is consistent with this result. The manual installation path was not tested because v39 was already active. v40 is prepared for a retry of Maybe later followed by Check for updates before closing. Physical result pending.
