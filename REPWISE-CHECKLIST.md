@@ -264,3 +264,7 @@ Verification included all six duration values in Edge at desktop and 390 × 844 
 ## v56 Custom rest duration
 
 Recommended Rest Periods now precedes Default Rest Duration. The duration controls are dimmed and disabled while recommendations are enabled. When off, choose a preset or Custom and enter whole seconds (minimum 30). The fixed duration is preserved when recommendations are toggled. Recommended times use the independent exercise and history calculation. Manual rest restart also recalculates when recommendations are on.
+
+## v57 Settings order
+
+Units now appears above Data Mode. Version and PWA diagnostic behavior are unchanged.

@@ -49,8 +49,8 @@ function rwSettingsView(){
   return `${rwHeader('Settings')}
     <div class="rw-settings-section-title">GENERAL</div><section class="rw-settings-card">
       ${row('Appearance','Choose your preferred app theme',`<div class="rw-segment"><button class="${isDark?'active':''}" data-rw="theme|dark">Dark</button><button class="${!isDark?'active':''}" data-rw="theme|light">Light</button></div>`)}
-      ${row('Data Mode','Use your own recorded workouts and measurements',`<span class="rw-value static">Personal data</span>`)}
       ${row('Units','Weight and workout measurements',`<div class="rw-segment"><button class="${units==='kg'?'active':''}" data-rw="unit|kg">kg</button><button class="${units==='lb'?'active':''}" data-rw="unit|lb">lb</button></div>`)}
+      ${row('Data Mode','Use your own recorded workouts and measurements',`<span class="rw-value static">Personal data</span>`)}
       ${row('Version','REPWISE app version',`<span class="rw-value static">v16.2</span>`)}
     </section>
     <div class="rw-settings-section-title">TRAINING PREFERENCES</div><section class="rw-settings-card">
