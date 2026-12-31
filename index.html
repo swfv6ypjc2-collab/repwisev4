@@ -397,7 +397,6 @@ function settings(){
  ${row('Version','REPWISE app version',`<span class="rw-value static">v16.2</span>`)}
  </section>
  <h2>Training preferences</h2><section class="rw-settings-card">${row('Automatic Rest Time','Start a rest timer when you complete a set',`<button class="rw-switch ${d.auto!==false?'enabled':''}" data-a="auto" role="switch" aria-checked="${d.auto!==false}"><i></i></button>`)}</section>
- ${location.pathname.includes('/staging/') ? '<button type="button" class="row" onclick="window.checkRepwiseUpdate?.()">Check for updates</button><button type="button" class="row" onclick="window.openRepwiseDiagnostics?.()">PWA diagnostics</button>' : ''}
  <p class="rw-settings-foot">Your workouts and settings are saved on this device.</p>`;
 }
 function draw(){

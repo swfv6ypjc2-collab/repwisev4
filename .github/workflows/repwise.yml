@@ -28,6 +28,7 @@ jobs:
           node tests/rir-options.cjs
           node tests/stats-date-key.cjs
           node tests/pwa-update.test.cjs
+          node tests/settings-pwa.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'

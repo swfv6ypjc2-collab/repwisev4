@@ -55,6 +55,10 @@ function rwSettingsView(){
       ${row('Export Data','Download your workouts, routines and measurements',`<button class="rw-value" data-rw="export">Export JSON ↗</button>`)}
       ${row('Reset App Data','Permanently clear locally saved workout data',`<button class="rw-danger" data-rw="reset">${rwResetArmed?'Confirm reset':'Reset data'}</button>`)}
     </section>
+    ${new URL(document.baseURI).pathname.includes('/staging/') ? `<div class="rw-settings-section-title">STAGING TOOLS</div><section class="rw-settings-card">
+      ${row('Check for updates','Check for a newer installed update',`<button type="button" class="rw-value" onclick="window.checkRepwiseUpdate?.()">Check for updates</button>`)}
+      ${row('PWA diagnostics','View service worker versions',`<button type="button" class="rw-value" onclick="window.openRepwiseDiagnostics?.()">PWA diagnostics</button>`)}
+    </section>` : ''}
     <p class="rw-settings-foot">REPWISE · v16.2 · Created by Aidan James<br>Workout data is stored locally on this device.</p>`;
 }
 
