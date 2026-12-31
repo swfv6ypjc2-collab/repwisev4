@@ -1,0 +1,13 @@
+const assert = require('node:assert/strict');
+const p = require('../performance.js');
+const set = (wt, reps, extra = {}) => ({ wt, reps, ...extra });
+assert.equal(p.records([set(100, 8), set(200, 1, { w: true })]).weight, 100);
+assert.deepEqual(p.compare(set(100, 8), [set(100, 8)]), []);
+assert.deepEqual(p.compare(set(110, 8), []), []);
+assert.ok(p.compare(set(110, 8), [set(100, 8)]).includes('Weight record'));
+assert.ok(p.compare(set(100, 10), [set(100, 8)]).includes('Rep record at this weight'));
+assert.equal(p.records([set(100, 20)]).estimated, 0);
+assert.match(p.guidance([[set(50, 10, { rir: 2 })], [set(50, 10, { rir: 3 })]]), /small increase/);
+assert.doesNotMatch(p.guidance([[set(50, 10, { rir: 2 })]]), /small increase/);
+assert.equal(p.records([set(100, 8)], s => s.wt / 2).weight, 50);
+console.log('Performance records and guidance: 9 checks passed');

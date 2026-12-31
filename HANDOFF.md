@@ -208,3 +208,7 @@ Desktop Edge verified routine review, duplication and exercise reordering
 alongside the existing workout save/reload flow. Exercise guidance uses
 catalog text where available. No unverified demonstration videos were added.
 Physical-device and broader planning acceptance remain pending.
+
+## Stage 6 checkpoint — v47
+Implemented working-set progress, historical record comparisons and conservative optional load guidance. Logged-set removal and finishing with entered but incomplete sets require confirmation. Estimated records use Epley only through 12 reps and exclude warmups; no automatic load changes. Historical units are converted using the existing unit helper.
+Validation: full existing regression suite passed, 9 new performance checks passed, and isolated Edge smoke passed workout entry, completion, history, reload persistence and recovery. Dedicated physical-device acceptance and exhaustive interactive record/confirmation edge cases remain open. Stage 8 remains DEFERRED — NOT STARTED.
