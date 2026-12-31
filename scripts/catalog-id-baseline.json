@@ -1,0 +1,782 @@
+[
+  {
+    "id": "exercise.bench-press",
+    "name": "Bench Press"
+  },
+  {
+    "id": "exercise.incline-press",
+    "name": "Incline Press"
+  },
+  {
+    "id": "exercise.incline-dumbbell-fly",
+    "name": "Incline Dumbbell Fly"
+  },
+  {
+    "id": "exercise.cable-fly",
+    "name": "Cable Fly"
+  },
+  {
+    "id": "exercise.chest-press-machine",
+    "name": "Chest Press Machine"
+  },
+  {
+    "id": "exercise.push-up",
+    "name": "Push Up"
+  },
+  {
+    "id": "exercise.cable-press-around",
+    "name": "Cable Press-Around"
+  },
+  {
+    "id": "exercise.incline-push-up",
+    "name": "Incline Push-Up"
+  },
+  {
+    "id": "exercise.decline-cable-fly",
+    "name": "Decline Cable Fly"
+  },
+  {
+    "id": "exercise.single-arm-machine-chest-press",
+    "name": "Single-Arm Machine Chest Press"
+  },
+  {
+    "id": "exercise.decline-press",
+    "name": "Decline Press"
+  },
+  {
+    "id": "exercise.pec-deck",
+    "name": "Pec Deck"
+  },
+  {
+    "id": "exercise.dumbbell-bench-press",
+    "name": "Dumbbell Bench Press"
+  },
+  {
+    "id": "exercise.smith-incline-press",
+    "name": "Smith Incline Press"
+  },
+  {
+    "id": "exercise.barbell-bench-press",
+    "name": "Barbell Bench Press"
+  },
+  {
+    "id": "exercise.incline-barbell-bench-press",
+    "name": "Incline Barbell Bench Press"
+  },
+  {
+    "id": "exercise.decline-barbell-bench-press",
+    "name": "Decline Barbell Bench Press"
+  },
+  {
+    "id": "exercise.flat-dumbbell-press",
+    "name": "Flat Dumbbell Press"
+  },
+  {
+    "id": "exercise.incline-dumbbell-press",
+    "name": "Incline Dumbbell Press"
+  },
+  {
+    "id": "exercise.decline-dumbbell-press",
+    "name": "Decline Dumbbell Press"
+  },
+  {
+    "id": "exercise.smith-machine-bench-press",
+    "name": "Smith Machine Bench Press"
+  },
+  {
+    "id": "exercise.smith-incline-bench-press",
+    "name": "Smith Incline Bench Press"
+  },
+  {
+    "id": "exercise.machine-incline-chest-press",
+    "name": "Machine Incline Chest Press"
+  },
+  {
+    "id": "exercise.low-to-high-cable-fly",
+    "name": "Low-to-High Cable Fly"
+  },
+  {
+    "id": "exercise.high-to-low-cable-fly",
+    "name": "High-to-Low Cable Fly"
+  },
+  {
+    "id": "exercise.single-arm-cable-fly",
+    "name": "Single-Arm Cable Fly"
+  },
+  {
+    "id": "exercise.dumbbell-squeeze-press",
+    "name": "Dumbbell Squeeze Press"
+  },
+  {
+    "id": "exercise.shoulder-press",
+    "name": "Shoulder Press"
+  },
+  {
+    "id": "exercise.dumbbell-shoulder-press",
+    "name": "Dumbbell Shoulder Press"
+  },
+  {
+    "id": "exercise.lateral-raise",
+    "name": "Lateral Raise"
+  },
+  {
+    "id": "exercise.rear-delt-fly",
+    "name": "Rear Delt Fly"
+  },
+  {
+    "id": "exercise.face-pull",
+    "name": "Face Pull"
+  },
+  {
+    "id": "exercise.cable-front-raise",
+    "name": "Cable Front Raise"
+  },
+  {
+    "id": "exercise.seated-dumbbell-lateral-raise",
+    "name": "Seated Dumbbell Lateral Raise"
+  },
+  {
+    "id": "exercise.behind-the-back-cable-lateral-raise",
+    "name": "Behind-the-Back Cable Lateral Raise"
+  },
+  {
+    "id": "exercise.cable-y-raise",
+    "name": "Cable Y Raise"
+  },
+  {
+    "id": "exercise.arnold-press",
+    "name": "Arnold Press"
+  },
+  {
+    "id": "exercise.cable-lateral-raise",
+    "name": "Cable Lateral Raise"
+  },
+  {
+    "id": "exercise.machine-shoulder-press",
+    "name": "Machine Shoulder Press"
+  },
+  {
+    "id": "exercise.front-raise",
+    "name": "Front Raise"
+  },
+  {
+    "id": "exercise.seated-barbell-shoulder-press",
+    "name": "Seated Barbell Shoulder Press"
+  },
+  {
+    "id": "exercise.standing-barbell-shoulder-press",
+    "name": "Standing Barbell Shoulder Press"
+  },
+  {
+    "id": "exercise.machine-lateral-raise",
+    "name": "Machine Lateral Raise"
+  },
+  {
+    "id": "exercise.dumbbell-front-raise",
+    "name": "Dumbbell Front Raise"
+  },
+  {
+    "id": "exercise.cable-rear-delt-fly",
+    "name": "Cable Rear Delt Fly"
+  },
+  {
+    "id": "exercise.reverse-pec-deck",
+    "name": "Reverse Pec Deck"
+  },
+  {
+    "id": "exercise.dumbbell-rear-delt-fly",
+    "name": "Dumbbell Rear Delt Fly"
+  },
+  {
+    "id": "exercise.landmine-shoulder-press",
+    "name": "Landmine Shoulder Press"
+  },
+  {
+    "id": "exercise.tricep-extension",
+    "name": "Tricep Extension"
+  },
+  {
+    "id": "exercise.pushdown",
+    "name": "Pushdown"
+  },
+  {
+    "id": "exercise.close-grip-dumbbell-press",
+    "name": "Close Grip Dumbbell Press"
+  },
+  {
+    "id": "exercise.dips",
+    "name": "Dips"
+  },
+  {
+    "id": "exercise.skull-crusher",
+    "name": "Skull Crusher"
+  },
+  {
+    "id": "exercise.single-arm-overhead-cable-extension",
+    "name": "Single-Arm Overhead Cable Extension"
+  },
+  {
+    "id": "exercise.cable-skull-crusher",
+    "name": "Cable Skull Crusher"
+  },
+  {
+    "id": "exercise.cross-body-cable-extension",
+    "name": "Cross-Body Cable Extension"
+  },
+  {
+    "id": "exercise.close-grip-push-up",
+    "name": "Close-Grip Push-Up"
+  },
+  {
+    "id": "exercise.overhead-cable-extension",
+    "name": "Overhead Cable Extension"
+  },
+  {
+    "id": "exercise.bench-dip",
+    "name": "Bench Dip"
+  },
+  {
+    "id": "exercise.rope-triceps-pushdown",
+    "name": "Rope Triceps Pushdown"
+  },
+  {
+    "id": "exercise.straight-bar-triceps-pushdown",
+    "name": "Straight Bar Triceps Pushdown"
+  },
+  {
+    "id": "exercise.single-arm-cable-pushdown",
+    "name": "Single-Arm Cable Pushdown"
+  },
+  {
+    "id": "exercise.overhead-dumbbell-triceps-extension",
+    "name": "Overhead Dumbbell Triceps Extension"
+  },
+  {
+    "id": "exercise.lying-barbell-triceps-extension",
+    "name": "Lying Barbell Triceps Extension"
+  },
+  {
+    "id": "exercise.dumbbell-skull-crusher",
+    "name": "Dumbbell Skull Crusher"
+  },
+  {
+    "id": "exercise.machine-dip",
+    "name": "Machine Dip"
+  },
+  {
+    "id": "exercise.cable-kickback",
+    "name": "Cable Kickback"
+  },
+  {
+    "id": "exercise.lat-pulldown",
+    "name": "Lat Pulldown"
+  },
+  {
+    "id": "exercise.barbell-row",
+    "name": "Barbell Row"
+  },
+  {
+    "id": "exercise.cable-row",
+    "name": "Cable Row"
+  },
+  {
+    "id": "exercise.pull-up",
+    "name": "Pull Up"
+  },
+  {
+    "id": "exercise.chest-supported-row",
+    "name": "Chest Supported Row"
+  },
+  {
+    "id": "exercise.chest-supported-machine-row",
+    "name": "Chest-Supported Machine Row"
+  },
+  {
+    "id": "exercise.wide-grip-pull-up",
+    "name": "Wide-Grip Pull-Up"
+  },
+  {
+    "id": "exercise.half-kneeling-single-arm-pulldown",
+    "name": "Half-Kneeling Single-Arm Pulldown"
+  },
+  {
+    "id": "exercise.dumbbell-pullover",
+    "name": "Dumbbell Pullover"
+  },
+  {
+    "id": "exercise.seated-cable-row",
+    "name": "Seated Cable Row"
+  },
+  {
+    "id": "exercise.t-bar-row",
+    "name": "T-Bar Row"
+  },
+  {
+    "id": "exercise.dumbbell-row",
+    "name": "Dumbbell Row"
+  },
+  {
+    "id": "exercise.straight-arm-pulldown",
+    "name": "Straight Arm Pulldown"
+  },
+  {
+    "id": "exercise.chin-up",
+    "name": "Chin Up"
+  },
+  {
+    "id": "exercise.barbell-pendlay-row",
+    "name": "Barbell Pendlay Row"
+  },
+  {
+    "id": "exercise.chest-supported-dumbbell-row",
+    "name": "Chest-Supported Dumbbell Row"
+  },
+  {
+    "id": "exercise.chest-supported-t-bar-row",
+    "name": "Chest-Supported T-Bar Row"
+  },
+  {
+    "id": "exercise.single-arm-dumbbell-row",
+    "name": "Single-Arm Dumbbell Row"
+  },
+  {
+    "id": "exercise.single-arm-cable-row",
+    "name": "Single-Arm Cable Row"
+  },
+  {
+    "id": "exercise.wide-grip-lat-pulldown",
+    "name": "Wide-Grip Lat Pulldown"
+  },
+  {
+    "id": "exercise.neutral-grip-lat-pulldown",
+    "name": "Neutral-Grip Lat Pulldown"
+  },
+  {
+    "id": "exercise.close-grip-lat-pulldown",
+    "name": "Close-Grip Lat Pulldown"
+  },
+  {
+    "id": "exercise.assisted-pull-up",
+    "name": "Assisted Pull-Up"
+  },
+  {
+    "id": "exercise.weighted-pull-up",
+    "name": "Weighted Pull-Up"
+  },
+  {
+    "id": "exercise.machine-high-row",
+    "name": "Machine High Row"
+  },
+  {
+    "id": "exercise.machine-low-row",
+    "name": "Machine Low Row"
+  },
+  {
+    "id": "exercise.barbell-curl",
+    "name": "Barbell Curl"
+  },
+  {
+    "id": "exercise.hammer-curl",
+    "name": "Hammer Curl"
+  },
+  {
+    "id": "exercise.incline-curl",
+    "name": "Incline Curl"
+  },
+  {
+    "id": "exercise.preacher-curl",
+    "name": "Preacher Curl"
+  },
+  {
+    "id": "exercise.cable-curl",
+    "name": "Cable Curl"
+  },
+  {
+    "id": "exercise.bayesian-cable-curl",
+    "name": "Bayesian Cable Curl"
+  },
+  {
+    "id": "exercise.cable-rope-hammer-curl",
+    "name": "Cable Rope Hammer Curl"
+  },
+  {
+    "id": "exercise.ez-bar-preacher-curl",
+    "name": "EZ-Bar Preacher Curl"
+  },
+  {
+    "id": "exercise.incline-cable-curl",
+    "name": "Incline Cable Curl"
+  },
+  {
+    "id": "exercise.dumbbell-curl",
+    "name": "Dumbbell Curl"
+  },
+  {
+    "id": "exercise.spider-curl",
+    "name": "Spider Curl"
+  },
+  {
+    "id": "exercise.machine-curl",
+    "name": "Machine Curl"
+  },
+  {
+    "id": "exercise.alternating-dumbbell-curl",
+    "name": "Alternating Dumbbell Curl"
+  },
+  {
+    "id": "exercise.seated-dumbbell-curl",
+    "name": "Seated Dumbbell Curl"
+  },
+  {
+    "id": "exercise.incline-dumbbell-curl",
+    "name": "Incline Dumbbell Curl"
+  },
+  {
+    "id": "exercise.dumbbell-hammer-curl",
+    "name": "Dumbbell Hammer Curl"
+  },
+  {
+    "id": "exercise.cross-body-hammer-curl",
+    "name": "Cross-Body Hammer Curl"
+  },
+  {
+    "id": "exercise.cable-preacher-curl",
+    "name": "Cable Preacher Curl"
+  },
+  {
+    "id": "exercise.barbell-preacher-curl",
+    "name": "Barbell Preacher Curl"
+  },
+  {
+    "id": "exercise.dumbbell-preacher-curl",
+    "name": "Dumbbell Preacher Curl"
+  },
+  {
+    "id": "exercise.ez-bar-curl",
+    "name": "EZ-Bar Curl"
+  },
+  {
+    "id": "exercise.cable-bayesian-curl",
+    "name": "Cable Bayesian Curl"
+  },
+  {
+    "id": "exercise.squat",
+    "name": "Squat"
+  },
+  {
+    "id": "exercise.hack-squat",
+    "name": "Hack Squat"
+  },
+  {
+    "id": "exercise.leg-press",
+    "name": "Leg Press"
+  },
+  {
+    "id": "exercise.leg-extension",
+    "name": "Leg Extension"
+  },
+  {
+    "id": "exercise.lunge",
+    "name": "Lunge"
+  },
+  {
+    "id": "exercise.reverse-nordic-curl",
+    "name": "Reverse Nordic Curl"
+  },
+  {
+    "id": "exercise.cyclist-squat",
+    "name": "Cyclist Squat"
+  },
+  {
+    "id": "exercise.belt-squat",
+    "name": "Belt Squat"
+  },
+  {
+    "id": "exercise.heel-elevated-split-squat",
+    "name": "Heel-Elevated Split Squat"
+  },
+  {
+    "id": "exercise.front-squat",
+    "name": "Front Squat"
+  },
+  {
+    "id": "exercise.bulgarian-split-squat",
+    "name": "Bulgarian Split Squat"
+  },
+  {
+    "id": "exercise.smith-squat",
+    "name": "Smith Squat"
+  },
+  {
+    "id": "exercise.goblet-squat",
+    "name": "Goblet Squat"
+  },
+  {
+    "id": "exercise.barbell-back-squat",
+    "name": "Barbell Back Squat"
+  },
+  {
+    "id": "exercise.barbell-front-squat",
+    "name": "Barbell Front Squat"
+  },
+  {
+    "id": "exercise.smith-machine-squat",
+    "name": "Smith Machine Squat"
+  },
+  {
+    "id": "exercise.dumbbell-goblet-squat",
+    "name": "Dumbbell Goblet Squat"
+  },
+  {
+    "id": "exercise.dumbbell-split-squat",
+    "name": "Dumbbell Split Squat"
+  },
+  {
+    "id": "exercise.dumbbell-walking-lunge",
+    "name": "Dumbbell Walking Lunge"
+  },
+  {
+    "id": "exercise.barbell-reverse-lunge",
+    "name": "Barbell Reverse Lunge"
+  },
+  {
+    "id": "exercise.single-leg-leg-press",
+    "name": "Single-Leg Leg Press"
+  },
+  {
+    "id": "exercise.single-leg-leg-extension",
+    "name": "Single-Leg Leg Extension"
+  },
+  {
+    "id": "exercise.machine-leg-extension",
+    "name": "Machine Leg Extension"
+  },
+  {
+    "id": "exercise.deadlift",
+    "name": "Deadlift"
+  },
+  {
+    "id": "exercise.romanian-deadlift",
+    "name": "Romanian Deadlift"
+  },
+  {
+    "id": "exercise.leg-curl",
+    "name": "Leg Curl"
+  },
+  {
+    "id": "exercise.seated-good-morning",
+    "name": "Seated Good Morning"
+  },
+  {
+    "id": "exercise.cable-leg-curl",
+    "name": "Cable Leg Curl"
+  },
+  {
+    "id": "exercise.b-stance-romanian-deadlift",
+    "name": "B-Stance Romanian Deadlift"
+  },
+  {
+    "id": "exercise.single-leg-glute-ham-raise",
+    "name": "Single-Leg Glute-Ham Raise"
+  },
+  {
+    "id": "exercise.seated-leg-curl",
+    "name": "Seated Leg Curl"
+  },
+  {
+    "id": "exercise.nordic-curl",
+    "name": "Nordic Curl"
+  },
+  {
+    "id": "exercise.good-morning",
+    "name": "Good Morning"
+  },
+  {
+    "id": "exercise.barbell-romanian-deadlift",
+    "name": "Barbell Romanian Deadlift"
+  },
+  {
+    "id": "exercise.dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift"
+  },
+  {
+    "id": "exercise.barbell-stiff-leg-deadlift",
+    "name": "Barbell Stiff-Leg Deadlift"
+  },
+  {
+    "id": "exercise.dumbbell-stiff-leg-deadlift",
+    "name": "Dumbbell Stiff-Leg Deadlift"
+  },
+  {
+    "id": "exercise.lying-machine-leg-curl",
+    "name": "Lying Machine Leg Curl"
+  },
+  {
+    "id": "exercise.seated-machine-leg-curl",
+    "name": "Seated Machine Leg Curl"
+  },
+  {
+    "id": "exercise.standing-single-leg-curl",
+    "name": "Standing Single-Leg Curl"
+  },
+  {
+    "id": "exercise.sliding-leg-curl",
+    "name": "Sliding Leg Curl"
+  },
+  {
+    "id": "exercise.hip-thrust",
+    "name": "Hip Thrust"
+  },
+  {
+    "id": "exercise.glute-bridge",
+    "name": "Glute Bridge"
+  },
+  {
+    "id": "exercise.frog-pump",
+    "name": "Frog Pump"
+  },
+  {
+    "id": "exercise.standing-cable-hip-extension",
+    "name": "Standing Cable Hip Extension"
+  },
+  {
+    "id": "exercise.quadruped-hip-extension",
+    "name": "Quadruped Hip Extension"
+  },
+  {
+    "id": "exercise.barbell-glute-bridge",
+    "name": "Barbell Glute Bridge"
+  },
+  {
+    "id": "exercise.cable-pull-through",
+    "name": "Cable Pull Through"
+  },
+  {
+    "id": "exercise.barbell-hip-thrust",
+    "name": "Barbell Hip Thrust"
+  },
+  {
+    "id": "exercise.dumbbell-hip-thrust",
+    "name": "Dumbbell Hip Thrust"
+  },
+  {
+    "id": "exercise.smith-machine-hip-thrust",
+    "name": "Smith Machine Hip Thrust"
+  },
+  {
+    "id": "exercise.single-leg-hip-thrust",
+    "name": "Single-Leg Hip Thrust"
+  },
+  {
+    "id": "exercise.machine-hip-abduction",
+    "name": "Machine Hip Abduction"
+  },
+  {
+    "id": "exercise.cable-hip-abduction",
+    "name": "Cable Hip Abduction"
+  },
+  {
+    "id": "exercise.single-leg-glute-bridge",
+    "name": "Single-Leg Glute Bridge"
+  },
+  {
+    "id": "exercise.calf-raise",
+    "name": "Calf Raise"
+  },
+  {
+    "id": "exercise.seated-calf-raise",
+    "name": "Seated Calf Raise"
+  },
+  {
+    "id": "exercise.tibialis-wall-raise",
+    "name": "Tibialis Wall Raise"
+  },
+  {
+    "id": "exercise.single-leg-standing-calf-raise",
+    "name": "Single-Leg Standing Calf Raise"
+  },
+  {
+    "id": "exercise.seated-tibialis-raise",
+    "name": "Seated Tibialis Raise"
+  },
+  {
+    "id": "exercise.leg-press-calf-raise",
+    "name": "Leg Press Calf Raise"
+  },
+  {
+    "id": "exercise.smith-calf-raise",
+    "name": "Smith Calf Raise"
+  },
+  {
+    "id": "exercise.standing-machine-calf-raise",
+    "name": "Standing Machine Calf Raise"
+  },
+  {
+    "id": "exercise.seated-machine-calf-raise",
+    "name": "Seated Machine Calf Raise"
+  },
+  {
+    "id": "exercise.dumbbell-standing-calf-raise",
+    "name": "Dumbbell Standing Calf Raise"
+  },
+  {
+    "id": "exercise.cable-crunch",
+    "name": "Cable Crunch"
+  },
+  {
+    "id": "exercise.leg-raise",
+    "name": "Leg Raise"
+  },
+  {
+    "id": "exercise.plank",
+    "name": "Plank"
+  },
+  {
+    "id": "exercise.weighted-decline-sit-up",
+    "name": "Weighted Decline Sit-Up"
+  },
+  {
+    "id": "exercise.hanging-windshield-wiper",
+    "name": "Hanging Windshield Wiper"
+  },
+  {
+    "id": "exercise.weighted-plank",
+    "name": "Weighted Plank"
+  },
+  {
+    "id": "exercise.crunch",
+    "name": "Crunch"
+  },
+  {
+    "id": "exercise.hanging-knee-raise",
+    "name": "Hanging Knee Raise"
+  },
+  {
+    "id": "exercise.ab-wheel",
+    "name": "Ab Wheel"
+  },
+  {
+    "id": "exercise.kneeling-cable-crunch",
+    "name": "Kneeling Cable Crunch"
+  },
+  {
+    "id": "exercise.machine-ab-crunch",
+    "name": "Machine Ab Crunch"
+  },
+  {
+    "id": "exercise.dumbbell-weighted-crunch",
+    "name": "Dumbbell Weighted Crunch"
+  },
+  {
+    "id": "exercise.hanging-leg-raise",
+    "name": "Hanging Leg Raise"
+  },
+  {
+    "id": "exercise.cable-pallof-press",
+    "name": "Cable Pallof Press"
+  },
+  {
+    "id": "exercise.side-plank",
+    "name": "Side Plank"
+  }
+]

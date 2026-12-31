@@ -156,3 +156,13 @@ The bundled model has 13 meshes, 14 nodes, one material and no glTF animation cl
 The supplied C:\Users\aidan\Downloads\REPWISE-anatomy-v32-WIP-r4.zip (SHA-256 7EF4F12F3EFF9BB8BE5B87E54EA01F18FE3F5BCEE7C576D4B729DE4340F75EE4) was extracted separately under work/anatomy-r4-inspection. Its GLB has SHA-256 B5DCE18CD6F0B1731A6D931F201690949C246F8C153243D24856840A3936293B, 34 meshes and 33 selectable IDs. It has one material and no animation clips. This provisional WIP is not Claude's final handoff. Its geometry and IDs are not loaded by deployed staging. Paused experimental integration is preserved in the original local repository only.
 
 The staging-only label appears after the bundled model loads successfully. No geometry, materials, update behavior or production files were changed. Final integration requires the reviewed Claude handoff, ID compatibility review and visual and interaction checks.
+
+## Stage 2 revised catalog checkpoint — v43
+
+This checkpoint supersedes the earlier 195-record coverage assessment. Browser review exposed 365 built-in names, including spelling and equipment variants, in the runtime library. The generator now covers all 365 and preserves the original 195 IDs and names through scripts/catalog-id-baseline.json. Existing aliases remain separate to preserve history and identity.
+
+scripts/review-exercise-mapping.cjs records mechanics-based group assignments, qualitative stabilizers, supported subdivision participation or possible emphasis, and source references. Subdivision weights and stabilizer weights remain null. Group weights are heuristic estimates. The registry remains provisional and geometry is unchanged. Head targets exist for 189 records. Unsupported targets remain unavailable. Generic exercise names may leave equipment, laterality or difficulty unspecified. Difficulty estimates coordination and setup demands.
+
+The review uses anatomical action references and selected squat, press, triceps and calf studies. It is a structured engineering review of typical execution, not an independent specialist certification or a measurement of muscle activation. Technique can change contributions. Source links are recorded per record.
+
+An isolated desktop Edge session passed library equipment filtering, search, detail, routine selection, active workout entry, saving the exact set and persistence after reload. No runtime exceptions were observed. This does not establish physical iPhone behavior. tests/browser-smoke.cjs reproduces the smoke test with a disposable profile. Set REPWISE_BROWSER to use another Chromium executable.

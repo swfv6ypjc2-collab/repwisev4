@@ -8,11 +8,12 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -46,6 +47,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -72,12 +86,22 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -109,6 +133,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -137,10 +174,20 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -162,6 +209,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -186,8 +246,9 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -211,6 +272,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -233,10 +307,11 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -270,6 +345,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -295,11 +383,12 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -333,6 +422,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -356,13 +458,14 @@ const records=[
     "name": "Cable Press-Around",
     "category": "Chest",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -386,6 +489,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -407,13 +523,23 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -445,6 +571,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -473,8 +612,9 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -498,6 +638,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -520,10 +673,11 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -557,6 +711,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -580,13 +747,14 @@ const records=[
     "name": "Decline Press",
     "category": "Chest",
     "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -620,6 +788,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -645,11 +826,12 @@ const records=[
     "equipment": "Machine",
     "movementFamily": "Chest fly",
     "movementType": "Chest fly",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -673,6 +855,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -694,11 +889,12 @@ const records=[
     "equipment": "Dumbbell",
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -732,6 +928,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -758,12 +967,22 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -795,6 +1014,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -814,17 +1046,18 @@ const records=[
     }
   },
   {
-    "id": "exercise.barbell-bench-press",
-    "name": "Barbell Bench Press",
+    "id": "exercise.flat-dumbbell-press",
+    "name": "Flat Dumbbell Press",
     "category": "Chest",
-    "equipment": "Barbell",
+    "equipment": "Dumbbell",
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -858,69 +1091,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Chest"
       ],
-      "secondary": [
+      "stabilizers": [
         {
-          "m": "Triceps",
-          "w": 0.48
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.32
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         }
-      ]
-    }
-  },
-  {
-    "id": "exercise.incline-barbell-bench-press",
-    "name": "Incline Barbell Bench Press",
-    "category": "Chest",
-    "equipment": "Barbell",
-    "movementFamily": "Horizontal press",
-    "movementType": "Horizontal press",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Lower under control, then press away without bouncing.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.chest",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -947,10 +1130,11 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -984,132 +1168,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Chest"
       ],
-      "secondary": [
+      "stabilizers": [
         {
-          "m": "Triceps",
-          "w": 0.48
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.32
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         }
-      ]
-    }
-  },
-  {
-    "id": "exercise.flat-dumbbell-press",
-    "name": "Flat Dumbbell Press",
-    "category": "Chest",
-    "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.chest",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Chest"
       ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.48
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.32
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.incline-dumbbell-press",
-    "name": "Incline Dumbbell Press",
-    "category": "Chest",
-    "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.chest",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -1133,13 +1204,14 @@ const records=[
     "name": "Decline Dumbbell Press",
     "category": "Chest",
     "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -1173,6 +1245,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -1199,10 +1284,11 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -1236,6 +1322,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -1262,12 +1361,22 @@ const records=[
     "movementFamily": "Horizontal press",
     "movementType": "Horizontal press",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1299,6 +1408,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -1318,169 +1440,8 @@ const records=[
     }
   },
   {
-    "id": "exercise.machine-incline-chest-press",
-    "name": "Machine Incline Chest Press",
-    "category": "Chest",
-    "equipment": "Machine",
-    "movementFamily": "Horizontal press",
-    "movementType": "Horizontal press",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Lower under control, then press away without bouncing.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.chest",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Chest"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.48
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.32
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.low-to-high-cable-fly",
-    "name": "Low-to-High Cable Fly",
-    "category": "Chest",
-    "equipment": "Cable",
-    "movementFamily": "Chest fly",
-    "movementType": "Chest fly",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.chest",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.12,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Chest"
-      ],
-      "secondary": [
-        {
-          "m": "Shoulders",
-          "w": 0.12
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.high-to-low-cable-fly",
-    "name": "High-to-Low Cable Fly",
-    "category": "Chest",
-    "equipment": "Cable",
-    "movementFamily": "Chest fly",
-    "movementType": "Chest fly",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.chest",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.12,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Chest"
-      ],
-      "secondary": [
-        {
-          "m": "Shoulders",
-          "w": 0.12
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.single-arm-cable-fly",
-    "name": "Single-Arm Cable Fly",
+    "id": "exercise.single-arm-cable-fly-c7d63475",
+    "name": "Single Arm Cable Fly",
     "category": "Chest",
     "equipment": "Cable",
     "movementFamily": "Chest fly",
@@ -1488,8 +1449,9 @@ const records=[
     "laterality": "unilateral",
     "difficulty": "unspecified",
     "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -1513,6 +1475,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -1528,17 +1503,90 @@ const records=[
     }
   },
   {
-    "id": "exercise.dumbbell-squeeze-press",
-    "name": "Dumbbell Squeeze Press",
+    "id": "exercise.low-to-high-cable-fly-38a674ec",
+    "name": "Low to High Cable Fly",
     "category": "Chest",
-    "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Cable",
+    "movementFamily": "Chest fly",
+    "movementType": "Chest fly",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.12,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.high-to-low-cable-fly-39b4deb1",
+    "name": "High to Low Cable Fly",
+    "category": "Chest",
+    "equipment": "Cable",
+    "movementFamily": "Chest fly",
+    "movementType": "Chest fly",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -1562,6 +1610,19 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
@@ -1577,642 +1638,35 @@ const records=[
     }
   },
   {
-    "id": "exercise.shoulder-press",
-    "name": "Shoulder Press",
-    "category": "Shoulders",
-    "equipment": "Unspecified",
-    "movementFamily": "Vertical press",
-    "movementType": "Vertical press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Press overhead through a comfortable range, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.4
-        },
-        {
-          "m": "Chest",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.dumbbell-shoulder-press",
-    "name": "Dumbbell Shoulder Press",
-    "category": "Shoulders",
-    "equipment": "Dumbbell",
-    "movementFamily": "Vertical press",
-    "movementType": "Vertical press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Press overhead through a comfortable range, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.4
-        },
-        {
-          "m": "Chest",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.lateral-raise",
-    "name": "Lateral Raise",
-    "category": "Shoulders",
-    "equipment": "Unspecified",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.rear-delt-fly",
-    "name": "Rear Delt Fly",
-    "category": "Shoulders",
-    "equipment": "Unspecified",
-    "movementFamily": "Chest fly",
-    "movementType": "Chest fly",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_posterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.upper_back",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.infraspinatus"
-          ]
-        },
-        {
-          "groupId": "group.back",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Upper Back",
-          "w": 0.32
-        },
-        {
-          "m": "Back",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.face-pull",
-    "name": "Face Pull",
-    "category": "Shoulders",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.upper_back",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.infraspinatus"
-          ]
-        },
-        {
-          "groupId": "group.back",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Upper Back",
-          "w": 0.32
-        },
-        {
-          "m": "Back",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.cable-front-raise",
-    "name": "Cable Front Raise",
-    "category": "Shoulders",
-    "equipment": "Cable",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_anterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.seated-dumbbell-lateral-raise",
-    "name": "Seated Dumbbell Lateral Raise",
-    "category": "Shoulders",
-    "equipment": "Dumbbell",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.behind-the-back-cable-lateral-raise",
-    "name": "Behind-the-Back Cable Lateral Raise",
-    "category": "Shoulders",
-    "equipment": "Cable",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.cable-y-raise",
-    "name": "Cable Y Raise",
-    "category": "Shoulders",
-    "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.upper_back",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.infraspinatus"
-          ]
-        },
-        {
-          "groupId": "group.back",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Upper Back",
-          "w": 0.32
-        },
-        {
-          "m": "Back",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.arnold-press",
-    "name": "Arnold Press",
-    "category": "Shoulders",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.4
-        },
-        {
-          "m": "Chest",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.cable-lateral-raise",
-    "name": "Cable Lateral Raise",
-    "category": "Shoulders",
-    "equipment": "Cable",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.machine-shoulder-press",
-    "name": "Machine Shoulder Press",
-    "category": "Shoulders",
+    "id": "exercise.plate-loaded-chest-press",
+    "name": "Plate Loaded Chest Press",
+    "category": "Chest",
     "equipment": "Machine",
-    "movementFamily": "Vertical press",
-    "movementType": "Vertical press",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.shoulders",
+          "groupId": "group.chest",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
           ]
         },
         {
           "groupId": "group.triceps",
           "role": "secondary",
-          "weight": 0.4,
+          "weight": 0.48,
           "anatomyCandidates": [
             "muscle.triceps_long",
             "muscle.triceps_lateral",
@@ -2220,653 +1674,136 @@ const records=[
           ]
         },
         {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.4
-        },
-        {
-          "m": "Chest",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.front-raise",
-    "name": "Front Raise",
-    "category": "Shoulders",
-    "equipment": "Unspecified",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_anterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
           "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.seated-barbell-shoulder-press",
-    "name": "Seated Barbell Shoulder Press",
-    "category": "Shoulders",
-    "equipment": "Barbell",
-    "movementFamily": "Vertical press",
-    "movementType": "Vertical press",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Press overhead through a comfortable range, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.4
-        },
-        {
-          "m": "Chest",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.standing-barbell-shoulder-press",
-    "name": "Standing Barbell Shoulder Press",
-    "category": "Shoulders",
-    "equipment": "Barbell",
-    "movementFamily": "Vertical press",
-    "movementType": "Vertical press",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Press overhead through a comfortable range, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Triceps",
-          "w": 0.4
-        },
-        {
-          "m": "Chest",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.machine-lateral-raise",
-    "name": "Machine Lateral Raise",
-    "category": "Shoulders",
-    "equipment": "Machine",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.dumbbell-front-raise",
-    "name": "Dumbbell Front Raise",
-    "category": "Shoulders",
-    "equipment": "Dumbbell",
-    "movementFamily": "Shoulder raise",
-    "movementType": "Shoulder raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Raise the arms in the intended direction without swinging.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_anterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.cable-rear-delt-fly",
-    "name": "Cable Rear Delt Fly",
-    "category": "Shoulders",
-    "equipment": "Cable",
-    "movementFamily": "Chest fly",
-    "movementType": "Chest fly",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_posterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.upper_back",
           "role": "secondary",
           "weight": 0.32,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.infraspinatus"
-          ]
-        },
-        {
-          "groupId": "group.back",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Upper Back",
-          "w": 0.32
-        },
-        {
-          "m": "Back",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.reverse-pec-deck",
-    "name": "Reverse Pec Deck",
-    "category": "Shoulders",
-    "equipment": "Machine",
-    "movementFamily": "Chest fly",
-    "movementType": "Chest fly",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_posterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
             "muscle.delt_anterior",
             "muscle.delt_lateral",
             "muscle.delt_posterior"
           ]
-        },
-        {
-          "groupId": "group.upper_back",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.infraspinatus"
-          ]
-        },
-        {
-          "groupId": "group.back",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
       "primary": [
-        "Shoulders"
+        "Chest"
       ],
       "secondary": [
         {
-          "m": "Upper Back",
-          "w": 0.32
+          "m": "Triceps",
+          "w": 0.48
         },
         {
-          "m": "Back",
-          "w": 0.18
+          "m": "Shoulders",
+          "w": 0.32
         }
       ]
     }
   },
   {
-    "id": "exercise.dumbbell-rear-delt-fly",
-    "name": "Dumbbell Rear Delt Fly",
-    "category": "Shoulders",
-    "equipment": "Dumbbell",
-    "movementFamily": "Chest fly",
-    "movementType": "Chest fly",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_posterior",
-          "role": "target",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
-        }
-      ],
-      "contributions": [
-        {
-          "groupId": "group.shoulders",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.upper_back",
-          "role": "secondary",
-          "weight": 0.32,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.infraspinatus"
-          ]
-        },
-        {
-          "groupId": "group.back",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Shoulders"
-      ],
-      "secondary": [
-        {
-          "m": "Upper Back",
-          "w": 0.32
-        },
-        {
-          "m": "Back",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.landmine-shoulder-press",
-    "name": "Landmine Shoulder Press",
-    "category": "Shoulders",
+    "id": "exercise.wide-grip-bench-press",
+    "name": "Wide Grip Bench Press",
+    "category": "Chest",
     "equipment": "Unspecified",
-    "movementFamily": "Vertical press",
-    "movementType": "Vertical press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.shoulders",
+          "groupId": "group.chest",
           "role": "primary",
           "weight": 1,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        },
-        {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.18,
           "anatomyCandidates": [
             "muscle.chest_upper",
             "muscle.chest_mid",
             "muscle.chest_lower"
           ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
       ]
     },
     "legacy": {
       "primary": [
-        "Shoulders"
+        "Chest"
       ],
       "secondary": [
         {
           "m": "Triceps",
-          "w": 0.4
+          "w": 0.48
         },
         {
-          "m": "Chest",
-          "w": 0.18
+          "m": "Shoulders",
+          "w": 0.32
         }
       ]
     }
   },
   {
-    "id": "exercise.tricep-extension",
-    "name": "Tricep Extension",
-    "category": "Triceps",
+    "id": "exercise.close-grip-bench-press",
+    "name": "Close Grip Bench Press",
+    "category": "Chest",
     "equipment": "Unspecified",
-    "movementFamily": "Elbow extension",
-    "movementType": "Elbow extension",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.triceps",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Triceps"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.pushdown",
-    "name": "Pushdown",
-    "category": "Triceps",
-    "equipment": "Unspecified",
-    "movementFamily": "Elbow extension",
-    "movementType": "Elbow extension",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Straighten the elbows against resistance, then return slowly.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.triceps",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Triceps"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.close-grip-dumbbell-press",
-    "name": "Close Grip Dumbbell Press",
-    "category": "Triceps",
-    "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -2900,6 +1837,3402 @@ const records=[
             "muscle.delt_posterior"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.55
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.2
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-floor-press",
+    "name": "Barbell Floor Press",
+    "category": "Chest",
+    "equipment": "Barbell",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.neutral-grip-dumbbell-press",
+    "name": "Neutral Grip Dumbbell Press",
+    "category": "Chest",
+    "equipment": "Dumbbell",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.ring-push-up",
+    "name": "Ring Push Up",
+    "category": "Chest",
+    "equipment": "Bodyweight",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.svend-press",
+    "name": "Svend Press",
+    "category": "Chest",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-bench-press",
+    "name": "Barbell Bench Press",
+    "category": "Chest",
+    "equipment": "Barbell",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.incline-barbell-bench-press",
+    "name": "Incline Barbell Bench Press",
+    "category": "Chest",
+    "equipment": "Barbell",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "category": "Chest",
+    "equipment": "Dumbbell",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.machine-incline-chest-press",
+    "name": "Machine Incline Chest Press",
+    "category": "Chest",
+    "equipment": "Machine",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.48
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.low-to-high-cable-fly",
+    "name": "Low-to-High Cable Fly",
+    "category": "Chest",
+    "equipment": "Cable",
+    "movementFamily": "Chest fly",
+    "movementType": "Chest fly",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "label": "Upper Chest"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.12,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.high-to-low-cable-fly",
+    "name": "High-to-Low Cable Fly",
+    "category": "Chest",
+    "equipment": "Cable",
+    "movementFamily": "Chest fly",
+    "movementType": "Chest fly",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.12,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-arm-cable-fly",
+    "name": "Single-Arm Cable Fly",
+    "category": "Chest",
+    "equipment": "Cable",
+    "movementFamily": "Chest fly",
+    "movementType": "Chest fly",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Keep a slight elbow bend and bring the arms together under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.12,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dumbbell-squeeze-press",
+    "name": "Dumbbell Squeeze Press",
+    "category": "Chest",
+    "equipment": "Dumbbell",
+    "movementFamily": "Horizontal press",
+    "movementType": "Horizontal press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lower under control, then press away without bouncing.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.chest",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.12,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.mdpi.com/2076-3417/13/8/5203/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Chest"
+      ],
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.12
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.shoulder-press",
+    "name": "Shoulder Press",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dumbbell-shoulder-press",
+    "name": "Dumbbell Shoulder Press",
+    "category": "Shoulders",
+    "equipment": "Dumbbell",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.lateral-raise",
+    "name": "Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.rear-delt-fly",
+    "name": "Rear Delt Fly",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rear Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.face-pull",
+    "name": "Face Pull",
+    "category": "Shoulders",
+    "equipment": "Cable or band",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rear Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cable-front-raise",
+    "name": "Cable Front Raise",
+    "category": "Shoulders",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.seated-dumbbell-lateral-raise",
+    "name": "Seated Dumbbell Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "Dumbbell",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.behind-the-back-cable-lateral-raise",
+    "name": "Behind-the-Back Cable Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.cable-y-raise",
+    "name": "Cable Y Raise",
+    "category": "Shoulders",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.arnold-press",
+    "name": "Arnold Press",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cable-lateral-raise",
+    "name": "Cable Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.machine-shoulder-press",
+    "name": "Machine Shoulder Press",
+    "category": "Shoulders",
+    "equipment": "Machine",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.front-raise",
+    "name": "Front Raise",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.seated-barbell-press",
+    "name": "Seated Barbell Press",
+    "category": "Shoulders",
+    "equipment": "Barbell",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.standing-barbell-press",
+    "name": "Standing Barbell Press",
+    "category": "Shoulders",
+    "equipment": "Barbell",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.machine-lateral-raise",
+    "name": "Machine Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "Machine",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.cable-rear-delt-fly",
+    "name": "Cable Rear Delt Fly",
+    "category": "Shoulders",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rear Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.reverse-pec-deck",
+    "name": "Reverse Pec Deck",
+    "category": "Shoulders",
+    "equipment": "Machine",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rear Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.leaning-cable-lateral-raise",
+    "name": "Leaning Cable Lateral Raise",
+    "category": "Shoulders",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.lu-raise",
+    "name": "Lu Raise",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.bradford-press",
+    "name": "Bradford Press",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.push-press",
+    "name": "Push Press",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.landmine-shoulder-press",
+    "name": "Landmine Shoulder Press",
+    "category": "Shoulders",
+    "equipment": "Landmine",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.high-incline-dumbbell-press",
+    "name": "High Incline Dumbbell Press",
+    "category": "Shoulders",
+    "equipment": "Dumbbell",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.prone-y-raise",
+    "name": "Prone Y Raise",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.external-rotation",
+    "name": "External Rotation",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder rotation",
+    "movementType": "Shoulder rotation",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a light resistance and rotate the shoulder through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Rotator Cuff"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.cuban-press",
+    "name": "Cuban Press",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder rotation",
+    "movementType": "Shoulder rotation",
+    "laterality": "unspecified",
+    "difficulty": "advanced",
+    "instructions": "Use a light resistance and rotate the shoulder through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.scaption-raise",
+    "name": "Scaption Raise",
+    "category": "Shoulders",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.seated-barbell-shoulder-press",
+    "name": "Seated Barbell Shoulder Press",
+    "category": "Shoulders",
+    "equipment": "Barbell",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.standing-barbell-shoulder-press",
+    "name": "Standing Barbell Shoulder Press",
+    "category": "Shoulders",
+    "equipment": "Barbell",
+    "movementFamily": "Vertical press",
+    "movementType": "Vertical press",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Press overhead through a comfortable range, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        },
+        {
+          "muscleId": "muscle.delt_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Side Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.triceps",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Triceps",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dumbbell-front-raise",
+    "name": "Dumbbell Front Raise",
+    "category": "Shoulders",
+    "equipment": "Dumbbell",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Front Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.dumbbell-rear-delt-fly",
+    "name": "Dumbbell Rear Delt Fly",
+    "category": "Shoulders",
+    "equipment": "Dumbbell",
+    "movementFamily": "Shoulder raise",
+    "movementType": "Shoulder raise",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Raise the arms in the intended direction without swinging.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rear Deltoid"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.shoulders",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.32,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Shoulders"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.32
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.tricep-extension",
+    "name": "Tricep Extension",
+    "category": "Triceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.pushdown",
+    "name": "Pushdown",
+    "category": "Triceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.close-grip-dumbbell-press",
+    "name": "Close Grip Dumbbell Press",
+    "category": "Triceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.55,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -2923,13 +5256,14 @@ const records=[
     "name": "Dips",
     "category": "Triceps",
     "equipment": "Bodyweight",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -2952,7 +5286,29 @@ const records=[
             "muscle.chest_mid",
             "muscle.chest_lower"
           ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -2963,6 +5319,10 @@ const records=[
         {
           "m": "Chest",
           "w": 0.42
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.35
         }
       ]
     }
@@ -2977,10 +5337,36 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -2992,6 +5378,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3006,15 +5404,25 @@ const records=[
     "name": "Single-Arm Overhead Cable Extension",
     "category": "Triceps",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Overhead elbow extension lengthens the biarticular long head.",
+          "label": "Triceps Long Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3026,6 +5434,19 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279"
       ]
     },
     "legacy": {
@@ -3045,10 +5466,36 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3060,6 +5507,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3074,15 +5533,41 @@ const records=[
     "name": "Cross-Body Cable Extension",
     "category": "Triceps",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3094,6 +5579,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3108,13 +5605,14 @@ const records=[
     "name": "Close-Grip Push-Up",
     "category": "Triceps",
     "equipment": "Bodyweight",
-    "movementFamily": "Horizontal press",
-    "movementType": "Horizontal press",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Lower under control, then press away without bouncing.",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -3127,14 +5625,55 @@ const records=[
             "muscle.triceps_lateral",
             "muscle.triceps_medial"
           ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Triceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.35
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -3142,15 +5681,25 @@ const records=[
     "name": "Overhead Cable Extension",
     "category": "Triceps",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Overhead elbow extension lengthens the biarticular long head.",
+          "label": "Triceps Long Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3162,6 +5711,19 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279"
       ]
     },
     "legacy": {
@@ -3176,13 +5738,14 @@ const records=[
     "name": "Bench Dip",
     "category": "Triceps",
     "equipment": "Bodyweight",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -3205,7 +5768,29 @@ const records=[
             "muscle.chest_mid",
             "muscle.chest_lower"
           ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3216,22 +5801,300 @@ const records=[
         {
           "m": "Chest",
           "w": 0.42
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.35
         }
       ]
     }
   },
   {
-    "id": "exercise.rope-triceps-pushdown",
-    "name": "Rope Triceps Pushdown",
+    "id": "exercise.rope-pushdown",
+    "name": "Rope Pushdown",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.straight-bar-pushdown",
+    "name": "Straight Bar Pushdown",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.single-arm-cable-pushdown-a31150a5",
+    "name": "Single Arm Cable Pushdown",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.overhead-dumbbell-extension",
+    "name": "Overhead Dumbbell Extension",
+    "category": "Triceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Overhead elbow extension lengthens the biarticular long head.",
+          "label": "Triceps Long Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.jm-press",
+    "name": "JM Press",
     "category": "Triceps",
     "equipment": "Unspecified",
     "movementFamily": "Elbow extension",
     "movementType": "Elbow extension",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -3244,7 +6107,780 @@ const records=[
             "muscle.triceps_lateral",
             "muscle.triceps_medial"
           ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.55,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.55
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.2
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.diamond-push-up",
+    "name": "Diamond Push Up",
+    "category": "Triceps",
+    "equipment": "Bodyweight",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.42,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.42
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.reverse-grip-pushdown",
+    "name": "Reverse Grip Pushdown",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.cable-kickback",
+    "name": "Cable Kickback",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.dumbbell-kickback",
+    "name": "Dumbbell Kickback",
+    "category": "Triceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.machine-dip",
+    "name": "Machine Dip",
+    "category": "Triceps",
+    "equipment": "Machine",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.42,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.42
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.rolling-dumbbell-extension",
+    "name": "Rolling Dumbbell Extension",
+    "category": "Triceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.incline-skull-crusher",
+    "name": "Incline Skull Crusher",
+    "category": "Triceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.tate-press",
+    "name": "Tate Press",
+    "category": "Triceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.35
+        },
+        {
+          "m": "Shoulders",
+          "w": 0.2
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cross-body-cable-extension-3da8fed0",
+    "name": "Cross Body Cable Extension",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Triceps"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.rope-triceps-pushdown",
+    "name": "Rope Triceps Pushdown",
+    "category": "Triceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow extension",
+    "movementType": "Elbow extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.triceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.triceps_long",
+            "muscle.triceps_lateral",
+            "muscle.triceps_medial"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3258,16 +6894,42 @@ const records=[
     "id": "exercise.straight-bar-triceps-pushdown",
     "name": "Straight Bar Triceps Pushdown",
     "category": "Triceps",
-    "equipment": "Unspecified",
+    "equipment": "Cable",
     "movementFamily": "Elbow extension",
     "movementType": "Elbow extension",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3279,6 +6941,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3296,12 +6970,38 @@ const records=[
     "movementFamily": "Elbow extension",
     "movementType": "Elbow extension",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3313,6 +7013,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3330,18 +7042,20 @@ const records=[
     "movementFamily": "Elbow extension",
     "movementType": "Elbow extension",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "qualitative estimate",
       "headTargets": [
         {
           "muscleId": "muscle.triceps_long",
-          "role": "target",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
+          "note": "Overhead elbow extension lengthens the biarticular long head.",
+          "label": "Triceps Long Head"
         }
       ],
       "contributions": [
@@ -3355,6 +7069,19 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279"
       ]
     },
     "legacy": {
@@ -3372,12 +7099,38 @@ const records=[
     "movementFamily": "Elbow extension",
     "movementType": "Elbow extension",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
+        },
+        {
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
+        {
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3389,6 +7142,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3408,93 +7173,36 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Straighten the elbows against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
         {
-          "groupId": "group.triceps",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Triceps"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.machine-dip",
-    "name": "Machine Dip",
-    "category": "Triceps",
-    "equipment": "Machine",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.triceps",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
+          "muscleId": "muscle.triceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Long Head"
         },
         {
-          "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.42,
-          "anatomyCandidates": [
-            "muscle.chest_upper",
-            "muscle.chest_mid",
-            "muscle.chest_lower"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Triceps"
-      ],
-      "secondary": [
+          "muscleId": "muscle.triceps_lateral",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Lateral Head"
+        },
         {
-          "m": "Chest",
-          "w": 0.42
+          "muscleId": "muscle.triceps_medial",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Triceps Medial Head"
         }
-      ]
-    }
-  },
-  {
-    "id": "exercise.cable-kickback",
-    "name": "Cable Kickback",
-    "category": "Triceps",
-    "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -3506,6 +7214,18 @@ const records=[
             "muscle.triceps_medial"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -3519,27 +7239,23 @@ const records=[
     "id": "exercise.lat-pulldown",
     "name": "Lat Pulldown",
     "category": "Back",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -3561,22 +7277,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -3586,10 +7304,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -3602,23 +7316,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -3640,24 +7361,35 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -3665,10 +7397,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -3681,23 +7409,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -3719,24 +7454,35 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -3744,10 +7490,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -3759,24 +7501,20 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -3798,22 +7536,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -3823,10 +7563,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -3839,23 +7575,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -3877,24 +7620,30 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -3902,10 +7651,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -3918,23 +7663,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -3956,24 +7708,30 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -3981,10 +7739,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -3996,24 +7750,20 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -4035,22 +7785,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -4060,10 +7812,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -4076,23 +7824,19 @@ const records=[
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -4114,22 +7858,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -4139,10 +7885,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -4152,13 +7894,14 @@ const records=[
     "name": "Dumbbell Pullover",
     "category": "Back",
     "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Shoulder extension",
+    "movementType": "Shoulder extension",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Move the arms through a comfortable arc while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -4180,6 +7923,18 @@ const records=[
             "muscle.chest_lower"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -4202,23 +7957,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -4240,24 +8002,35 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -4265,10 +8038,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -4281,23 +8050,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -4319,24 +8095,35 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -4344,10 +8131,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -4360,23 +8143,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -4398,24 +8188,35 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -4423,10 +8224,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -4435,77 +8232,58 @@ const records=[
     "id": "exercise.straight-arm-pulldown",
     "name": "Straight Arm Pulldown",
     "category": "Back",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
         {
-          "groupId": "group.biceps",
+          "groupId": "group.chest",
           "role": "secondary",
-          "weight": 0.48,
+          "weight": 0.35,
           "anatomyCandidates": [
-            "muscle.biceps_long",
-            "muscle.biceps_short"
-          ]
-        },
-        {
-          "groupId": "group.forearms",
-          "role": "secondary",
-          "weight": 0.25,
-          "anatomyCandidates": [
-            "muscle.brachioradialis",
-            "muscle.forearm_flexors",
-            "muscle.forearm_extensors"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
-          "m": "Biceps",
-          "w": 0.48
-        },
-        {
-          "m": "Forearms",
-          "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
+          "m": "Chest",
+          "w": 0.35
         }
       ]
     }
@@ -4517,103 +8295,20 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.back",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        },
-        {
-          "groupId": "group.biceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.biceps_long",
-            "muscle.biceps_short"
-          ]
-        },
-        {
-          "groupId": "group.forearms",
-          "role": "secondary",
-          "weight": 0.25,
-          "anatomyCandidates": [
-            "muscle.brachioradialis",
-            "muscle.forearm_flexors",
-            "muscle.forearm_extensors"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Back"
-      ],
-      "secondary": [
-        {
-          "m": "Biceps",
-          "w": 0.48
-        },
-        {
-          "m": "Forearms",
-          "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.barbell-pendlay-row",
-    "name": "Barbell Pendlay Row",
-    "category": "Back",
-    "equipment": "Barbell",
-    "movementFamily": "Horizontal pull",
-    "movementType": "Horizontal pull",
     "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -4635,22 +8330,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -4660,118 +8357,42 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.chest-supported-dumbbell-row",
-    "name": "Chest-Supported Dumbbell Row",
-    "category": "Back",
-    "equipment": "Dumbbell",
-    "movementFamily": "Horizontal pull",
-    "movementType": "Horizontal pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Pull toward the torso without jerking, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.back",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        },
-        {
-          "groupId": "group.biceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.biceps_long",
-            "muscle.biceps_short"
-          ]
-        },
-        {
-          "groupId": "group.forearms",
-          "role": "secondary",
-          "weight": 0.25,
-          "anatomyCandidates": [
-            "muscle.brachioradialis",
-            "muscle.forearm_flexors",
-            "muscle.forearm_extensors"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Back"
-      ],
-      "secondary": [
-        {
-          "m": "Biceps",
-          "w": 0.48
-        },
-        {
-          "m": "Forearms",
-          "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.chest-supported-t-bar-row",
-    "name": "Chest-Supported T-Bar Row",
+    "id": "exercise.chest-supported-t-bar-row-4feeec8a",
+    "name": "Chest Supported T-Bar Row",
     "category": "Back",
     "equipment": "Unspecified",
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -4793,24 +8414,30 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -4818,39 +8445,42 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.single-arm-dumbbell-row",
-    "name": "Single-Arm Dumbbell Row",
+    "id": "exercise.seal-row",
+    "name": "Seal Row",
     "category": "Back",
-    "equipment": "Dumbbell",
+    "equipment": "Unspecified",
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
-    "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -4872,24 +8502,30 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -4897,39 +8533,135 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.single-arm-cable-row",
-    "name": "Single-Arm Cable Row",
+    "id": "exercise.meadows-row",
+    "name": "Meadows Row",
+    "category": "Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-arm-cable-row-af283835",
+    "name": "Single Arm Cable Row",
     "category": "Back",
     "equipment": "Cable",
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -4951,24 +8683,35 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -4976,39 +8719,124 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.wide-grip-lat-pulldown",
-    "name": "Wide-Grip Lat Pulldown",
+    "id": "exercise.wide-grip-seated-row",
+    "name": "Wide Grip Seated Row",
+    "category": "Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.close-grip-pulldown",
+    "name": "Close Grip Pulldown",
     "category": "Back",
     "equipment": "Unspecified",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -5030,22 +8858,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -5055,39 +8885,31 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.neutral-grip-lat-pulldown",
-    "name": "Neutral-Grip Lat Pulldown",
+    "id": "exercise.neutral-grip-pulldown",
+    "name": "Neutral Grip Pulldown",
     "category": "Back",
     "equipment": "Unspecified",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -5109,22 +8931,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -5134,118 +8958,31 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.close-grip-lat-pulldown",
-    "name": "Close-Grip Lat Pulldown",
-    "category": "Back",
-    "equipment": "Unspecified",
-    "movementFamily": "Vertical pull",
-    "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.back",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
-            "muscle.lats"
-          ]
-        },
-        {
-          "groupId": "group.biceps",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.biceps_long",
-            "muscle.biceps_short"
-          ]
-        },
-        {
-          "groupId": "group.forearms",
-          "role": "secondary",
-          "weight": 0.25,
-          "anatomyCandidates": [
-            "muscle.brachioradialis",
-            "muscle.forearm_flexors",
-            "muscle.forearm_extensors"
-          ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Back"
-      ],
-      "secondary": [
-        {
-          "m": "Biceps",
-          "w": 0.48
-        },
-        {
-          "m": "Forearms",
-          "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.assisted-pull-up",
-    "name": "Assisted Pull-Up",
+    "id": "exercise.assisted-pull-up-ffefed0e",
+    "name": "Assisted Pull Up",
     "category": "Back",
     "equipment": "Bodyweight",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -5267,22 +9004,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -5292,39 +9031,31 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
   },
   {
-    "id": "exercise.weighted-pull-up",
-    "name": "Weighted Pull-Up",
+    "id": "exercise.weighted-pull-up-40f6c135",
+    "name": "Weighted Pull Up",
     "category": "Back",
     "equipment": "Bodyweight",
     "movementFamily": "Vertical pull",
     "movementType": "Vertical pull",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.lats",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.traps_upper",
-            "muscle.traps_middle",
-            "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
             "muscle.lats"
           ]
         },
@@ -5346,22 +9077,24 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Lats"
       ],
       "secondary": [
         {
@@ -5371,10 +9104,99 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.inverted-row",
+    "name": "Inverted Row",
+    "category": "Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
         },
         {
-          "m": "Shoulders",
-          "w": 0.18
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
         }
       ]
     }
@@ -5387,23 +9209,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -5425,24 +9254,30 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
       ],
       "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
         {
           "m": "Biceps",
           "w": 0.48
@@ -5450,10 +9285,6 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
-        },
-        {
-          "m": "Shoulders",
-          "w": 0.18
         }
       ]
     }
@@ -5466,23 +9297,30 @@ const records=[
     "movementFamily": "Horizontal pull",
     "movementType": "Horizontal pull",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.back",
+          "groupId": "group.upper_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
             "muscle.traps_upper",
             "muscle.traps_middle",
             "muscle.traps_lower",
-            "muscle.teres_major",
-            "muscle.infraspinatus",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
             "muscle.lats"
           ]
         },
@@ -5504,22 +9342,742 @@ const records=[
             "muscle.forearm_flexors",
             "muscle.forearm_extensors"
           ]
-        },
-        {
-          "groupId": "group.shoulders",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.delt_anterior",
-            "muscle.delt_lateral",
-            "muscle.delt_posterior"
-          ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Back"
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.landmine-row",
+    "name": "Landmine Row",
+    "category": "Back",
+    "equipment": "Landmine",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.renegade-row",
+    "name": "Renegade Row",
+    "category": "Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "advanced",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-pendlay-row",
+    "name": "Barbell Pendlay Row",
+    "category": "Back",
+    "equipment": "Barbell",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.chest-supported-dumbbell-row",
+    "name": "Chest-Supported Dumbbell Row",
+    "category": "Back",
+    "equipment": "Dumbbell",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.chest-supported-t-bar-row",
+    "name": "Chest-Supported T-Bar Row",
+    "category": "Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-arm-dumbbell-row",
+    "name": "Single-Arm Dumbbell Row",
+    "category": "Back",
+    "equipment": "Dumbbell",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-arm-cable-row",
+    "name": "Single-Arm Cable Row",
+    "category": "Back",
+    "equipment": "Cable",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.wide-grip-lat-pulldown",
+    "name": "Wide-Grip Lat Pulldown",
+    "category": "Back",
+    "equipment": "Machine",
+    "movementFamily": "Vertical pull",
+    "movementType": "Vertical pull",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
       ],
       "secondary": [
         {
@@ -5529,10 +10087,298 @@ const records=[
         {
           "m": "Forearms",
           "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.neutral-grip-lat-pulldown",
+    "name": "Neutral-Grip Lat Pulldown",
+    "category": "Back",
+    "equipment": "Machine",
+    "movementFamily": "Vertical pull",
+    "movementType": "Vertical pull",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
         },
         {
-          "m": "Shoulders",
-          "w": 0.18
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.close-grip-lat-pulldown",
+    "name": "Close-Grip Lat Pulldown",
+    "category": "Back",
+    "equipment": "Machine",
+    "movementFamily": "Vertical pull",
+    "movementType": "Vertical pull",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.assisted-pull-up",
+    "name": "Assisted Pull-Up",
+    "category": "Back",
+    "equipment": "Bodyweight",
+    "movementFamily": "Vertical pull",
+    "movementType": "Vertical pull",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.weighted-pull-up",
+    "name": "Weighted Pull-Up",
+    "category": "Back",
+    "equipment": "Bodyweight",
+    "movementFamily": "Vertical pull",
+    "movementType": "Vertical pull",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
         }
       ]
     }
@@ -5545,12 +10391,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5560,14 +10424,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5578,10 +10463,11 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -5604,6 +10490,12 @@ const records=[
             "muscle.forearm_extensors"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -5626,12 +10518,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5641,14 +10551,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5659,12 +10590,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5674,14 +10623,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5692,12 +10662,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5707,14 +10695,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5725,12 +10734,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5740,14 +10767,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5758,10 +10806,11 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -5784,6 +10833,12 @@ const records=[
             "muscle.forearm_extensors"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -5805,13 +10860,31 @@ const records=[
     "equipment": "Barbell",
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5821,14 +10894,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5839,12 +10933,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5854,14 +10966,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5872,12 +11005,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5887,14 +11038,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5905,12 +11077,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5920,14 +11110,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -5938,12 +11149,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5953,30 +11182,69 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
-    "id": "exercise.alternating-dumbbell-curl",
-    "name": "Alternating Dumbbell Curl",
+    "id": "exercise.ez-bar-curl-792c82f2",
+    "name": "EZ Bar Curl",
     "category": "Biceps",
-    "equipment": "Dumbbell",
+    "equipment": "Barbell",
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
-    "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -5986,30 +11254,357 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
-    "id": "exercise.seated-dumbbell-curl",
-    "name": "Seated Dumbbell Curl",
+    "id": "exercise.preacher-machine-curl",
+    "name": "Preacher Machine Curl",
+    "category": "Biceps",
+    "equipment": "Machine",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.concentration-curl",
+    "name": "Concentration Curl",
+    "category": "Biceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cable-bayesian-curl",
+    "name": "Cable Bayesian Curl",
+    "category": "Biceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.high-cable-curl",
+    "name": "High Cable Curl",
+    "category": "Biceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.spider-dumbbell-curl",
+    "name": "Spider Dumbbell Curl",
     "category": "Biceps",
     "equipment": "Dumbbell",
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -6019,61 +11614,50 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Biceps"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.incline-dumbbell-curl",
-    "name": "Incline Dumbbell Curl",
-    "category": "Biceps",
-    "equipment": "Dumbbell",
-    "movementFamily": "Elbow flexion",
-    "movementType": "Elbow flexion",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Bend the elbows without swinging, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
+        },
         {
-          "groupId": "group.biceps",
-          "role": "primary",
-          "weight": 1,
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
           "anatomyCandidates": [
-            "muscle.biceps_long",
-            "muscle.biceps_short"
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
-    "id": "exercise.dumbbell-hammer-curl",
-    "name": "Dumbbell Hammer Curl",
+    "id": "exercise.reverse-curl",
+    "name": "Reverse Curl",
     "category": "Biceps",
-    "equipment": "Dumbbell",
+    "equipment": "Unspecified",
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -6096,6 +11680,808 @@ const records=[
             "muscle.forearm_extensors"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.zottman-curl",
+    "name": "Zottman Curl",
+    "category": "Biceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.5,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cross-body-hammer-curl-1aac78f9",
+    "name": "Cross Body Hammer Curl",
+    "category": "Biceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.5,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.drag-curl",
+    "name": "Drag Curl",
+    "category": "Biceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.incline-hammer-curl",
+    "name": "Incline Hammer Curl",
+    "category": "Biceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.5,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.5
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.machine-preacher-curl",
+    "name": "Machine Preacher Curl",
+    "category": "Biceps",
+    "equipment": "Machine",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.behind-body-cable-curl",
+    "name": "Behind Body Cable Curl",
+    "category": "Biceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-arm-cable-curl",
+    "name": "Single Arm Cable Curl",
+    "category": "Biceps",
+    "equipment": "Cable",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unilateral",
+    "difficulty": "beginner",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.21s-curl",
+    "name": "21s Curl",
+    "category": "Biceps",
+    "equipment": "Unspecified",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.alternating-dumbbell-curl",
+    "name": "Alternating Dumbbell Curl",
+    "category": "Biceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.seated-dumbbell-curl",
+    "name": "Seated Dumbbell Curl",
+    "category": "Biceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "beginner",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.incline-dumbbell-curl",
+    "name": "Incline Dumbbell Curl",
+    "category": "Biceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Biceps"
+      ],
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dumbbell-hammer-curl",
+    "name": "Dumbbell Hammer Curl",
+    "category": "Biceps",
+    "equipment": "Dumbbell",
+    "movementFamily": "Elbow flexion",
+    "movementType": "Elbow flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.biceps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.5,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -6117,11 +12503,12 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -6144,6 +12531,12 @@ const records=[
             "muscle.forearm_extensors"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -6166,12 +12559,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -6181,14 +12592,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -6199,12 +12631,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -6214,14 +12664,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -6232,12 +12703,30 @@ const records=[
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -6247,14 +12736,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -6264,46 +12774,31 @@ const records=[
     "equipment": "Barbell",
     "movementFamily": "Elbow flexion",
     "movementType": "Elbow flexion",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Bend the elbows without swinging, then lower under control.",
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.biceps",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.biceps_long",
-            "muscle.biceps_short"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Biceps"
-      ],
-      "secondary": []
-    }
-  },
-  {
-    "id": "exercise.cable-bayesian-curl",
-    "name": "Cable Bayesian Curl",
-    "category": "Biceps",
-    "equipment": "Cable",
-    "movementFamily": "Elbow flexion",
-    "movementType": "Elbow flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the elbows without swinging, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_long",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Long Head"
+        },
+        {
+          "muscleId": "muscle.biceps_short",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Short Head"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.biceps",
@@ -6313,14 +12808,35 @@ const records=[
             "muscle.biceps_long",
             "muscle.biceps_short"
           ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Biceps"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Forearms",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -6330,13 +12846,39 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6357,6 +12899,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6379,12 +12939,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6405,6 +12991,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6427,12 +13031,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6453,6 +13083,13 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6471,16 +13108,42 @@ const records=[
     "id": "exercise.leg-extension",
     "name": "Leg Extension",
     "category": "Quads",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Knee extension",
     "movementType": "Knee extension",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Extend the knees under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6491,28 +13154,20 @@ const records=[
             "muscle.vastus_lateralis",
             "muscle.vastus_medialis"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Quads"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.18
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -6523,12 +13178,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6548,17 +13229,25 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.15,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6569,10 +13258,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.4
-        },
-        {
-          "m": "Hamstrings",
-          "w": 0.15
         }
       ]
     }
@@ -6582,15 +13267,41 @@ const records=[
     "name": "Reverse Nordic Curl",
     "category": "Quads",
     "equipment": "Bodyweight",
-    "movementFamily": "Knee flexion",
-    "movementType": "Knee flexion",
+    "movementFamily": "Knee extension",
+    "movementType": "Knee extension",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": "Bend the knees against resistance, then return slowly.",
+    "difficulty": "advanced",
+    "instructions": "Extend the knees under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6601,28 +13312,20 @@ const records=[
             "muscle.vastus_lateralis",
             "muscle.vastus_medialis"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Quads"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.18
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -6632,13 +13335,39 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6659,6 +13388,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6681,12 +13428,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6707,6 +13480,13 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6729,12 +13509,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6754,17 +13560,25 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.15,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6775,10 +13589,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.4
-        },
-        {
-          "m": "Hamstrings",
-          "w": 0.15
         }
       ]
     }
@@ -6790,13 +13600,39 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6817,6 +13653,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6839,12 +13693,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6864,17 +13744,25 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.15,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6885,10 +13773,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.4
-        },
-        {
-          "m": "Hamstrings",
-          "w": 0.15
         }
       ]
     }
@@ -6901,12 +13785,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6927,6 +13837,13 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6945,16 +13862,134 @@ const records=[
     "id": "exercise.goblet-squat",
     "name": "Goblet Squat",
     "category": "Quads",
+    "equipment": "Dumbbell or kettlebell",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.pause-squat",
+    "name": "Pause Squat",
+    "category": "Quads",
     "equipment": "Unspecified",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -6975,6 +14010,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -6990,19 +14043,45 @@ const records=[
     }
   },
   {
-    "id": "exercise.barbell-back-squat",
-    "name": "Barbell Back Squat",
+    "id": "exercise.tempo-squat",
+    "name": "Tempo Squat",
     "category": "Quads",
-    "equipment": "Barbell",
+    "equipment": "Unspecified",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7023,6 +14102,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7038,19 +14135,45 @@ const records=[
     }
   },
   {
-    "id": "exercise.barbell-front-squat",
-    "name": "Barbell Front Squat",
+    "id": "exercise.walking-lunge",
+    "name": "Walking Lunge",
     "category": "Quads",
-    "equipment": "Barbell",
+    "equipment": "Unspecified",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7071,6 +14194,208 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.reverse-lunge",
+    "name": "Reverse Lunge",
+    "category": "Quads",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.step-up",
+    "name": "Step Up",
+    "category": "Quads",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7093,12 +14418,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7119,6 +14470,793 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.leg-press-narrow-stance",
+    "name": "Leg Press Narrow Stance",
+    "category": "Quads",
+    "equipment": "Machine",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.leg-press-high-foot",
+    "name": "Leg Press High Foot",
+    "category": "Quads",
+    "equipment": "Machine",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.spanish-squat",
+    "name": "Spanish Squat",
+    "category": "Quads",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.sissy-squat",
+    "name": "Sissy Squat",
+    "category": "Quads",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.heels-elevated-goblet-squat",
+    "name": "Heels Elevated Goblet Squat",
+    "category": "Quads",
+    "equipment": "Dumbbell or kettlebell",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-leg-extension",
+    "name": "Single Leg Extension",
+    "category": "Quads",
+    "equipment": "Unspecified",
+    "movementFamily": "Knee extension",
+    "movementType": "Knee extension",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Extend the knees under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.assisted-pistol-squat",
+    "name": "Assisted Pistol Squat",
+    "category": "Quads",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "unilateral",
+    "difficulty": "advanced",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-back-squat",
+    "name": "Barbell Back Squat",
+    "category": "Quads",
+    "equipment": "Barbell",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-front-squat",
+    "name": "Barbell Front Squat",
+    "category": "Quads",
+    "equipment": "Barbell",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7137,16 +15275,42 @@ const records=[
     "id": "exercise.dumbbell-goblet-squat",
     "name": "Dumbbell Goblet Squat",
     "category": "Quads",
-    "equipment": "Dumbbell",
+    "equipment": "Dumbbell or kettlebell",
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7167,6 +15331,24 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7189,12 +15371,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7214,17 +15422,25 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.15,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7235,10 +15451,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.4
-        },
-        {
-          "m": "Hamstrings",
-          "w": 0.15
         }
       ]
     }
@@ -7251,12 +15463,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7276,17 +15514,25 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.15,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7297,10 +15543,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.4
-        },
-        {
-          "m": "Hamstrings",
-          "w": 0.15
         }
       ]
     }
@@ -7313,12 +15555,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7338,17 +15606,25 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         },
         {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.15,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7359,10 +15635,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.4
-        },
-        {
-          "m": "Hamstrings",
-          "w": 0.15
         }
       ]
     }
@@ -7375,12 +15647,38 @@ const records=[
     "movementFamily": "Squat and lunge",
     "movementType": "Squat and lunge",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7401,6 +15699,13 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
@@ -7419,16 +15724,42 @@ const records=[
     "id": "exercise.single-leg-leg-extension",
     "name": "Single-Leg Leg Extension",
     "category": "Quads",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Knee extension",
     "movementType": "Knee extension",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Extend the knees under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7439,28 +15770,20 @@ const records=[
             "muscle.vastus_lateralis",
             "muscle.vastus_medialis"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Quads"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.18
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -7471,12 +15794,38 @@ const records=[
     "movementFamily": "Knee extension",
     "movementType": "Knee extension",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Extend the knees under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.quads",
@@ -7487,28 +15836,20 @@ const records=[
             "muscle.vastus_lateralis",
             "muscle.vastus_medialis"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.18,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Quads"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.18
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -7518,55 +15859,61 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.hamstrings",
+          "groupId": "group.glutes",
           "role": "primary",
           "weight": 1,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
           ]
         },
         {
-          "groupId": "group.lower_back",
+          "groupId": "group.hamstrings",
           "role": "secondary",
-          "weight": 0.28,
+          "weight": 0.35,
           "anatomyCandidates": [
-            "muscle.lower_back"
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Glutes"
       ],
       "secondary": [
         {
-          "m": "Glutes",
-          "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
+          "m": "Hamstrings",
+          "w": 0.35
         }
       ]
     }
@@ -7578,11 +15925,12 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -7604,15 +15952,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -7623,10 +15980,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -7635,16 +15988,42 @@ const records=[
     "id": "exercise.leg-curl",
     "name": "Leg Curl",
     "category": "Hamstrings",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -7655,28 +16034,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -7689,8 +16060,9 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -7712,15 +16084,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -7731,10 +16112,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -7746,13 +16123,39 @@ const records=[
     "equipment": "Cable",
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -7763,28 +16166,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -7794,11 +16189,12 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -7820,15 +16216,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -7839,10 +16244,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -7851,16 +16252,42 @@ const records=[
     "id": "exercise.single-leg-glute-ham-raise",
     "name": "Single-Leg Glute-Ham Raise",
     "category": "Hamstrings",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Glute-ham developer",
+    "movementFamily": "Knee flexion",
+    "movementType": "Knee flexion",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -7881,6 +16308,12 @@ const records=[
             "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -7899,16 +16332,42 @@ const records=[
     "id": "exercise.seated-leg-curl",
     "name": "Seated Leg Curl",
     "category": "Hamstrings",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -7919,28 +16378,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -7951,12 +16402,38 @@ const records=[
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "difficulty": "advanced",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -7967,28 +16444,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -8001,8 +16470,9 @@ const records=[
     "laterality": "unspecified",
     "difficulty": "unspecified",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -8024,15 +16494,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8043,10 +16522,812 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.lying-leg-curl",
+    "name": "Lying Leg Curl",
+    "category": "Hamstrings",
+    "equipment": "Machine",
+    "movementFamily": "Knee flexion",
+    "movementType": "Knee flexion",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
         },
         {
-          "m": "Erectors",
-          "w": 0.28
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.single-leg-curl",
+    "name": "Single Leg Curl",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Knee flexion",
+    "movementType": "Knee flexion",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.stiff-leg-deadlift",
+    "name": "Stiff Leg Deadlift",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip hinge",
+    "movementType": "Hip hinge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.deficit-romanian-deadlift",
+    "name": "Deficit Romanian Deadlift",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip hinge",
+    "movementType": "Hip hinge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-leg-romanian-deadlift",
+    "name": "Single Leg Romanian Deadlift",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip hinge",
+    "movementType": "Hip hinge",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.glute-ham-raise",
+    "name": "Glute Ham Raise",
+    "category": "Hamstrings",
+    "equipment": "Glute-ham developer",
+    "movementFamily": "Knee flexion",
+    "movementType": "Knee flexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.slider-leg-curl",
+    "name": "Slider Leg Curl",
+    "category": "Hamstrings",
+    "equipment": "Sliders",
+    "movementFamily": "Knee flexion",
+    "movementType": "Knee flexion",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.cable-pull-through",
+    "name": "Cable Pull Through",
+    "category": "Hamstrings",
+    "equipment": "Cable",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.45-degree-back-extension",
+    "name": "45 Degree Back Extension",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.reverse-hyper",
+    "name": "Reverse Hyper",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-leg-hip-hinge",
+    "name": "Single Leg Hip Hinge",
+    "category": "Hamstrings",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip hinge",
+    "movementType": "Hip hinge",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-good-morning",
+    "name": "Barbell Good Morning",
+    "category": "Hamstrings",
+    "equipment": "Barbell",
+    "movementFamily": "Hip hinge",
+    "movementType": "Hip hinge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.hamstrings",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Hamstrings"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.48
         }
       ]
     }
@@ -8059,10 +17340,11 @@ const records=[
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -8084,15 +17366,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8103,10 +17394,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -8118,11 +17405,12 @@ const records=[
     "equipment": "Dumbbell",
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -8144,15 +17432,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8163,10 +17460,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -8179,10 +17472,11 @@ const records=[
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -8204,15 +17498,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8223,10 +17526,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -8238,11 +17537,12 @@ const records=[
     "equipment": "Dumbbell",
     "movementFamily": "Hip hinge",
     "movementType": "Hip hinge",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -8264,15 +17564,24 @@ const records=[
             "muscle.glute_max",
             "muscle.glute_med"
           ]
-        },
+        }
+      ],
+      "stabilizers": [
         {
           "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.28,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
         }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8283,10 +17592,6 @@ const records=[
         {
           "m": "Glutes",
           "w": 0.48
-        },
-        {
-          "m": "Erectors",
-          "w": 0.28
         }
       ]
     }
@@ -8299,12 +17604,38 @@ const records=[
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -8315,28 +17646,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -8347,12 +17670,38 @@ const records=[
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -8363,28 +17712,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -8395,12 +17736,38 @@ const records=[
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -8411,44 +17778,62 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
     "id": "exercise.sliding-leg-curl",
     "name": "Sliding Leg Curl",
     "category": "Hamstrings",
-    "equipment": "Unspecified",
+    "equipment": "Sliders",
     "movementFamily": "Knee flexion",
     "movementType": "Knee flexion",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Bend the knees against resistance, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.biceps_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Biceps Femoris"
+        },
+        {
+          "muscleId": "muscle.semitendinosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semitendinosus"
+        },
+        {
+          "muscleId": "muscle.semimembranosus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Semimembranosus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.hamstrings",
@@ -8459,28 +17844,20 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
         "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -8488,15 +17865,25 @@ const records=[
     "name": "Hip Thrust",
     "category": "Glutes",
     "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -8517,6 +17904,12 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8535,16 +17928,26 @@ const records=[
     "id": "exercise.glute-bridge",
     "name": "Glute Bridge",
     "category": "Glutes",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -8565,6 +17968,12 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8583,16 +17992,26 @@ const records=[
     "id": "exercise.frog-pump",
     "name": "Frog Pump",
     "category": "Glutes",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -8613,6 +18032,12 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8632,15 +18057,25 @@ const records=[
     "name": "Standing Cable Hip Extension",
     "category": "Glutes",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -8660,15 +18095,13 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.2,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8679,10 +18112,6 @@ const records=[
         {
           "m": "Hamstrings",
           "w": 0.3
-        },
-        {
-          "m": "Erectors",
-          "w": 0.2
         }
       ]
     }
@@ -8691,16 +18120,26 @@ const records=[
     "id": "exercise.quadruped-hip-extension",
     "name": "Quadruped Hip Extension",
     "category": "Glutes",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -8720,15 +18159,13 @@ const records=[
             "muscle.semitendinosus",
             "muscle.semimembranosus"
           ]
-        },
-        {
-          "groupId": "group.lower_back",
-          "role": "secondary",
-          "weight": 0.2,
-          "anatomyCandidates": [
-            "muscle.lower_back"
-          ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8739,10 +18176,6 @@ const records=[
         {
           "m": "Hamstrings",
           "w": 0.3
-        },
-        {
-          "m": "Erectors",
-          "w": 0.2
         }
       ]
     }
@@ -8752,15 +18185,25 @@ const records=[
     "name": "Barbell Glute Bridge",
     "category": "Glutes",
     "equipment": "Barbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -8781,6 +18224,12 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -8796,259 +18245,29 @@ const records=[
     }
   },
   {
-    "id": "exercise.cable-pull-through",
-    "name": "Cable Pull Through",
-    "category": "Glutes",
-    "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.glutes",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
-        },
-        {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.3,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Glutes"
-      ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.3
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.barbell-hip-thrust",
-    "name": "Barbell Hip Thrust",
-    "category": "Glutes",
-    "equipment": "Barbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.glutes",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
-        },
-        {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.3,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Glutes"
-      ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.3
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.dumbbell-hip-thrust",
-    "name": "Dumbbell Hip Thrust",
-    "category": "Glutes",
-    "equipment": "Dumbbell",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.glutes",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
-        },
-        {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.3,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Glutes"
-      ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.3
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.smith-machine-hip-thrust",
-    "name": "Smith Machine Hip Thrust",
-    "category": "Glutes",
-    "equipment": "Smith machine",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
-        {
-          "groupId": "group.glutes",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
-        },
-        {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.3,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
-        }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Glutes"
-      ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.3
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.single-leg-hip-thrust",
-    "name": "Single-Leg Hip Thrust",
+    "id": "exercise.single-leg-hip-thrust-c4c23eff",
+    "name": "Single Leg Hip Thrust",
     "category": "Glutes",
     "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
-      "contributions": [
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
         {
-          "groupId": "group.glutes",
-          "role": "primary",
-          "weight": 1,
-          "anatomyCandidates": [
-            "muscle.glute_max",
-            "muscle.glute_med"
-          ]
-        },
-        {
-          "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.3,
-          "anatomyCandidates": [
-            "muscle.biceps_femoris",
-            "muscle.semitendinosus",
-            "muscle.semimembranosus"
-          ]
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
         }
-      ]
-    },
-    "legacy": {
-      "primary": [
-        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.3
-        }
-      ]
-    }
-  },
-  {
-    "id": "exercise.machine-hip-abduction",
-    "name": "Machine Hip Abduction",
-    "category": "Glutes",
-    "equipment": "Machine",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
-    "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
-    "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -9069,6 +18288,12 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9088,13 +18313,772 @@ const records=[
     "name": "Cable Hip Abduction",
     "category": "Glutes",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_med",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Medius"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.machine-hip-abduction",
+    "name": "Machine Hip Abduction",
+    "category": "Glutes",
+    "equipment": "Machine",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_med",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Medius"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.smith-machine-hip-thrust",
+    "name": "Smith Machine Hip Thrust",
+    "category": "Glutes",
+    "equipment": "Smith machine",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.step-up-glute-bias",
+    "name": "Step Up Glute Bias",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.quads",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Quads",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.curtsy-lunge",
+    "name": "Curtsy Lunge",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.reverse-hyperextension",
+    "name": "Reverse Hyperextension",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.45-degree-hip-extension",
+    "name": "45 Degree Hip Extension",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-leg-glute-bridge-4d036d08",
+    "name": "Single Leg Glute Bridge",
+    "category": "Glutes",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.quadruped-kickback",
+    "name": "Quadruped Kickback",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.standing-cable-kickback",
+    "name": "Standing Cable Kickback",
+    "category": "Glutes",
+    "equipment": "Cable",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.deficit-reverse-lunge",
+    "name": "Deficit Reverse Lunge",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.sumo-deadlift",
+    "name": "Sumo Deadlift",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip hinge",
+    "movementType": "Hip hinge",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace and move through the hips, keeping the load close.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9117,6 +19101,306 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.wide-stance-leg-press",
+    "name": "Wide Stance Leg Press",
+    "category": "Glutes",
+    "equipment": "Machine",
+    "movementFamily": "Squat and lunge",
+    "movementType": "Squat and lunge",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.adductors",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        },
+        {
+          "m": "Adductors",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-hip-thrust",
+    "name": "Barbell Hip Thrust",
+    "category": "Glutes",
+    "equipment": "Barbell",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dumbbell-hip-thrust",
+    "name": "Dumbbell Hip Thrust",
+    "category": "Glutes",
+    "equipment": "Dumbbell",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Glutes"
+      ],
+      "secondary": [
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-leg-hip-thrust",
+    "name": "Single-Leg Hip Thrust",
+    "category": "Glutes",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.glutes",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9135,16 +19419,26 @@ const records=[
     "id": "exercise.single-leg-glute-bridge",
     "name": "Single-Leg Glute Bridge",
     "category": "Glutes",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
     "laterality": "unilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_max",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Maximus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.glutes",
@@ -9165,6 +19459,12 @@ const records=[
             "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9186,13 +19486,31 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.calves",
@@ -9203,6 +19521,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9216,22 +19541,24 @@ const records=[
     "id": "exercise.seated-calf-raise",
     "name": "Seated Calf Raise",
     "category": "Calves",
-    "equipment": "Unspecified",
+    "equipment": "Machine",
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "qualitative estimate",
       "headTargets": [
         {
           "muscleId": "muscle.soleus",
-          "role": "target",
+          "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
+          "note": "Knee flexion shortens gastrocnemius. Soleus also contributes.",
+          "label": "Soleus"
         }
       ],
       "contributions": [
@@ -9244,6 +19571,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9257,48 +19591,37 @@ const records=[
     "id": "exercise.tibialis-wall-raise",
     "name": "Tibialis Wall Raise",
     "category": "Calves",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Ankle dorsiflexion",
+    "movementType": "Ankle dorsiflexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Lift the forefoot toward the shin under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.calves",
+          "groupId": "group.tibialis_anterior",
           "role": "primary",
           "weight": 1,
-          "anatomyCandidates": [
-            "muscle.gastrocnemius",
-            "muscle.soleus"
-          ]
-        },
-        {
-          "groupId": "group.quads",
-          "role": "secondary",
-          "weight": 0.08,
-          "anatomyCandidates": [
-            "muscle.rectus_femoris",
-            "muscle.vastus_lateralis",
-            "muscle.vastus_medialis"
-          ]
+          "anatomyCandidates": []
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Calves"
+        "Tibialis anterior"
       ],
-      "secondary": [
-        {
-          "m": "Quads",
-          "w": 0.08
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -9309,12 +19632,30 @@ const records=[
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
     "laterality": "unilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.calves",
@@ -9325,6 +19666,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9339,47 +19687,36 @@ const records=[
     "name": "Seated Tibialis Raise",
     "category": "Calves",
     "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Ankle dorsiflexion",
+    "movementType": "Ankle dorsiflexion",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Lift the forefoot toward the shin under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.calves",
+          "groupId": "group.tibialis_anterior",
           "role": "primary",
           "weight": 1,
-          "anatomyCandidates": [
-            "muscle.gastrocnemius",
-            "muscle.soleus"
-          ]
-        },
-        {
-          "groupId": "group.quads",
-          "role": "secondary",
-          "weight": 0.08,
-          "anatomyCandidates": [
-            "muscle.rectus_femoris",
-            "muscle.vastus_lateralis",
-            "muscle.vastus_medialis"
-          ]
+          "anatomyCandidates": []
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Calves"
+        "Tibialis anterior"
       ],
-      "secondary": [
-        {
-          "m": "Quads",
-          "w": 0.08
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -9387,15 +19724,33 @@ const records=[
     "name": "Leg Press Calf Raise",
     "category": "Calves",
     "equipment": "Machine",
-    "movementFamily": "Squat and lunge",
-    "movementType": "Squat and lunge",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": "Bend at the hips and knees through a comfortable range, then stand or press back.",
+    "difficulty": "beginner",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.calves",
@@ -9406,6 +19761,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9423,12 +19785,30 @@ const records=[
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "intermediate",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.calves",
@@ -9439,6 +19819,817 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.standing-calf-raise",
+    "name": "Standing Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.donkey-calf-raise",
+    "name": "Donkey Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.leg-press-calf-press",
+    "name": "Leg Press Calf Press",
+    "category": "Calves",
+    "equipment": "Machine",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.single-leg-calf-raise",
+    "name": "Single Leg Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.seated-dumbbell-calf-raise",
+    "name": "Seated Dumbbell Calf Raise",
+    "category": "Calves",
+    "equipment": "Dumbbell",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Knee flexion shortens gastrocnemius. Soleus also contributes.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.smith-machine-calf-raise",
+    "name": "Smith Machine Calf Raise",
+    "category": "Calves",
+    "equipment": "Smith machine",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.calf-press-on-hack-squat",
+    "name": "Calf Press on Hack Squat",
+    "category": "Calves",
+    "equipment": "Machine",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.bodyweight-calf-raise",
+    "name": "Bodyweight Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.deficit-calf-raise",
+    "name": "Deficit Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.bent-knee-calf-raise",
+    "name": "Bent Knee Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Knee flexion shortens gastrocnemius. Soleus also contributes.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.tibialis-raise",
+    "name": "Tibialis Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Ankle dorsiflexion",
+    "movementType": "Ankle dorsiflexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lift the forefoot toward the shin under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.tibialis_anterior",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Tibialis anterior"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.toe-raise",
+    "name": "Toe Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Ankle dorsiflexion",
+    "movementType": "Ankle dorsiflexion",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Lift the forefoot toward the shin under control, then lower slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.tibialis_anterior",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Tibialis anterior"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.single-leg-seated-calf-raise",
+    "name": "Single Leg Seated Calf Raise",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Knee flexion shortens gastrocnemius. Soleus also contributes.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.jump-rope-calf-bounce",
+    "name": "Jump Rope Calf Bounce",
+    "category": "Calves",
+    "equipment": "Jump rope",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Calves"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.farmer-walk-on-toes",
+    "name": "Farmer Walk on Toes",
+    "category": "Calves",
+    "equipment": "Unspecified",
+    "movementFamily": "Calf raise",
+    "movementType": "Calf raise",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.calves",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9456,12 +20647,30 @@ const records=[
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.calves",
@@ -9472,6 +20681,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9489,18 +20705,20 @@ const records=[
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
+    "difficulty": "beginner",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "qualitative estimate",
       "headTargets": [
         {
           "muscleId": "muscle.soleus",
-          "role": "target",
+          "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Movement emphasis only. Other heads can contribute."
+          "note": "Knee flexion shortens gastrocnemius. Soleus also contributes.",
+          "label": "Soleus"
         }
       ],
       "contributions": [
@@ -9513,6 +20731,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9529,13 +20754,31 @@ const records=[
     "equipment": "Dumbbell",
     "movementFamily": "Calf raise",
     "movementType": "Calf raise",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
     "instructions": "Rise through the forefoot and lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.gastrocnemius",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gastrocnemius"
+        },
+        {
+          "muscleId": "muscle.soleus",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Soleus"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.calves",
@@ -9546,6 +20789,13 @@ const records=[
             "muscle.soleus"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/38156065/"
       ]
     },
     "legacy": {
@@ -9562,11 +20812,12 @@ const records=[
     "equipment": "Cable",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
+    "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9578,6 +20829,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9594,11 +20851,12 @@ const records=[
     "equipment": "Unspecified",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9611,15 +20869,19 @@ const records=[
           ]
         },
         {
-          "groupId": "group.quads",
+          "groupId": "group.obliques",
           "role": "secondary",
-          "weight": 0.15,
+          "weight": 0.35,
           "anatomyCandidates": [
-            "muscle.rectus_femoris",
-            "muscle.vastus_lateralis",
-            "muscle.vastus_medialis"
+            "muscle.obliques"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9628,8 +20890,8 @@ const records=[
       ],
       "secondary": [
         {
-          "m": "Quads",
-          "w": 0.15
+          "m": "Obliques",
+          "w": 0.35
         }
       ]
     }
@@ -9641,11 +20903,12 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9657,6 +20920,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9670,14 +20939,15 @@ const records=[
     "id": "exercise.weighted-decline-sit-up",
     "name": "Weighted Decline Sit-Up",
     "category": "Abs",
-    "equipment": "Unspecified",
+    "equipment": "Decline bench and load",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
+    "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9689,6 +20959,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9702,14 +20978,15 @@ const records=[
     "id": "exercise.hanging-windshield-wiper",
     "name": "Hanging Windshield Wiper",
     "category": "Abs",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9729,6 +21006,12 @@ const records=[
             "muscle.obliques"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9750,11 +21033,12 @@ const records=[
     "equipment": "Bodyweight",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9766,6 +21050,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9779,14 +21069,15 @@ const records=[
     "id": "exercise.crunch",
     "name": "Crunch",
     "category": "Abs",
-    "equipment": "Unspecified",
+    "equipment": "Bodyweight",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
+    "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9798,6 +21089,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9811,14 +21108,15 @@ const records=[
     "id": "exercise.hanging-knee-raise",
     "name": "Hanging Knee Raise",
     "category": "Abs",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9831,15 +21129,19 @@ const records=[
           ]
         },
         {
-          "groupId": "group.quads",
+          "groupId": "group.obliques",
           "role": "secondary",
-          "weight": 0.15,
+          "weight": 0.35,
           "anatomyCandidates": [
-            "muscle.rectus_femoris",
-            "muscle.vastus_lateralis",
-            "muscle.vastus_medialis"
+            "muscle.obliques"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9848,8 +21150,8 @@ const records=[
       ],
       "secondary": [
         {
-          "m": "Quads",
-          "w": 0.15
+          "m": "Obliques",
+          "w": 0.35
         }
       ]
     }
@@ -9858,14 +21160,15 @@ const records=[
     "id": "exercise.ab-wheel",
     "name": "Ab Wheel",
     "category": "Abs",
-    "equipment": "Unspecified",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "equipment": "Ab wheel",
+    "movementFamily": "Core",
+    "movementType": "Core",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "advanced",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9877,6 +21180,636 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.decline-sit-up",
+    "name": "Decline Sit Up",
+    "category": "Abs",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "bilateral",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.weighted-crunch",
+    "name": "Weighted Crunch",
+    "category": "Abs",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "bilateral",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.hanging-leg-raise",
+    "name": "Hanging Leg Raise",
+    "category": "Abs",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        },
+        {
+          "groupId": "group.obliques",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        {
+          "m": "Obliques",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.captains-chair-knee-raise",
+    "name": "Captains Chair Knee Raise",
+    "category": "Abs",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        },
+        {
+          "groupId": "group.obliques",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": [
+        {
+          "m": "Obliques",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.reverse-crunch",
+    "name": "Reverse Crunch",
+    "category": "Abs",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "bilateral",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.ab-wheel-rollout",
+    "name": "Ab Wheel Rollout",
+    "category": "Abs",
+    "equipment": "Ab wheel",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "advanced",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.dead-bug",
+    "name": "Dead Bug",
+    "category": "Abs",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.hollow-body-hold",
+    "name": "Hollow Body Hold",
+    "category": "Abs",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.side-plank",
+    "name": "Side Plank",
+    "category": "Abs",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.obliques",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        },
+        {
+          "groupId": "group.abs",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.pallof-press",
+    "name": "Pallof Press",
+    "category": "Abs",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.obliques",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        },
+        {
+          "groupId": "group.abs",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cable-woodchop",
+    "name": "Cable Woodchop",
+    "category": "Abs",
+    "equipment": "Cable",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.obliques",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        },
+        {
+          "groupId": "group.abs",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.landmine-rotation",
+    "name": "Landmine Rotation",
+    "category": "Abs",
+    "equipment": "Landmine",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "advanced",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.obliques",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        },
+        {
+          "groupId": "group.abs",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dragon-flag",
+    "name": "Dragon Flag",
+    "category": "Abs",
+    "equipment": "Bodyweight",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "advanced",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abs"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.stability-ball-crunch",
+    "name": "Stability Ball Crunch",
+    "category": "Abs",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "bilateral",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abs",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9893,11 +21826,12 @@ const records=[
     "equipment": "Cable",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
+    "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9909,6 +21843,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9926,10 +21866,11 @@ const records=[
     "movementFamily": "Core",
     "movementType": "Core",
     "laterality": "bilateral",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "beginner",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9941,6 +21882,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9957,11 +21904,12 @@ const records=[
     "equipment": "Dumbbell",
     "movementFamily": "Core",
     "movementType": "Core",
-    "laterality": "unspecified",
+    "laterality": "bilateral",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
@@ -9973,6 +21921,12 @@ const records=[
             "muscle.abs"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
@@ -9983,146 +21937,2817 @@ const records=[
     }
   },
   {
-    "id": "exercise.hanging-leg-raise",
-    "name": "Hanging Leg Raise",
+    "id": "exercise.cable-pallof-press",
+    "name": "Cable Pallof Press",
     "category": "Abs",
-    "equipment": "Unspecified",
+    "equipment": "Cable",
     "movementFamily": "Core",
     "movementType": "Core",
     "laterality": "unspecified",
-    "difficulty": "unspecified",
-    "instructions": null,
+    "difficulty": "intermediate",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.abs",
+          "groupId": "group.obliques",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.abs"
+            "muscle.obliques"
           ]
         },
         {
-          "groupId": "group.quads",
+          "groupId": "group.abs",
           "role": "secondary",
-          "weight": 0.15,
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.barbell-shrug",
+    "name": "Barbell Shrug",
+    "category": "Upper Back",
+    "equipment": "Barbell",
+    "movementFamily": "Scapular movement",
+    "movementType": "Scapular movement",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Move the shoulder blades under control through the intended range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.traps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Trapezius"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "category": "Upper Back",
+    "equipment": "Dumbbell",
+    "movementFamily": "Scapular movement",
+    "movementType": "Scapular movement",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Move the shoulder blades under control through the intended range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.traps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Trapezius"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.high-row",
+    "name": "High Row",
+    "category": "Upper Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.wide-grip-cable-row",
+    "name": "Wide Grip Cable Row",
+    "category": "Upper Back",
+    "equipment": "Cable",
+    "movementFamily": "Horizontal pull",
+    "movementType": "Horizontal pull",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Pull toward the torso without jerking, then lower under control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.upper_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        },
+        {
+          "groupId": "group.lats",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Upper Back"
+      ],
+      "secondary": [
+        {
+          "m": "Lats",
+          "w": 0.35
+        },
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.trap-3-raise",
+    "name": "Trap 3 Raise",
+    "category": "Upper Back",
+    "equipment": "Unspecified",
+    "movementFamily": "Scapular movement",
+    "movementType": "Scapular movement",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Move the shoulder blades under control through the intended range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.traps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower"
+          ]
+        },
+        {
+          "groupId": "group.upper_back",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.infraspinatus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Trapezius"
+      ],
+      "secondary": [
+        {
+          "m": "Upper Back",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.single-arm-pulldown",
+    "name": "Single Arm Pulldown",
+    "category": "Lats",
+    "equipment": "Unspecified",
+    "movementFamily": "Vertical pull",
+    "movementType": "Vertical pull",
+    "laterality": "unilateral",
+    "difficulty": "beginner",
+    "instructions": "Pull through a comfortable range without swinging, then return slowly.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.48,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        },
+        {
+          "groupId": "group.forearms",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Biceps",
+          "w": 0.48
+        },
+        {
+          "m": "Forearms",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.machine-pullover",
+    "name": "Machine Pullover",
+    "category": "Lats",
+    "equipment": "Machine",
+    "movementFamily": "Shoulder extension",
+    "movementType": "Shoulder extension",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Move the arms through a comfortable arc while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.cable-pullover",
+    "name": "Cable Pullover",
+    "category": "Lats",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder extension",
+    "movementType": "Shoulder extension",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Move the arms through a comfortable arc while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lats",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.chest",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.chest_upper",
+            "muscle.chest_mid",
+            "muscle.chest_lower"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Lats"
+      ],
+      "secondary": [
+        {
+          "m": "Chest",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.wrist-curl",
+    "name": "Wrist Curl",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.reverse-wrist-curl",
+    "name": "Reverse Wrist Curl",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.farmer-carry",
+    "name": "Farmer Carry",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.dead-hang",
+    "name": "Dead Hang",
+    "category": "Forearms",
+    "equipment": "Pull-up bar or rings",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.plate-pinch",
+    "name": "Plate Pinch",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.behind-back-wrist-curl",
+    "name": "Behind Back Wrist Curl",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.gripper-hold",
+    "name": "Gripper Hold",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.barbell-finger-curl",
+    "name": "Barbell Finger Curl",
+    "category": "Forearms",
+    "equipment": "Barbell",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.thick-grip-hold",
+    "name": "Thick Grip Hold",
+    "category": "Forearms",
+    "equipment": "Unspecified",
+    "movementFamily": "Grip and wrist",
+    "movementType": "Grip and wrist",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Maintain a controlled grip and move the wrist only as intended.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.forearms",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.brachioradialis",
+            "muscle.forearm_flexors",
+            "muscle.forearm_extensors"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Forearms"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.adductor-machine",
+    "name": "Adductor Machine",
+    "category": "Adductors",
+    "equipment": "Machine",
+    "movementFamily": "Hip adduction",
+    "movementType": "Hip adduction",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Bring the thigh toward the midline through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.adductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.copenhagen-plank",
+    "name": "Copenhagen Plank",
+    "category": "Adductors",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip adduction",
+    "movementType": "Hip adduction",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bring the thigh toward the midline through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.adductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.standing-cable-adduction",
+    "name": "Standing Cable Adduction",
+    "category": "Adductors",
+    "equipment": "Cable",
+    "movementFamily": "Hip adduction",
+    "movementType": "Hip adduction",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Bring the thigh toward the midline through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.adductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.side-lying-adduction",
+    "name": "Side Lying Adduction",
+    "category": "Adductors",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip adduction",
+    "movementType": "Hip adduction",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Bring the thigh toward the midline through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.adductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Adductors"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.sumo-squat",
+    "name": "Sumo Squat",
+    "category": "Adductors",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip adduction",
+    "movementType": "Hip adduction",
+    "laterality": "bilateral",
+    "difficulty": "intermediate",
+    "instructions": "Bring the thigh toward the midline through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.rectus_femoris",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Rectus Femoris"
+        },
+        {
+          "muscleId": "muscle.vastus_lateralis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Lateralis"
+        },
+        {
+          "muscleId": "muscle.vastus_medialis",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Vastus Medialis"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.rectus_femoris",
             "muscle.vastus_lateralis",
             "muscle.vastus_medialis"
           ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.15,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.adductors",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": []
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        },
+        {
+          "groupId": "group.lower_back",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/"
       ]
     },
     "legacy": {
       "primary": [
-        "Abs"
+        "Quads"
       ],
       "secondary": [
         {
-          "m": "Quads",
+          "m": "Glutes",
           "w": 0.15
+        },
+        {
+          "m": "Adductors",
+          "w": 0.35
         }
       ]
     }
   },
   {
-    "id": "exercise.cable-pallof-press",
-    "name": "Cable Pallof Press",
-    "category": "Abs",
+    "id": "exercise.abductor-machine",
+    "name": "Abductor Machine",
+    "category": "Abductors",
+    "equipment": "Machine",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_med",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Medius"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.standing-cable-abduction",
+    "name": "Standing Cable Abduction",
+    "category": "Abductors",
     "equipment": "Cable",
-    "movementFamily": "Unclassified",
-    "movementType": "Unspecified",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.abs",
+          "groupId": "group.abductors",
           "role": "primary",
           "weight": 1,
-          "anatomyCandidates": [
-            "muscle.abs"
-          ]
+          "anatomyCandidates": []
         },
         {
-          "groupId": "group.obliques",
+          "groupId": "group.glutes",
           "role": "secondary",
-          "weight": 0.6,
+          "weight": 0.35,
           "anatomyCandidates": [
-            "muscle.obliques"
+            "muscle.glute_max",
+            "muscle.glute_med"
           ]
         }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Abs"
+        "Abductors"
       ],
       "secondary": [
         {
-          "m": "Obliques",
-          "w": 0.6
+          "m": "Glutes",
+          "w": 0.35
         }
       ]
     }
   },
   {
-    "id": "exercise.side-plank",
-    "name": "Side Plank",
-    "category": "Abs",
+    "id": "exercise.side-lying-leg-raise",
+    "name": "Side Lying Leg Raise",
+    "category": "Abductors",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
+    "laterality": "unilateral",
+    "difficulty": "intermediate",
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.banded-lateral-walk",
+    "name": "Banded Lateral Walk",
+    "category": "Abductors",
+    "equipment": "Band",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_med",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Medius"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.clamshell",
+    "name": "Clamshell",
+    "category": "Abductors",
+    "equipment": "Bodyweight",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_med",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Medius"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.seated-hip-abduction",
+    "name": "Seated Hip Abduction",
+    "category": "Abductors",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip abduction",
+    "movementType": "Hip abduction",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Move the thigh away from the midline without rocking the pelvis.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.glute_med",
+          "role": "participating",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anatomical participation; no isolated activation estimate.",
+          "label": "Gluteus Medius"
+        }
+      ],
+      "contributions": [
+        {
+          "groupId": "group.abductors",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Abductors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.treadmill-run",
+    "name": "Treadmill Run",
+    "category": "Cardio",
+    "equipment": "Treadmill",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.incline-walk",
+    "name": "Incline Walk",
+    "category": "Cardio",
+    "equipment": "Treadmill",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.stationary-bike",
+    "name": "Stationary Bike",
+    "category": "Cardio",
+    "equipment": "Bike",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.rowing-machine",
+    "name": "Rowing Machine",
+    "category": "Cardio",
+    "equipment": "Machine",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower",
+            "muscle.teres_major",
+            "muscle.infraspinatus",
+            "muscle.lats"
+          ]
+        },
+        {
+          "groupId": "group.quads",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.biceps",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.biceps_long",
+            "muscle.biceps_short"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Back"
+      ],
+      "secondary": [
+        {
+          "m": "Quads",
+          "w": 0.35
+        },
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Biceps",
+          "w": 0.35
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.elliptical",
+    "name": "Elliptical",
+    "category": "Cardio",
+    "equipment": "Elliptical",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.stair-climber",
+    "name": "Stair Climber",
+    "category": "Cardio",
+    "equipment": "Stair climber",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.jump-rope",
+    "name": "Jump Rope",
+    "category": "Cardio",
+    "equipment": "Jump rope",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.air-bike",
+    "name": "Air Bike",
+    "category": "Cardio",
+    "equipment": "Bike",
+    "movementFamily": "Conditioning",
+    "movementType": "Conditioning",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a comfortable pace and maintain controlled technique.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.quads",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.rectus_femoris",
+            "muscle.vastus_lateralis",
+            "muscle.vastus_medialis"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.2,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.calves",
+          "role": "secondary",
+          "weight": 0.25,
+          "anatomyCandidates": [
+            "muscle.gastrocnemius",
+            "muscle.soleus"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Quads"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.2
+        },
+        {
+          "m": "Calves",
+          "w": 0.25
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.back-extension",
+    "name": "Back Extension",
+    "category": "Erectors",
+    "equipment": "Unspecified",
+    "movementFamily": "Hip extension",
+    "movementType": "Hip extension",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Extend the hips under control while keeping the trunk stable.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lower_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lower_back"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Erectors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.3
+        },
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.bird-dog",
+    "name": "Bird Dog",
+    "category": "Erectors",
     "equipment": "Bodyweight",
     "movementFamily": "Core",
     "movementType": "Core",
     "laterality": "unspecified",
     "difficulty": "unspecified",
-    "instructions": null,
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
-      "confidence": "estimated group mapping",
+      "confidence": "mechanics-based estimate",
       "headAvailability": "unavailable",
       "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.abs",
+          "groupId": "group.lower_back",
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": [
-            "muscle.abs"
+            "muscle.lower_back"
           ]
         },
         {
-          "groupId": "group.obliques",
+          "groupId": "group.glutes",
           "role": "secondary",
-          "weight": 0.6,
+          "weight": 0.3,
           "anatomyCandidates": [
-            "muscle.obliques"
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
           ]
         }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
       ]
     },
     "legacy": {
       "primary": [
-        "Abs"
+        "Erectors"
       ],
       "secondary": [
         {
-          "m": "Obliques",
-          "w": 0.6
+          "m": "Glutes",
+          "w": 0.3
+        },
+        {
+          "m": "Hamstrings",
+          "w": 0.3
         }
       ]
+    }
+  },
+  {
+    "id": "exercise.superman-hold",
+    "name": "Superman Hold",
+    "category": "Erectors",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.lower_back",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.lower_back"
+          ]
+        },
+        {
+          "groupId": "group.glutes",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.glute_max",
+            "muscle.glute_med"
+          ]
+        },
+        {
+          "groupId": "group.hamstrings",
+          "role": "secondary",
+          "weight": 0.3,
+          "anatomyCandidates": [
+            "muscle.biceps_femoris",
+            "muscle.semitendinosus",
+            "muscle.semimembranosus"
+          ]
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.abs",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Erectors"
+      ],
+      "secondary": [
+        {
+          "m": "Glutes",
+          "w": 0.3
+        },
+        {
+          "m": "Hamstrings",
+          "w": 0.3
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.russian-twist",
+    "name": "Russian Twist",
+    "category": "Obliques",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.obliques",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        },
+        {
+          "groupId": "group.abs",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.side-bend",
+    "name": "Side Bend",
+    "category": "Obliques",
+    "equipment": "Unspecified",
+    "movementFamily": "Core",
+    "movementType": "Core",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Brace the trunk and perform the movement with control.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.obliques",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.obliques"
+          ]
+        },
+        {
+          "groupId": "group.abs",
+          "role": "secondary",
+          "weight": 0.4,
+          "anatomyCandidates": [
+            "muscle.abs"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Obliques"
+      ],
+      "secondary": [
+        {
+          "m": "Abs",
+          "w": 0.4
+        }
+      ]
+    }
+  },
+  {
+    "id": "exercise.neck-flexion",
+    "name": "Neck Flexion",
+    "category": "Neck",
+    "equipment": "Unspecified",
+    "movementFamily": "Neck movement",
+    "movementType": "Neck movement",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use gentle, controlled movement within a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.neck",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Neck"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.neck-extension",
+    "name": "Neck Extension",
+    "category": "Neck",
+    "equipment": "Unspecified",
+    "movementFamily": "Neck movement",
+    "movementType": "Neck movement",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Use gentle, controlled movement within a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.neck",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Neck"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.neck-lateral-flexion",
+    "name": "Neck Lateral Flexion",
+    "category": "Neck",
+    "equipment": "Unspecified",
+    "movementFamily": "Neck movement",
+    "movementType": "Neck movement",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use gentle, controlled movement within a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.neck",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Neck"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.neck-isometric-hold",
+    "name": "Neck Isometric Hold",
+    "category": "Neck",
+    "equipment": "Unspecified",
+    "movementFamily": "Neck movement",
+    "movementType": "Neck movement",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use gentle, controlled movement within a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.neck",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Neck"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.smith-machine-shrug",
+    "name": "Smith Machine Shrug",
+    "category": "Trapezius",
+    "equipment": "Smith machine",
+    "movementFamily": "Scapular movement",
+    "movementType": "Scapular movement",
+    "laterality": "bilateral",
+    "difficulty": "beginner",
+    "instructions": "Move the shoulder blades under control through the intended range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.traps",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower"
+          ]
+        }
+      ],
+      "stabilizers": [],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Trapezius"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.cable-external-rotation",
+    "name": "Cable External Rotation",
+    "category": "Rotator Cuff",
+    "equipment": "Cable",
+    "movementFamily": "Shoulder rotation",
+    "movementType": "Shoulder rotation",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a light resistance and rotate the shoulder through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Rotator Cuff"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.band-external-rotation",
+    "name": "Band External Rotation",
+    "category": "Rotator Cuff",
+    "equipment": "Band",
+    "movementFamily": "Shoulder rotation",
+    "movementType": "Shoulder rotation",
+    "laterality": "unspecified",
+    "difficulty": "unspecified",
+    "instructions": "Use a light resistance and rotate the shoulder through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Rotator Cuff"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.side-lying-external-rotation",
+    "name": "Side Lying External Rotation",
+    "category": "Rotator Cuff",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder rotation",
+    "movementType": "Shoulder rotation",
+    "laterality": "unilateral",
+    "difficulty": "unspecified",
+    "instructions": "Use a light resistance and rotate the shoulder through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Rotator Cuff"
+      ],
+      "secondary": []
+    }
+  },
+  {
+    "id": "exercise.prone-w-raise",
+    "name": "Prone W Raise",
+    "category": "Rotator Cuff",
+    "equipment": "Unspecified",
+    "movementFamily": "Shoulder rotation",
+    "movementType": "Shoulder rotation",
+    "laterality": "unspecified",
+    "difficulty": "intermediate",
+    "instructions": "Use a light resistance and rotate the shoulder through a comfortable range.",
+    "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
+    "mapping": {
+      "confidence": "mechanics-based estimate",
+      "headAvailability": "unavailable",
+      "headTargets": [],
+      "contributions": [
+        {
+          "groupId": "group.rotator_cuff",
+          "role": "primary",
+          "weight": 1,
+          "anatomyCandidates": []
+        }
+      ],
+      "stabilizers": [
+        {
+          "groupId": "group.shoulders",
+          "role": "stabilizing",
+          "weight": null
+        }
+      ],
+      "reviewNote": "Typical execution; contributions vary with technique.",
+      "references": [
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+      ]
+    },
+    "legacy": {
+      "primary": [
+        "Rotator Cuff"
+      ],
+      "secondary": []
     }
   }
 ];
 const byId=new Map(records.map(r=>[r.id,r]));
 const byName=new Map(records.map(r=>[r.name.toLowerCase(),r]));
-const groupNames={"group.chest":"Chest","group.shoulders":"Shoulders","group.triceps":"Triceps","group.back":"Back","group.biceps":"Biceps","group.quads":"Quads","group.hamstrings":"Hamstrings","group.glutes":"Glutes","group.calves":"Calves","group.abs":"Abs","group.forearms":"Forearms","group.obliques":"Obliques","group.lower_back":"Erectors","group.upper_back":"Upper Back","group.lats":"Lats","group.traps":"Trapezius","group.rotator_cuff":"Rotator Cuff","group.adductors":"Adductors","group.abductors":"Abductors","group.neck":"Neck","group.cardio":"Cardio"};
+const groupNames={"group.chest":"Chest","group.shoulders":"Shoulders","group.triceps":"Triceps","group.back":"Back","group.biceps":"Biceps","group.quads":"Quads","group.hamstrings":"Hamstrings","group.glutes":"Glutes","group.calves":"Calves","group.abs":"Abs","group.forearms":"Forearms","group.obliques":"Obliques","group.lower_back":"Erectors","group.upper_back":"Upper Back","group.lats":"Lats","group.traps":"Trapezius","group.rotator_cuff":"Rotator Cuff","group.adductors":"Adductors","group.abductors":"Abductors","group.neck":"Neck","group.cardio":"Cardio","group.tibialis_anterior":"Tibialis anterior"};
 const api={records,byId,groupNames,find:name=>byName.get(String(name||'').trim().toLowerCase())||null};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.RepwiseExerciseCatalog=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
