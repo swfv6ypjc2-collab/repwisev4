@@ -184,3 +184,18 @@ Validation: full existing regression suite passed, 9 new performance checks pass
 ## Stage 7 checkpoint — v48
 Added Home top-three Exercise Insights, full list, exercise detail and performance history with weight, repetitions, estimated strength and volume trends. Records remain variation-specific. History includes the current recurring schedule alongside recorded calendar history. Settings now store local training profile preferences, and beginner experience adds technique guidance. Fixed Home navigation from secondary screens.
 Validation: all regression suites passed and isolated Edge verified insights navigation, chart screens, preference persistence, history and the previous smoke journey. Physical Safari acceptance and independent verification of every preference combination remain open. Stage 8 remains DEFERRED — NOT STARTED.
+## Stage 9 and controlled visual restoration — v49
+Claude r4 remains the visual reference. Home uses the compact four-metric grid and prominent Start Workout button, retains the weekly calendar strip, Past Sessions, recovery and insights. Training immediately shows the selected routine’s day cards and offers explicit routine selection. History starts with the calendar. Settings remain the newer experience. The r4 GLB is unchanged.
+Routine switching saves the current plan and changes the active plan only. New workouts snapshot the routine ID and name. Existing history is never rewritten by switching. The full anatomy view supports first-tap selection and second-tap detail navigation in both Recovery and Most Trained. Head chips remain available. Drag, multi-touch, wheel and keyboard rotation invalidate repeat eligibility. Detail screens offer a return to full anatomy. Unmapped statistics remain unavailable.
+Stage 9 includes viewport and safe-area adjustments, reduced-motion-aware navigation and keyboard handling. Desktop Edge and 390 × 844 emulation cover the app and offline reload. Physical iPhone Safari, standalone installation, keyboard/chrome behavior and final Claude anatomy approval remain unverified. Stage 8 is DEFERRED — NOT STARTED.
+### Anatomy interaction acceptance
+- [x] First clean tap selects a muscle and highlights the group.
+- [x] Second clean tap on that group opens Recovery details in Recovery and training details in Most Trained.
+- [x] Different groups select normally; movement, multi-touch, wheel and keyboard rotation cancel repeat eligibility.
+- [x] Head chips and full-anatomy return remain available.
+- [x] Automated gesture decision coverage includes all 16 selectable groups in both modes.
+- [x] Isolated Edge mesh-picking sweep passed for all 16 groups in Recovery and Most Trained, including first selection, repeated selection, detail navigation and return.
+- [ ] Physical iPhone touch, rotation, selection and Safari standalone acceptance.
+### v49 verification results
+The isolated Edge mesh sweep passed all 32 group/mode combinations, using visible projected triangle points and actual browser pointer events. The sweep also checked the accessible muscle picker and mode-specific detail button for every group. Automated tests cover switching between every pair of groups and rejecting drag, long press and multiple pointers. Geometry, muscle IDs and model SHA-256 are unchanged from r4. The picker also provides access when a surface is difficult to tap.
+The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotation, service-worker control, offline reload and local storage. It cannot verify iOS Safari, actual Home Screen installation, Safari chrome or physical touch ergonomics. Final Claude anatomy and physical iPhone acceptance remain open.

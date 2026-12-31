@@ -31,6 +31,8 @@ jobs:
           node tests/settings-pwa.test.cjs
           node tests/exercise-catalog.test.cjs
           node tests/anatomy-r4.test.cjs
+          node tests/anatomy-gestures.test.cjs
+          node tests/performance.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'
@@ -59,7 +61,7 @@ jobs:
         run: |
           mkdir -p site/staging
           cp -R staging-source/anatomy site/staging/
-          cp staging-source/index.html staging-source/body.js staging-source/anatomy.js staging-source/performance.js staging-source/enhancements.js staging-source/extra.js staging-source/upgrade.js staging-source/v17.js staging-source/pwa-update.js staging-source/exercise-catalog.js staging-source/manifest.json staging-source/repwise-logo.svg staging-source/icon-180.png staging-source/icon-192.png staging-source/icon-512.png staging-source/repwise_grouped_muscles.glb staging-source/sw.js site/staging/
+          cp staging-source/index.html staging-source/body.js staging-source/anatomy.js staging-source/mobile.css staging-source/mobile.js staging-source/performance.js staging-source/enhancements.js staging-source/extra.js staging-source/upgrade.js staging-source/v17.js staging-source/pwa-update.js staging-source/exercise-catalog.js staging-source/manifest.json staging-source/repwise-logo.svg staging-source/icon-180.png staging-source/icon-192.png staging-source/icon-512.png staging-source/repwise_grouped_muscles.glb staging-source/sw.js site/staging/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>REPWISE — Training, Recovery & Progress</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="repwise-logo.svg">
@@ -299,7 +299,8 @@ body{overflow-x:hidden;}
 .rx-week-strip small,.rx-week-strip b{display:block}
 .rx-week-strip small{color:#a1a1aa;font-size:11px}
 .rx-week-strip .today{border-color:#8b5cf6;background:#28223c}
-</style></head>
+</style>
+</head>
 <body>
 <div id="rw-startup" role="status" aria-label="REPWISE is starting">
   <div class="rw-startup-lockup">
@@ -467,6 +468,7 @@ requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rw-startup')?.
 <script src="extra.js"></script>
 <script src="upgrade.js"></script>
 <script src="performance.js"></script>
+<script src="mobile.js"></script>
 <script src="enhancements.js"></script>
 <script src="v17.js"></script>
 <script src="pwa-update.js"></script>
@@ -490,3 +492,5 @@ body .rx-add>.rx-search-box>b{display:none}
 #v .g button.today{outline:2px solid var(--rw-lilac);outline-offset:1px;font-weight:800}
 #v .rx-year-grid button.today{outline:2px solid var(--rw-lilac);outline-offset:1px}
 .rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>
+
+<link rel="stylesheet" href="mobile.css">

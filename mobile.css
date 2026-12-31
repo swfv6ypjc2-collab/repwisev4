@@ -1,0 +1,65 @@
+/* Safe-area spacing uses the browser's visible viewport in standalone and Safari. */
+@media (max-width: 600px) {
+  #v {
+    height: 100vh;
+    height: 100dvh;
+    padding-bottom: calc(78px + max(8px, env(safe-area-inset-bottom, 0px)));
+    scroll-padding-bottom: calc(78px + max(8px, env(safe-area-inset-bottom, 0px)));
+    overscroll-behavior-y: contain;
+  }
+  #n { bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  #r { bottom: calc(76px + max(8px, env(safe-area-inset-bottom, 0px))); }
+  input, textarea, select { font-size: 16px; }
+  .rx-keyboard #v {
+    top: var(--rx-visual-top, 0px);
+    height: var(--rx-visual-height, 100dvh);
+    padding-bottom: 20px;
+    scroll-padding-bottom: 20px;
+  }
+  .rx-keyboard #n, .rx-keyboard #r { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #v { scroll-behavior: auto !important; }
+}
+
+/* Compact layout based on the Claude r4 dashboard and workout-day cards. */
+.rx-compact-header, .rx-brand, .rx-routine-select {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.rx-compact-header { justify-content: space-between; margin-bottom: 12px; }
+.rx-brand h1 { margin: 0 !important; }
+.rx-brand .m { display: block; }
+.rx-compact-home .rx-start { margin: 0 0 10px; }
+.rx-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+#v .rx-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+  min-height: 88px;
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: var(--rw-surface, #17171f);
+}
+.rx-metric small, .rx-metric span { color: #a1a1aa; font-size: 11px; }
+.rx-metric b { font-size: 22px; line-height: 1.15; }
+.rx-home-week { margin: 10px 0 0; }
+.rx-home-week .rx-week-strip { margin-top: 6px; }
+.rx-empty-sessions { text-align: center; padding: 18px 12px; }
+.rx-empty-sessions p { margin: 6px auto 0; max-width: 280px; }
+.rx-compact-home h2, .rx-compact-training h2 { margin-top: 17px; }
+.rx-routine-select { min-width: 0; flex-wrap: wrap; }
+.rx-routine-select select { max-width: 180px; }
+.rx-day-card { padding: 12px 14px; }
+.rx-day-card .f { gap: 8px; }
+@media (max-width: 400px) {
+  .rx-day-card button { padding-left: 10px; padding-right: 10px; }
+}
