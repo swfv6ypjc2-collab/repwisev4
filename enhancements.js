@@ -177,18 +177,30 @@ function rxChart(values,label,suffix='',color='#8B5CF6'){
 function rxRangeWorkouts(){const now=Date.now(),span=rxRange?rxRange*864e5:Infinity;return (d.past||[]).filter(w=>now-new Date(w.date).getTime()<=span).sort((a,b)=>new Date(a.date)-new Date(b.date));}
 function rxDailySeries(){const ws=rxRangeWorkouts(),map=new Map();ws.forEach(w=>{const k=rxLocalISO(w.date);const old=map.get(k)||{date:k,sets:0,volume:0,workouts:0};old.workouts++;(w.sets||[]).filter(rxWorking).forEach(s=>{old.sets++;old.volume+=rwWt(s)*(+s.reps||0);});map.set(k,old);});return [...map.values()].sort((a,b)=>a.date.localeCompare(b.date));}
 function rxHome(){
- const recoveryData=rxRecovery(),trainedRecovery=recoveryData.filter(x=>x.hasData);
- let html=rxHomeBase();
- html=html.replace(/<div class="kpis">[\s\S]*?<\/div>\s*<h2>Last session<\/h2>/,`<div class="kpis rx-home-kpis"><button class="c" data-rx="open|recovery"><span class="m">Recovery</span><b>${trainedRecovery.length?Math.round(trainedRecovery.reduce((a,x)=>a+x.p,0)/trainedRecovery.length)+'%':'—'}</b><small>Open muscle recovery</small></button><button class="c" data-rx="open|sets"><span class="m">Sets · 7 days</span><b>${(d.past||[]).filter(w=>Date.now()-new Date(w.date)<7*864e5).reduce((a,w)=>a+(w.sets||[]).filter(rxWorking).length,0)}</b><small>Training volume</small></button><button class="c" data-rx="open|bodyweight"><span class="m">Bodyweight · ${rxEsc(units)}</span><b>${d.weightLogs?.length?(+(d.weightLogs.slice().sort((a,b)=>new Date(b.date)-new Date(a.date))[0].value)*(units==='lb'?2.20462:1)).toFixed(1):rxEsc(d.bw||'—')}</b><small>Weight history</small></button><button class="c" data-rx="open|history"><span class="m">Days since workout</span><b>${d.past?.length?Math.max(0,Math.floor((Date.now()-new Date(d.past.slice().sort((a,b)=>new Date(b.date)-new Date(a.date))[0].date))/864e5)):'—'}</b><small>Open calendar</small></button></div><h2>Last session</h2>`);
- const sessions=(d.past||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
- html=html.replace(/<h2>Last session<\/h2>[\s\S]*?<h2>Muscle recovery map<\/h2>/,`<h2>Past Sessions</h2>${sessions.length?sessions.map(w=>`<button class="rw-history-session" data-rx="workout|${rxEsc(w.id||w.date)}"><span><b>${rxEsc(w.name||'Workout')}</b><small>${rxFmtDate(w.date)} · ${(w.sets||[]).filter(rxWorking).length} working sets · ${w.mins||0} min</small></span><span>›</span></button>`).join(''):`<section class="c rw-empty"><b>No completed workouts yet</b><p class="m">Your recent sessions will appear here after you complete your first workout.</p></section>`}<button class="rw-secondary-action" data-rx="open|sessions">View all sessions</button><h2>Muscle recovery map</h2>`);
- html=html.replace(/<div class="c"><b>Goal and weight \(lb\)<\/b>[\s\S]*?<\/div><\/div>/,'');
- html=html.replace(/<div class="c"><b>Training notes<\/b>[\s\S]*?<\/div>/,'');
- html=html.replace(/<button class="rw-home-last-session"[\s\S]*?<\/button>/,'');
- html=html.replace('<h2>Muscle recovery map</h2>','<div class="f rx-section-head"><h2>Muscle recovery map</h2><button class="rw-chevron" data-rx="open|recovery" aria-label="Open full recovery map">›</button></div>');
- if(d.pendingCompletion)html+=`<section class="c"><b>Workout ready to save</b><p class="m">Finish adding your recovery rating and notes.</p><button class="rw-secondary-action" data-rx="open|completion">Continue workout completion</button></section>`;
- html+=`<section class="c"><b>Body measurements</b><p class="m">Track circumference changes over time.</p><button class="rw-secondary-action" data-rx="open|measurements">Open measurements</button></section>`;
- return html;
+ const now=new Date(),today=(now.getDay()+6)%7,dayIndex=d.week?.[today],planned=d.days?.[dayIndex];
+ const monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-today);
+ const sessions=(d.past||[]).slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+ const week=sessions.filter(w=>new Date(w.date)>=monday&&new Date(w.date)<=now);
+ const activeDays=new Set(week.map(w=>rxLocalISO(w.date)));
+ const latest=sessions[0],recovery=rxRecovery().filter(x=>x.hasData);
+ const avg=recovery.length?Math.round(recovery.reduce((a,x)=>a+x.p,0)/recovery.length):null;
+ const action=d.now?'<button class="go" data-rx="continue-session">Continue workout</button>':
+   planned?'<button class="go" data-rx="start-day|'+dayIndex+'">Start planned workout</button>':
+   '<button class="go" data-a="menu">Start workout</button>';
+ return `<div class="f"><div class="f"><img class="rw-home-logo" src="icon-180.png" alt="REPWISE logo" width="38" height="38"><div><h1>REPWISE</h1><span class="m">Training, recovery &amp; progress</span></div></div><button data-a="settings" aria-label="Settings">⚙</button></div>
+ <section class="c rx-dashboard-hero"><div class="rw-eyebrow">${rxEsc(now.toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'}))}</div>
+ <h1>Home</h1><p class="m">${d.now?'Your workout is in progress.':planned?'Today’s plan · '+rxEsc(planned.n||'Workout day'):'No workout scheduled today.'}</p>
+ ${action}${d.now||planned?'':'<button class="rw-secondary-action" data-rw="unplanned">Start an unplanned workout</button>'}</section>
+ <section class="c"><div class="f"><b>This week</b><button data-rx="open|history">Calendar ›</button></div>
+ <p class="m">${week.length} workouts · ${activeDays.size} training days</p>
+ <div class="rx-week-strip">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((label,i)=>{const date=new Date(monday);date.setDate(date.getDate()+i);const done=activeDays.has(rxLocalISO(date));return `<div class="${i===today?'today':''}"><small>${label}</small><b>${done?'✓':date.getDate()}</b></div>`}).join('')}</div></section>
+ <div class="f rx-section-head"><h2>Muscle recovery</h2><button class="rw-chevron" data-rx="open|recovery" aria-label="Open recovery">›</button></div>
+ <p class="m">${avg===null?'No recovery estimates yet.':avg+'% average estimated recovery across trained muscles.'}</p>
+ ${slides(rxRecovery(),[])}
+ <h2>Recent workout</h2>${latest?`<button class="rw-history-session" data-rx="workout|${rxEsc(latest.id||latest.date)}"><span><b>${rxEsc(latest.name||'Workout')}</b><small>${rxFmtDate(latest.date)} · ${(latest.sets||[]).filter(rxWorking).length} working sets</small></span><span>›</span></button>`:'<section class="c"><p class="m">Your completed workouts will appear here.</p></section>'}
+ <button class="rw-secondary-action" data-rx="open|sessions">View all sessions</button>
+ <h2>Progress</h2><div class="rw-shortcut-grid">
+ ${[['bodyweight','Bodyweight'],['statistics','Statistics'],['measurements','Measurements'],['library','Exercise library']].map(([id,label])=>`<button class="rw-shortcut" data-rx="open|${id}"><b>${label} ›</b></button>`).join('')}</div>`;
 }
 const rxHomeBase=home;
 home=rxHome;
@@ -346,6 +358,7 @@ document.addEventListener('click',e=>{
  if(a==='workout'){e.preventDefault();rxOpenWorkout(v);return;}
  if(a==='muscle'){rxSelectedExercise=v;rxNavigate('muscle-detail');return;}
  if(a==='range'){rxRange=+v;draw();return;}
+ if(a==='continue-session'){if(d.now){rxScreen='';tab='Training';view='';edit=null;draw();$('v').scrollTop=0;}return;}
  if(a==='training-period'){rxTrainingPeriod=v;draw();return;}
  if(a==='date'){sel=v;const selectedDate=new Date(v);if(!isNaN(selectedDate))month=new Date(selectedDate.getFullYear(),selectedDate.getMonth(),1);draw();return;}
  if(a==='clear-date'){sel='';draw();return;}

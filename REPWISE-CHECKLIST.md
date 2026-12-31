@@ -154,3 +154,12 @@ search/filter, workout save/reload, recovery and Most Trained attribution,
 and previous-week filtering. No runtime exceptions were observed. Regression
 checks include the r4 model hash and all 33 registry IDs. Physical iPhone,
 visual anatomy acceptance and final Claude geometry remain unverified.
+
+## Stage 4 — dashboard checkpoint, v45
+
+Home now prioritizes the planned workout or an in-progress session, displays
+actual weekly activity, and links to Recovery, Most Trained, recent sessions
+and progress screens. The existing anatomy carousel and settings remain
+available. Weekly activity counts logged workouts and distinct training days.
+Desktop browser smoke tests cover the dashboard and resuming a workout.
+Physical iPhone layout acceptance remains pending.

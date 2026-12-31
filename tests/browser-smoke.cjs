@@ -19,6 +19,7 @@ try{
  const check=(v,m)=>{if(!v)throw Error(m);console.log('PASS',m)};
  const waitModel=async id=>{for(let i=0;i<80;i++){if(await ev('!!window.REPWISE_ANATOMY_AUDIT?.state('+JSON.stringify(id)+')'))return;await sleep(200)}throw Error('Model did not render: '+id)};
  await waitModel('a3d');
+ check(await ev("!!document.querySelector('.rx-week-strip')&&!!document.querySelector('.rx-dashboard-hero')"),'Dashboard and weekly activity');
  check(await ev("document.querySelector('#a3d').innerText.includes('Claude v32 WIP r4')"),'Staging anatomy source label');
  check(!(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').detail")),'Home uses whole-muscle view');
  await ev("document.querySelector('[data-rx=\"open|recovery\"]').click()");await waitModel('a3d');
@@ -48,6 +49,10 @@ try{
  await ev("document.querySelector('[data-rx=\"day-save\"]')?.click()");await sleep(100);
  await ev("document.querySelector('[data-rx=\"start-day|0\"]').click()");await sleep(200);
  check(await ev("document.body.innerText.includes('Incline Dumbbell Press')"),'Selected exercise in active workout');
+ await ev("document.querySelector('[data-a=\"tab,Home\"]').click()");await sleep(200);
+ check(await ev("!!document.querySelector('[data-rx=continue-session]')"),'Dashboard offers continue');
+ await ev("document.querySelector('[data-rx=continue-session]').click()");await sleep(200);
+ check(await ev("!!document.querySelector('[data-rx-set]')"),'Continue resumes active workout');
  console.log('SESSION CONTROLS',await ev("Array.from(document.querySelectorAll('[data-rx-set]')).slice(0,4).map(e=>[e.tagName,e.dataset.rxSet,e.value])"));
  await ev("(()=>{for(const [key,val] of [['wt','20'],['reps','8']]){const e=document.querySelector('[data-rx-set=\"6,0,'+key+'\"]');if(e){e.value=val;e.dispatchEvent(new Event('change',{bubbles:true}));}}})()");
  await ev("document.querySelector('[data-rx=\"set-done|6,0\"]').click()");await sleep(100);

@@ -290,7 +290,15 @@ body{overflow-x:hidden;}
 @media(prefers-reduced-motion:reduce){#rw-startup{transition:none}.rw-startup-progress:after{animation:none;width:100%}}
 
 .rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>
-</head>
+<style>
+.rx-dashboard-hero{border-color:#554178;background:linear-gradient(135deg,#252038,#17171f)}
+.rx-dashboard-hero h1{margin:.25rem 0}
+.rx-week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}
+.rx-week-strip>div{min-width:0;border:1px solid #30303d;border-radius:10px;padding:6px 1px}
+.rx-week-strip small,.rx-week-strip b{display:block}
+.rx-week-strip small{color:#a1a1aa;font-size:11px}
+.rx-week-strip .today{border-color:#8b5cf6;background:#28223c}
+</style></head>
 <body>
 <div id="rw-startup" role="status" aria-label="REPWISE is starting">
   <div class="rw-startup-lockup">
