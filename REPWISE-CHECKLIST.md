@@ -290,3 +290,5 @@ Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages 
 - [x] Edge emulation at 390 × 844 in both themes checked timer lifecycle, discard confirmation, workout insights, history grouping and viewport fit using isolated synthetic data.
 - [ ] On the installed iPhone app, check the Home indicator, bottom navigation and last scrollable card with no extra gap. Compare Safari tab behavior separately.
 - [ ] On a physical iPhone, verify workout-specific 3D selection, rotation and supported head targeting.
+- [x] Isolated deployed-staging browser smoke test loaded WebGL, dragged the model, selected Chest and its upper section, and checked Recovery has no head controls. No failed requests or uncaught exceptions were observed.
+- [ ] Review the live staging interface in the user's Chrome tab. Desktop control returned “failed to activate captured window.”
