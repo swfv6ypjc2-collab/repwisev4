@@ -36,6 +36,12 @@ try{
  check(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').head==='chest_upper'"),'Subdivision selection');
  await ev("document.querySelector('[data-rx=back]').click()");await sleep(250);
  await ev("document.querySelector('[data-a=\"tab,Training\"]')?.click()");await sleep(300);
+ await ev("document.querySelector('[data-rx^=\"routine-review|\"]').click()");await sleep(100);
+ check(await ev("!d.now&&!!document.querySelector('[data-rx^=\"day-edit|\"]')"),'Routine card opens review without starting');
+ await ev("document.querySelector('[data-rx^=\"routine-duplicate|\"]').click()");await sleep(100);
+ check(await ev("d.routines.length>=2"),'Routine duplication');
+ await ev("document.querySelector('[data-rx=routine-list]').click()");await sleep(100);
+ await ev("document.querySelector('[data-rx^=\"routine-review|\"]').click()");await sleep(100);
  await ev("document.querySelector('[data-rx=\"open|library\"]')?.click()");await sleep(300);
  await ev("document.querySelector('[data-rx=\"lib-filter|Dumbbell\"]').click()");
  check(await ev("Array.from(document.querySelectorAll('[data-rx^=\"exercise-detail|\"]')).every(b=>b.innerText.includes('Dumbbell'))"),'Dumbbell filter');
@@ -46,6 +52,10 @@ try{
  await ev("document.querySelector('[data-rx^=\"add-exercise-to-training|\"]').click()");await sleep(200);
  await ev("document.querySelector('[data-rx=\"day-edit|0\"]')?.click()");await sleep(100);
  check(await ev("document.body.innerText.includes('Incline Dumbbell Press')"),'Exercise added to routine');
+ const firstExercise=await ev("d.days[0].e[0].n");
+ await ev("document.querySelector('[data-rx=\"routine-move-ex|0,1\"]').click()");await sleep(100);
+ check(await ev("d.days[0].e[1].n==="+JSON.stringify(firstExercise)),'Exercise reordering');
+ await ev("document.querySelector('[data-rx=\"routine-move-ex|1,-1\"]').click()");await sleep(100);
  await ev("document.querySelector('[data-rx=\"day-save\"]')?.click()");await sleep(100);
  await ev("document.querySelector('[data-rx=\"start-day|0\"]').click()");await sleep(200);
  check(await ev("document.body.innerText.includes('Incline Dumbbell Press')"),'Selected exercise in active workout');

@@ -194,3 +194,17 @@ and progress screens. The existing anatomy carousel and settings remain
 available. Weekly activity counts logged workouts and distinct training days.
 Desktop browser smoke tests cover the dashboard and resuming a workout.
 Physical iPhone layout acceptance remains pending.
+
+## Stage 5 — routine planning checkpoint, v46
+
+Training opens a vertical routine list. Opening a routine enters review,
+without starting a workout. Routines can be created, renamed, duplicated and
+deleted. Optional editable examples cover Push, Pull, Legs, Upper, Lower and
+Full Body. Workout days and exercises can be reordered, days duplicated, and
+weekly assignments follow reordered days. Existing local plans remain intact.
+The day-name field is saved as it is edited.
+
+Desktop Edge verified routine review, duplication and exercise reordering
+alongside the existing workout save/reload flow. Exercise guidance uses
+catalog text where available. No unverified demonstration videos were added.
+Physical-device and broader planning acceptance remain pending.
