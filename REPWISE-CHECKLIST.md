@@ -97,3 +97,5 @@ The user reported the v36 to v37 popup appeared in less than one second on iPhon
 The user reported no popup after fully closing and reopening the iPhone app. Diagnostics showed v38 and waiting None. The precise activation moment was not observed. Test 4 deploys v39 to test Maybe later and manual recovery. Physical result pending.
 ### Test 4 dismissal and deferred update retry
 The user reported that the popup did not return after closing and reopening and that v39 loaded. Natural activation after closure is consistent with this result. The manual installation path was not tested because v39 was already active. v40 is prepared for a retry of Maybe later followed by Check for updates before closing. Physical result pending.
+### Test 4 physical result
+The user reported that the update popup returned after Check for updates, they pressed Update REPWISE, and PWA diagnostics then showed v40. This confirms the deferred update could be installed on the iPhone. The exact controlling, active and waiting fields were not separately reported. Test 3 observed no repeat popup after closure and v38 with waiting None. Stage 2 remains paused pending explicit approval.
