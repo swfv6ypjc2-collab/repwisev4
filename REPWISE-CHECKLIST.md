@@ -292,3 +292,11 @@ Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages 
 - [ ] On a physical iPhone, verify workout-specific 3D selection, rotation and supported head targeting.
 - [x] Isolated deployed-staging browser smoke test loaded WebGL, dragged the model, selected Chest and its upper section, and checked Recovery has no head controls. No failed requests or uncaught exceptions were observed.
 - [ ] Review the live staging interface in the user's Chrome tab. Desktop control returned “failed to activate captured window.”
+
+## Staging v61
+
+- [x] Restore compact floating navigation with safe-area-aware spacing.
+- [x] Verify scroll bounds and navigation placement across Home, Training, Insights and History at 390 × 844 in Edge emulation.
+- [x] Check timer pause, immediate resume, final-set removal and completion in an isolated browser.
+- [x] Render the full anatomy surface while restricting workout-specific selection.
+- [ ] Verify the installed iPhone Home Screen safe area, timer contrast and anatomy appearance in both themes.

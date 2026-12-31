@@ -314,3 +314,11 @@ Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages 
 - Workout model regions without a direct catalog-to-model match are identified in the workout insights panel. No geometry or stored workout data was changed.
 - Local Edge browser emulation at 390 × 844 passed light and dark workout, history, statistics and viewport checks with synthetic data. The light run simulated standalone detection. WebGL was disabled for these automated interaction tests, so physical Home Screen layout and live 3D interaction still need review.
 - A separate isolated Edge smoke test against deployed staging loaded the WebGL model, responded to drag, selected Chest, switched modes and selected the upper chest section. No browser exceptions or failed requests were observed. The user's Chrome window could be inspected but could not be activated by the desktop control tool.
+
+## Staging v61 — navigation, timer and anatomy visibility
+
+- Restored the floating navigation styling from v59, with a compact mobile height and a single safe-area calculation. Content scrolls behind the translucent bar and has enough end padding to clear it. The timer has its own row.
+- The v60 navigation had become a full-width flex row with safe-area padding. The restored pill extends its background slightly into the safe area while keeping controls above the home indicator.
+- Rest timer colors now follow Light Mode. Resuming updates it immediately. Checking the final planned set clears it even when earlier sets were skipped, and stale timers cannot return on completion.
+- The workout-scoped viewer previously omitted unworked meshes from rendering, leaving holes in the surface. It now renders the full opaque model and limits picking separately. Neutral lighting and contrast were improved without changing the GLB.
+- Edge emulation at 390 × 844 with a simulated 47px top and 34px bottom inset checked navigation and scroll bounds on Home, Training, Insights and History, plus timer pause, resume, final set and completion. Physical iPhone verification remains open.

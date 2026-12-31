@@ -280,34 +280,76 @@
 .rw-more-rows { margin-top:6px; }
 
 
-/* The viewport owns safe areas once. The navigation is a flex row, so the
-   scroll pane needs no second home-indicator or navigation offset. */
+/* Restore the floating navigation from the pre-v60 layout. Content scrolls
+   behind the translucent pill, with enough end padding to reveal the last item. */
+#app-stage {
+  position: fixed; inset: 64px 0 0; width: auto; height: auto; min-height: 0;
+  display: flex; flex-direction: column; margin: 0;
+  padding: 0; background: var(--rw-bg);
+}
+#v {
+  position: relative; inset: auto; flex: 1 1 0; min-height: 0;
+  width: 100%; height: auto; margin: 0 auto; overflow-x: hidden; overflow-y: auto;
+  padding-bottom: 102px; scroll-padding-bottom: 90px;
+}
+#n {
+  position: absolute; inset: auto auto 16px 50%; transform: translateX(-50%);
+  width: min(420px, calc(100% - 36px)); max-width: 420px; height: 66px;
+  padding: 7px 14px; border: 1px solid var(--rw-border); border-radius: 40px;
+  background: rgba(21,21,28,.84); box-shadow: 0 12px 38px #0007;
+}
+#n button.on { background: rgba(139,92,246,.13); color: var(--rw-lilac); }
+:root[data-theme="light"] #n {
+  background: rgba(244,244,247,.84); box-shadow: 0 6px 22px #36244926;
+}
+:root[data-theme="light"] #n button.on { color: #6d28d9; }
+/* The timer occupies its own row above the scroll boundary. It cannot
+   cover Finish or any other workout control. */
+#r {
+  position: relative; inset: auto; transform: none; flex: 0 0 auto;
+  width: min(520px, calc(100% - 28px)); max-width: 520px; margin: 0 auto 90px;
+}
+#app-stage:has(#r:not(:empty)) #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
+#r:empty { display: none; }
+#r .rw-rest-card { color: var(--rw-text); background: var(--rw-surface); }
+.rw-rest-track { height: 5px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: #34303f; }
+.rw-rest-track i { display: block; height: 100%; border-radius: inherit; background: #8b5cf6; }
+:root[data-theme="light"] #r .rw-rest-card {
+  background: #fff; color: #252033; border-color: #cbb9e9; box-shadow: 0 4px 16px #34234d20;
+}
+:root[data-theme="light"] #r button { background: #f0eafa; color: #452079; border-color: #d8cbea; }
+:root[data-theme="light"] #r .rw-rest-track { background: #e5dcef; }
 @media (max-width: 600px) {
   :root { padding: 0; }
   html, body { width: 100%; height: 100%; min-height: 0; margin: 0; overflow: hidden; }
   #app-stage {
     position: fixed; inset: 0; width: auto; height: auto; min-height: 0;
-    display: flex; flex-direction: column; margin: 0; padding: 0;
+    display: flex; flex-direction: column; margin: 0;
+    /* The pill's background may extend into the safe area. Its controls
+       stay above the home indicator, with no second bottom inset. */
+    --rw-nav-bottom: max(8px, calc(env(safe-area-inset-bottom, 0px) - 12px));
+    --rw-nav-height: 56px;
+    padding: 0;
     background: var(--rw-bg);
   }
   #v, .rx-keyboard #v {
     position: relative; inset: auto; flex: 1 1 0; min-height: 0;
     width: 100%; height: auto; margin: 0; overflow-x: hidden; overflow-y: auto;
-    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 12px;
-    scroll-padding-bottom: 12px;
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 12px);
+    scroll-padding-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 6px);
   }
   #n {
-    position: relative; inset: auto; transform: none; flex: 0 0 auto;
-    width: 100%; height: auto; margin: 0; max-width: none;
-    padding: 5px 7px max(4px, env(safe-area-inset-bottom, 0px));
-    background: var(--rw-bg); border-radius: 0;
+    position: absolute; inset: auto 12px var(--rw-nav-bottom) 12px;
+    transform: none; width: auto; height: var(--rw-nav-height); margin: 0; max-width: none;
+    padding: 3px 10px; border-radius: 30px;
   }
-  #r { bottom: calc(58px + max(4px, env(safe-area-inset-bottom, 0px))); }
+  #n button { min-height: 48px; }
+  #r { width: calc(100% - 24px); margin-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 6px); }
   .rx-keyboard #app-stage {
     top: var(--rx-visual-top, 0px); bottom: auto;
-    height: var(--rx-visual-height, 100dvh);
+    height: var(--rx-visual-height, 100dvh); padding-bottom: 0;
   }
-  .rx-keyboard #v { padding-bottom: 12px; }
+  .rx-keyboard #n, .rx-keyboard #r { display: none; }
 }
 @media (display-mode: standalone) and (max-width: 600px) {
   #app-stage { inset: 0; height: auto; }

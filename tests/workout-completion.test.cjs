@@ -5,7 +5,7 @@ const ctx={d:{past:[],now:{runningSince:Date.now()-1000,elapsedMs:0,ex:[{n:'Benc
 ctx.rxSessionElapsed=()=>ctx.d.now?(ctx.d.now.elapsedMs||0)+(ctx.d.now.runningSince?Date.now()-ctx.d.now.runningSince:0):0;
 ctx.rxPersistRest=()=>{ctx.d.restState=ctx.rest?{endsAt:ctx.rest}:ctx.rwPausedRemaining?{pausedRemainingSec:ctx.rwPausedRemaining}:null;ctx.save()};
 vm.createContext(ctx);
-vm.runInContext(cut('function rxWorkoutSetsComplete()','function rxFinish()')+cut('function rxNewWorkoutId()',String.fromCharCode(10))+String.fromCharCode(10)+cut('function rxFinish()',String.fromCharCode(10)),ctx);
+vm.runInContext(cut('function rxFinalWorkoutSetDone()','function rxFinish()')+cut('function rxNewWorkoutId()',String.fromCharCode(10))+String.fromCharCode(10)+cut('function rxFinish()',String.fromCharCode(10)),ctx);
 vm.runInContext('function act(a,v){'+cut("if(a==='session-pause')","if(a==='session-remove-set')")+cut("if(a==='set-done')","if(a==='rest-adjust')")+cut("if(a==='completion-home')","if(a==='save-weight')")+'}',ctx);
 ctx.act('set-done','0,0');assert.ok(ctx.rest>Date.now());
 ctx.act('session-pause');assert.equal(ctx.d.now.runningSince,0);assert.equal(ctx.rest,0);assert.ok(ctx.rwPausedRemaining>0);
