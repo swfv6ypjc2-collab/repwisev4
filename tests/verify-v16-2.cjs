@@ -9,7 +9,7 @@ const checks=[
  ['provided logo image is used in Home',html.includes('class="rw-home-logo" src="icon-180.png"')],
  ['iOS touch icon is configured',html.includes('rel="apple-touch-icon" href="icon-180.png"')],
  ['PWA manifest has 192 and 512 icons',manifest.icons.some(x=>x.src==='icon-192.png')&&manifest.icons.some(x=>x.src==='icon-512.png')],
- ['cache version matches the shipped service worker',sw.includes("const BUILD='v53'")&&sw.includes('const CACHE=`repwise-${BUILD}`')],
+ ['cache version matches the shipped service worker',sw.includes("const BUILD='v54'")&&sw.includes('const CACHE=`repwise-${BUILD}`')],
  ['settings version updated',enh.includes("html=html.replace('v14.0','v16.2')")],
  ['session elapsed clock and pause/resume exist',enh.includes('rx-session-clock')&&enh.includes("a==='session-pause'")],
  ['rest timer is persisted and restored',enh.includes('d.restState')&&enh.includes('rxRestoreRest')&&enh.includes('rxPersistRest')],

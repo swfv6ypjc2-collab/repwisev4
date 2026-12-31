@@ -37,6 +37,7 @@ jobs:
           node tests/head-targeting.test.cjs
           node tests/unified-insights.test.cjs
           node tests/home-no-anatomy.test.cjs
+          node tests/light-theme.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'

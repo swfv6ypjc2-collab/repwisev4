@@ -155,3 +155,61 @@
 #v .rx-compact-home .rx-home-progress { gap: 9px; margin-bottom: 8px; }
 #v .rx-compact-home .rx-home-progress .rw-shortcut { min-width: 0; min-height: 94px; }
 #v .rx-compact-home .rx-home-insights-link { margin: 4px 0 8px; }
+
+/* Light theme: calendar, muscle analysis and anatomy surfaces. */
+:root[data-theme="light"] #v .rx-week-strip > div {
+  background: #f7f5fc; border-color: #e2ddec; color: #302440;
+}
+:root[data-theme="light"] #v .rx-week-strip small { color: #625875; }
+:root[data-theme="light"] #v .rx-week-strip .today {
+  background: #e9defe; border-color: #a78bdf; color: #472181;
+}
+:root[data-theme="light"] #v .rx-week-strip .today small { color: #57318e; }
+:root[data-theme="light"] #v .seg {
+  background: #e9e5f1; border-color: #d9d2e7;
+}
+:root[data-theme="light"] #v .seg button:not(.on) { color: #544765; background: transparent; }
+:root[data-theme="light"] #v .seg button.on { background: #7042c1; color: #fff; }
+:root[data-theme="light"] #v #a3d { background: #e6e4f2; border-color: #d6cfe5; }
+:root[data-theme="light"] #v #a3d .rw-anatomy-canvas {
+  background: #e6e4f2; border-radius: 12px;
+}
+:root[data-theme="light"] #v #a3d .rw-turns button,
+:root[data-theme="light"] #v .rx-head-list button,
+:root[data-theme="light"] #v .rw-muscle-list button {
+  background: #f0edf7; color: #392c4b; border: 1px solid #ddd6e9;
+}
+:root[data-theme="light"] #v .rx-head-list button[aria-pressed="true"],
+:root[data-theme="light"] #v .rw-muscle-list button.on {
+  background: #e7dcfa; color: #51248e; border-color: #ad94dc;
+}
+:root[data-theme="light"] #v #rx-insights-panel .c {
+  background: #fff; border-color: #dfd9e9; box-shadow: 0 2px 8px #32204d0b;
+}
+:root[data-theme="light"] #v #rx-insights-period button {
+  background: #f0edf7; color: #514363; border: 1px solid #ddd6e9;
+}
+:root[data-theme="light"] #v #rx-insights-period button[aria-pressed="true"] {
+  background: #e5d8fb; color: #50218d; border-color: #b59be3;
+}
+:root[data-theme="light"] #v .g button { background: #f5f3fa; color: #30283e; }
+:root[data-theme="light"] #v .g button.on { background: #d9c8f8; color: #452079; }
+:root[data-theme="light"] #v .g button.today { outline-color: #8053c3; }
+:root[data-theme="light"] #v .g button.sel {
+  background: #7042c1; color: #fff; outline: 2px solid #7042c1; outline-offset: 1px;
+}
+:root[data-theme="light"] #v .rx-year-band button { background: #e3dfed; }
+:root[data-theme="light"] #v .rx-year-band button.hit { background: #8152ce; }
+:root[data-theme="light"] #v .rx-year-band button.sel,
+:root[data-theme="light"] #v .rx-year-band button.today { outline: 1px solid #6940af; }
+
+/* The desktop frame and dashboard use the same light palette. */
+.rw-theme-label::after { content: "DARK MODE"; }
+:root[data-theme="light"] .rw-theme-label::after { content: "LIGHT MODE"; }
+:root[data-theme="light"] .rw-showcase-header { background: #f4f1fa; border-color: #dcd5e8; }
+:root[data-theme="light"] .rw-brand-name,
+:root[data-theme="light"] .rw-header-context { color: #443653; }
+:root[data-theme="light"] .rw-context-divider { background: #d3c9df; }
+:root[data-theme="light"] #v .rx-start { color: #fff; }
+:root[data-theme="light"] #v .rx-metric small,
+:root[data-theme="light"] #v .rx-metric span { color: #625875; }

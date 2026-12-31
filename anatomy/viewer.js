@@ -208,7 +208,7 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.color);
  });}
  const aspectNow=()=>canvas.height/canvas.width*.96;
- function draw(){resize();gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
+ function draw(){resize();if(document.documentElement.dataset.theme==='light')gl.clearColor(.902,.894,.949,1);else gl.clearColor(.035,.035,.055,1);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
   const c=Math.cos(view.yaw),n=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
   /* column-major pitch * yaw */
   gl.uniformMatrix3fv(loc.rot,false,[c,sp*n,-cp*n,0,cp,sp,n,-sp*c,cp*c]);gl.uniform3f(loc.target,view.tx,view.ty,view.tz);gl.uniform1f(loc.aspect,aspectNow());gl.uniform1f(loc.zoom,view.zoom);

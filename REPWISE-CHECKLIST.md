@@ -246,3 +246,9 @@ The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotatio
 - [ ] User preference between the v52 and v53 Home layouts remains open.
 
 ---
+
+## v54 Light Mode refinement
+
+Light-only styles clarify the Home week, Insights controls and surfaces, month calendar and 365-day activity grid. The WebGL background follows the theme without changing model geometry, colors or mappings. Removed the date-filter Clear button. Tapping the selected date again returns to recent sessions.
+
+Desktop Edge at 1280 × 900 and emulated iPhone 13 at 390 × 844 were reviewed in both themes using an isolated sample workout. Physical iPhone standalone appearance remains unverified. Production and stored user data remain untouched.

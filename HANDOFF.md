@@ -265,3 +265,9 @@ The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotatio
 Home omits the anatomy viewer and retains the weekly calendar, workout action, metrics, sessions, Progress cards and exercise insights. Open Insights remains available. The shared viewer and Insights implementation are unchanged. This is a staging comparison. The v52 commit preserves the previous Home layout for restoration.
 
 ---
+
+## v54 Light Mode refinement
+
+Light-only styles clarify the Home week, Insights controls and surfaces, month calendar and 365-day activity grid. The WebGL background follows the theme without changing model geometry, colors or mappings. Removed the date-filter Clear button. Tapping the selected date again returns to recent sessions.
+
+Desktop Edge at 1280 × 900 and emulated iPhone 13 at 390 × 844 were reviewed in both themes using an isolated sample workout. Physical iPhone standalone appearance remains unverified. Production and stored user data remain untouched.
