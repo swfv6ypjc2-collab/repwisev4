@@ -249,18 +249,19 @@ html, body { background-color: var(--rw-bg); }
   scroll-padding-bottom: calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 6px);
 }
 #n {
+  --rw-nav-progress: 1;
   position: absolute; inset: auto auto var(--rw-nav-bottom) 50%; transform: translateX(-50%);
-  width: min(420px, calc(100% - 36px)); max-width: none; height: var(--rw-nav-height);
-  margin: 0; padding: 7px 14px; border: 1px solid var(--rw-border); border-radius: 40px;
-  background: rgba(21,21,28,.84); box-shadow: 0 12px 38px #0007;
-  transition: width 260ms cubic-bezier(.22,.7,.22,1), height 260ms cubic-bezier(.22,.7,.22,1), padding 260ms cubic-bezier(.22,.7,.22,1);
+  width: min(390px + 30px * var(--rw-nav-progress), calc(100% - 60px + 24px * var(--rw-nav-progress))); max-width: none; height: calc(56px + 10px * var(--rw-nav-progress));
+  margin: 0; padding: calc(4px + 3px * var(--rw-nav-progress)) calc(12px + 2px * var(--rw-nav-progress)); border: 1px solid var(--rw-border); border-radius: 40px;
+  background: rgba(21,21,28,.74); box-shadow: 0 6px 22px #0004;
+  -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+  transition: none;
 }
-#n.rx-nav-compact { width: min(390px, calc(100% - 60px)); height: 56px; padding: 4px 12px; }
-#n button { transition: background-color 220ms ease, color 220ms ease; }
-#n svg { transition: transform 260ms cubic-bezier(.22,.7,.22,1); }
-#n.rx-nav-compact svg { transform: scale(.92); }
+#n button, #n svg { transition: none; }
+#n button { height: calc(46px + 4px * var(--rw-nav-progress)); }
+#n svg { transform: scale(calc(.92 + .08 * var(--rw-nav-progress))); }
 #n button.on { background: rgba(139,92,246,.13); color: var(--rw-lilac); }
-:root[data-theme="light"] #n { background: rgba(244,244,247,.84); box-shadow: 0 6px 22px #36244926; }
+:root[data-theme="light"] #n { background: rgba(244,244,247,.74); box-shadow: 0 6px 22px #36244926; }
 :root[data-theme="light"] #n button.on { color: #6d28d9; }
 #r {
   position: relative; inset: auto; transform: none; flex: 0 0 auto;
@@ -277,10 +278,11 @@ html, body { background-color: var(--rw-bg); }
 :root[data-theme="light"] #r .rw-rest-track { background: #e5dcef; }
 
 @media (max-width: 600px) {
-  html, body { width: 100%; height: 100%; min-height: 0; margin: 0; overflow: hidden; }
+  html, body { width: 100%; height: auto; min-height: 100%; margin: 0; overflow: visible; background: var(--rw-bg); }
   .rw-showcase-header { display: none; }
   #app-stage {
-    position: fixed; inset: 0; width: auto; height: auto; min-height: 0; padding: 0;
+    position: relative; inset: auto; width: 100%; height: 100vh; height: 100dvh; min-height: 0; padding: 0;
+    background: transparent;
     --rw-nav-bottom: max(8px, env(safe-area-inset-bottom, 0px));
     --rw-nav-height: 58px;
   }
@@ -292,24 +294,19 @@ html, body { background-color: var(--rw-bg); }
     overscroll-behavior-y: contain;
   }
   #n {
+    position: fixed;
     inset: auto auto var(--rw-nav-bottom) 50%; transform: translateX(-50%);
-    width: calc(100% - 32px); height: var(--rw-nav-height); padding: 5px 10px; border-radius: 32px;
+    width: calc(100% - 60px + 28px * var(--rw-nav-progress));
+    height: calc(52px + 6px * var(--rw-nav-progress));
+    padding: calc(3px + 2px * var(--rw-nav-progress)) calc(8px + 2px * var(--rw-nav-progress)); border-radius: 32px;
   }
-  #n.rx-nav-compact { width: calc(100% - 60px); height: 52px; padding: 2px 8px; }
-  #n button { min-height: 44px; padding: 2px 4px; font-size: 10px; gap: 2px; }
+  #n button { height: calc(44px + 2px * var(--rw-nav-progress)); min-height: 44px; padding: 2px 4px; font-size: 10px; gap: 2px; }
   #n svg { width: 20px; height: 20px; }
   #r { width: calc(100% - 24px); }
-  .rx-keyboard #app-stage { top: var(--rx-visual-top, 0px); bottom: auto; height: var(--rx-visual-height, 100dvh); }
+  .rx-keyboard #app-stage { position: fixed; top: var(--rx-visual-top, 0px); bottom: auto; height: var(--rx-visual-height, 100dvh); }
   .rx-keyboard #n, .rx-keyboard #r { display: none; }
   .rx-keyboard #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
 }
-/* Fixed insets follow the available viewport in both Safari and standalone.
-   Dynamic units are a fallback for engines without fixed positioning. */
-@supports not (position: fixed) {
-  @media (max-width: 600px) {
-    #app-stage { height: 100vh; height: 100dvh; }
-  }
-}
 @media (prefers-reduced-motion: reduce) {
-  #n, #n button, #n svg { transition: none !important; }
+  #n { --rw-nav-progress: 1 !important; }
 }

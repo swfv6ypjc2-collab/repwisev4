@@ -1,3 +1,14 @@
+## Current acceptance ? v63 proportional navigation
+
+- [x] Scroll-linked sizing holds intermediate values and reverses immediately.
+- [x] Floating glass pill overlays the scrolling pane, with safe-area positioning and no separate footer.
+- [x] Mobile shell uses dynamic viewport sizing and allows document overflow.
+- [x] All 20 regression suites and isolated 390 ? 844 browser checks passed.
+- [ ] Confirm the bottom edge and finger-following behavior on the physical iPhone Home Screen app. Record viewport diagnostics if a strip remains.
+- [x] Production, workout data and anatomy untouched.
+
+---
+
 ## Current acceptance ? v62 adaptive floating navigation
 
 - [x] Floating pill stays over scrolling content and respects the safe area once.

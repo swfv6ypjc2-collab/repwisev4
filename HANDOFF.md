@@ -1,3 +1,13 @@
+## Current checkpoint ? v63 proportional floating navigation (staging only)
+
+- The pill now interpolates its width, height, padding, icon size and selected indicator directly from scroll distance. It holds its intermediate position when scrolling stops and reverses immediately. Keyboard focus expands it; reduced-motion mode keeps it expanded.
+- On mobile the app shell follows 100dvh with a 100vh fallback, and the document no longer has overflow hidden. The scroll pane fills the shell, while the navigation is independently fixed over the content. The bottom safe area positions the pill only; end-of-content clearance remains inside the scroll pane. The page background reaches the available viewport edge.
+- The screenshot shows a hard cutoff, but its physical cause cannot be established from an image alone. WebKit reports standalone viewport shortfalls on some iOS installations. CSS cannot draw outside the viewport provided by iOS. Read-only measurements remain available under Settings ? Staging Tools ? PWA diagnostics ? Viewport measurements.
+- All 20 Node suites passed. Isolated Edge at 390 ? 844 with simulated safe areas verified partial resizing, pause, reversal, minimum/maximum size, navigation overlays on all four tabs, scroll clearance, browser mode and reduced motion. Physical iPhone standalone positioning, touch feel and the reported strip remain unverified.
+- Production, workout data and anatomy are unchanged. Stage 8 remains deferred.
+
+---
+
 ## Current checkpoint ? v62 adaptive floating navigation (staging only)
 
 - Restored edge-to-edge scrolling beneath the floating navigation. The mobile app shell fills the fixed viewport and uses the bottom safe-area inset once for navigation placement. Scroll clearance is reserved inside the scroll pane, not as an external footer.

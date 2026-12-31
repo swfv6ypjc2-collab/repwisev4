@@ -4,31 +4,27 @@
   const root = document.documentElement;
   const scroller = document.getElementById('v');
   const nav = document.getElementById('n');
-  let compact = false, lastY = scroller?.scrollTop || 0, direction = 0, travel = 0, frame = 0;
-  function setCompact(value) {
-    if (compact === value) return;
-    compact = value;
-    nav?.classList.toggle('rx-nav-compact', value);
-    travel = 0;
+  // One unit of travel spans the full size range. Keep the current value on
+  // reversal and when scrolling stops, so the pill tracks the finger.
+  const navTravel = 140;
+  let progress = 1, lastY = scroller?.scrollTop || 0, frame = 0;
+  function setProgress(value) {
+    progress = Math.max(0, Math.min(1, value));
+    nav?.style.setProperty('--rw-nav-progress', String(progress));
   }
+  setProgress(1);
   function trackScroll() {
     frame = 0;
     if (!scroller || !nav) return;
     const y = Math.max(0, Math.min(scroller.scrollTop, scroller.scrollHeight - scroller.clientHeight));
     const delta = y - lastY;
     lastY = y;
-    if (y <= 8) { direction = 0; travel = 0; setCompact(false); return; }
-    if (!delta) return;
-    const nextDirection = Math.sign(delta);
-    if (nextDirection !== direction) { direction = nextDirection; travel = 0; }
-    travel += Math.abs(delta);
-    if (direction > 0 && y > 32 && travel >= 18) setCompact(true);
-    if (direction < 0 && travel >= 10) setCompact(false);
+    if (delta) setProgress(Math.max(1 - y / navTravel, progress - delta / navTravel));
   }
   scroller?.addEventListener('scroll', () => {
     if (!frame) frame = requestAnimationFrame(trackScroll);
   }, { passive: true });
-  nav?.addEventListener('focusin', () => setCompact(false));
+  nav?.addEventListener('focusin', () => setProgress(1));
   // Read-only measurements for the staging diagnostics panel. No viewport
   // dimensions are sent anywhere or used to guess a physical screen height.
   window.repwiseViewportMeasurements = function () {

@@ -6,7 +6,9 @@ const listeners = {}, classes = new Set(), frames = [];
 const classList = { toggle(name, value) { value ? classes.add(name) : classes.delete(name); } };
 const scroller = { scrollTop: 0, scrollHeight: 2000, clientHeight: 800,
   addEventListener(name, fn) { listeners['scroll:' + name] = fn; } };
-const nav = { classList, addEventListener(name, fn) { listeners['nav:' + name] = fn; } };
+const properties = {};
+const nav = { classList, style: { setProperty(name, value) { properties[name] = +value; } },
+  addEventListener(name, fn) { listeners['nav:' + name] = fn; } };
 const root = { classList, dataset: {}, style: { setProperty() {}, removeProperty() {} } };
 const document = { documentElement: root, getElementById(id) { return id === 'v' ? scroller : id === 'n' ? nav : null; },
   querySelector() { return null; }, addEventListener() {} };
@@ -14,19 +16,26 @@ const window = { addEventListener() {}, matchMedia() { return { matches: false }
 vm.runInNewContext(read('mobile.js'), { window, document, navigator: {}, MutationObserver: class { observe() {} },
   requestAnimationFrame(fn) { frames.push(fn); return frames.length; }, setTimeout() {} });
 function scroll(y) { scroller.scrollTop = y; listeners['scroll:scroll'](); while (frames.length) frames.shift()(); }
-const compact = () => classes.has('rx-nav-compact');
-assert.equal(compact(), false, 'expanded initially');
-scroll(10); assert.equal(compact(), false, 'ignore small downward motion');
-scroll(40); assert.equal(compact(), true, 'compact on intentional down scroll');
-scroll(37); assert.equal(compact(), true, 'ignore small upward motion');
-scroll(27); assert.equal(compact(), false, 'expand promptly on upward scroll');
-scroll(60); assert.equal(compact(), true);
-listeners['nav:focusin'](); assert.equal(compact(), false, 'focus expands navigation');
-scroll(100); assert.equal(compact(), true);
-scroll(-20); assert.equal(compact(), false, 'top and rubber-band bounce expand');
-scroll(5000); scroll(1198); assert.equal(compact(), true, 'clamp overscroll at end');
+const progress = () => properties['--rw-nav-progress'];
+const near = value => assert.ok(Math.abs(progress() - value) < 1e-9, `expected ${value}, got ${progress()}`);
+near(1);
+scroll(14); near(.9); // even a small movement changes the size
+scroll(70); near(.5);
+scroll(70); near(.5); // no motion retains the intermediate size
+scroll(56); near(.6); // reversal starts immediately
+scroll(196); near(0);
+scroll(182); near(.1);
+listeners['nav:focusin'](); near(1);
+scroll(-20); near(1);
+scroll(5000); near(0);
+scroll(1198); near(2 / 140); // clamp rubber-band overscroll
+scroll(0); near(1);
 const css = read('mobile.css'), html = read('index.html'), manifest = JSON.parse(read('manifest.json'));
-assert.match(css, /position: fixed; inset: 0; width: auto; height: auto/);
+assert.match(css, /position: relative; inset: auto; width: 100%; height: 100vh; height: 100dvh/);
+assert.match(css, /html, body \{ width: 100%; height: auto; min-height: 100%; margin: 0; overflow: visible/);
+assert.match(css, /position: fixed;\s+inset: auto auto var\(--rw-nav-bottom\) 50%/);
+assert.match(css, /28px \* var\(--rw-nav-progress\)/);
+assert.doesNotMatch(css, /rx-nav-compact/);
 assert.match(css, /--rw-nav-bottom: max\(8px, env\(safe-area-inset-bottom, 0px\)\)/);
 assert.match(css, /prefers-reduced-motion: reduce/);
 assert.match(html, /viewport-fit=cover/);
