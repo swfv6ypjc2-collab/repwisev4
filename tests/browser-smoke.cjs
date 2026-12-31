@@ -78,6 +78,18 @@ try{
  check(await ev("RX_TRAINING_DISTRIBUTION('7').some(x=>x.name==='Chest'&&x.stimulus>0)"),'Workout contributes to Most Trained');
  check(await ev("!!RX_RECOVERY_FOR_ANATOMY('chest',d)"),'Workout contributes to recovery');
  await ev("document.querySelector('[data-a=\"tab,Home\"]').click()");await sleep(300);
+ check(await ev("document.querySelectorAll('[data-rx^=\"insight-detail|\"]').length===1"),'Home exercise insight preview');
+ await ev("document.querySelector('[data-rx=\"open|insights\"]').click()");await sleep(150);
+ check(await ev("document.body.innerText.includes('Exercise Insights')&&!!document.querySelector('[data-rx^=\"insight-detail|\"]')"),'Full insights list');
+ await ev("document.querySelector('[data-rx^=\"insight-detail|\"]').click()");await sleep(150);
+ await ev("document.querySelector('[data-rx^=\"exercise-analytics|\"]').click()");await sleep(150);
+ check(await ev("document.body.innerText.includes('Weight progression')&&document.body.innerText.includes('Repetition progression')"),'Exercise performance charts');
+ await ev("document.querySelector('[data-a=\"tab,Home\"]').click()");await sleep(150);
+ await ev("document.querySelector('[data-a=settings]').click()");await sleep(150);
+ check(await ev("document.querySelectorAll('[data-rx-pref]').length===4"),'Training preferences visible');
+ await ev("(()=>{const s=document.querySelector('[data-rx-pref=goal]');s.value='Strength';s.dispatchEvent(new Event('change',{bubbles:true}))})()");
+ check(await ev("d.trainingPreferences.goal==='Strength'"),'Training goal saved');
+ await ev("document.querySelector('[data-a=\"tab,Home\"]').click()");await sleep(150);
  await ev("document.querySelector('[data-rx=\"open|most-trained\"]').click()");await waitModel('a3d');
  check(await ev("document.body.innerText.includes('Training contribution')"),'Most Trained detail opens');
  await ev("document.querySelector('[data-rx=\"training-period|previous\"]').click()");await sleep(250);
