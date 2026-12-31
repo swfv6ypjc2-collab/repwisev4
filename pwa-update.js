@@ -20,6 +20,23 @@
   let panel;
   let statusTimer = 0;
 
+  // This diagnostic is restricted to the staging deployment.
+  let versionIndicator;
+  async function refreshVersionIndicator() {
+    if (!APP_PREFIX.endsWith('/staging/')) return;
+    if (!versionIndicator) {
+      versionIndicator = document.createElement('small');
+      versionIndicator.id = 'rw-staging-version';
+      versionIndicator.style.cssText = 'position:fixed;top:calc(4px + env(safe-area-inset-top));right:8px;z-index:1000;background:#211a30;color:#cbb7ff;border:1px solid #554278;border-radius:8px;padding:3px 6px;font:10px/1.35 system-ui;pointer-events:none;opacity:.9';
+      document.body.append(versionIndicator);
+    }
+    const [running, waiting] = await Promise.all([
+      readWorkerBuild(navigator.serviceWorker.controller || registration?.active),
+      readWorkerBuild(registration?.waiting)
+    ]);
+    versionIndicator.textContent = `Running ${running || 'unknown'} · Latest ${waiting || running || 'unknown'} · ${waiting ? 'Update waiting' : 'No update waiting'}`;
+  }
+
   const style = document.createElement('style');
   style.textContent = `
     #rw-pwa-update-layer{position:fixed;inset:auto 14px calc(14px + env(safe-area-inset-bottom)) 14px;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;font-family:inherit;color:#f8f7fc}
@@ -174,6 +191,7 @@
   }
 
   async function considerWaitingWorker() {
+    await refreshVersionIndicator();
     if (!registration?.waiting || !navigator.serviceWorker.controller) {
       waitingWorker = null;
       waitingBuild = '';
@@ -312,6 +330,7 @@
   });
 
   navigator.serviceWorker.addEventListener('controllerchange', async () => {
+    refreshVersionIndicator();
     if (!preparedForActivation || controllerReloaded) return;
     activationCommitted = true;
     const build = waitingBuild || await readWorkerBuild(navigator.serviceWorker.controller);
