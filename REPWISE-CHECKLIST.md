@@ -86,3 +86,6 @@ The staging baseline at afe78d62559e37a1f931458ce631b863984d736b contains the up
 Local regression results were 10/10, 17/17, 11/11, 8/8, 4/4 and 10/10 for the six scripts in the workflow. Desktop Chrome previously exercised successive worker activations, the update prompt, and protection of an active workout and an unsaved measurement. A dismissal display issue was fixed and covered by a regression check. Desktop browser testing used a separate guest profile.
 
 Physical iPhone installation, Home Screen launch and update behavior remain unverified. Offline recovery and storage preservation across all record types require further interactive verification. The automated worker tests cover failed precaching and retention of the old cache. Keep Stage 2, cloud sync and authentication deferred pending approval.
+## Stage 1.5 fresh Test 1 checkpoint
+
+The user reported physical iPhone diagnostics showing controlling v35, active v35, waiting None, update available No. The staging Tools heading now includes Test 1 and the worker build is v36. This is the first fresh automatic detection test. Physical popup timing, behavior and activation are pending the user's report. Do not advance to Test 2 or Stage 2 before approval. Production and anatomy are unchanged.
