@@ -173,6 +173,58 @@
     return /^v\d+(?:\.\d+)*$/i.test(answer?.build || '') ? answer.build : '';
   }
 
+  // Staging diagnostics only read worker messages. They never request an update.
+  if (APP_PREFIX.endsWith('/staging/')) {
+    window.openRepwiseDiagnostics = async () => {
+      if (document.getElementById('rw-pwa-diagnostics')) return;
+      const overlay = document.createElement('div');
+      overlay.id = 'rw-pwa-diagnostics';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:2147482999;background:#08070bd9;display:grid;place-items:center;padding:18px;color:#fff';
+      const card = document.createElement('section');
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-label', 'PWA diagnostics');
+      card.style.cssText = 'box-sizing:border-box;width:min(100%,420px);background:#191720;border:1px solid #60459b;border-radius:20px;padding:20px;font:15px/1.5 system-ui';
+      const title = document.createElement('h2');
+      title.textContent = 'PWA diagnostics';
+      const details = document.createElement('div');
+      details.setAttribute('aria-live', 'polite');
+      const close = document.createElement('button');
+      close.type = 'button'; close.textContent = 'Close';
+      close.style.cssText = 'margin-top:16px;padding:10px 20px;border:0;border-radius:12px;background:#8b5cf6;color:white;font:inherit';
+      card.append(title, details, close); overlay.append(card); document.body.append(overlay);
+      const render = async () => {
+        try {
+          const reg = await navigator.serviceWorker.getRegistration(document.baseURI);
+          const controller = navigator.serviceWorker.controller;
+          const waiting = reg?.waiting;
+          const [controlBuild, activeBuild, waitingBuild] = await Promise.all([
+            readWorkerBuild(controller), readWorkerBuild(reg?.active), readWorkerBuild(waiting)
+          ]);
+          const available = waitingBuild ? (isNewerBuild(waitingBuild, controlBuild || activeBuild) ? 'Yes' : 'Waiting worker present') : waiting ? 'Unknown' : 'No waiting update';
+          const latest = waitingBuild || activeBuild;
+          const latestControlled = controlBuild && latest ? (controlBuild === latest ? 'Yes' : 'No') : 'Unknown';
+          details.replaceChildren();
+          for (const [label, value] of [
+            ['Controlling version', controlBuild || (controller ? 'Unknown' : 'None')],
+            ['Active version', activeBuild || (reg?.active ? 'Unknown' : 'None')],
+            ['Waiting version', waitingBuild || (waiting ? 'Unknown' : 'None')],
+            ['Update available', available],
+            ['Controlled by latest installed worker', latestControlled]
+          ]) {
+            const line = document.createElement('p');
+            line.textContent = `${label}: ${value}`; details.append(line);
+          }
+          const note = document.createElement('small');
+          note.textContent = 'Reads installed workers only. No update check or activation is requested.';
+          details.append(note);
+        } catch (error) { details.textContent = 'Worker state unavailable.'; }
+      };
+      const timer = window.setInterval(render, 3000);
+      close.addEventListener('click', () => { window.clearInterval(timer); overlay.remove(); });
+      await render();
+    };
+  }
+
   async function considerWaitingWorker() {
     if (!registration?.waiting || !navigator.serviceWorker.controller) {
       waitingWorker = null;
