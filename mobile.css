@@ -213,3 +213,23 @@
 :root[data-theme="light"] #v .rx-start { color: #fff; }
 :root[data-theme="light"] #v .rx-metric small,
 :root[data-theme="light"] #v .rx-metric span { color: #625875; }
+
+/* Settings offline status keeps its heading and copy on one aligned inset. */
+#v .rw-offline-availability {
+  display: grid; gap: 7px; padding: 14px; margin: 12px 0 10px;
+}
+#v .rw-offline-availability b { display: flex; align-items: center; gap: 8px; }
+#v .rw-offline-availability b::before {
+  content: ""; width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%;
+  background: var(--rw-lilac); box-shadow: 0 0 0 3px rgba(139,92,246,.15);
+}
+#v .rw-offline-availability p { margin: 0; line-height: 1.5; }
+
+/* Keep the complete duration and native disclosure indicator visible. */
+#v .rw-setting-select[data-rw="rest-duration"] {
+  flex: 0 0 78px;
+  width: 78px;
+  max-width: none;
+  min-height: 40px;
+  text-align: center;
+}

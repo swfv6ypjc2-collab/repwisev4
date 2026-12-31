@@ -38,6 +38,7 @@ jobs:
           node tests/unified-insights.test.cjs
           node tests/home-no-anatomy.test.cjs
           node tests/light-theme.test.cjs
+          node tests/settings-rest.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'

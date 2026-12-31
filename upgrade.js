@@ -49,7 +49,7 @@ function rwSettingsView(){
     </section>
     <div class="rw-settings-section-title">TRAINING PREFERENCES</div><section class="rw-settings-card">
       ${row('Automatic Rest Time','Start a rest timer when you complete a set',toggle('auto',d.auto!==false))}
-      ${row('Default Rest Duration','Used as the baseline for automatic rest',`<select class="rw-setting-select" data-rw="rest-duration"><option value="60" ${+(d.restDuration||180)===60?'selected':''}>1:00</option><option value="90" ${+(d.restDuration||180)===90?'selected':''}>1:30</option><option value="120" ${+(d.restDuration||180)===120?'selected':''}>2:00</option><option value="150" ${+(d.restDuration||180)===150?'selected':''}>2:30</option><option value="180" ${+(d.restDuration||180)===180?'selected':''}>3:00</option><option value="240" ${+(d.restDuration||180)===240?'selected':''}>4:00</option></select>`)}
+      ${row('Default Rest Duration','Fixed time when recommendations are off; otherwise scales suggested rests.',`<select class="rw-setting-select" aria-label="Default Rest Duration" data-rw="rest-duration"><option value="60" ${+(d.restDuration||180)===60?'selected':''}>1:00</option><option value="90" ${+(d.restDuration||180)===90?'selected':''}>1:30</option><option value="120" ${+(d.restDuration||180)===120?'selected':''}>2:00</option><option value="150" ${+(d.restDuration||180)===150?'selected':''}>2:30</option><option value="180" ${+(d.restDuration||180)===180?'selected':''}>3:00</option><option value="240" ${+(d.restDuration||180)===240?'selected':''}>4:00</option></select>`)}
     </section>
     <div class="rw-settings-section-title">YOUR DATA</div><section class="rw-settings-card">
       ${row('Export Data','Download your workouts, routines and measurements',`<button class="rw-value" data-rw="export">Export JSON ↗</button>`)}
@@ -227,7 +227,7 @@ draw=function(){
 
 // Extra actions for editable measurements and drill-down analytics.
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-rw]');if(!b)return;
+  const b=e.target.closest('[data-rw]');if(!b||b.matches('select,input,textarea'))return;
   const [a,v]=b.dataset.rw.split('|');
   if(a==='save-goal'){
     const x=+($('rw-goal-input')?.value||0);d.weightGoalKg=x>0?(units==='lb'?x/2.20462:x):0;d.goal=x>0?x:'';

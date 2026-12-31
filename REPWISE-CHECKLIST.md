@@ -252,3 +252,11 @@ The 390 × 844 Chromium emulation checks viewport fit, navigation, touch rotatio
 Light-only styles clarify the Home week, Insights controls and surfaces, month calendar and 365-day activity grid. The WebGL background follows the theme without changing model geometry, colors or mappings. Removed the date-filter Clear button. Tapping the selected date again returns to recent sessions.
 
 Desktop Edge at 1280 × 900 and emulated iPhone 13 at 390 × 844 were reviewed in both themes using an isolated sample workout. Physical iPhone standalone appearance remains unverified. Production and stored user data remain untouched.
+
+## v55 Settings fixes
+
+Version is the static app label v16.2. Staging Tools provides update checks and read-only worker diagnostics. The controlling build identifies the worker serving the page. Training Profile stores one set of local preferences. Only Beginner currently adds technique guidance to exercise insights. The other profile fields do not alter targets, exercise selection, recovery or history.
+
+Native settings selects no longer trigger an unrelated full redraw on click. The default rest duration is fixed when recommendations are off and scales suggested periods relative to the 180-second baseline when on. Offline availability uses aligned, responsive spacing. Production and stored workout records are unchanged.
+
+Verification included all six duration values in Edge at desktop and 390 × 844 in both themes, checking that the select remained connected and values persisted. The regression test executes the working-set completion handler and checks the timer duration. Physical iPhone testing remains unverified.

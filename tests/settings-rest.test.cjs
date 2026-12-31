@@ -1,0 +1,25 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const read=f=>fs.readFileSync(f,'utf8');
+const source=read('enhancements.js'),start=source.indexOf('function rxRecommendedRest('),end=source.indexOf('let rxLastSetCompletedAt',start);
+assert.ok(start>=0&&end>start);
+const context={d:{past:[],restDuration:180,recommendedRestEnabled:true},rwWt:()=>0,rxWeights:()=>[],rxMeta:()=>({})};
+vm.createContext(context);vm.runInContext('var restFor;'+source.slice(start,end),context);
+const exercise={n:'Bench Press'},set={reps:8,rir:2};
+assert.equal(context.restFor(exercise,set),150);
+context.d.restDuration=120;assert.equal(context.restFor(exercise,set),100);
+context.d.recommendedRestEnabled=false;assert.equal(context.restFor(exercise,set),120);
+context.d.restDuration=240;assert.equal(context.restFor(exercise,set),240);
+assert.ok(read('upgrade.js').includes("if(!b||b.matches('select,input,textarea'))return;"));
+assert.ok(read('mobile.css').includes('.rw-offline-availability'));
+console.log('PASS fixed and scaled rest durations, select click guard and offline layout');
+
+const branch=source.split(/\r?\n/).find(line=>line.includes("if(a==='set-done')"));
+assert.ok(branch);
+Object.assign(context,{rxPersistRest:()=>{},rxHaptic:()=>{},save:()=>{},draw:()=>{},tick:()=>{},rest:0,restLen:0,rwPausedRemaining:0});
+context.d.auto=true;context.d.now={ex:[{n:'Bench Press',sets:[{reps:8,rir:2,ok:false}]}]};
+const complete=vm.runInContext('(function(a,v){'+branch+'})',context);
+complete('set-done','0,0');
+assert.equal(context.restLen,240);
+assert.ok(context.rest>Date.now()+238000&&context.rest<=Date.now()+240000);
+assert.equal(context.d.now.ex[0].sets[0].recommendedRestSeconds,240);
+console.log('PASS completing a working set starts the timer with the saved fixed duration');
