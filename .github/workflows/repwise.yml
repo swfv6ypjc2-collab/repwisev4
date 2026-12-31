@@ -22,24 +22,34 @@ jobs:
           node-version: "26"
       - name: Run REPWISE regression checks
         run: |
-          node tests/verify-v16-1.cjs
-          node tests/verify-v16-2.cjs
-          node tests/anatomy-hit-test.cjs
-          node tests/rir-options.cjs
-          node tests/stats-date-key.cjs
-          node tests/pwa-update.test.cjs
-          node tests/settings-pwa.test.cjs
-          node tests/exercise-catalog.test.cjs
-          node tests/anatomy-v34.test.cjs
-          node tests/anatomy-gestures.test.cjs
-          node tests/performance.test.cjs
-          node tests/polish.test.cjs
-          node tests/head-targeting.test.cjs
-          node tests/unified-insights.test.cjs
-          node tests/home-no-anatomy.test.cjs
-          node tests/light-theme.test.cjs
-          node tests/settings-rest.test.cjs
-          node tests/workout-completion.test.cjs
+          failed=0
+          run_check() {
+            echo "Running $1"
+            if ! node "$1"; then
+              echo "::error title=REPWISE regression failed::$1"
+              failed=1
+            fi
+          }
+          run_check tests/verify-v16-1.cjs
+          run_check tests/verify-v16-2.cjs
+          run_check tests/anatomy-hit-test.cjs
+          run_check tests/rir-options.cjs
+          run_check tests/stats-date-key.cjs
+          run_check tests/pwa-update.test.cjs
+          run_check tests/settings-pwa.test.cjs
+          run_check tests/exercise-catalog.test.cjs
+          run_check tests/anatomy-v34.test.cjs
+          run_check tests/anatomy-gestures.test.cjs
+          run_check tests/performance.test.cjs
+          run_check tests/polish.test.cjs
+          run_check tests/head-targeting.test.cjs
+          run_check tests/unified-insights.test.cjs
+          run_check tests/home-no-anatomy.test.cjs
+          run_check tests/light-theme.test.cjs
+          run_check tests/settings-rest.test.cjs
+          run_check tests/workout-completion.test.cjs
+
+          exit "$failed"
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'
