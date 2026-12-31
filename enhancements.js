@@ -155,19 +155,6 @@ window.RX_RECOVERY_FOR_ANATOMY=(id)=>{
  const map={chest:['Chest'],front_delts:['Shoulders'],side_delts:['Shoulders'],rear_delts:['Shoulders','Upper Back'],traps:['Trapezius'],obliques:['Obliques'],biceps:['Biceps'],triceps:['Triceps'],forearms:['Forearms'],abs:['Abs'],obliques:['Obliques'],quads:['Quads'],calves_front:['Calves'],mid_back:['Upper Back','Back'],lats:['Lats','Back'],lower_back:['Erectors'],glutes:['Glutes'],hamstrings:['Hamstrings'],calves_back:['Calves']};
  const parts=(map[id]||[]).map(rxRecoveryForMuscle).filter(x=>x.hasData);if(!parts.length)return null;const stimulus=parts.reduce((a,x)=>a+x.stimulus,0),p=Math.round(parts.reduce((a,x)=>a+x.p,0)/parts.length),sessions=parts.flatMap(x=>x.sessions);sessions.sort((a,b)=>new Date(b.w.date)-new Date(a.w.date));return {p,h:Math.max(...parts.map(x=>x.h)),stimulus,weeklySets:parts.reduce((a,x)=>a+x.weeklySets,0),hits:sessions.map(x=>({w:x.w,s:x.s})),status:p>=85?'Recovered':p>=50?'Partially recovered':'Needs recovery'};
 };
-window.RX_HEAD_DETAIL=(key,data)=>{
- const ids=key==='chest_sternocostal'?['muscle.chest_mid','muscle.chest_lower']:
-  key.startsWith('gastrocnemius_')?['muscle.gastrocnemius']:['muscle.'+key];
- const found=new Map(),catalog=window.RepwiseExerciseCatalog;
- for(const w of data.past||[])for(const s of w.sets||[]){
-  if(s.w||s.warmup)continue;
-  const record=catalog?.byId.get(s.exerciseId)||catalog?.find(s.ex);
-  const target=record?.mapping.headTargets.find(h=>ids.includes(h.muscleId));
-  if(target)found.set(record.name,target.role);
- }
- return [...found].map(([name,role])=>name+' ('+role+')');
-};
-
 function rxRangeButtons(){return `<div class="chips rw-periods">${rxRangeLabels.map(([v,l])=>`<button class="${rxRange===v?'on':''}" data-rx="range|${v}">${l}</button>`).join('')}</div>`;}
 function rxChart(values,label,suffix='',color='#8B5CF6'){
  if(!values||values.length<2)return `<div class="rw-chart-empty">Log more entries to see a trend.</div>`;
@@ -259,29 +246,40 @@ return '<div class="rx-compact-training"><h1>Training</h1><h2>Routines</h2>'+
 const rxAnatomyNames={chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',traps:'Trapezius',lats:'Lats',lower_back:'Erectors',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',teres_major:'Teres major',infraspinatus:'Infraspinatus'};
 function rxAnatomyName(group){return rxAnatomyNames[group]||String(group||'').replaceAll('_',' ');}
 function rxAnatomyReturn(mode){return '<button class="rw-secondary-action" data-rx="anatomy-return|'+mode+'">‹ Back to full anatomy</button>';}
+
+function rxHeadLabel(h){return h.label||window.REPWISE_ANATOMY_AUDIT?.labels?.[h.id]||h.short;}
+function rxHeadSummary(group,period=rxTrainingPeriod){
+ const heads=window.REPWISE_ANATOMY_AUDIT?.HEAD_DETAIL?.[group]||[];
+ const now=new Date(),start=new Date(now);start.setHours(0,0,0,0);let end=now.getTime()+1;
+ if(period==='week'||period==='previous'){
+  start.setDate(start.getDate()-((start.getDay()+6)%7));
+  if(period==='previous'){end=start.getTime();start.setDate(start.getDate()-7);}
+ }else if(period!=='all')start.setDate(start.getDate()-Math.max(0,Number(period)-1));
+ return window.RepwiseHeadTargeting.summarize({catalog:window.RepwiseExerciseCatalog,workouts:d.past||[],group,heads,from:period==='all'?-Infinity:start.getTime(),to:end});
+}
 function rxHeadLinks(group,mode){
  const heads=window.REPWISE_ANATOMY_AUDIT?.HEAD_DETAIL?.[group]||[];
  if(!heads.length)return '';
- return '<section class="c"><b>Muscle sections</b><div class="rx-head-list">'+heads.map(h=>'<button data-rx="head-open|'+mode+'|'+group+'|'+h.id+'"><span>'+rxEsc(h.label||h.short)+'</span><span>&rsaquo;</span></button>').join('')+'</div></section>';
-}
-function rxHeadLoggedTargets(id){
- const catalog=window.RepwiseExerciseCatalog,found=new Map();
- for(const workout of d.past||[])for(const set of workout.sets||[]){
-  if(!rxWorking(set))continue;
-  const record=catalog?.byId.get(set.exerciseId)||catalog?.find(set.ex);
-  const target=record?.mapping.headTargets.find(h=>h.muscleId==='muscle.'+id);
-  if(target)found.set(record.id,{name:record.name,role:target.role});
- }
- return [...found.values()];
+ const summary=mode==='trained'?rxHeadSummary(group):null;
+ return '<section class="c"><b>Muscle sections</b>'+(summary?'<p class="m">Mapped working sets in the selected period. A set can count for more than one section.</p>':'')+
+ '<div class="rx-head-list">'+heads.map(h=>{
+  const r=summary?.rows.find(x=>x.id===h.id);
+  return '<button data-rx="head-open|'+mode+'|'+group+'|'+h.id+'"><span>'+rxEsc(rxHeadLabel(h))+(r?'<small>'+(!r.supported?'Mapping unavailable':r.sets+' mapped sets'+(r.shared?' · shared mapping':''))+'</small>':'')+'</span><span>&rsaquo;</span></button>';
+ }).join('')+'</div>'+(summary?.unclassifiedSets?'<p class="m">'+summary.unclassifiedSets+' logged group sets lack a section mapping.</p>':'')+'</section>';
 }
 function rxHeadView(value){
  const [mode,group,id]=String(value).split('|'),heads=window.REPWISE_ANATOMY_AUDIT?.HEAD_DETAIL?.[group]||[],h=heads.find(x=>x.id===id);
  if(!h)return rwHeader('Muscle section')+'<p class="m">Section unavailable.</p>';
- const label=h.label||h.short,kind=mode==='trained'?'training':'recovery',targets=rxHeadLoggedTargets(id);
- return rwHeader(rxEsc(label))+'<button class="rw-secondary-action" data-rx="back">Back to overall '+rxEsc(rxAnatomyName(group))+' details</button>'+
-  '<section class="c"><b>'+rxEsc(label)+'</b><p class="m">'+rxEsc(h.note||'')+'</p><p class="m">Individual '+kind+' estimates are unavailable without head-specific measurements.</p></section>'+
-  '<section class="c"><b>Logged exercise targets</b>'+(targets.length?targets.map(t=>'<div class="rw-list-row"><span>'+rxEsc(t.name)+'</span><small>'+rxEsc(t.role)+'</small></div>').join(''):'<p class="m">No logged exercises have a specific target for this section.</p>')+'<p class="m">Qualitative targets indicate possible emphasis. They do not measure activation or recovery.</p></section>'+
-  '<section class="c"><b>Other sections</b><div class="rx-head-list">'+heads.map(x=>'<button aria-pressed="'+(x.id===id)+'" data-rx="head-switch|'+mode+'|'+group+'|'+x.id+'"><span>'+rxEsc(x.label||x.short)+'</span><span>'+(x.id===id?'Selected':'&rsaquo;')+'</span></button>').join('')+'</div></section>';
+ const r=mode==='trained'?rxHeadSummary(group).rows.find(x=>x.id===id):null;
+ return rwHeader(rxEsc(rxHeadLabel(h)))+'<button class="rw-secondary-action" data-rx="back">Back to overall '+rxEsc(rxAnatomyName(group))+' details</button>'+
+ '<section class="c"><b>'+rxEsc(rxHeadLabel(h))+'</b><p class="m">'+rxEsc(h.note||'')+'</p></section>'+
+ (mode==='trained'?'<section class="c"><b>Exercise targeting</b>'+
+ (!r?.supported?'<p class="m">Section mapping unavailable in the exercise catalog.</p>':
+ '<p>'+r.sets+' mapped working '+(r.sets===1?'set':'sets')+' · '+r.sessions+' '+(r.sessions===1?'session':'sessions')+'</p>'+
+ (r.exercises.length?r.exercises.map(t=>'<div class="rw-list-row"><div><span>'+rxEsc(t.name)+'</span><small>'+rxEsc(t.role)+(t.note?' · '+rxEsc(t.note):'')+'</small></div><b>'+t.sets+' sets</b></div>').join(''):'<p class="m">No logged working sets with this section tag in the selected period.</p>'))+
+ '<p class="m">'+(r?.shared?'This mapping covers the whole gastrocnemius; individual heads cannot be separated. ':'')+'Counts reflect tagged exercises, not measured activation or a percentage of training. Technique and other sections also contribute.</p></section>':
+ '<section class="c"><p class="m">Recovery is shown for the overall muscle.</p><button class="rw-secondary-action" data-rx="open|most-trained">Explore targeting in Most Trained</button></section>')+
+ '<section class="c"><b>Other sections</b><div class="rx-head-list">'+heads.map(x=>'<button aria-pressed="'+(x.id===id)+'" data-rx="head-switch|'+mode+'|'+group+'|'+x.id+'"><span>'+rxEsc(rxHeadLabel(x))+'</span><span>'+(x.id===id?'Selected':'&rsaquo;')+'</span></button>').join('')+'</div></section>';
 }
 function rxTrainedMuscleView(group){
  const rows=rxTrainingDistribution(rxTrainingPeriod).filter(r=>r.group===group);

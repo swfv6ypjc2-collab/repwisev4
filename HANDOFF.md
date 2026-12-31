@@ -1,3 +1,17 @@
+## Current checkpoint — v51 / anatomy v34
+
+- Staging only. The approved v34 GLB remains verbatim. Its source ZIP and hash are recorded in the previous checkpoint below.
+- Most Trained section details show logged working-set exposure for catalog-tagged sections in the selected period. Each exercise shows its qualitative role, note and logged set count. Multiple sections can share a set. These counts do not measure muscle activation or represent a percentage split.
+- Unsupported section mappings are marked unavailable. Group-only sets are counted separately as unclassified. The two gastrocnemius heads share a whole-muscle tag and cannot be distinguished by this catalog.
+- Recovery remains at the overall muscle level. Section pages show anatomy and direct users to Most Trained for targeting. No head recovery estimates are displayed.
+- The catalog has 365 exercises, 189 with qualitative section tags and zero numeric head weights. Reliable comparative weights would require exercise-specific, normalized and comparable measurements, technique and range-of-motion definitions, and a validated method for combining them with logged sets. Acute EMG is not a validated measure of long-term growth or a precise activation share.
+- Evidence for cautious regional interpretation includes the bench-press review at https://www.mdpi.com/2076-3417/13/8/5203/ and methodological limitations at https://pmc.ncbi.nlm.nih.gov/articles/PMC7594523/ and https://pubmed.ncbi.nlm.nih.gov/35006527/.
+- All 13 Node regression suites passed. Edge desktop automation exercised 60 section routes across Recovery and Most Trained with a seeded incline/flat press history. At 390 × 844 CSS pixels, shared-viewer touch drag, section navigation, routine selection and layout checks passed in emulation.
+- Physical iPhone standalone, Safari viewport changes, touch feel and WebGL performance remain unverified on hardware. Browser tests cannot establish those results.
+- Stage 8 remains DEFERRED — NOT STARTED. Production, Supabase and cloud sync remain untouched.
+
+---
+
 ## Current checkpoint — v50 / approved anatomy v34
 
 - Staging only. The approved `REPWISE-anatomy-v34.zip` SHA-256 is `15e7d3a5ee8362124b7d8a5a82eb03deccc13c27a69d3b046b137b195d62a2cf`. The archive was extracted separately and preserved.

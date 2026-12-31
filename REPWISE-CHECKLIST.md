@@ -1,3 +1,17 @@
+## Current acceptance — v51
+
+- [x] Preserve v34 geometry and overall muscle recovery.
+- [x] Show section targeting from logged working sets with qualitative catalog tags and selected date range.
+- [x] Distinguish unavailable mappings from zero logged mapped sets; identify shared calf mappings.
+- [x] Remove head-level recovery estimates from viewer and detail screens.
+- [x] Run 13 Node suites and desktop browser checks for 60 section routes across both modes.
+- [x] Check 390 × 844 emulated layout and shared viewer touch drag.
+- [ ] Physical iPhone 13 Home Screen, Safari safe areas, touch smoothness and device performance remain unverified.
+- [ ] Calibrated numeric section weights remain unavailable pending validated exercise-specific evidence.
+- [x] Stage 8 DEFERRED — NOT STARTED. Production and cloud synchronization untouched.
+
+---
+
 ## Current acceptance — v50 / v34
 
 - [x] Verify supplied v34 archive SHA-256 and extract separately.

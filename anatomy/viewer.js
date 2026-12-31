@@ -131,12 +131,6 @@ function splitCalf(m){
    for(const i of [ix[t],ix[t+1],ix[t+2]]){if(!map.has(i)){map.set(i,map.size);for(let k=0;k<3;k++){pos.push(P[i*3+k]);nor.push(m.normals[i*3+k]);}}idx.push(map.get(i));}}
   return {...m,head:'gastrocnemius_'+side,positions:new Float32Array(pos),normals:new Float32Array(nor),indices:new m.indices.constructor(idx)};});
 }
-/* Head figures come only from window.RX_HEAD_ESTIMATE(headId,data), which must work from
-   per-head exercise contributions. A group figure is never copied onto its heads. */
-function headEstimate(id,data){
- const raw=window.RX_HEAD_ESTIMATE?.(id,data)||{},num=(v,max)=>typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=max?v:null;
- return {recovery:num(raw.recovery,100),hoursRemaining:num(raw.hoursRemaining,1e4),sets7d:num(raw.sets7d,1e4)};
-}
 /* Which way the camera should face: front muscles 0, back muscles PI, side-facing ones keep the current side. */
 function facingYaw(meshes,id,current){
  let z=0,n=0;for(const m of headsOf(meshes,id))for(let i=2;i<m.normals.length;i+=3){z+=m.normals[i];n++;}
@@ -258,17 +252,11 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  function showHeads(){
   const heads=headsFor(selected),h=heads.find(x=>x.id===head),css=t=>`rgb(${t.map(v=>Math.round(v*255)).join(',')})`;
   const chip=(id,text,tint)=>`<button type="button" data-head="${id}" aria-pressed="${(head||'')===id}" class="${(head||'')===id?'on':''}">${tint?`<i style="background:${css(tint)}"></i>`:''}${text}</button>`;
-  const row=(a,b)=>`<div class="f m"><span>${a}</span><span>${b}</span></div>`,none='Not yet available';
-  let body='<p class="m">Choose a head here, or tap it on the model.</p>';
-  if(h){const e=headEstimate(h.id,data),recovery=e.recovery===null?none:`${Math.round(e.recovery)}%${e.hoursRemaining?` · about ${Math.ceil(e.hoursRemaining)}h remaining`:''}`;
-   body=`<b>${LABEL[h.id]}</b><p class="m">${h.note}</p>${worked?'':row('Estimated head recovery',recovery)}${row('Estimated head sets · 7 days',e.sets7d===null?none:e.sets7d.toFixed(1))}<p class="m">${e.recovery===null&&e.sets7d===null?'Exercise data does not yet say how much each exercise works this head.':'Estimates based on each exercise’s estimated contribution to this head, not a measurement.'}</p>`;}
+  let body='<p class="m">Choose a section here, or tap it on the model.</p>';
+  if(h)body='<b>'+LABEL[h.id]+'</b><p class="m">'+h.note+'</p><p class="m">Open muscle details to explore sections and exercise targeting.</p>';
   info.insertAdjacentHTML('afterbegin',`<div class="rw-heads"><div class="rw-head-chips" role="group" aria-label="${LABEL[selected]} heads">${chip('','All heads')}${heads.map(x=>chip(x.id,x.short,x.tint)).join('')}</div>${body}</div>${head?'':`<p class="m">Whole ${LABEL[selected].toLowerCase()}:</p>`}`);
   if(head)while(info.children.length>1)info.lastElementChild.remove(); /* no group figures beside a head */
-  if(h){
-   const mapped=window.RX_HEAD_DETAIL?.(h.id,data)||[],note=document.createElement('p');
-   note.className='m';note.textContent=mapped.length?'Logged qualitative targets: '+mapped.join(', ')+'. Numerical head estimates are unavailable.':'No logged qualitative targets. Numerical head estimates are unavailable.';
-   info.append(note);
-  }
+
  }
  info.addEventListener('click',e=>{const b=e.target.closest('[data-head]');if(!b)return;const id=b.dataset.head;focusHead(id||null);info.querySelector(`[data-head="${id}"]`)?.focus({preventScroll:true});});
  function choose(x,y){
@@ -341,5 +329,5 @@ getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.re
 if(/\/staging(?:\/|$)/.test(window.location.pathname)){
  const badge=document.createElement('p');badge.className='m';badge.textContent='Staging anatomy · Claude v34 · 14a9edd6';el.append(badge);
 }}).catch(err=>{el.innerHTML='<p class="m">The 3D model could not be shown: '+String(err.message||err)+'</p>';});}};
-window.REPWISE_ANATOMY_AUDIT={getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
+window.REPWISE_ANATOMY_AUDIT={labels:LABEL,getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
 })();
