@@ -18,7 +18,7 @@ const box={querySelector:s=>s.includes('label')?label:s.includes('message')?mess
 for(const t of [input,select])t.closest=()=>box;input.matches=()=>false;
 ctx.change({target:select});assert.equal(label.hidden,false);assert.equal(input.focused,true);
 input.value='105';ctx.change({target:input});assert.equal(ctx.d.restDuration,105);
-input.value='20';ctx.change({target:input});assert.equal(ctx.d.restDuration,105);assert.ok(message.textContent);
+input.value='14';ctx.change({target:input});assert.equal(ctx.d.restDuration,105);assert.ok(message.textContent);
 select.value='90';ctx.change({target:select});assert.equal(ctx.d.restDuration,90);assert.equal(label.hidden,true);
 const a=source.indexOf('function rxRecommendedRest('),b=source.indexOf('let rxLastSetCompletedAt',a);
 vm.runInContext('var restFor;'+source.slice(a,b),ctx);

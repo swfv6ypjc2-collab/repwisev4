@@ -287,3 +287,9 @@ Recommended Rest Periods now precedes Default Rest Duration. The duration contro
 ## v57 Settings order
 
 Units now appears above Data Mode. Version and PWA diagnostic behavior are unchanged.
+
+## v58 Workout and Settings refinements
+
+Recommended rest displays Automatic and disables the fixed duration while enabled. Fixed durations accept 15 seconds or more. Training Profile selects have more room for their labels. Workout pause freezes the rest countdown, completing a set resumes the workout, and finishing clears the timer and saves the session to History. The completion screen offers workout-specific anatomy insights, Home and confirmed discard. Home shows the three most recent sessions. Filled purple actions use white text on deeper purple.
+
+Muscle Balance now uses slim, theme-aware tracks with purple fills. Percentages and muscle detail links are unchanged.

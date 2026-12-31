@@ -38,10 +38,10 @@ function rwStrengthView(){
     <section class="c"><b>How this is calculated</b><p class="m">Estimated 1RM = weight × (1 + reps ÷ 30). This is an estimate, not a tested maximum. Values are based only on recorded workouts.</p></section>`;
 }
 function rwRestDurationRow(row){
-  const presets=[60,90,120,150,180,240],seconds=Math.max(30,Number(d.restDuration)||180),custom=!presets.includes(seconds),disabled=d.recommendedRestEnabled!==false;
-  const options=presets.map(n=>'<option value="'+n+'" '+(seconds===n?'selected':'')+'>'+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+'</option>').join('');
-  const controls='<div class="rw-rest-controls"><select class="rw-setting-select" aria-label="Default Rest Duration" data-rw="rest-duration" '+(disabled?'disabled':'')+'>'+options+'<option value="custom" '+(custom?'selected':'')+'>Custom</option></select><label data-rest-custom-label '+(custom?'':'hidden')+'>Seconds<input type="number" min="30" step="1" inputmode="numeric" data-rest-custom value="'+seconds+'" '+(disabled?'disabled':'')+'></label><small data-rest-message role="status"></small></div>';
-  return row('Default Rest Duration','Used when recommended rest periods are off. Minimum 30 seconds.',controls).replace('class="rw-setting-row"','class="rw-setting-row rw-rest-duration-row '+(disabled?'is-disabled':'')+'"');
+ const presets=[15,30,60,90,120,150,180,240],seconds=Math.max(15,Number(d.restDuration)||180),custom=!presets.includes(seconds),disabled=d.recommendedRestEnabled!==false;
+ const options=presets.map(n=>'<option value="'+n+'" '+(seconds===n?'selected':'')+'>'+Math.floor(n/60)+':'+String(n%60).padStart(2,'0')+'</option>').join('');
+ const controls='<div class="rw-rest-controls"><select class="rw-setting-select" aria-label="Default Rest Duration" data-rw="rest-duration" '+(disabled?'disabled':'')+'>'+(disabled?'<option selected>Automatic</option>':options+'<option value="custom" '+(custom?'selected':'')+'>Custom</option>')+'</select><label data-rest-custom-label '+(custom&&!disabled?'':'hidden')+'>Seconds<input type="number" min="15" step="1" inputmode="numeric" data-rest-custom value="'+seconds+'" '+(disabled?'disabled':'')+'></label><small data-rest-message role="status"></small></div>';
+ return row('Default Rest Duration',disabled?'Turn off recommendations to set a default.':'Fixed rest time. Minimum 15 seconds.',controls).replace('class="rw-setting-row"','class="rw-setting-row rw-rest-duration-row '+(disabled?'is-disabled':'')+'"');
 }
 function rwSettingsView(){
   const row=(name,desc,control)=>`<div class="rw-setting-row"><div class="rw-setting-copy"><span>${name}</span><small>${desc}</small></div>${control}</div>`;
@@ -84,7 +84,7 @@ function rwStatsView(){
   return `<div class="rw-page-head"><button class="rw-back" data-rw="back">‹</button><h1>Statistics</h1></div><div class="chips rw-periods">${[[7,'7D'],[30,'30D'],[90,'90D'],[180,'6M'],[365,'1Y'],[0,'All']].map(([v,l])=>`<button class="${per===v?'on':''}" data-rw="period|${v}">${l}</button>`).join('')}</div>
     ${sets.length?`<div class="rw-stat-grid">${tile('Workouts',cur.length)}${tile('Total Volume',`${Math.round(vol).toLocaleString()} ${units}`)}${tile('Exercises',exercises.length)}${tile('Avg Reps',(sets.reduce((a,s)=>a+(+s.reps||0),0)/sets.length).toFixed(1))}</div>
     <section class="c"><div class="rw-card-heading"><b>Training Overview</b><span class="m">${per?`Last ${per} days`:'All time'}</span></div><div class="rw-stat-highlight"><span>Most trained muscle</span><b>${muscles[0]?.[0]||'—'}</b></div><div class="rw-stat-highlight"><span>Most performed exercise</span><b>${esc(exercises[0]?.[0]||'—')}</b></div></section>
-    <section class="c"><b>Muscle Balance</b>${muscles.map(([m,n])=>`<button class="rw-muscle-stat" data-rw="muscle|${esc(m)}"><span>${esc(m)}</span><span>${Math.round(n/sets.length*100)}%</span></button><div class="bar"><i style="width:${n/sets.length*100}%;background:#8B5CF6"></i></div>`).join('')}</section>
+    <section class="c rw-muscle-balance"><b>Muscle Balance</b>${muscles.map(([m,n])=>`<button class="rw-muscle-stat" data-rw="muscle|${esc(m)}"><span>${esc(m)}</span><span>${Math.round(n/sets.length*100)}%</span></button><div class="rw-balance-track" aria-hidden="true"><i style="width:${n/sets.length*100}%"></i></div>`).join('')}</section>
     <section class="c"><b>Exercise Volume</b>${exercises.slice(0,8).map(([n,k])=>`<button class="rw-list-row rw-click-row" data-rw="exercise|${esc(n)}"><div><b>${esc(n)}</b><small>${k} working sets</small></div><span>›</span></button>`).join('')}</section>`:rwEmpty('▥','No Analytics Yet','Complete workouts to populate volume, muscle balance and strength progression metrics.')}`;
 }
 
@@ -151,7 +151,7 @@ document.addEventListener('change',e=>{
     if(t.value==='custom'){label.hidden=false;save();input.focus();try{input.select()}catch{}return;}
     label.hidden=true;d.restDuration=+t.value;input.value=t.value;save();return;
   }
-  if(t===input){const value=Number(input.value);if(!Number.isSafeInteger(value)||value<30){message.textContent='Enter a whole number of seconds, at least 30.';input.value=String(d.restDuration||180);save();return;}message.textContent='';d.restDuration=value;save();}
+  if(t===input){const value=Number(input.value);if(!Number.isSafeInteger(value)||value<15){message.textContent='Enter a whole number of seconds, at least 15.';input.value=String(d.restDuration||180);save();return;}message.textContent='';d.restDuration=value;save();}
 });
 
 // Add a screen-level shortcut from Settings without duplicating the native tab bar.
@@ -442,7 +442,7 @@ rwStatsView=function(){
   ${sets.length?`<div class="rw-stat-grid">${tile('Total Workouts',cur.length)}${tile('Total Volume',`${Math.round(volume(sets)).toLocaleString()} ${units}`)}${tile('Total Exercises',new Set(sets.map(s=>s.ex)).size)}${tile('Average Reps / Set',(sets.reduce((a,s)=>a+(+s.reps||0),0)/sets.length).toFixed(1))}</div><p class="m rw-period-compare">${per?`Previous equivalent period: ${prev.length} workouts · ${Math.round(volume(prev.flatMap(w=>(w.sets||[]).filter(s=>!s.w&&!s.warmup)))).toLocaleString()} ${units} volume`:'All recorded time'}</p>
   <section class="c"><b>Training Highlights</b><div class="rw-stat-highlight"><span>Most trained muscle</span><b>${esc(muscles[0]?.[0]||'—')}</b></div><div class="rw-stat-highlight"><span>Most performed exercise</span><b>${esc(exercises[0]?.[0]||'—')}</b></div><div class="rw-stat-highlight"><span>Manually favorited exercises</span><b>${favorite.length?favorite.map(esc).join(', '):'None recorded in this period'}</b></div></section>
   <section class="c"><b>Priority Muscles</b><p class="m">Choose the muscle groups you want to monitor. This does not change your routines.</p><div class="rw-priority-grid">${M.map(m=>`<button class="rw-priority-chip ${priorities.includes(m)?'selected':''}" data-rw="priority|${esc(m)}">${esc(m)}</button>`).join('')}</div></section>
-  <section class="c"><b>Muscle Balance</b>${muscles.map(([m,n])=>`<button class="rw-muscle-stat" data-rw="muscle|${esc(m)}"><span>${esc(m)}</span><span>${Math.round(n/sets.length*100)}%</span></button><div class="bar"><i style="width:${n/sets.length*100}%;background:#8B5CF6"></i></div>`).join('')}</section>
+  <section class="c rw-muscle-balance"><b>Muscle Balance</b>${muscles.map(([m,n])=>`<button class="rw-muscle-stat" data-rw="muscle|${esc(m)}"><span>${esc(m)}</span><span>${Math.round(n/sets.length*100)}%</span></button><div class="rw-balance-track" aria-hidden="true"><i style="width:${n/sets.length*100}%"></i></div>`).join('')}</section>
   <section class="c"><b>Muscle Group Statistics</b>${muscles.map(([m,n])=>`<button class="rw-list-row rw-click-row" data-rw="muscle|${esc(m)}"><span><b>${esc(m)}</b><small>${n.toFixed(1)} effective sets · ${Math.round(byMuscleVolume[m]||0).toLocaleString()} ${units} weighted volume</small></span><span>›</span></button>`).join('')}</section>
   <section class="c"><b>Exercise Frequency</b>${exercises.slice(0,10).map(([n,k])=>`<button class="rw-list-row rw-click-row" data-rw="exercise|${esc(n)}"><span><b>${esc(n)}</b><small>${k} working sets</small></span><span>›</span></button>`).join('')}</section>`:rwEmpty('▥','No Analytics Yet','Complete workouts to populate volume, exercise frequency, muscle balance and effort metrics.')}`;
 };

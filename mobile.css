@@ -243,3 +243,31 @@
 #v .rw-rest-duration-row.is-disabled .rw-rest-controls { opacity: .55; }
 #v .rw-rest-duration-row.is-disabled .rw-setting-copy { opacity: .65; }
 #v .rw-rest-controls :disabled { cursor: not-allowed; }
+
+/* Keep full Training Profile selections readable on narrow screens. */
+#v .rw-setting-row .rw-setting-select[data-rx-pref] {
+  width: min(52%, 190px); max-width: 190px; min-width: 0; flex: 0 1 190px;
+  padding-right: 8px !important;
+}
+#v .rw-setting-row:has([data-rx-pref]) .rw-setting-copy { flex: 1 1 0; }
+/* Filled purple actions use white text on a deeper, accessible purple. */
+#v .go, #v .rx-start {
+  background: linear-gradient(105deg, #7042c1, #6d28d9) !important;
+  color: #fff !important;
+}
+#v button.on, #v .rw-segment button.active,
+#v .seg button.on, #v .chips button.on, #v .g button.on,
+#v .rw-periods button.on, #v #rx-insights-period button[aria-pressed="true"],
+#v .rx-head-list button[aria-pressed="true"], #v .rw-muscle-list button.on {
+  background: #7042c1 !important; color: #fff !important;
+}
+#v .rw-rest-controls select:disabled { opacity: 1; }
+#v .rx-discard-completion { display: block; margin: 14px auto 0; padding: 10px 16px !important; }
+
+/* Muscle Balance uses quiet tracks that fit each theme. */
+#v .rw-muscle-balance .rw-muscle-stat { padding: 10px 0 5px !important; }
+#v .rw-muscle-balance .rw-muscle-stat span:last-child { color: var(--rw-muted); font-variant-numeric: tabular-nums; }
+#v .rw-balance-track { height: 5px; margin: 0 0 5px; border-radius: 99px; overflow: hidden; background: #302a3d; }
+#v .rw-balance-track i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a78bfa, #8b5cf6); }
+:root[data-theme="light"] #v .rw-balance-track { background: #e9e2f2; }
+:root[data-theme="light"] #v .rw-balance-track i { background: linear-gradient(90deg, #9160df, #7042c1); }

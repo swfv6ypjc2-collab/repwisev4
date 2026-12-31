@@ -39,6 +39,7 @@ jobs:
           node tests/home-no-anatomy.test.cjs
           node tests/light-theme.test.cjs
           node tests/settings-rest.test.cjs
+          node tests/workout-completion.test.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'
