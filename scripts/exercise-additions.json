@@ -1,0 +1,12 @@
+{
+  "Chest": ["Barbell Bench Press", "Incline Barbell Bench Press", "Decline Barbell Bench Press", "Flat Dumbbell Press", "Incline Dumbbell Press", "Decline Dumbbell Press", "Smith Machine Bench Press", "Smith Incline Bench Press", "Machine Incline Chest Press", "Low-to-High Cable Fly", "High-to-Low Cable Fly", "Single-Arm Cable Fly", "Dumbbell Squeeze Press"],
+  "Shoulders": ["Seated Barbell Shoulder Press", "Standing Barbell Shoulder Press", "Machine Lateral Raise", "Cable Lateral Raise", "Dumbbell Front Raise", "Cable Rear Delt Fly", "Reverse Pec Deck", "Dumbbell Rear Delt Fly", "Landmine Shoulder Press"],
+  "Triceps": ["Rope Triceps Pushdown", "Straight Bar Triceps Pushdown", "Single-Arm Cable Pushdown", "Overhead Dumbbell Triceps Extension", "Lying Barbell Triceps Extension", "Dumbbell Skull Crusher", "Machine Dip", "Cable Kickback"],
+  "Back": ["Barbell Pendlay Row", "Chest-Supported Dumbbell Row", "Chest-Supported T-Bar Row", "Single-Arm Dumbbell Row", "Single-Arm Cable Row", "Wide-Grip Lat Pulldown", "Neutral-Grip Lat Pulldown", "Close-Grip Lat Pulldown", "Assisted Pull-Up", "Weighted Pull-Up", "Machine High Row", "Machine Low Row", "Dumbbell Pullover"],
+  "Biceps": ["Alternating Dumbbell Curl", "Seated Dumbbell Curl", "Incline Dumbbell Curl", "Dumbbell Hammer Curl", "Cross-Body Hammer Curl", "Cable Preacher Curl", "Barbell Preacher Curl", "Dumbbell Preacher Curl", "EZ-Bar Curl", "Cable Bayesian Curl"],
+  "Quads": ["Barbell Back Squat", "Barbell Front Squat", "Smith Machine Squat", "Dumbbell Goblet Squat", "Dumbbell Split Squat", "Dumbbell Walking Lunge", "Barbell Reverse Lunge", "Single-Leg Leg Press", "Single-Leg Leg Extension", "Machine Leg Extension"],
+  "Hamstrings": ["Barbell Romanian Deadlift", "Dumbbell Romanian Deadlift", "Barbell Stiff-Leg Deadlift", "Dumbbell Stiff-Leg Deadlift", "Lying Machine Leg Curl", "Seated Machine Leg Curl", "Standing Single-Leg Curl", "Sliding Leg Curl"],
+  "Glutes": ["Barbell Hip Thrust", "Dumbbell Hip Thrust", "Smith Machine Hip Thrust", "Single-Leg Hip Thrust", "Machine Hip Abduction", "Cable Hip Abduction", "Single-Leg Glute Bridge"],
+  "Calves": ["Standing Machine Calf Raise", "Seated Machine Calf Raise", "Dumbbell Standing Calf Raise", "Single-Leg Standing Calf Raise", "Leg Press Calf Raise"],
+  "Abs": ["Kneeling Cable Crunch", "Machine Ab Crunch", "Dumbbell Weighted Crunch", "Hanging Leg Raise", "Hanging Knee Raise", "Cable Pallof Press", "Side Plank"]
+}

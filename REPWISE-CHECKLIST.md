@@ -99,3 +99,20 @@ The user reported no popup after fully closing and reopening the iPhone app. Dia
 The user reported that the popup did not return after closing and reopening and that v39 loaded. Natural activation after closure is consistent with this result. The manual installation path was not tested because v39 was already active. v40 is prepared for a retry of Maybe later followed by Check for updates before closing. Physical result pending.
 ### Test 4 physical result
 The user reported that the update popup returned after Check for updates, they pressed Update REPWISE, and PWA diagnostics then showed v40. This confirms the deferred update could be installed on the iPhone. The exact controlling, active and waiting fields were not separately reported. Test 3 observed no repeat popup after closure and v38 with waiting None. Stage 2 remains paused pending explicit approval.
+## Stage 2 exercise catalog checkpoint
+
+[~] Added 195 named exercises with stable IDs, equipment and movement metadata, variation families, estimated group contributions and qualitative head targets where identifiable. Existing names and saved workout records remain intact. New completed sets record an exercise ID alongside the existing name.
+
+[~] The provisional r4 package contains 34 meshes and 33 selectable IDs. Its meshes cover both sides in a flat scene. The registry records actual metadata; group links list candidate meshes and do not assert head activation. The supplied geometry was not changed or integrated at this checkpoint.
+
+[x] Catalog tests cover unique IDs, distinct variations, equipment, valid references and offline asset inclusion. Existing regression scripts pass. Browser search and full workflow verification remain pending because browser access is unavailable in this session.
+
+[!] Most contribution weights derive from the existing group heuristics. Head targets are qualitative estimates and lack measured weights. Unspecified equipment, difficulty and instructions remain explicitly unavailable. Review mapping coverage before treating the catalog as complete.
+
+[ ] Stage 3 shared anatomy integration and calculation validation remain pending.
+[ ] Stage 4 dashboard work remains pending.
+[ ] Stage 5 planning work remains pending.
+[ ] Stage 6 active workout work remains pending.
+[ ] Stage 7 history and insights work remains pending.
+[ ] Stage 8 nutrition — DEFERRED — NOT STARTED. No nutrition work is authorized.
+[ ] Stage 9 mobile acceptance and performance verification remain pending. Physical iPhone and camera checks require the device.

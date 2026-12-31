@@ -17,7 +17,7 @@ function check(name, fn) {
 }
 
 const requiredAssets = [
-  './', 'index.html', 'pwa-update.js', 'body.js', 'anatomy.js',
+  './', 'index.html', 'pwa-update.js', 'exercise-catalog.js', 'body.js', 'anatomy.js',
   'repwise_grouped_muscles.glb', 'extra.js', 'upgrade.js', 'enhancements.js',
   'v17.js', 'manifest.json', 'repwise-logo.svg', 'icon-180.png',
   'icon-192.png', 'icon-512.png'
@@ -108,7 +108,7 @@ function mockClient(url, safe) {
 }
 
 check('new worker build includes every required app asset', () => {
-  assert.match(swSource, /const BUILD='v40'/);
+  assert.match(swSource, /const BUILD='v41'/);
   const block = swSource.match(/const ASSETS=\[([^\]]+)\]/)?.[1] || '';
   for (const asset of requiredAssets) assert.ok(block.includes(`'${asset}'`), `missing ${asset}`);
   assert.ok(block.includes('repwise_grouped_muscles.glb'));
@@ -158,8 +158,8 @@ check('worker waits for explicit approval and checks every scoped client', () =>
   await invokeWaitUntil(worker.listeners.install[0]);
   check('install fills a separate complete cache without activating early', () => {
     assert.equal(worker.skipped, 0);
-    assert.ok(worker.stores.has('repwise-v40'));
-    assert.equal(worker.stores.get('repwise-v40').size, requiredAssets.length);
+    assert.ok(worker.stores.has('repwise-v41'));
+    assert.equal(worker.stores.get('repwise-v41').size, requiredAssets.length);
   });
   await invokeWaitUntil(worker.listeners.activate[0]);
   check('activation claims pages and removes only old REPWISE caches', () => {
@@ -171,7 +171,7 @@ check('worker waits for explicit approval and checks every scoped client', () =>
   const failed = createWorker({ failInstall: true, cacheNames: ['repwise-v25'] });
   await assert.rejects(invokeWaitUntil(failed.listeners.install[0]), /network unavailable/);
   check('failed precache deletes only the incomplete new cache', () => {
-    assert.deepEqual(failed.deleted, ['repwise-v40']);
+    assert.deepEqual(failed.deleted, ['repwise-v41']);
     assert.ok(failed.stores.has('repwise-v25'));
     assert.equal(failed.skipped, 0);
   });

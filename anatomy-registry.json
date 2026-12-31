@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "source": "REPWISE-anatomy-v32-WIP-r4",
+  "status": "provisional",
+  "notes": "Mesh metadata only. Meshes cover both sides; no independent left/right IDs.",
+  "muscles": [
+    {
+      "id": "muscle.abs",
+      "label": "Abs",
+      "parentGroup": "abs",
+      "subdivision": null,
+      "meshName": "ABS"
+    },
+    {
+      "id": "muscle.obliques",
+      "label": "Obliques",
+      "parentGroup": "obliques",
+      "subdivision": null,
+      "meshName": "OBLIQUES"
+    },
+    {
+      "id": "muscle.brachioradialis",
+      "label": "Brachioradialis",
+      "parentGroup": "forearms",
+      "subdivision": "brachioradialis",
+      "meshName": "BRACHIORADIALIS"
+    },
+    {
+      "id": "muscle.forearm_flexors",
+      "label": "Forearm Flexors",
+      "parentGroup": "forearms",
+      "subdivision": "flexors",
+      "meshName": "FOREARM_FLEXORS"
+    },
+    {
+      "id": "muscle.forearm_extensors",
+      "label": "Forearm Extensors",
+      "parentGroup": "forearms",
+      "subdivision": "extensors",
+      "meshName": "FOREARM_EXTENSORS"
+    },
+    {
+      "id": "muscle.traps_upper",
+      "label": "Upper Trapezius",
+      "parentGroup": "traps",
+      "subdivision": "upper",
+      "meshName": "TRAPS_UPPER"
+    },
+    {
+      "id": "muscle.traps_middle",
+      "label": "Middle Trapezius",
+      "parentGroup": "traps",
+      "subdivision": "middle",
+      "meshName": "TRAPS_MIDDLE"
+    },
+    {
+      "id": "muscle.traps_lower",
+      "label": "Lower Trapezius",
+      "parentGroup": "traps",
+      "subdivision": "lower",
+      "meshName": "TRAPS_LOWER"
+    },
+    {
+      "id": "muscle.teres_major",
+      "label": "Teres Major",
+      "parentGroup": "teres_major",
+      "subdivision": null,
+      "meshName": "TERES_MAJOR"
+    },
+    {
+      "id": "muscle.infraspinatus",
+      "label": "Infraspinatus",
+      "parentGroup": "infraspinatus",
+      "subdivision": null,
+      "meshName": "INFRASPINATUS"
+    },
+    {
+      "id": "muscle.lats",
+      "label": "Lats",
+      "parentGroup": "lats",
+      "subdivision": null,
+      "meshName": "LATS"
+    },
+    {
+      "id": "muscle.lower_back",
+      "label": "Lower Back",
+      "parentGroup": "lower_back",
+      "subdivision": null,
+      "meshName": "LOWER_BACK"
+    },
+    {
+      "id": "muscle.rectus_femoris",
+      "label": "Rectus Femoris",
+      "parentGroup": "quads",
+      "subdivision": "rectus_femoris",
+      "meshName": "RECTUS_FEMORIS"
+    },
+    {
+      "id": "muscle.vastus_lateralis",
+      "label": "Vastus Lateralis",
+      "parentGroup": "quads",
+      "subdivision": "vastus_lateralis",
+      "meshName": "VASTUS_LATERALIS"
+    },
+    {
+      "id": "muscle.vastus_medialis",
+      "label": "Vastus Medialis",
+      "parentGroup": "quads",
+      "subdivision": "vastus_medialis",
+      "meshName": "VASTUS_MEDIALIS"
+    },
+    {
+      "id": "muscle.biceps_femoris",
+      "label": "Biceps Femoris",
+      "parentGroup": "hamstrings",
+      "subdivision": "biceps_femoris",
+      "meshName": "BICEPS_FEMORIS"
+    },
+    {
+      "id": "muscle.semitendinosus",
+      "label": "Semitendinosus",
+      "parentGroup": "hamstrings",
+      "subdivision": "semitendinosus",
+      "meshName": "SEMITENDINOSUS"
+    },
+    {
+      "id": "muscle.semimembranosus",
+      "label": "Semimembranosus",
+      "parentGroup": "hamstrings",
+      "subdivision": "semimembranosus",
+      "meshName": "SEMIMEMBRANOSUS"
+    },
+    {
+      "id": "muscle.gastrocnemius",
+      "label": "Gastrocnemius",
+      "parentGroup": "calves",
+      "subdivision": "gastrocnemius",
+      "meshName": "GASTROCNEMIUS"
+    },
+    {
+      "id": "muscle.soleus",
+      "label": "Soleus",
+      "parentGroup": "calves",
+      "subdivision": "soleus",
+      "meshName": "SOLEUS"
+    },
+    {
+      "id": "muscle.biceps_long",
+      "label": "Biceps Long Head",
+      "parentGroup": "biceps",
+      "subdivision": "long",
+      "meshName": "BICEPS_LONG"
+    },
+    {
+      "id": "muscle.biceps_short",
+      "label": "Biceps Short Head",
+      "parentGroup": "biceps",
+      "subdivision": "short",
+      "meshName": "BICEPS_SHORT"
+    },
+    {
+      "id": "muscle.triceps_long",
+      "label": "Triceps Long Head",
+      "parentGroup": "triceps",
+      "subdivision": "long",
+      "meshName": "TRICEPS_LONG"
+    },
+    {
+      "id": "muscle.triceps_lateral",
+      "label": "Triceps Lateral Head",
+      "parentGroup": "triceps",
+      "subdivision": "lateral",
+      "meshName": "TRICEPS_LATERAL"
+    },
+    {
+      "id": "muscle.triceps_medial",
+      "label": "Triceps Medial Head",
+      "parentGroup": "triceps",
+      "subdivision": "medial",
+      "meshName": "TRICEPS_MEDIAL"
+    },
+    {
+      "id": "muscle.chest_upper",
+      "label": "Upper Chest",
+      "parentGroup": "chest",
+      "subdivision": "clavicular",
+      "meshName": "CHEST_UPPER"
+    },
+    {
+      "id": "muscle.chest_mid",
+      "label": "Middle Chest",
+      "parentGroup": "chest",
+      "subdivision": "sternal",
+      "meshName": "CHEST_MID"
+    },
+    {
+      "id": "muscle.chest_lower",
+      "label": "Lower Chest",
+      "parentGroup": "chest",
+      "subdivision": "costal",
+      "meshName": "CHEST_LOWER"
+    },
+    {
+      "id": "muscle.delt_anterior",
+      "label": "Front Deltoid",
+      "parentGroup": "shoulders",
+      "subdivision": "anterior",
+      "meshName": "DELT_ANTERIOR"
+    },
+    {
+      "id": "muscle.delt_lateral",
+      "label": "Side Deltoid",
+      "parentGroup": "shoulders",
+      "subdivision": "lateral",
+      "meshName": "DELT_LATERAL"
+    },
+    {
+      "id": "muscle.delt_posterior",
+      "label": "Rear Deltoid",
+      "parentGroup": "shoulders",
+      "subdivision": "posterior",
+      "meshName": "DELT_POSTERIOR"
+    },
+    {
+      "id": "muscle.glute_max",
+      "label": "Gluteus Maximus",
+      "parentGroup": "glutes",
+      "subdivision": "maximus",
+      "meshName": "GLUTE_MAX"
+    },
+    {
+      "id": "muscle.glute_med",
+      "label": "Gluteus Medius",
+      "parentGroup": "glutes",
+      "subdivision": "medius",
+      "meshName": "GLUTE_MED"
+    }
+  ]
+}

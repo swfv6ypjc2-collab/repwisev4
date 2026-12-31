@@ -6,7 +6,7 @@ for(const c of d.custom)LIB[c.m]+=','+c.n;
 if(!d.routines){d.routines=[{id:1,n:'My Routine',days:d.days,week:d.week}];d.rid=1}
 const rt=()=>d.routines.find(r=>r.id===d.rid)||d.routines[0];
 const link=()=>{d.days=rt().days;d.week=rt().week};link();
-const eq=n=>(d.custom.find(c=>c.n===n)||{}).eq||(/dumbbell|hammer|arnold|goblet|lateral raise|front raise/i.test(n)&&!/cable/i.test(n)?'Dumbbell':/cable|pushdown|pulldown|face pull/i.test(n)?'Cable':/machine|press calf|pec deck|leg |hack|smith|seated/i.test(n)?'Machine':/push up|pull up|chin|dip|plank|crunch|raise$|nordic|ab wheel|lunge/i.test(n)&&!/calf|leg raise$/i.test(n)?'Bodyweight':'Barbell');
+const eq=n=>window.RepwiseExerciseCatalog?.find(n)?.equipment||(d.custom.find(c=>c.n===n)||{}).eq||(/dumbbell|hammer|arnold|goblet|lateral raise|front raise/i.test(n)&&!/cable/i.test(n)?'Dumbbell':/cable|pushdown|pulldown|face pull/i.test(n)?'Cable':/machine|press calf|pec deck|leg |hack|smith|seated/i.test(n)?'Machine':/push up|pull up|chin|dip|plank|crunch|raise$|nordic|ab wheel|lunge/i.test(n)&&!/calf|leg raise$/i.test(n)?'Bodyweight':'Barbell');
 const B=(x,l,on)=>`<button class="${on?'on':''}" data-x="${x}">${l}</button>`;
 function libList(){const all=M.flatMap(m=>LIB[m].split(',').map(n=>({n,m})));
 const l=all.filter(e=>q?(e.n+' '+e.m).toLowerCase().includes(q.toLowerCase()):flt==='All'||(flt==='Favorites'?d.fav.includes(e.n):flt==='Custom'?d.custom.some(c=>c.n===e.n):eq(e.n)===flt));
