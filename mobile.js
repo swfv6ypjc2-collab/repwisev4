@@ -59,13 +59,17 @@
   }
   if(nav){
     new MutationObserver(()=>placeTabIndicator(true)).observe(nav,{childList:true});
+    window.addEventListener('repwise:nav-selection',()=>placeTabIndicator(true));
     window.addEventListener('resize',()=>placeTabIndicator());
     placeTabIndicator();
+    function measureNav(){const box=nav.getBoundingClientRect(),inset=navInset();return {left:box.left+nav.clientLeft+inset,width:box.width-nav.clientLeft*2-inset*2};}
+    if(window.ResizeObserver)new ResizeObserver(()=>{if(press)press.geometry=null;}).observe(nav);
+    window.addEventListener("resize",()=>{if(press)press.geometry=null;});
     function paintDrag(){
       dragFrame=0;if(!press?.held)return;
-      const box=nav.getBoundingClientRect(), inset=navInset(), width=box.width-nav.clientLeft*2-inset*2;
-      if(width<=0)return;
-      const raw=(dragX-box.left-nav.clientLeft-inset)/width*4-.5-press.offset;
+      const geometry=root.dataset.restMoving?measureNav():(press.geometry||=measureNav());
+      if(geometry.width<=0)return;
+      const raw=(dragX-geometry.left)/geometry.width*4-.5-press.offset;
       const clamped=Math.max(0,Math.min(3,raw)), nearest=Math.round(clamped);
       if(press.nearest!==nearest){press.nearest=nearest;try{navigator.vibrate?.(8);}catch{}}
       const distance=Math.abs(clamped-nearest);
@@ -98,7 +102,7 @@
       if(w<=0)return;
       const slot=(e.clientX-box.left-nav.clientLeft-inset)/w*4-.5;
       const nearest=Math.max(0,Math.min(3,Math.round(slot)));
-      press={id:e.pointerId,x:e.clientX,y:e.clientY,offset:slot-nearest,nearest,held:false,button};
+      press={id:e.pointerId,x:e.clientX,y:e.clientY,offset:slot-nearest,nearest,held:false,button,geometry:{left:box.left+nav.clientLeft+inset,width:w}};
       // Capture on the original button. Moving capture to the nav fires a
       // bubbling lostpointercapture on iOS and used to cancel the drag.
       try{button.setPointerCapture(e.pointerId);}catch{}

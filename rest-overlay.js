@@ -113,6 +113,7 @@
       if(shouldReturn)window.RW_OPEN_ACTIVE_WORKOUT?.();
     }
   },true);
+  window.addEventListener('repwise:nav-selection',controls);
   new MutationObserver(sync).observe(host,{childList:true});
   new MutationObserver(controls).observe(nav,{childList:true});
   window.addEventListener('resize',()=>{if(root.dataset.restMotion)paint();});

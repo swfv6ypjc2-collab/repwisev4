@@ -1,3 +1,8 @@
+## v82 staging checklist
+
+- [ ] Drag across all four navigation tabs and release. The highlight should settle on the selected icon.
+- [ ] Start a rest timer, expand navigation, switch tabs and return to the workout. Check the compact icon and timer.
+
 ## v81 staging checklist
 
 - [ ] Open the exercise library, use Show more, search and return from a detail. Search should clear and the full catalog should remain searchable.

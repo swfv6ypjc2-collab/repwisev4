@@ -979,15 +979,17 @@ draw=function(){
  window.RW_INTERACTIONS?.beforeRender(gestureKey,tab);
  rxDrawWithTransitions();
  if(!d.now?.runningSince)$('r').innerHTML='';
- const nav=$('n');
+ const nav=$('n');let navChanged=false;
  if(nav&&!nav.querySelector('[data-a="tab,Insights"]')){
+  navChanged=true;
   const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'};
   nav.innerHTML=Object.entries(icons).map(([name,icon])=>'<button class="'+(tab===name?'on':'')+'" data-a="tab,'+name+'" '+(tab===name?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg><span>'+name+'</span></button>').join('');
  }
  if(nav)for(const button of nav.querySelectorAll('[data-a^="tab,"]')){
-  const selected=button.dataset.a==='tab,'+tab;button.classList.toggle('on',selected);
+  const selected=button.dataset.a==='tab,'+tab;if(button.classList.contains('on')!==selected)navChanged=true;button.classList.toggle('on',selected);
   if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  }
+ if(navChanged)window.dispatchEvent(new Event('repwise:nav-selection'));
  if(page!==rxLastPage){
   const previous=rxLastPage,direction=depth<rxLastDepth?-1:1;
   rxLastPage=page;rxLastDepth=depth;

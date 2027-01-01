@@ -46,3 +46,28 @@ Headless Edge, 390 x 844 emulated viewport, isolated local data, GPU disabled. E
 Physical iPhone 13 standalone WebKit frame timing, touch latency, accessibility behavior and long-duration thermal and memory behavior remain unverified. The browser stress run does not establish a 60 FPS guarantee. No production deployment or user data was touched.
 
 Run the randomized suite with node tests/randomized-staging.cjs. Browser tests require Edge or REPWISE_BROWSER pointing to a compatible Chromium executable. Set REPWISE_SEED to reproduce a different seeded run.
+
+## Checkpoint v82
+
+- Fixed the selected-tab indicator and compact workout/rest dock icon after the v81 navigation DOM reuse change. Both now respond to the selection event.
+- Cached dock geometry during dragging, invalidating it on resize and measuring again during dock movement.
+- Added a browser drag benchmark with an emulated touch swipe and selected-indicator alignment assertion.
+
+### Drag measurements
+
+Headless Edge, GPU disabled, 120 synthetic pointer-move frames. Before and after are single runs.
+
+| Metric | Before | After |
+| --- | --- | --- |
+| Style recalculations | 242 | 122 |
+| Layout count | 2 | 2 |
+| Script duration | 19.35 ms | 19.23 ms |
+| Style recalculation duration | 53.89 ms | 57.85 ms |
+
+Both runs recorded zero intervals above 25 ms. Style recalculation time varied, so the measured improvement is the reduced number of recalculations. The after run also passed the emulated touch drag and indicator checks.
+
+### Endurance
+
+The isolated 60-second browser run completed 120 randomized tab rounds and 134 checks with zero failures. After forced garbage collection, JavaScript heap samples were 3.59, 4.68, 4.72, 4.75 and 4.76 MB. Listener counts settled from 147 to 119. The initial increase includes warm-up; this short run cannot establish long-term leak freedom.
+
+The live rest timer workflow also passed a browser check covering navigation expansion, switching to History and returning to the workout. The 23 Node test files passed. Physical iPhone testing remains necessary.

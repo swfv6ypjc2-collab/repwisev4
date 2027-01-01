@@ -1,3 +1,7 @@
+## v82 staging only
+
+Navigation selection now synchronizes the compact dock and indicator. Drag geometry is cached while stable. See OPTIMIZATION-REPORT.md.
+
 ## v81 staging only
 
 Library batching, navigation DOM reuse and equipment suggestion corrections. See OPTIMIZATION-REPORT.md.
