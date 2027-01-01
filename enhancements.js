@@ -1428,8 +1428,7 @@ function rxProductMuscles(){
  '</div><div id="rx-insights-period" '+(rxUnifiedMode==='trained'?'':'hidden')+'>'+[['week','This week'],['previous','Last week'],['30','30 days'],['90','90 days'],['all','All time']].map(([id,label])=>'<button data-insights-period="'+id+'" aria-pressed="'+(rxTrainingPeriod===id)+'">'+label+'</button>').join('')+
  '</div><section class="c rw-product-muscles"><div id="a3d" class="rw-3d"></div><div id="rx-insights-panel" aria-live="polite"></div></section>';
 }
-const rxProductHistoryBase=rxHistoryView;
-rxHistoryView=function(){return rxProductHistoryBase().replace(rwHeader('History'),'<header class="rw-section-head"><h1>History</h1></header>');};
+rxHistoryView=function(){return window.RepwiseHistory.render(d.past,sel,rxWorking);};
 function rxProductNoteKey(name){return String(rxMeta(name).id||name).toLowerCase();}
 function rxProductExerciseNote(name){
  const key=rxProductNoteKey(name),saved=d.exerciseNotes?.[key];

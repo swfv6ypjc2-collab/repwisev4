@@ -1,7 +1,7 @@
 importScripts('./release-notes.js');
-const BUILD='v91';
+const BUILD='v92';
 const CACHE=`repwise-staging-${BUILD}`;
-const ASSETS=['./','index.html','release-notes.js','product.css','segments.css','segments.js','disclosures.css','disclosures.js','data-backup.js','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','week-tracker.js','week-tracker-ui.js','refinements.css','update-ui.css','mobile.css','glass.css','motion-settings.css','glass-settings.js','equipment.js','responsive-preview.html','mobile.js','glass.js','interactions.js','rest-overlay.js','viewport-diagnostics.js','activity-types.js','session-report.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
+const ASSETS=['./','index.html','release-notes.js','product.css','history-calendar.js','history-calendar.css','segments.css','segments.js','disclosures.css','disclosures.js','data-backup.js','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','week-tracker.js','week-tracker-ui.js','refinements.css','update-ui.css','mobile.css','glass.css','motion-settings.css','glass-settings.js','equipment.js','responsive-preview.html','mobile.js','glass.js','interactions.js','rest-overlay.js','viewport-diagnostics.js','activity-types.js','session-report.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
 const APP_SCOPE=new URL(self.registration.scope);
 const APP_PATHS=new Set(ASSETS.map(asset=>new URL(asset,APP_SCOPE).pathname));
 

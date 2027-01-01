@@ -86,6 +86,24 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   }
   // Rotate real workflows across seeded sessions, keeping each browser profile isolated.
   const tabClick=async name=>ev("(()=>{const b=[...document.querySelectorAll('#n button')].find(b=>b.textContent.trim()==="+JSON.stringify(name)+");if(!b)return false;b.click();return true})()");
+  await tabClick('History');
+  await until("!!document.querySelector('.rw-history-page')");
+  await ev("window.__historyPast=d.past;d.past=[{id:'hc-a',name:'First session',date:new Date(new Date().getFullYear()-1,1,15,12).toISOString(),sets:[]},{id:'hc-b',name:'Second session',date:new Date(new Date().getFullYear()-1,1,15,13).toISOString(),sets:[]}];sel='';draw();true");
+  check(await ev("document.querySelectorAll('.rw-hc-month').length===12&&!document.querySelector('.rw-history-page .g')"),'History shows only the calendar-year activity');
+  await click('[data-hc="year-prev"]');
+  const historyDay=await ev("String(new Date().getFullYear()-1)+'-02-15'");
+  await click('[data-hc="day"][data-value="'+historyDay+'"]');
+  check(await ev("document.querySelector('.rw-hc-picker b').textContent.includes('"+String(new Date().getFullYear()-1)+"')&&document.querySelectorAll('.rw-hc-results .rw-history-session').length===2"),'Annual date synchronizes selector and all sessions');
+  await click('[data-hc="open"]');
+  check(await ev("document.querySelector('.rw-hc-dialog').open"),'Date picker opens in a sheet');
+  await click('[data-hc="month-next"]');
+  await click('[data-hc="month-prev"]');
+  await click('[data-hc="pick"][data-value="'+historyDay+'"]');
+  await until("!document.querySelector('.rw-hc-dialog').open");
+  check(await ev("document.querySelectorAll('.rw-hc-results .rw-history-session').length===2"),'Picker selection preserves matching sessions');
+  await click('[data-hc="clear"]');
+  check(await ev("document.querySelector('.rw-hc-results h2').textContent==='Recent workouts'"),'Clear returns to recent workouts');
+  await ev("d.past=window.__historyPast;delete window.__historyPast;draw();true");
   await tabClick('Training');
   await click('[data-rx="open|training-notes"]');
   await until("!!document.querySelector('[data-rx=note-new]')");

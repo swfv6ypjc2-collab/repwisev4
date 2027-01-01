@@ -1,0 +1,46 @@
+/* History shares the app's surface, spacing and motion tokens. */
+#v .rw-history-page{display:grid;gap:16px}
+#v .rw-history-page .rw-section-head,#v .rw-hc-year{margin:0}
+.rw-hc-filter,.rw-hc-year-head,.rw-hc-nav,.rw-hc-results-head,.rw-hc-sheet-head,.rw-hc-calendar-head{display:flex;align-items:center;gap:12px}
+.rw-hc-filter{gap:8px}
+#v .rw-hc-picker,#v .rw-hc-icon,.rw-hc-dialog button{color:var(--text);font:inherit}
+#v .rw-hc-picker{display:flex;align-items:center;gap:12px;flex:1;min-width:0;min-height:56px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;text-align:left}
+.rw-hc-picker span{display:grid;gap:2px;flex:1;min-width:0}
+.rw-hc-picker small,.rw-hc-year-head small,.rw-hc-month>span{color:var(--muted);font-size:13px}
+.rw-hc-picker b{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.rw-hc-picker svg,.rw-hc-icon svg,.rw-history-page .rw-history-session svg,.rw-hc-dialog svg{display:block;width:20px;height:20px;margin:0;flex:none}
+.rw-hc-picker>svg:first-child{color:var(--accent)}
+#v .rw-hc-icon,.rw-hc-dialog .rw-hc-icon{display:grid;place-items:center;width:44px;height:44px;min-width:44px;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--text)}
+.rw-hc-year-head,.rw-hc-results-head,.rw-hc-sheet-head,.rw-hc-calendar-head{justify-content:space-between}
+.rw-hc-year-head h2,.rw-hc-results-head h2,.rw-hc-sheet-head h2{font-size:20px;letter-spacing:-.025em;margin:0 0 4px}
+.rw-hc-nav{gap:6px;font-variant-numeric:tabular-nums}
+.rw-hc-nav b{font-size:15px}
+#v .rw-hc-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:16px}
+.rw-hc-month{min-width:0}
+.rw-hc-month>span{display:block;font-weight:600;margin-bottom:6px}
+.rw-hc-squares{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+#v .rw-hc-squares button{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1;padding:0;border:0;border-radius:4px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+#v .rw-hc-squares button.has-workout{background:var(--accent);box-shadow:none}
+#v .rw-hc-squares button.is-today{outline:1px solid var(--accent);outline-offset:1px}
+#v .rw-hc-squares button.is-selected{outline:2px solid var(--accent);outline-offset:1px}
+.rw-hc-results{display:grid;gap:8px;min-width:0}
+.rw-hc-results-head h2{margin:0}
+#v .rw-hc-clear,#v .rw-hc-more,.rw-hc-dialog .rw-hc-more{min-height:44px;padding:8px 12px;border:0;border-radius:12px;background:var(--card2);color:var(--text);font:inherit;font-weight:600}
+#v .rw-hc-more,.rw-hc-dialog .rw-hc-more{width:100%}
+.rw-hc-dialog{position:fixed;inset:auto 0 0;margin:0 auto;box-sizing:border-box;width:min(100%,460px);max-width:none;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);padding:0;border:1px solid var(--line);border-radius:24px 24px 0 0;background:var(--card);color:var(--text);box-shadow:0 -8px 36px #0002;overflow:auto}
+.rw-hc-dialog:not([open]){display:none}
+.rw-hc-dialog[open]{animation:rw-hc-in 240ms cubic-bezier(.2,.8,.2,1.05) both}
+.rw-hc-dialog.is-closing{animation:rw-hc-out 180ms ease-in both}
+.rw-hc-dialog::backdrop{background:#0007}
+.rw-hc-sheet{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:16px}
+.rw-hc-sheet-head h2{margin:0}
+.rw-hc-calendar-head b{text-align:center}
+.rw-hc-picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;align-items:center;text-align:center}
+.rw-hc-picker-grid span{font-size:12px;color:var(--muted);font-weight:600}
+.rw-hc-picker-grid button{min-height:40px;padding:0;border:0;border-radius:12px;background:transparent}
+.rw-hc-picker-grid button.is-today{box-shadow:inset 0 0 0 1px var(--accent)}
+.rw-hc-picker-grid button.is-selected{background:var(--accent);color:var(--rw-on-accent,#fff)}
+@keyframes rw-hc-in{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes rw-hc-out{to{transform:translateY(16px);opacity:0}}
+@media(min-width:620px){#v .rw-hc-months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.rw-hc-dialog[open],.rw-hc-dialog.is-closing{animation:none}}

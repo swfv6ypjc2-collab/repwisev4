@@ -8,6 +8,16 @@
   const channels = {
     staging: [
       {
+        version: 'v92', date: '2027-01-01',
+        summary: 'A simpler History page and more reliable update checks.',
+        changes: {
+          features: [],
+          visual: ['Replaced the permanent monthly calendar with a compact date picker and calendar-year activity view.'],
+          performance: [],
+          fixes: ['Made downloaded updates available for review immediately.', 'Added a timeout to stalled update checks and deferred automatic checks while the app is hidden.']
+        }
+      },
+      {
         version: 'v91', date: '2027-01-01',
         summary: 'Refine theme contrast, navigation and anatomical selection.',
         changes: {

@@ -515,7 +515,9 @@
       if (panelMode === 'notice' && Date.now() >= manualCheckUntil) hidePanel(true);
     }
   });
-  const backgroundCheck = () => { checkForUpdates(false).catch(() => {}); };
+  const backgroundCheck = () => {
+    if (document.visibilityState === 'visible') checkForUpdates(false).catch(() => {});
+  };
   window.addEventListener('pageshow', backgroundCheck);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') backgroundCheck(); });
   window.addEventListener('online', () => { clearFailure(); backgroundCheck(); });
@@ -561,14 +563,29 @@
       worker.addEventListener('statechange', finish); finish();
     });
   }
+  // Bound the UI wait without cancelling the browser's service-worker job.
+  function boundedUpdateCheck() {
+    let timer;
+    return Promise.race([
+      registration.update(),
+      new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Update check timed out')), 15000); })
+    ]).finally(() => clearTimeout(timer));
+  }
+
   async function checkForUpdates(force = false) {
+    // A waiting worker can be reviewed even when a network check is stalled.
+    if (force && registration?.waiting && await considerWaitingWorker()) return true;
     if (checkPromise) return checkPromise;
     if (!registration || !navigator.onLine) throw new Error('offline');
     const now = Date.now();
     if (!force && now - lastCheckAt < 30000) return considerWaitingWorker();
     lastCheckAt = now;
     checkPromise = (async () => {
-      await registration.update();
+      try { await boundedUpdateCheck(); }
+      catch (error) {
+        if (registration.waiting && await considerWaitingWorker()) return true;
+        throw error;
+      }
       if (registration.installing) await waitForInstalled(registration.installing);
       return considerWaitingWorker();
     })();
@@ -639,7 +656,7 @@
         try { stored = localStorage.getItem(INSTALLED_KEY) || ''; } catch (error) {}
         if (!stored || isNewerBuild(activeBuild, stored)) try { localStorage.setItem(INSTALLED_KEY, activeBuild); } catch (error) {}
       }
-      await checkForUpdates(true);
+      if (document.visibilityState === 'visible') await checkForUpdates(true);
     } catch (error) {
       // Opening the app must remain quiet when an automatic check cannot run.
       if (!registration) console.warn('REPWISE service worker registration failed', error);
