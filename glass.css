@@ -1,0 +1,79 @@
+/* Shared material for floating controls. Only the surface is translucent. */
+:root {
+  --rw-glass-rgb: 19, 18, 29;
+  --rw-glass-solid: #211f2c;
+  --rw-glass-ink: #eeeaf7;
+  --rw-glass-edge: rgba(245, 241, 255, .16);
+  --rw-glass-default: .49;
+  --rw-glass-highlight: rgba(255, 255, 255, .13);
+  --rw-glass-shadow: 0 5px 18px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.19), inset 0 -1px 0 rgba(0,0,0,.15);
+  --rw-glass-selected: rgba(177, 151, 255, .17);
+  --rw-glass-selected-ink: #e3d8ff;
+}
+:root[data-theme="light"] {
+  --rw-glass-rgb: 250, 247, 255;
+  --rw-glass-solid: #f4effb;
+  --rw-glass-ink: #292037;
+  --rw-glass-edge: rgba(255, 255, 255, .65);
+  --rw-glass-default: .62;
+  --rw-glass-highlight: rgba(255,255,255,.30);
+  --rw-glass-shadow: 0 5px 18px rgba(48,31,74,.15), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -1px 0 rgba(66,44,94,.12);
+  --rw-glass-selected: rgba(126, 78, 213, .17);
+  --rw-glass-selected-ink: #54229a;
+}
+:root[data-theme] #n,
+:root[data-theme] #r .rw-rest-card,
+.rw-rest-card[aria-hidden="true"] {
+  background-color: rgba(var(--rw-glass-rgb), var(--rw-glass-tint, var(--rw-glass-default)));
+  background-image: linear-gradient(180deg, var(--rw-glass-highlight), transparent 42%);
+  color: var(--rw-glass-ink);
+  border: 1px solid var(--rw-glass-edge);
+  box-shadow: var(--rw-glass-shadow);
+  -webkit-backdrop-filter: blur(12px) saturate(1.45);
+  backdrop-filter: blur(12px) saturate(1.45);
+}
+:root[data-theme] #n button { color: var(--rw-glass-ink); }
+:root[data-theme] #n button.on {
+  color: var(--rw-glass-selected-ink);
+  background: var(--rw-glass-selected);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+}
+:root[data-theme] #r .rw-rest-actions button {
+  background: rgba(255,255,255,.10);
+  color: var(--rw-glass-ink);
+}
+:root[data-theme="light"] #r .rw-rest-actions button { background: rgba(35,25,48,.08); }
+:root[data-theme] #r .rw-rest-mini { background: transparent; color: var(--rw-glass-ink); }
+:root[data-theme] #r .rw-rest-track { background: var(--rw-glass-selected); }
+#n svg { opacity: 1; }
+.rw-appearance { flex-wrap: wrap; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme] #n, :root[data-theme] #r .rw-rest-card,
+  .rw-rest-card[aria-hidden="true"] {
+    background-color: var(--rw-glass-solid);
+    background-image: none;
+  }
+}
+/* Browsers that expose these preferences update the rules immediately. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-theme] #n, :root[data-theme] #r .rw-rest-card,
+  .rw-rest-card[aria-hidden="true"] {
+    background-color: var(--rw-glass-solid);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: var(--rw-glass-ink);
+  }
+}
+@media (forced-colors: active) {
+  :root[data-theme] #n, :root[data-theme] #r .rw-rest-card,
+  .rw-rest-card[aria-hidden="true"] {
+    background: Canvas;
+    color: CanvasText;
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  :root[data-theme] #n button.on { outline: 2px solid Highlight; color: Highlight; }
+}

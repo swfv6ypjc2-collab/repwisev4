@@ -1,3 +1,14 @@
+## v67 floating rest and navigation
+
+- [x] Rest timer and navigation exchange horizontal space in one floating row.
+- [x] Home circle expands navigation without navigating. Countdown circle restores timer controls.
+- [x] Coordinated interruptible transition and normal scroll-driven navigation retained.
+- [x] Glass material, system appearance and supported accessibility preferences covered.
+- [x] All 23 regression suites and isolated Edge phone-viewport checks passed.
+- [ ] Verify installed iPhone appearance, touch targets and transition feel on physical hardware.
+
+---
+
 ## v66 floating rest controls
 
 - [x] Independent glass timer overlay with countdown, progress, −30, +30, pause and skip.

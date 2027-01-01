@@ -623,10 +623,11 @@ tick=function(){
  const label=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
  let clock=host.querySelector('[data-rest-clock]');
  if(!clock){
-  host.innerHTML='<div class="c rw-rest-card"><div class="f"><span>Rest <b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30">−30</button><button data-rx="rest-adjust|30">+30</button><button data-rx="rest-pause"></button><button data-rx="rest-skip">Skip</button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>';
+  host.innerHTML='<div class="c rw-rest-card"><div class="rw-rest-body"><div class="f"><span class="rw-rest-readout"><span class="rw-rest-prefix">Rest </span><b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30">−30</button><button data-rx="rest-adjust|30">+30</button><button data-rx="rest-pause"></button><button data-rx="rest-skip">Skip</button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><button type="button" class="rw-rest-mini" data-rest-mini aria-label="Expand rest timer" tabindex="-1"><b data-rest-mini-clock></b></button></div>';
   clock=host.querySelector('[data-rest-clock]');
  }
  clock.textContent=label;
+ const mini=host.querySelector('[data-rest-mini-clock]');if(mini){mini.textContent=label;mini.parentElement?.setAttribute('aria-label','Expand rest timer, '+label+' remaining'+(running?'':', paused'));}
  host.querySelector('[data-rest-status]').textContent=running?'':' · Paused';
  host.querySelector('[data-rx="rest-pause"]').textContent=running?'Pause':'Resume';
  const pct=restLen?Math.min(100,Math.max(0,left/restLen*100)):0;

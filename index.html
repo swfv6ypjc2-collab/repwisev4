@@ -343,7 +343,20 @@ let pm='Chest',sel='';
 let rest=0,d=base,tab='Home',edit=null,month=new Date(),subScreen=null,isDark=true,units='kg';
 let repwiseSaveRevision=0;const repwiseDirtyFields=new Set();
 try{const s=JSON.parse(localStorage.getItem('wl'));if(s&&s.past){d={...base,...s};if(Array.isArray(d.now))d.now=null}}catch(e){}
-units=d.unit||'kg';isDark=d.theme!=='light';document.documentElement.dataset.theme=isDark?'dark':'light';
+units=d.unit||'kg';
+const rwSystemAppearance=window.matchMedia?.('(prefers-color-scheme: dark)');
+function rwApplyAppearance(preference){
+ const mode=preference==='light'||preference==='dark'?preference:'system';
+ isDark=mode==='system'?(rwSystemAppearance?.matches??true):mode==='dark';
+ document.documentElement.dataset.theme=isDark?'dark':'light';
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=isDark?'#09090D':'#F4F4F7';
+}
+rwApplyAppearance(d.theme);
+const rwSystemAppearanceChanged=()=>{if(!['light','dark'].includes(d.theme))rwApplyAppearance('system');};
+if(rwSystemAppearance?.addEventListener)rwSystemAppearance.addEventListener('change',rwSystemAppearanceChanged);
+else rwSystemAppearance?.addListener?.(rwSystemAppearanceChanged);
+window.addEventListener('pageshow',rwSystemAppearanceChanged);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rwSystemAppearanceChanged();});
 const save=()=>{try{localStorage.setItem('wl',JSON.stringify(d));repwiseSaveRevision++;window.dispatchEvent(new Event('repwise:statechange'))}catch(e){}};
 window.RepwiseUpdateBridge={revision:()=>repwiseSaveRevision,markDirty:el=>repwiseDirtyFields.add(el),clearDirty:el=>{repwiseDirtyFields.delete(el);window.dispatchEvent(new Event('repwise:statechange'))},clearDirtyScope:scope=>{for(const el of repwiseDirtyFields)if(scope&&(scope===el||scope.contains?.(el)))repwiseDirtyFields.delete(el);window.dispatchEvent(new Event('repwise:statechange'))},state:()=>{let persisted=null,storageReadable=true;try{persisted=JSON.parse(localStorage.getItem('wl')||'null')}catch(e){storageReadable=false}const activeWorkout=!!d.now||!!(persisted?.now&&typeof persisted.now==='object'&&!Array.isArray(persisted.now));const a=document.activeElement,focusedField=!!a&&(a.matches?.('input,textarea,select,[contenteditable="true"]')||a.isContentEditable);const unsavedChanges=repwiseDirtyFields.size>0;return{safe:storageReadable&&!activeWorkout&&!unsavedChanges&&!focusedField,activeWorkout,unsavedChanges,focusedField,storageReadable}}};
 const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
@@ -470,6 +483,7 @@ requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rw-startup')?.
 <script src="performance.js"></script>
 <script src="mobile.js"></script>
 <script src="rest-overlay.js"></script>
+<script src="glass.js"></script>
 <script src="viewport-diagnostics.js"></script>
 <script src="head-targeting.js"></script>
 <script src="enhancements.js"></script>
@@ -497,3 +511,4 @@ body .rx-add>.rx-search-box>b{display:none}
 .rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>
 
 <link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="glass.css">

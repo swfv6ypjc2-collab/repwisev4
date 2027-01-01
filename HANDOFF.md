@@ -1,3 +1,14 @@
+## v67 coordinated rest timer and navigation (staging only)
+
+- The rest timer and navigation share a single floating row. During rest, Home becomes an expansion control and the timer takes the remaining width. Expanding navigation condenses the timer to a tappable countdown. Neither action changes the current page.
+- A 380 ms critically damped transition coordinates the overlay geometry and can reverse mid-transition. The normal proportional scroll animation remains in place. Timer state still uses the existing countdown and workout state.
+- Shared glass styling adds translucent tint, subtle edge lighting, blur and sharp controls. Tint adapts to sampled CSS surface colors. The existing Appearance setting now includes System and follows color-scheme changes when selected. Contrast, reduced motion, forced colors and reduced transparency preferences are respected where exposed by the browser.
+- All 23 CI regression suites passed. Isolated Edge tests at 390 × 844 and 320 × 568 verified overlay alignment, unchanged scrollport bounds, expansion and reversal, countdown visibility, pause/resume, skip, cross-page timer continuity, system appearance and accessibility emulation. No runtime exceptions were observed.
+- Physical iPhone touch feel, WebKit rendering and installed-PWA accessibility behavior remain unverified. Safari may not expose reduced transparency or the system Clear/Tinted glass preference to web content. The PWA uses CSS glass and cannot reproduce native Liquid Glass exactly.
+- Production and local workout data were not changed.
+
+---
+
 ## v66 floating rest controls (staging only)
 
 - The rest card previously occupied a flex row below the scrolling page. It now floats over the page with a translucent surface and blur, without changing the scrollport height. The −30 label is corrected.

@@ -57,7 +57,7 @@ function rwSettingsView(){
   const toggle=(key,on)=>`<button class="rw-switch ${on?'enabled':''}" data-rw="${key}" role="switch" aria-checked="${!!on}"><i></i></button>`;
   return `${rwHeader('Settings')}
     <div class="rw-settings-section-title">GENERAL</div><section class="rw-settings-card">
-      ${row('Appearance','Choose your preferred app theme',`<div class="rw-segment"><button class="${isDark?'active':''}" data-rw="theme|dark">Dark</button><button class="${!isDark?'active':''}" data-rw="theme|light">Light</button></div>`)}
+      ${row('Appearance','Follow system appearance or choose a theme',`<div class="rw-segment rw-appearance">${['system','dark','light'].map(mode=>`<button class="${(d.theme||'system')===mode?'active':''}" aria-pressed="${(d.theme||'system')===mode}" data-rw="theme|${mode}">${mode[0].toUpperCase()+mode.slice(1)}</button>`).join('')}</div>`)}
       ${row('Units','Weight and workout measurements',`<div class="rw-segment"><button class="${units==='kg'?'active':''}" data-rw="unit|kg">kg</button><button class="${units==='lb'?'active':''}" data-rw="unit|lb">lb</button></div>`)}
       ${row('Data Mode','Use your own recorded workouts and measurements',`<span class="rw-value static">Personal data</span>`)}
       ${row('Version','REPWISE app version',`<span class="rw-value static">v16.2</span>`)}
@@ -128,7 +128,7 @@ document.addEventListener('click',e=>{
   if(action==='back'){const prior=rwScreen;rwScreen='';subScreen=null;view=rwPreviousView|| (prior==='library-exercise'?'lib':'');rwPreviousView='';rwResetArmed=false;scrollTo(0,0)}
   if(action==='screen'){rwScreen=value;subScreen=null;scrollTo(0,0)}
   if(action==='view'){rwScreen='';subScreen=null;view=value;tab='Training';scrollTo(0,0)}
-  if(action==='theme'){isDark=value==='dark';d.theme=value;document.documentElement.dataset.theme=value;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=value==='dark'?'#09090D':'#F4F4F7';}
+  if(action==='theme'){d.theme=value;rwApplyAppearance(value);}
   if(action==='unit'){if(d.bw!==''&&d.bw!=null&&units!==value)d.bw=(+d.bw*(value==='lb'?2.20462:1/2.20462)).toFixed(1);if(d.goal!==''&&d.goal!=null&&units!==value)d.goal=(+d.goal*(value==='lb'?2.20462:1/2.20462)).toFixed(1);units=value;d.unit=value;}
   if(action==='auto'){d.auto=d.auto===false;}
   if(action==='rest-duration'){d.restDuration=+(b.value||180);}
@@ -146,7 +146,7 @@ document.addEventListener('click',e=>{
   }
   if(action==='reset'){
     if(!rwResetArmed){rwResetArmed=true;draw();return;}
-    d={...base,weightLogs:[],theme:isDark?'dark':'light',unit:units,auto:true,restDuration:180};
+    d={...base,weightLogs:[],theme:d.theme||'system',unit:units,auto:true,restDuration:180};
     view='';edit=null;rwScreen='';subScreen=null;rwResetArmed=false;localStorage.removeItem('wl');
   }
   if(action!=='rest-duration')save();
