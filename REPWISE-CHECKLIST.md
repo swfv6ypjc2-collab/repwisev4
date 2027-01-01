@@ -1,3 +1,14 @@
+## v74 dock review
+
+- [x] Automated regression suites and local Edge touch/viewport checks passed.
+- [ ] Drag each tab without holding. Reverse midway and release near a tab. Check the highlight settles under the icon.
+- [ ] Switch between the timer and navigation repeatedly. Check both surfaces remain aligned during interruption.
+- [ ] From Home, tap the timer, then tap its compact clock to return to the workout.
+- [ ] Check workout name, routine, working sets left and the approximate finish time against your saved history. With no comparable history, check No estimate.
+- [ ] Verify elapsed time and pause/resume on the installed iPhone app. Physical-device testing remains pending.
+
+---
+
 ## v73 navigation and workout clock review
 
 - [x] Node regressions and Edge 390 × 844 navigation, timer and shortcut checks passed.

@@ -570,18 +570,63 @@ function rxCreateCustom(){const name=$('rx-new-name')?.value.trim();if(!name){$(
 rxBuildCatalog();rxSelectedExercise=name;rxCreateOpen=false;rxSelectedPrimary=[];rxSelectedSecondary=[];rxAddExerciseToContext(name);}
 // The elapsed shortcut shares the floating dock with the rest timer. Its
 // clock reads the session's existing timestamp, including after navigation.
+// Estimate a local finish time from comparable completed sessions. Historical
+// minutes are a fallback for older records that lack millisecond durations.
+function rwWorkoutDockSummary(workout,history,elapsed,now){
+ const working=s=>!s.w&&!s.warmup;
+ const all=(workout.ex||[]).flatMap(e=>e.sets||[]).filter(working);
+ const remaining=all.filter(s=>!s.ok).length;
+ const names=new Set((workout.ex||[]).map(e=>(e.n||'').trim().toLowerCase()).filter(Boolean));
+ const norm=x=>(x||'').trim().toLowerCase();
+ const candidates=(history||[]).map(w=>{
+  const sets=(w.sets||[]).filter(working),duration=+w.durationMs||(+w.mins||0)*60000;
+  const other=new Set(sets.map(s=>norm(s.ex)).filter(Boolean));
+  const overlap=[...names].filter(n=>other.has(n)).length;
+  const similarity=overlap/Math.max(1,new Set([...names,...other]).size);
+  const sameName=norm(w.name)===norm(workout.name)&&!!norm(w.name);
+  const sameRoutine=workout.routineId!=null&&w.routineId!=null&&String(workout.routineId)===String(w.routineId);
+  const rank=sameName&&(sameRoutine||!workout.routineId)?3:sameName?2:similarity>=.5?1:0;
+  return {rank,similarity,sets:sets.length,duration,date:Date.parse(w.date)||0};
+ }).filter(x=>x.rank&&x.sets>0&&Number.isFinite(x.duration)&&x.duration>0)
+ .sort((a,b)=>b.rank-a.rank||b.similarity-a.similarity||b.date-a.date);
+ if(!remaining||!candidates.length)return {remaining,finish:null,samples:0};
+ const best=candidates.filter(x=>x.rank===candidates[0].rank).slice(0,8);
+ const rates=best.map(x=>x.duration/x.sets).sort((a,b)=>a-b),mid=Math.floor(rates.length/2);
+ const rate=rates.length%2?rates[mid]:(rates[mid-1]+rates[mid])/2;
+ // Observed time per working set includes rest. Account for elapsed time
+ // already spent on the current set so the finish clock stays stable.
+ const spentOnRemaining=Math.max(0,elapsed-rate*(all.length-remaining));
+ const timeLeft=Math.max(rate*.5,rate*remaining-spentOnRemaining);
+ return {remaining,finish:now+timeLeft,samples:best.length};
+}
 function rwWorkoutDock(host){
  if(!d.now?.runningSince){host.innerHTML='';return;}
  let card=host.querySelector('[data-workout-dock]');
  if(!card){
-  host.innerHTML='<div class="c rw-rest-card" data-workout-dock><div class="rw-rest-body"><button type="button" class="rw-workout-expand" data-workout-expand aria-label="Expand navigation"><b data-workout-clock></b><small>Workout</small></button></div><button type="button" class="rw-rest-mini" data-rest-mini data-workout-return tabindex="-1"><b data-workout-mini></b></button></div>';
+  host.innerHTML='<div class="c rw-rest-card" data-workout-dock><div class="rw-rest-body"><button type="button" class="rw-workout-expand" data-workout-expand><span class="rw-workout-copy"><b data-workout-title></b><small data-workout-detail></small></span><span class="rw-workout-time"><b data-workout-clock></b><small data-workout-finish></small></span></button></div><button type="button" class="rw-rest-mini" data-rest-mini data-workout-return tabindex="-1"><b data-workout-mini></b></button></div>';
   card=host.querySelector('[data-workout-dock]');
  }
  const t=Math.floor(rxSessionElapsed()/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,ss=String(t%60).padStart(2,'0');
  const label=(h?h+':'+String(m).padStart(2,'0'):m)+':'+ss;
- for(const el of card.querySelectorAll('[data-workout-clock],[data-workout-mini]'))if(el.textContent!==label)el.textContent=label;
- card.querySelector('[data-workout-return]').setAttribute('aria-label','Return to workout, '+label+' elapsed');
+ const elapsed=rxSessionElapsed(),stamp=Date.now();
+ const key=[d.now.id,d.now.name,d.now.routineId,(d.past||[]).length,(d.now.ex||[]).map(e=>e.n+':'+(e.sets||[]).map(s=>s.w?'w':s.ok?'1':'0').join('')).join('|')].join('/');
+ if(!rwWorkoutDockCache||rwWorkoutDockCache.key!==key||stamp-rwWorkoutDockCache.at>15000){
+  rwWorkoutDockCache={key,at:stamp,summary:rwWorkoutDockSummary(d.now,d.past,elapsed,stamp)};
+ }
+ const summary=rwWorkoutDockCache.summary;
+ const title=d.now.name||'Workout',routine=d.now.routineName||'';
+ const detail=[routine&&routine!==title?routine:'',summary.remaining?summary.remaining+' sets left':'Ready to finish'].filter(Boolean).join(' · ');
+ const finish=summary.finish?'Finish ~'+(rwDockTimeFormat||=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit'})).format(new Date(summary.finish)):'';
+ const put=(selector,value)=>{const el=card.querySelector(selector);if(el&&el.textContent!==value)el.textContent=value;};
+ put('[data-workout-title]',title);put('[data-workout-detail]',detail);
+ put('[data-workout-clock]',label);put('[data-workout-mini]',label);put('[data-workout-finish]',finish||(summary.remaining?'No estimate':''));
+ const expand=card.querySelector('[data-workout-expand]');
+ expand.setAttribute('aria-label','Expand navigation. '+title+', '+detail+', '+label+' elapsed'+(finish?', '+finish+' based on '+summary.samples+' similar sessions':''));
+ expand.title=summary.samples?'Finish estimate based on '+summary.samples+' similar saved sessions':'No comparable finish estimate available';
+ card.querySelector('[data-workout-return]').setAttribute('aria-label','Return to '+title+', '+label+' elapsed');
 }
+let rwWorkoutDockCache=null,rwDockTimeFormat=null;
+window.RW_IS_WORKOUT_OPEN=()=>tab==='Training'&&!rxScreen&&!view&&edit==null;
 window.RW_OPEN_ACTIVE_WORKOUT=()=>{
  if(!d.now)return;
  rxScreen='';tab='Training';view='';edit=null;subScreen=null;rwScreen='';
@@ -594,7 +639,7 @@ function rxResumeWorkout(){if(!d.now||d.now.runningSince)return;d.now.runningSin
 function rxSaveCompletion(w){if(!w)return;if(!w.id)w.id='w-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);const index=(d.past||[]).findIndex(x=>x.id===w.id);if(index<0)d.past.unshift(w);else d.past[index]=w;d.pendingCompletion=w;d.completionReceiptId=w.id;}
 function rxCloseCompletion(){rxDiscardArmed=false;d.pendingCompletion=null;d.completionReceiptId=null;rxScreen='dashboard';tab='Home';rxStack=[];save();draw();$('v').scrollTop=0;}
 function rxNewWorkoutId(){const base=`w-${Date.now()}`;let id=base,n=0;while((d.past||[]).some(w=>w.id===id))id=`${base}-${++n}`;return id;}
-function rxFinish(){if(!d.now)return;if((d.now.ex||[]).some(e=>(e.sets||[]).some(s=>!s.ok&&rxHasEntered(s)))&&!confirm('Some entered sets are not marked done. Finish without them?'))return;let setSequence=0;const sets=(d.now.ex||[]).flatMap(ex=>(ex.sets||[]).filter(s=>s.ok).map(s=>{const meta=rxMeta(ex.n,ex.m),muscles=rxWeights(meta);return {...s,exerciseId:meta.id||s.exerciseId||null,id:s.id||`set-${Date.now()}-${setSequence++}`,ex:ex.n,m:meta.primary?.[0]||ex.m,primaryMuscles:meta.primary,secondaryMuscles:(meta.secondary||[]).map(x=>typeof x==='string'?x:x.m),muscles,unit:units,warmup:!!s.w};}));if(!sets.length){window.REPWISE_TOAST('Complete at least one set before finishing.',"warning");return;}const w={id:rxNewWorkoutId(),name:d.now.name||'Workout',date:new Date().toISOString(),start:d.now.start,mins:Math.max(0,Math.round(rxSessionElapsed()/60000)),sets,notes:d.now.notes||'',feel:d.now.feel||'',lowEnergy:!!d.now.lowEnergy,routineId:d.now.routineId??null,routineName:d.now.routineName||null,bodyWeight:d.now.startWeight||d.bw||'',recoveryRating:null};w.exerciseNotes=(d.now.ex||[]).map(x=>({ex:x.n,note:rxExNote(x).trim()})).filter(x=>x.note);rxClearRest();rxDiscardArmed=false;rxInsightWorkoutId=w.id;rxReceiptGroup=null;rxReceiptHead=null;rxSaveCompletion(w);d.now=null;rxReceiptGroup=null;save();rxScreen='completion';draw();$('v').scrollTop=0;}
+function rxFinish(){if(!d.now)return;if((d.now.ex||[]).some(e=>(e.sets||[]).some(s=>!s.ok&&rxHasEntered(s)))&&!confirm('Some entered sets are not marked done. Finish without them?'))return;let setSequence=0;const sets=(d.now.ex||[]).flatMap(ex=>(ex.sets||[]).filter(s=>s.ok).map(s=>{const meta=rxMeta(ex.n,ex.m),muscles=rxWeights(meta);return {...s,exerciseId:meta.id||s.exerciseId||null,id:s.id||`set-${Date.now()}-${setSequence++}`,ex:ex.n,m:meta.primary?.[0]||ex.m,primaryMuscles:meta.primary,secondaryMuscles:(meta.secondary||[]).map(x=>typeof x==='string'?x:x.m),muscles,unit:units,warmup:!!s.w};}));if(!sets.length){window.REPWISE_TOAST('Complete at least one set before finishing.',"warning");return;}const w={id:rxNewWorkoutId(),name:d.now.name||'Workout',date:new Date().toISOString(),start:d.now.start,durationMs:rxSessionElapsed(),mins:Math.max(0,Math.round(rxSessionElapsed()/60000)),sets,notes:d.now.notes||'',feel:d.now.feel||'',lowEnergy:!!d.now.lowEnergy,routineId:d.now.routineId??null,routineName:d.now.routineName||null,bodyWeight:d.now.startWeight||d.bw||'',recoveryRating:null};w.exerciseNotes=(d.now.ex||[]).map(x=>({ex:x.n,note:rxExNote(x).trim()})).filter(x=>x.note);rxClearRest();rxDiscardArmed=false;rxInsightWorkoutId=w.id;rxReceiptGroup=null;rxReceiptHead=null;rxSaveCompletion(w);d.now=null;rxReceiptGroup=null;save();rxScreen='completion';draw();$('v').scrollTop=0;}
 function rxHaptic(pattern=10){try{if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')navigator.vibrate(pattern);}catch(e){}}
 window.RX_HAPTIC=rxHaptic;window.RX_MUSCLE_WEIGHTS=(name,group)=>rxWeights(rxMeta(name,group));
 function rxBack(fromPop=false){if(rxEditingWorkout){rxEditingWorkout=false;draw();return;}if(rxCreateOpen){rxCreateOpen=false;draw();return;}if(rxWeekModal){rxWeekModal=false;draw();return;}if(rxRoutineModal||rxRoutineMenu!=null){rxRoutineModal=false;rxRoutineMenu=null;draw();return;}if(rxStack.length){const s=rxStack.pop();rxScreen=s.rxScreen;tab=s.tab;view=s.view;rwScreen=s.rwScreen;subScreen=s.subScreen;sel=s.sel;edit=s.edit;rxRange=s.range;rxSearchTerm=s.search;rxLibraryFilter=s.libraryFilter||'All';rxMuscleFilter=s.muscleFilter||'';rxMeasurement=s.measurement||'Chest';if(s.month)month=s.month;rxSelectedExercise=s.selectedExercise||'';rxEditingWorkout=false;draw();requestAnimationFrame(()=>{$('v').scrollTop=s.scroll||0;});if(!fromPop&&rxHistoryEntries>0){rxIgnorePop=true;rxHistoryEntries--;window.history.back();}return;}if(rxScreen){const was=rxScreen;rxScreen='';if(was==='history'&&tab==='History')tab='Home';draw();if(!fromPop&&rxHistoryEntries>0){rxIgnorePop=true;rxHistoryEntries--;window.history.back();}return;}if(tab==='History'){tab='Home';draw();return;}if(rwScreen){rwScreen='';draw();return;}if(view){view='';draw();return;}if(tab!=='Home'){tab='Home';draw();}}
@@ -642,7 +687,7 @@ tick=function(){
  const label=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
  let clock=host.querySelector('[data-rest-clock]');
  if(!clock){
-  host.innerHTML='<div class="c rw-rest-card"><div class="rw-rest-body"><div class="f"><span class="rw-rest-readout"><b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30" aria-label="Subtract 30 seconds">−30</button><button data-rx="rest-adjust|30" aria-label="Add 30 seconds">+30</button><button data-rx="rest-pause" aria-label="Pause rest timer"></button><button data-rx="rest-skip" aria-label="Skip rest timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7zM18 5v14"/></svg></button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><button type="button" class="rw-rest-mini" data-rest-mini aria-label="Expand rest timer" tabindex="-1"><b data-rest-mini-clock></b></button></div>';
+  host.innerHTML='<div class="c rw-rest-card"><div class="rw-rest-body"><div class="f"><button type="button" class="rw-rest-readout" data-rest-open aria-label="Expand navigation"><b data-rest-clock></b><small data-rest-status></small></button><div class="rw-rest-actions"><button data-rx="rest-adjust|-30" aria-label="Subtract 30 seconds">−30</button><button data-rx="rest-adjust|30" aria-label="Add 30 seconds">+30</button><button data-rx="rest-pause" aria-label="Pause rest timer"></button><button data-rx="rest-skip" aria-label="Skip rest timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7zM18 5v14"/></svg></button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><button type="button" class="rw-rest-mini" data-rest-mini aria-label="Expand rest timer" tabindex="-1"><b data-rest-mini-clock></b></button></div>';
   clock=host.querySelector('[data-rest-clock]');
  }
  if(clock.textContent!==label)clock.textContent=label;
@@ -883,7 +928,9 @@ const rxSaveOriginal=save;
 if(d.pendingCompletion){const saved=d.pendingCompletion.id?(d.past||[]).find(w=>w.id===d.pendingCompletion.id):null;rxSaveCompletion(saved||d.pendingCompletion);save();}
  try{rxRestoreRest();}catch(e){}
 if(d.now){if(d.now.runningSince==null)d.now.runningSince=d.now.paused?0:(d.now.start||Date.now());if(d.now.elapsedMs==null)d.now.elapsedMs=0;}
-setInterval(()=>{if(d.now?.runningSince){const el=$('rx-session-clock');if(el){const t=rxSessionElapsed(),m=Math.floor(t/60000),ss=Math.floor(t/1000)%60;el.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(ss).padStart(2,'0')} elapsed`;}}if(d.now?.runningSince||rest>0||rwPausedRemaining>0)tick();},1000);
+const rxUpdateClocks=()=>{if(d.now?.runningSince){const el=$('rx-session-clock');if(el){const t=rxSessionElapsed(),m=Math.floor(t/60000),ss=Math.floor(t/1000)%60;el.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(ss).padStart(2,'0')} elapsed`;}}if(d.now?.runningSince||rest>0||rwPausedRemaining>0)tick();};
+setInterval(rxUpdateClocks,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rxUpdateClocks();});
 window.addEventListener('pageshow',()=>{try{rxRestoreRest();tick();}catch(e){}});
 window.addEventListener('pagehide',()=>{try{rxPersistRest();if(d.now?.runningSince){d.now.elapsedMs=rxSessionElapsed();d.now.runningSince=Date.now();save();}}catch(e){}});
 // Request persistent browser storage where the platform supports it; this is best-effort.

@@ -36,7 +36,7 @@ scroll(70); near(.5); // no motion retains the intermediate size
 scroll(56); near(.6); // reversal starts immediately
 scroll(196); near(0);
 scroll(182); near(.1);
-listeners['nav:focusin'](); near(1);
+listeners['nav:focusin']({target:{matches:()=>true}}); near(1);
 scroll(-20); near(1);
 scroll(5000); near(0);
 scroll(1198); near(2 / 140); // clamp rubber-band overscroll

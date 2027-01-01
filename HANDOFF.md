@@ -1,3 +1,12 @@
+## v74 dock interaction and workout timing — staging only
+
+- Fixed pointer capture cancellation during touch dragging. The highlight and tab buttons now share equal relative slots and the same transform for drag and release. Removed pointer-triggered dock expansion and competing button-position transitions.
+- Rest and workout clocks expand navigation on the first tap. Tapping the compact clock from another page returns to the active workout. Rest controls remain available when already in the workout.
+- The expanded workout clock shows the workout, routine, remaining working sets and an approximate local finish time when comparable history exists. Estimates use median elapsed time per working set from up to eight matching sessions. Older records use rounded minutes, and new completions also store precise elapsed milliseconds. Missing history shows No estimate.
+- All Node checks and the local 390 × 844 Edge touch tests passed, including drag, highlight alignment, timer return and narrow layout. A short headless sample recorded p95 16.7 ms and 24 layouts. Physical iPhone behavior remains unverified. Production was untouched.
+
+---
+
 ## v73 navigation drag and workout clock — staging only
 
 - Navigation now uses the current tab icon when condensed. Drag starts with horizontal movement, without a hold. Text selection and long-press callouts are suppressed on the dock. The highlight magnetically approaches slots, stretches at the ends and springs to the selected slot on release.

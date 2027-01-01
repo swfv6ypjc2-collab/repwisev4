@@ -367,3 +367,55 @@
 #n[data-drag-edge="start"] { transform-origin: left center; }
 #n[data-drag-edge="end"] { transform-origin: right center; }
 @media (prefers-reduced-motion: reduce) { #n { transition: none; } }
+
+/* The four tab slots and the selection surface use identical geometry.
+   Keep their centers fixed while the container changes width. */
+:root #n { display: block; padding: 0; scale: none; }
+:root #n button {
+  position: absolute; top: 50%; width: 25%; height: calc(100% - 8px);
+  min-height: 0; transform: translate(-50%,-50%); padding: 2px;
+  transition: opacity 150ms ease; touch-action: none;
+}
+:root #n button:nth-child(1) { left: 12.5%; }
+:root #n button:nth-child(2) { left: 37.5%; }
+:root #n button:nth-child(3) { left: 62.5%; }
+:root #n button:nth-child(4) { left: 87.5%; }
+:root[data-rest-motion][data-rest-nav="timer"]:not([data-rest-exiting]) #n button:first-child {
+  left: 50%; width: 100%; height: 100%;
+}
+:root #n::before {
+  left: 0; top: 4px; width: 25%; height: calc(100% - 8px);
+  transform: translate3d(var(--rw-tab-x,0%),0,0) scaleX(var(--rw-tab-stretch,1));
+  transform-origin: center;
+  transition: transform 320ms cubic-bezier(.22,1.12,.36,1), opacity 140ms ease;
+}
+:root #n[data-tab-drag]::before { transition: none !important; }
+:root[data-rest-moving] #n {
+  transition: transform 320ms cubic-bezier(.22,.8,.25,1), width 320ms cubic-bezier(.22,.8,.25,1), height 320ms cubic-bezier(.22,.8,.25,1) !important;
+}
+:root[data-rest-moving] #r, :root[data-rest-moving] .rw-rest-exit {
+  transition: width 320ms cubic-bezier(.22,.8,.25,1), height 320ms cubic-bezier(.22,.8,.25,1) !important;
+}
+:root[data-rest-initial] #n, :root[data-rest-initial] #r { transition: none !important; }
+:root[data-rest-motion] .rw-rest-readout {
+  border: 0; padding: 0; background: transparent; color: var(--rw-glass-ink);
+  min-height: 40px; cursor: pointer;
+}
+:root[data-rest-motion] .rw-workout-expand {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  text-align: left; line-height: 1.15; overflow: hidden;
+}
+.rw-workout-copy, .rw-workout-time { display: flex; flex-direction: column; justify-content: center; min-width: 0; gap: 3px; }
+.rw-workout-copy { flex: 1; }
+.rw-workout-copy b, .rw-workout-copy small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root[data-rest-motion] .rw-workout-copy b { font-size: 15px; line-height: 1.15; }
+:root[data-rest-motion] .rw-workout-copy small, :root[data-rest-motion] .rw-workout-time small {
+  font-size: 10px; opacity: .72; line-height: 1.2;
+}
+.rw-workout-time { flex: none; align-items: flex-end; font-variant-numeric: tabular-nums; }
+:root[data-rest-motion] .rw-workout-time b { font-size: 20px; line-height: 1; }
+.rw-workout-time small:empty { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  :root #n::before, :root[data-rest-moving] #n, :root[data-rest-moving] #r,
+  :root[data-rest-moving] .rw-rest-exit { transition: none !important; }
+}

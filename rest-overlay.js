@@ -6,7 +6,7 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let active=false, mode='timer', presence=0, share=0, frame=0, finishTimer=0, ghost=null;
   function paint(p=presence,s=share){
-    const w=window.innerWidth, mobile=w<=600, circle=58, gap=8;
+    const w=window.innerWidth, mobile=w<=600, circle=root.dataset.dockKind==='workout'?64:58, gap=8;
     const dock=Math.min(420,Math.max(0,w-28)), side=(w-dock)/2;
     const q=Math.max(0,Math.min(1,parseFloat(nav.style.getPropertyValue('--rw-nav-progress'))||0));
     const normalWidth=mobile?w-60+28*q:Math.min(390+30*q,w-60+24*q);
@@ -56,7 +56,7 @@
     function finish(){
       frame=0;finishTimer=0;
       delete root.dataset.restMoving;
-      if(!active&&p===0){delete root.dataset.restNav;delete root.dataset.restMotion;delete root.dataset.restExiting;controls();ghost?.remove();ghost=null;}
+      if(!active&&p===0){delete root.dataset.restNav;delete root.dataset.restMotion;delete root.dataset.restExiting;delete root.dataset.dockKind;controls();ghost?.remove();ghost=null;}
       window.dispatchEvent(new Event('repwise:dock-settled'));
     }
     function target(){
@@ -74,10 +74,11 @@
   }
   function sync(){
     const card=host.querySelector('.rw-rest-card');
+    if(card)root.dataset.dockKind=card.hasAttribute?.('data-workout-dock')?'workout':'rest';
     if(card&&active&&lastCard&&card!==lastCard){
       mode='timer';root.dataset.restNav=mode;controls();animateTo(1,0);
     }else if(card&&!active){
-      ghost?.remove();ghost=null;active=true;mode='timer';
+      ghost?.remove();ghost=null;delete root.dataset.restExiting;active=true;mode='timer';
       root.dataset.restNav=mode;controls();animateTo(1,0);
     }else if(!card&&active){
       active=false;
@@ -95,6 +96,9 @@
   document.addEventListener('click',event=>{
     const toggle=event.target.closest?.('#n button:first-child');
     if(active&&mode==='timer'&&toggle){event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;}
+    if(active&&event.target.closest?.('[data-rest-open]')){
+      event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;
+    }
     if(active&&event.target.closest?.('[data-workout-expand]')){
       event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;
     }
@@ -102,7 +106,9 @@
       event.preventDefault();event.stopImmediatePropagation();window.RW_OPEN_ACTIVE_WORKOUT?.();setMode('timer');return;
     }
     if(active&&event.target.closest?.('[data-rest-mini]')){
-      event.preventDefault();event.stopImmediatePropagation();setMode('timer');
+      event.preventDefault();event.stopImmediatePropagation();
+      if(window.RW_IS_WORKOUT_OPEN&&!window.RW_IS_WORKOUT_OPEN())window.RW_OPEN_ACTIVE_WORKOUT?.();
+      setMode('timer');
     }
   },true);
   new MutationObserver(sync).observe(host,{childList:true});

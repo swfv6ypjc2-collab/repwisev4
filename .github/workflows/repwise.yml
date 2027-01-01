@@ -63,6 +63,8 @@ jobs:
           run_check tests/interactions.test.cjs
           run_check tests/motion-settings.test.cjs
           run_check tests/refinement.test.cjs
+          run_check tests/workout-dock.test.cjs
+          run_check tests/workout-dock.test.cjs
 
           exit "$failed"
 

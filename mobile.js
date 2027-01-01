@@ -32,111 +32,93 @@
   function expand(){target=1;lastY=scroller?.scrollTop||0;if(!frame)frame=requestAnimationFrame(tick);}
   let restoring=false;
   window.addEventListener('repwise:section-change',()=>{restoring=true;target=1;paint(1);requestAnimationFrame(()=>requestAnimationFrame(()=>{lastY=scroller?.scrollTop||0;restoring=false;}));});
-  nav?.addEventListener('pointerdown',expand,{capture:true});
-  nav?.addEventListener('focusin',expand);
+  // Pointer gestures keep the current dock size while dragging.
+  nav?.addEventListener('focusin',e=>{if(e.target?.matches?.(':focus-visible')){expand();paint(1);}});
+
   paint(1);
-  // Keep a single selection surface alive while the app re-renders its tabs.
-  // Its position follows the selected button, including during dock resizing.
-  let selectedTab = '', tabTimer = 0;
-  function placeTabIndicator(animate = false) {
+  // The highlight and the buttons share four equal, relative slots. The same
+  // transform is used for dragging and settling, even while the dock resizes.
+  let selectedTab='', bounceTimer=0, press=null, dragFrame=0, dragX=0, suppressUntil=0;
+  function placeTabIndicator(animate=false){
     const button=nav?.querySelector('button.on');if(!button)return;
     const index=Array.from(nav.querySelectorAll('button')).indexOf(button);if(index<0)return;
-    const name=button.dataset.a,changed=!!selectedTab&&name!==selectedTab;
-    selectedTab=name;
-    nav.style.setProperty('--rw-tab-x',(index*100)+'%');
+    const changed=selectedTab!==button.dataset.a;selectedTab=button.dataset.a;
+    if(!press?.held){
+      nav.style.setProperty('--rw-tab-x',(index*100)+'%');
+      nav.style.setProperty('--rw-tab-stretch','1');
+    }
     nav.dataset.tabReady='true';
     if(animate&&changed){
-      clearTimeout(tabTimer);button.classList.remove('rw-tab-bounce');
-      void button.offsetWidth;button.classList.add('rw-tab-bounce');
-      tabTimer=setTimeout(()=>button.classList.remove('rw-tab-bounce'),340);
+      clearTimeout(bounceTimer);button.classList.remove('rw-tab-bounce');
+      button.classList.add('rw-tab-bounce');
+      bounceTimer=setTimeout(()=>button.classList.remove('rw-tab-bounce'),340);
     }
   }
-  if (nav) {
-    new MutationObserver(() => placeTabIndicator(true)).observe(nav, { childList: true });
-    if (window.ResizeObserver) new ResizeObserver(() => {
-      if(!root.dataset.restMoving)placeTabIndicator();
-    }).observe(nav);
-    window.addEventListener('repwise:dock-settled',()=>placeTabIndicator());
-    window.addEventListener('resize', () => placeTabIndicator());
+  if(nav){
+    new MutationObserver(()=>placeTabIndicator(true)).observe(nav,{childList:true});
+    window.addEventListener('resize',()=>placeTabIndicator());
     placeTabIndicator();
-    let press=null, suppressUntil=0, settleTimer=0, dragFrame=0, geometry=null, dragX=0;
-    window.addEventListener('resize',()=>{geometry=null;});
-    if(window.ResizeObserver)new ResizeObserver(()=>{geometry=null;}).observe(nav);
-    const haptic=()=>{try{navigator.vibrate?.(8);}catch{}};
-    function paintDrag() {
-      dragFrame=0;
-      if(!press?.held)return;
-      if(!geometry){
-        const box=nav.getBoundingClientRect(), buttons=Array.from(nav.querySelectorAll('button:not([inert])'));
-        geometry={left:box.left+nav.clientLeft,rects:buttons.map(b=>b.getBoundingClientRect())};
-      }
-      const {left,rects}=geometry;if(!rects.length)return;
-      const width=rects.length>1?(rects.at(-1).left+rects.at(-1).width/2-rects[0].left-rects[0].width/2)/(rects.length-1):rects[0].width, inset=root.dataset.restMotion?0:8;
-      const origin=left+inset, min=0, max=width*(rects.length-1);
-      const raw=Math.max(min,Math.min(max,dragX-origin-width/2));
-      const nearest=rects.reduce((best,r,i)=>Math.abs(r.left+r.width/2-dragX)<Math.abs(rects[best].left+rects[best].width/2-dragX)?i:best,0);
-      if(press.nearest!==nearest){press.nearest=nearest;haptic();}
-      const stop=nearest*width, distance=Math.abs(raw-stop);
-      const magnet=distance<18 ? .72*Math.pow(1-distance/18,2) : 0;
-      const unclamped=dragX-origin-width/2;
-      const overshoot=unclamped<0?-unclamped:Math.max(0,unclamped-max);
-      nav.dataset.dragEdge=unclamped<0?'start':unclamped>max?'end':'';
-      const stretch=1+Math.min(.24,overshoot/150)+Math.min(.035,Math.abs(dragX-press.lastX)/1800);
-      nav.style.setProperty('--rw-nav-edge-scale',String(1+Math.min(.025,overshoot/3500)));
-      const x=raw+(stop-raw)*magnet;
-      nav.style.setProperty('--rw-drag-x',x+'px');
-      nav.style.setProperty('--rw-drag-stretch',String(stretch));
-      press.lastX=dragX;
+    function paintDrag(){
+      dragFrame=0;if(!press?.held)return;
+      const box=nav.getBoundingClientRect(), width=box.width-nav.clientLeft*2;
+      if(width<=0)return;
+      const raw=(dragX-box.left-nav.clientLeft)/width*4-.5-press.offset;
+      const clamped=Math.max(0,Math.min(3,raw)), nearest=Math.round(clamped);
+      if(press.nearest!==nearest){press.nearest=nearest;try{navigator.vibrate?.(8);}catch{}}
+      const distance=Math.abs(clamped-nearest);
+      const magnet=distance<.18 ? .55*Math.pow(1-distance/.18,2) : 0;
+      const position=clamped+(nearest-clamped)*magnet;
+      const overshoot=Math.abs(raw-clamped);
+      nav.style.setProperty('--rw-tab-x',(position*100)+'%');
+      nav.style.setProperty('--rw-tab-stretch',String(1+Math.min(.14,overshoot*.16)));
     }
-    function moveGlass(x){
-      dragX=x;
-      if(!dragFrame)dragFrame=requestAnimationFrame(paintDrag);
-    }
-    function finishPress(cancel) {
-
+    function finish(cancel){
       if(!press)return;
-      if(dragFrame){cancelAnimationFrame(dragFrame);paintDrag();} dragFrame=0;geometry=null;
+      if(dragFrame){cancelAnimationFrame(dragFrame);paintDrag();}dragFrame=0;
       const p=press;press=null;
       if(!p.held)return;
-      suppressUntil=performance.now()+500;
-      nav.dataset.tabSettle='true';
+      suppressUntil=performance.now()+400;
       const buttons=Array.from(nav.querySelectorAll('button:not([inert])'));
       const destination=buttons[p.nearest];
-      if(!cancel&&destination&&!destination.classList.contains('on'))destination.click();
-      // The drag transform is already painted. Retarget it directly to the
-      // selected slot so release can spring from its current position.
-      placeTabIndicator(true);
+      // Retarget the same transform from the painted drag position.
       delete nav.dataset.tabDrag;
-      delete nav.dataset.dragEdge;
-      nav.style.removeProperty('--rw-nav-edge-scale');
-      clearTimeout(settleTimer);
-      settleTimer=setTimeout(()=>{delete nav.dataset.tabSettle;},360);
+      nav.dataset.tabSettle='true';
+      if(!cancel&&destination&&!destination.classList.contains('on'))destination.click();
+      placeTabIndicator(true);
+      clearTimeout(nav._settleTimer);
+      nav._settleTimer=setTimeout(()=>delete nav.dataset.tabSettle,360);
     }
     nav.addEventListener('pointerdown',e=>{
-      if(e.button!==0||document.documentElement.dataset.restNav==='timer'||!e.target.closest('button'))return;
-      geometry=null;
-      press={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,held:false,nearest:0};
+      const button=e.target.closest('button');
+      if(e.button!==0||!button||root.dataset.restNav==='timer')return;
+      const box=nav.getBoundingClientRect(),w=box.width-nav.clientLeft*2;
+      if(w<=0)return;
+      const slot=(e.clientX-box.left-nav.clientLeft)/w*4-.5;
+      const nearest=Math.max(0,Math.min(3,Math.round(slot)));
+      press={id:e.pointerId,x:e.clientX,y:e.clientY,offset:slot-nearest,nearest,held:false,button};
+      // Capture on the original button. Moving capture to the nav fires a
+      // bubbling lostpointercapture on iOS and used to cancel the drag.
+      try{button.setPointerCapture(e.pointerId);}catch{}
     });
     document.addEventListener('pointermove',e=>{
       if(!press||e.pointerId!==press.id)return;
-      if(!press.held&&Math.abs(e.clientX-press.x)>3&&Math.abs(e.clientX-press.x)>Math.abs(e.clientY-press.y)*1.4){press.held=true;nav.dataset.tabDrag='true';try{nav.setPointerCapture(press.id);}catch{}haptic();}
-      else if(!press.held&&Math.abs(e.clientY-press.y)>10){finishPress(true);return;}
-      if(press.held){if(e.cancelable)e.preventDefault();moveGlass(e.clientX);}
+      if(!press.held&&Math.abs(e.clientX-press.x)>3&&Math.abs(e.clientX-press.x)>Math.abs(e.clientY-press.y)){
+        press.held=true;nav.dataset.tabDrag='true';delete nav.dataset.tabSettle;
+      }else if(!press.held&&Math.abs(e.clientY-press.y)>12){finish(true);return;}
+      if(press.held){if(e.cancelable)e.preventDefault();dragX=e.clientX;if(!dragFrame)dragFrame=requestAnimationFrame(paintDrag);}
     },{passive:false});
-    document.addEventListener('pointerup',e=>{if(press?.id===e.pointerId)finishPress(false);});
-    document.addEventListener('pointercancel',e=>{if(press?.id===e.pointerId)finishPress(true);});
-    nav.addEventListener('lostpointercapture',()=>{if(press)finishPress(true);});
+    document.addEventListener('pointerup',e=>{if(press?.id===e.pointerId)finish(false);});
+    document.addEventListener('pointercancel',e=>{if(press?.id===e.pointerId)finish(true);});
+    nav.addEventListener('lostpointercapture',e=>{if(press?.id===e.pointerId&&e.target===press.button)finish(true);});
     nav.addEventListener('contextmenu',e=>e.preventDefault());
     document.addEventListener('click',e=>{
-      if(e.isTrusted&&performance.now()<suppressUntil&&nav.contains(e.target)){
-        e.preventDefault();e.stopImmediatePropagation();
-      }
+      if(e.isTrusted&&performance.now()<suppressUntil&&nav.contains(e.target)){e.preventDefault();e.stopImmediatePropagation();}
     },true);
   }
   scroller?.addEventListener('scroll', () => {
     if (!frame) frame = requestAnimationFrame(tick);
   }, { passive: true });
-  nav?.addEventListener('focusin', () => { target = 1; paint(1); });
+
   function syncDisplayMode() {
     root.classList.toggle('rx-standalone', !!navigator.standalone || !!window.matchMedia?.('(display-mode: standalone)').matches);
     const theme = document.querySelector('meta[name="theme-color"]');
