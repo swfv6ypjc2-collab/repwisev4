@@ -1,3 +1,12 @@
+## v66 floating rest controls (staging only)
+
+- The rest card previously occupied a flex row below the scrolling page. It now floats over the page with a translucent surface and blur, without changing the scrollport height. The −30 label is corrected.
+- Starting a rest period condenses navigation to a Home-icon expansion control beside the timer. The control expands the four-tab navigation without navigating and can collapse it again. Skipping or expiry restores the normal navigation and its existing scroll interpolation.
+- Rest time is based on the existing absolute end timestamp and remains visible across tabs while the workout runs. Pausing the workout or finishing its final set retains the existing timer safeguards.
+- All 22 CI regression suites passed. An isolated Edge 390 × 844 simulation verified overlay positioning, unchanged scrollport bounds, navigation expansion and collapse, Home navigation with a live timer, pause/resume and skip. No runtime exceptions were observed. Physical iPhone rendering and touch feel remain unverified.
+- Production and existing local data were not modified.
+
+---
 ## Current checkpoint ? v65 standalone viewport experiment
 
 - Restored Apple capable=yes and status-bar-style=black-translucent with viewport-fit=cover. Mobile installed mode uses 100vh for HTML, body and app shell together. Browser tabs retain 100dvh; safe-area padding stays on the scroll content and pill positioning only. Keyboard behavior retains visual-viewport sizing. Navigation animation and dimensions are unchanged.

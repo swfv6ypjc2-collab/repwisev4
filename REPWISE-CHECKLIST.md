@@ -1,3 +1,12 @@
+## v66 floating rest controls
+
+- [x] Independent glass timer overlay with countdown, progress, −30, +30, pause and skip.
+- [x] Rest navigation expands without changing tabs and can collapse again.
+- [x] Timer continues across navigation and restores normal navigation on dismissal.
+- [x] 22 CI suites and isolated Edge 390 × 844 rest-overlay browser checks passed.
+- [ ] Physical iPhone standalone appearance, touch targets and animation to be reviewed on device.
+
+---
 ## Current acceptance ? v65 edge-to-edge experiment
 
 - [x] Add requested Apple status-bar metadata and retain viewport-fit=cover.

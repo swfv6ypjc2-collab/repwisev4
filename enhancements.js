@@ -615,7 +615,7 @@ tick=function(){
   const hadRest=!!(rest||rwPausedRemaining||d.restState);
   rxClearRest();host.innerHTML='';if(hadRest)save();return;
  }
- if(!d.now.runningSince||tab!=='Training'||rxScreen){host.innerHTML='';return;}
+ if(!d.now.runningSince){host.innerHTML='';return;}
  const now=Date.now();
  if(rest>0&&rest<=now){rest=0;rwPausedRemaining=0;d.restState=null;save();rxHaptic(12);}
  const running=rest>0,left=running?Math.max(0,Math.ceil((rest-now)/1000)):rwPausedRemaining;
@@ -623,11 +623,11 @@ tick=function(){
  const label=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
  let clock=host.querySelector('[data-rest-clock]');
  if(!clock){
-  host.innerHTML='<div class="c rw-rest-card"><div class="f"><span>Rest <b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30">?30</button><button data-rx="rest-adjust|30">+30</button><button data-rx="rest-pause"></button><button data-rx="rest-skip">Skip</button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>';
+  host.innerHTML='<div class="c rw-rest-card"><div class="f"><span>Rest <b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30">−30</button><button data-rx="rest-adjust|30">+30</button><button data-rx="rest-pause"></button><button data-rx="rest-skip">Skip</button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>';
   clock=host.querySelector('[data-rest-clock]');
  }
  clock.textContent=label;
- host.querySelector('[data-rest-status]').textContent=running?'':' ? Paused';
+ host.querySelector('[data-rest-status]').textContent=running?'':' · Paused';
  host.querySelector('[data-rx="rest-pause"]').textContent=running?'Pause':'Resume';
  const pct=restLen?Math.min(100,Math.max(0,left/restLen*100)):0;
  const track=host.querySelector('.rw-rest-track');track.setAttribute('aria-valuenow',String(Math.round(pct)));track.firstElementChild.style.width=pct+'%';
@@ -869,7 +869,7 @@ draw=function(){
  const page=[tab,rxScreen,view,rwScreen,subScreen,edit,rxSelectedExercise].join('|'),depth=rxStack.length;
  if(!rxScreen&&tab==='Home'&&!subScreen&&!rwScreen)rxScreen='dashboard';
  rxDrawWithTransitions();
- if(!d.now?.runningSince||tab!=='Training'||rxScreen)$('r').innerHTML='';
+ if(!d.now?.runningSince)$('r').innerHTML='';
  const nav=$('n');
  if(nav){
   const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'};

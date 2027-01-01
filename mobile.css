@@ -263,12 +263,7 @@ html, body { background-color: var(--rw-bg); }
 #n button.on { background: rgba(139,92,246,.13); color: var(--rw-lilac); }
 :root[data-theme="light"] #n { background: rgba(244,244,247,.74); box-shadow: 0 6px 22px #36244926; }
 :root[data-theme="light"] #n button.on { color: #6d28d9; }
-#r {
-  position: relative; inset: auto; transform: none; flex: 0 0 auto;
-  width: min(520px, calc(100% - 28px)); max-width: 520px;
-  margin: 0 auto calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 8px);
-}
-#app-stage:has(#r:not(:empty)) #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
+
 #r:empty { display: none; }
 #r .rw-rest-card { color: var(--rw-text); background: var(--rw-surface); }
 .rw-rest-track { height: 5px; margin-top: 8px; overflow: hidden; border-radius: 99px; background: #34303f; }
@@ -302,7 +297,7 @@ html, body { background-color: var(--rw-bg); }
   }
   #n button { height: calc(44px + 2px * var(--rw-nav-progress)); min-height: 44px; padding: 2px 4px; font-size: 10px; gap: 2px; }
   #n svg { width: 20px; height: 20px; }
-  #r { width: calc(100% - 24px); }
+
   .rx-keyboard #app-stage { position: fixed; top: var(--rx-visual-top, 0px); bottom: auto; height: var(--rx-visual-height, 100dvh); }
   .rx-keyboard #n, .rx-keyboard #r { display: none; }
   .rx-keyboard #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
@@ -319,4 +314,66 @@ html, body { background-color: var(--rw-bg); }
 }
 @media (prefers-reduced-motion: reduce) {
   #n { --rw-nav-progress: 1 !important; }
+}
+
+/* Rest timer and navigation are independent overlays. No footer participates
+   in the flex layout or reduces the scrollport when the timer is visible. */
+:root {
+  --rw-rest-base: max(8px, env(safe-area-inset-bottom, 0px));
+  --rw-rest-side: max(14px, calc((100vw - 520px) / 2));
+  --rw-rest-nav-lift: 72px;
+}
+#r {
+  position: fixed; inset: auto var(--rw-rest-side) var(--rw-rest-base) var(--rw-rest-side);
+  width: auto; max-width: none; margin: 0; transform: none; z-index: 28;
+}
+#r:empty { display: none; }
+:root[data-rest-nav] #r { right: calc(var(--rw-rest-side) + 56px); }
+:root[data-rest-nav="expanded"] #r { bottom: calc(var(--rw-rest-base) + var(--rw-rest-nav-lift)); }
+#r .rw-rest-card, .rw-rest-card[aria-hidden="true"] {
+  box-sizing: border-box; margin: 0; padding: 10px 12px !important;
+  color: var(--rw-text); background: rgba(27, 26, 37, .78);
+  border: 1px solid rgba(155, 118, 255, .38); border-radius: 22px;
+  -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: 0 5px 20px #0004;
+}
+#r .rw-rest-card { animation: rw-rest-enter 180ms ease-out both; }
+@keyframes rw-rest-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+#r .rw-rest-card > .f { display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; }
+#r .rw-rest-actions { display: flex; gap: 4px; flex-wrap: nowrap; }
+#r .rw-rest-actions button {
+  min-height: 34px; padding: 5px 8px !important; border-radius: 18px;
+  color: var(--rw-text); background: rgba(139, 130, 164, .17); border: 0; white-space: nowrap;
+}
+#r .rw-rest-track { margin-top: 7px; }
+:root[data-theme="light"] #r .rw-rest-card {
+  color: #252033; background: rgba(248, 245, 255, .78); border-color: #cbb9e9;
+}
+:root[data-theme="light"] #r .rw-rest-actions button { color: #452079; background: #e9dff7; }
+#rw-rest-nav-toggle {
+  position: fixed; z-index: 31; right: var(--rw-rest-side); bottom: var(--rw-rest-base);
+  width: 48px; height: 48px; min-height: 48px; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; color: var(--rw-lilac);
+  background: rgba(29, 25, 43, .80); border: 1px solid rgba(155, 118, 255, .38);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: 0 5px 20px #0004;
+}
+#rw-rest-nav-toggle[hidden] { display: none; }
+#rw-rest-nav-toggle svg { width: 22px; height: 22px; }
+:root[data-rest-nav="expanded"] #rw-rest-nav-toggle { bottom: calc(var(--rw-rest-base) + var(--rw-rest-nav-lift)); }
+:root[data-theme="light"] #rw-rest-nav-toggle { color: #6532ad; background: rgba(243, 235, 255, .85); }
+#n { transition: opacity 180ms ease-out, transform 180ms cubic-bezier(.2,.7,.2,1), visibility 180ms; }
+:root[data-rest-nav="collapsed"] #n {
+  opacity: 0; visibility: hidden; pointer-events: none; transform: translateX(-50%) scale(.85);
+}
+@media (max-width: 600px) {
+  #r .rw-rest-card > .f { gap: 5px 8px; }
+  #r .rw-rest-actions button { padding: 5px 7px !important; }
+  .rx-keyboard #rw-rest-nav-toggle { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #n, #r .rw-rest-card { transition: none !important; animation: none !important; }
 }

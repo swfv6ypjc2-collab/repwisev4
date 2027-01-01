@@ -1,0 +1,35 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const read = f => fs.readFileSync(f, 'utf8');
+const root = { dataset: {} }, nav = {}, listeners = {};
+const button = { setAttribute(k,v) { this[k]=v; }, addEventListener(k,v) { listeners[k]=v; } };
+let card = null, observer;
+const host = { querySelector() { return card; } };
+const stage = { appendChild(el) { assert.equal(el,button); } };
+const document = { documentElement: root, getElementById(id) { return {r:host,n:nav,'app-stage':stage}[id]; },
+  createElement() { return button; } };
+class Observer { constructor(fn) { observer=fn; } observe(el) { assert.equal(el,host); } }
+vm.runInNewContext(read('rest-overlay.js'), { document, MutationObserver: Observer });
+assert.equal(button.hidden,true);
+card = { getBoundingClientRect() { return {left:0,top:0,width:300,height:70}; } };
+observer();
+assert.equal(root.dataset.restNav,'collapsed');
+assert.equal(nav.inert,true);
+assert.equal(button['aria-expanded'],'false');
+listeners.click();
+assert.equal(root.dataset.restNav,'expanded');
+assert.equal(nav.inert,false);
+assert.equal(button['aria-expanded'],'true');
+observer(); assert.equal(root.dataset.restNav,'expanded','clock updates retain expansion');
+listeners.click(); assert.equal(root.dataset.restNav,'collapsed');
+card=null; observer(); assert.equal(root.dataset.restNav,undefined);
+assert.equal(nav.inert,false); assert.equal(button.hidden,true);
+card={getBoundingClientRect(){return {};}}; observer(); assert.equal(root.dataset.restNav,'collapsed');
+const css=read('mobile.css'), app=read('enhancements.js'), sw=read('sw.js');
+assert.match(css,/#r \{\s*position: fixed; inset: auto var\(--rw-rest-side\)/);
+assert.doesNotMatch(css,/#app-stage:has\(#r:not\(:empty\)\) #v/);
+assert.match(app,/data-rx="rest-adjust\|-30">−30<\/button>/);
+assert.doesNotMatch(app,/if\(!d.now.runningSince\|\|tab!=='Training'\|\|rxScreen\)/);
+assert.match(sw,/'rest-overlay.js'/);
+console.log('PASS floating rest overlay, navigation toggling, cross-tab timer and cache coverage');
