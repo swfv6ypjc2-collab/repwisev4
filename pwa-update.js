@@ -27,6 +27,7 @@
 
 
   let panelMode = '', previousFocus = null, manualProgress = false;
+  let noticeVersion = '', checkPromise = null, manualPromise = null, inlineState = '', inlineTimer = 0;
   let closeTimer = 0;
   const updateIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
   function makePanel() {
@@ -39,6 +40,9 @@
       <div class="rw-update-progress" hidden><progress aria-label="Update download progress"></progress><span></span></div>
       <div class="rw-update-actions"><button id="rw-pwa-update-accept" type="button"></button><button id="rw-pwa-update-later" type="button"></button></div>
     </section>`;
+    layer.addEventListener('animationend', event => {
+      if (event.animationName === 'rw-update-in') layer.classList.remove('is-entering');
+    });
     document.body.append(layer);
     layer.querySelector('#rw-pwa-update-later').addEventListener('click', () => {
       if (panelMode === 'history' || panelMode === 'installed') { hidePanel(true); return; }
@@ -77,7 +81,13 @@
   }
   function present(mode, title, message, primary, secondary) {
     if (!panel) panel = makePanel();
+    const entering = panel.hidden || panelMode !== mode;
     clearTimeout(closeTimer); panel.classList.remove('is-closing');
+    if (entering) {
+      panel.classList.remove('is-entering');
+      // Flush only on a real presentation change, never on repeated detection.
+      void panel.offsetWidth; panel.classList.add('is-entering');
+    }
     const wasModal = ['confirm','hold','installed','history'].includes(panelMode);
     const modal = ['confirm','hold','installed','history'].includes(mode);
     if (modal && !wasModal) previousFocus = document.activeElement;
@@ -104,8 +114,11 @@
     }
   }
   function showNotice(message, explicit = false) {
-    if (panelMode === 'confirm' && !explicit) return;
-    if (waitingBuild) shownNotices.add(waitingBuild);
+    if (!waitingBuild) return;
+    if (panelMode === 'notice' && noticeVersion === waitingBuild && !panel?.classList.contains('is-closing')) return;
+    if (['confirm','installed','history','hold'].includes(panelMode) && !explicit) return;
+    noticeVersion = waitingBuild;
+    shownNotices.add(waitingBuild);
     present('notice', 'Update available', message || '', 'Review', 'Maybe Later');
   }
   function releaseContent(item, version) {
@@ -127,7 +140,8 @@
       const glyph = document.createElementNS('http://www.w3.org/2000/svg','svg');
       glyph.setAttribute('viewBox','0 0 24 24'); glyph.setAttribute('aria-hidden','true');
       glyph.innerHTML = '<path d="'+({features:'M12 3v18M3 12h18',visual:'m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',performance:'M3 13h4l3-8 4 14 3-6h4',fixes:'m5 12 4 4L19 6'}[key])+'"/>';
-      heading.append(glyph,document.createTextNode(label)); section.append(heading);
+      const name = document.createElement('span'); name.textContent = label;
+      heading.append(glyph,name); section.append(heading);
       const list = document.createElement('ul');
       for (const value of values) { const li = document.createElement('li'); li.textContent = value; list.append(li); }
       section.append(list); box.append(section);
@@ -136,7 +150,7 @@
   }
   function showRelease(mode) {
     const isUpdate = mode === 'confirm';
-    present(mode, mode === 'history' ? 'Update History' : 'What’s New', '', isUpdate ? 'Update REPWISE' : '', isUpdate ? 'Maybe Later' : 'Close');
+    present(mode, mode === 'history' ? 'Update History' : 'What’s New', '', isUpdate ? 'Update REPWISE' : '', isUpdate ? 'Maybe Later' : 'Done');
     const box = panel.querySelector('.rw-release-content');
     box.replaceChildren(); box.hidden = false;
     if (mode === 'history') {
@@ -163,7 +177,7 @@
     button.disabled=!state.safe;
     const message=panel.querySelector('#rw-pwa-update-message');
     message.hidden=state.safe;
-    message.textContent=state.safe?'':state.activeWorkout?'Finish your workout before installing this update.':'Save your changes before installing this update.';
+    message.textContent=state.safe?'':state.activeWorkout?'Finish your workout before installing this update.':!state.storageReadable?'Local storage is unavailable. Check your backup before installing.':'Save your edits before installing this update.';
   }
   function showConfirm() {
     showRelease('confirm');
@@ -173,25 +187,22 @@
   }
   function showDownloadProgress(completed, total) {
     if (!manualProgress || !Number.isInteger(completed) || !Number.isInteger(total) || total < 1 || completed < 0 || completed > total) return;
-    present('checking', 'Downloading update', '', '', '');
-    const progress = panel.querySelector('.rw-update-progress');
-    const bar = progress.querySelector('progress');
-    bar.max = total; bar.value = completed;
-    progress.querySelector('span').textContent = `${completed} of ${total} files`;
-    progress.hidden = false;
+    inlineState = `Preparing ${completed} of ${total} files`; renderInline();
   }
+
   function hidePanel(animate = false) {
     if (!panel) return;
+    if (panel.hidden || panel.classList.contains('is-closing')) return;
     const wasModal = ['confirm','hold','installed','history'].includes(panelMode);
     const finish = () => {
-      panel.hidden = true; panel.classList.remove('is-closing'); panelMode = '';
+      panel.hidden = true; panel.classList.remove('is-closing','is-entering'); panelMode = '';
       manualReviewWhileUnsafe = false;
       if (wasModal && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
       previousFocus = null;
     };
     clearTimeout(closeTimer);
     if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      panel.classList.add('is-closing'); closeTimer = setTimeout(finish,160);
+      panel.classList.remove('is-entering'); panel.classList.add('is-closing'); closeTimer = setTimeout(finish,160);
     } else finish();
   }
 
@@ -245,8 +256,7 @@
   }
 
   function updateDismissed(build) {
-    if (!automaticEligibility.has(build)) automaticEligibility.set(build, releases.due(localStorage,releaseChannel,build,Date.now()));
-    return !automaticEligibility.get(build);
+    return !releases.due(localStorage,releaseChannel,build,Date.now());
   }
 
   function askWorker(worker, type, timeout = 1600) {
@@ -378,49 +388,32 @@
   }
 
   async function considerWaitingWorker() {
-    if (!registration?.waiting || !navigator.serviceWorker.controller) {
-      waitingWorker = null;
-      waitingBuild = '';
+    const worker = registration?.waiting;
+    if (!worker || !navigator.serviceWorker.controller) {
+      waitingWorker = null; waitingBuild = ''; waitingRelease = null;
       document.documentElement.removeAttribute('data-repwise-update-available');
-      hidePanel();
-      return;
+      if (panelMode === 'notice') hidePanel(true);
+      return false;
     }
-    const worker = registration.waiting;
-    const candidate = await readWorkerBuild(worker);
+    const [candidate, activeBuild, info] = await Promise.all([
+      readWorkerBuild(worker), readWorkerBuild(navigator.serviceWorker.controller),
+      askWorker(worker, 'REPWISE_GET_RELEASE')
+    ]);
     if (worker !== registration.waiting) return considerWaitingWorker();
-    if (!candidate) {
-      showFailure('REPWISE found an update but could not confirm its version. Your current app is still available.');
-      return;
+    const installed = activeBuild || installedBuild;
+    if (!candidate || !isNewerBuild(candidate, installed)) {
+      waitingWorker = null; waitingBuild = ''; waitingRelease = null;
+      document.documentElement.removeAttribute('data-repwise-update-available');
+      if (panelMode === 'notice') hidePanel(true);
+      return false;
     }
-    const activeBuild = await readWorkerBuild(navigator.serviceWorker.controller || registration.active);
-    let storedBuild = '';
-    try { storedBuild = localStorage.getItem(INSTALLED_KEY) || ''; } catch (error) {}
-    const installed = activeBuild || storedBuild;
-    if (!isNewerBuild(candidate, installed)) {
-      waitingWorker = null;
-      waitingBuild = '';
-      hidePanel();
-      return;
-    }
-    waitingWorker = worker;
-    waitingBuild = candidate;
-    document.documentElement.setAttribute('data-repwise-update-available','true');
-    const info = await askWorker(worker, 'REPWISE_GET_RELEASE');
-    if (worker !== registration.waiting) return considerWaitingWorker();
+    waitingWorker = worker; waitingBuild = candidate;
     waitingRelease = info?.build === candidate && info.channel === releaseChannel ? info.release : releases.find(releaseChannel,candidate);
-    if (updateDismissed(candidate) && Date.now() > manualCheckUntil) {
-      hidePanel();
-      return;
-    }
-    const state = safeState();
-    if (state.safe) {
-      pendingSafeNotice = false;
-      if ((!shownNotices.has(candidate) || Date.now() < manualCheckUntil) && (!panelMode || panelMode === 'notice' || panelMode === 'checking')) showNotice();
-    }
-    else if (panelMode==='confirm' && manualReviewWhileUnsafe) updateInstallAvailability();
-    else { pendingSafeNotice = true; hidePanel(); }
+    document.documentElement.setAttribute('data-repwise-update-available','true');
+    if (!updateDismissed(candidate) && !safeState().activeWorkout && ((!shownNotices.has(candidate) && !panelMode) || (panelMode === 'notice' && noticeVersion !== candidate))) showNotice();
+    else if (safeState().activeWorkout && !updateDismissed(candidate)) pendingSafeNotice = true;
+    return true;
   }
-
   function setClientHold(value, message) {
     preparedForActivation = value;
     if (value) showHold(message || 'Installing the new app version. Please wait.');
@@ -462,11 +455,12 @@
   function refreshPrompt() {
     if (!waitingWorker || !waitingBuild || activationCommitted) return;
     const state = safeState();
-    if (panelMode==='confirm' && manualReviewWhileUnsafe) { updateInstallAvailability(); return; }
-    if (!state.safe && ['notice','confirm'].includes(panelMode)) { pendingSafeNotice = !updateDismissed(waitingBuild) || Date.now() < manualCheckUntil; hidePanel(); }
-    else if (state.safe && pendingSafeNotice && (!updateDismissed(waitingBuild) || Date.now() < manualCheckUntil) && !panelMode) { pendingSafeNotice=false; showNotice(); }
+    if (panelMode === 'confirm') { updateInstallAvailability(); return; }
+    if (state.activeWorkout && panelMode === 'notice') { pendingSafeNotice = true; hidePanel(true); }
+    else if (!state.activeWorkout && pendingSafeNotice && !updateDismissed(waitingBuild) && !panelMode) {
+      pendingSafeNotice = false; showNotice();
+    }
   }
-
   document.addEventListener('input', event => {
     const field = event.target;
     if (!field?.matches?.('input,textarea,select,[contenteditable="true"]')) return;
@@ -518,9 +512,10 @@
       if (panelMode === 'notice' && Date.now() >= manualCheckUntil) hidePanel(true);
     }
   });
-  window.addEventListener('pageshow', () => { checkForUpdates(true); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdates(true); });
-  window.addEventListener('online', () => { clearFailure(); checkForUpdates(true); });
+  const backgroundCheck = () => { checkForUpdates(false).catch(() => {}); };
+  window.addEventListener('pageshow', backgroundCheck);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') backgroundCheck(); });
+  window.addEventListener('online', () => { clearFailure(); backgroundCheck(); });
 
   navigator.serviceWorker.addEventListener('message', event => {
     const type = event.data?.type;
@@ -555,27 +550,39 @@
     }
   });
 
-  async function checkForUpdates(force = false) {
-    if (checking || !registration || !navigator.onLine) return;
-    const now = Date.now();
-    if (!force && now - lastCheckAt < 30000) return;
-    if (force && now - lastCheckAt < 4000) {
-      await considerWaitingWorker();
-      return;
-    }
-    checking = true;
-    lastCheckAt = now;
-    try {
-      await registration.update();
-      clearFailure();
-      await considerWaitingWorker();
-    } catch (error) {
-      showFailure('REPWISE could not check for updates. Your current app and saved data are unchanged; it will retry when you are online.');
-    } finally {
-      checking = false;
-    }
+  function waitForInstalled(worker) {
+    if (!worker || ['installed','redundant','activated'].includes(worker.state)) return Promise.resolve();
+    return new Promise(resolve => {
+      const finish = () => { if (['installed','redundant','activated'].includes(worker.state)) { clearTimeout(timer); worker.removeEventListener('statechange', finish); resolve(); } };
+      const timer = setTimeout(() => { worker.removeEventListener('statechange', finish); resolve(); }, 60000);
+      worker.addEventListener('statechange', finish); finish();
+    });
   }
-
+  async function checkForUpdates(force = false) {
+    if (checkPromise) return checkPromise;
+    if (!registration || !navigator.onLine) throw new Error('offline');
+    const now = Date.now();
+    if (!force && now - lastCheckAt < 30000) return considerWaitingWorker();
+    lastCheckAt = now;
+    checkPromise = (async () => {
+      await registration.update();
+      if (registration.installing) await waitForInstalled(registration.installing);
+      return considerWaitingWorker();
+    })();
+    try { return await checkPromise; } finally { checkPromise = null; }
+  }
+  function renderInline() {
+    const row = document.querySelector('[data-release-action="check"]');
+    if (!row) return;
+    row.classList.toggle('is-checking', !!manualPromise);
+    row.setAttribute('aria-busy', String(!!manualPromise));
+    const status = row.querySelector('.rw-update-inline-status');
+    if (status) status.textContent = inlineState;
+  }
+  function setInline(value) {
+    clearTimeout(inlineTimer); inlineState = value; renderInline();
+    if (value) inlineTimer = setTimeout(() => { inlineState = ''; renderInline(); }, 5000);
+  }
   window.RepwiseUpdateUI = {installedVersion:()=>installedBuild || releases.entries(releaseChannel)[0]?.version || '',
     openInstalled:()=>showRelease('installed'), openHistory:()=>showRelease('history')};
   document.addEventListener('click', event => {
@@ -586,42 +593,22 @@
     else if (action === 'history') showRelease('history');
     else if (action === 'check') window.checkRepwiseUpdate();
   },true);
-  {
-    window.checkRepwiseUpdate = async () => {
-      clearFailure();
-      const current = safeState();
-      manualReviewWhileUnsafe = !current.safe;
-      if (manualReviewWhileUnsafe && waitingWorker && waitingBuild) { showRelease('confirm'); return; }
-      if (!registration || !navigator.onLine) {
-        showFailure('Connect to the internet to check for updates.');
-        return;
-      }
-      manualCheckUntil = Date.now() + 60000;
-      manualProgress = true;
-      present('checking', 'Checking for updates', '', '', '');
+  window.checkRepwiseUpdate = () => {
+    if (manualPromise) return manualPromise;
+    setInline('');
+    manualPromise = (async () => {
       try {
-        await registration.update();
-        if (registration.installing) {
-          const worker = registration.installing;
-          await new Promise(resolve => {
-            if (worker.state === 'installed' || worker.state === 'redundant') return resolve();
-            const timer = setTimeout(resolve, 60000);
-            worker.addEventListener('statechange', () => {
-              if (worker.state === 'installed' || worker.state === 'redundant') { clearTimeout(timer); resolve(); }
-            });
-          });
-        }
-        await considerWaitingWorker();
-        if (registration.installing) { hidePanel(); showFailure('The update is still preparing. You can continue using REPWISE.'); }
-        else if (!registration.waiting) { hidePanel(); showFailure('REPWISE is up to date.'); }
-        else if (!safeState().safe && waitingWorker) { manualReviewWhileUnsafe=true; showRelease('confirm'); }
+        const available = await checkForUpdates(true);
+        if (available && waitingBuild) { showRelease('confirm'); return; }
+        if (registration?.installing) { setInline('Update is still preparing'); return; }
+        setInline('You’re up to date');
       } catch (error) {
-        hidePanel();
-        showFailure('Could not check for updates. Try again when online.');
-      } finally { manualProgress = false; }
-    };
-  }
-
+        setInline(!navigator.onLine ? 'Connect to the internet to check' : 'Couldn’t check. Try again.');
+      }
+    })().finally(() => { manualPromise = null; renderInline(); });
+    renderInline();
+    return manualPromise;
+  };
   async function start() {
     try {
       registration = await navigator.serviceWorker.register(new URL('sw.js', document.baseURI), { scope: './', updateViaCache: 'none' });
@@ -642,12 +629,12 @@
         if (!stored || isNewerBuild(activeBuild, stored)) try { localStorage.setItem(INSTALLED_KEY, activeBuild); } catch (error) {}
       }
       await checkForUpdates(true);
-      await considerWaitingWorker();
     } catch (error) {
-      showFailure('REPWISE could not check for updates. Your current app and saved data are unchanged; it will retry when you are online.');
+      // Opening the app must remain quiet when an automatic check cannot run.
+      if (!registration) console.warn('REPWISE service worker registration failed', error);
     }
   }
 
-  window.setInterval(() => { if (document.visibilityState === 'visible') checkForUpdates(false); }, 300000);
+  window.setInterval(() => { if (document.visibilityState === 'visible') backgroundCheck(); }, 300000);
   start();
 })();

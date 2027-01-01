@@ -349,7 +349,23 @@ else rwSystemAppearance?.addListener?.(rwSystemAppearanceChanged);
 window.addEventListener('pageshow',rwSystemAppearanceChanged);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rwSystemAppearanceChanged();});
 const save=()=>{repwiseSaveRevision++;try{localStorage.setItem('wl',JSON.stringify(d));window.dispatchEvent(new Event('repwise:statechange'))}catch(e){}};
-window.RepwiseUpdateBridge={revision:()=>repwiseSaveRevision,markDirty:el=>repwiseDirtyFields.add(el),clearDirty:el=>{repwiseDirtyFields.delete(el);window.dispatchEvent(new Event('repwise:statechange'))},clearDirtyScope:scope=>{for(const el of repwiseDirtyFields)if(scope&&(scope===el||scope.contains?.(el)))repwiseDirtyFields.delete(el);window.dispatchEvent(new Event('repwise:statechange'))},state:()=>{let persisted=null,storageReadable=true;try{persisted=JSON.parse(localStorage.getItem('wl')||'null')}catch(e){storageReadable=false}const activeWorkout=!!d.now||!!(persisted?.now&&typeof persisted.now==='object'&&!Array.isArray(persisted.now));const a=document.activeElement,focusedField=!!a&&(a.matches?.('input,textarea,select,[contenteditable="true"]')||a.isContentEditable);const unsavedChanges=repwiseDirtyFields.size>0;return{safe:storageReadable&&!activeWorkout&&!unsavedChanges&&!focusedField,activeWorkout,unsavedChanges,focusedField,storageReadable}}};
+const repwiseFieldValues=new WeakMap();
+const repwiseFieldValue=el=>el.type==='checkbox'||el.type==='radio'?String(el.checked):el.isContentEditable?el.innerHTML:String(el.value??'');
+const repwiseTrackField=el=>{if(el&&!repwiseFieldValues.has(el))repwiseFieldValues.set(el,repwiseFieldValue(el));};
+const repwisePruneDirty=()=>{for(const el of repwiseDirtyFields)if(!el.isConnected||repwiseFieldValues.get(el)===repwiseFieldValue(el))repwiseDirtyFields.delete(el);};
+const repwiseClearField=el=>{repwiseDirtyFields.delete(el);if(el)repwiseFieldValues.set(el,repwiseFieldValue(el));};
+document.addEventListener('focusin',e=>{if(e.target?.matches?.('input,textarea,select,[contenteditable="true"]'))repwiseTrackField(e.target);},true);
+window.RepwiseUpdateBridge={
+ revision:()=>repwiseSaveRevision,
+ markDirty:el=>{repwiseTrackField(el);if(repwiseFieldValues.get(el)!==repwiseFieldValue(el))repwiseDirtyFields.add(el);else repwiseDirtyFields.delete(el);},
+ clearDirty:el=>{repwiseClearField(el);window.dispatchEvent(new Event('repwise:statechange'));},
+ clearDirtyScope:scope=>{for(const el of repwiseDirtyFields)if(scope&&(scope===el||scope.contains?.(el)))repwiseClearField(el);window.dispatchEvent(new Event('repwise:statechange'));},
+ state:()=>{let persisted=null,storageReadable=true;try{persisted=JSON.parse(localStorage.getItem('wl')||'null')}catch(e){storageReadable=false}
+ const activeWorkout=!!d.now||!!(persisted?.now&&typeof persisted.now==='object'&&!Array.isArray(persisted.now));
+ const a=document.activeElement,focusedField=!!a&&(a.matches?.('input,textarea,select,[contenteditable="true"]')||a.isContentEditable);
+ repwisePruneDirty();const unsavedChanges=repwiseDirtyFields.size>0;
+ return{safe:storageReadable&&!activeWorkout&&!unsavedChanges,activeWorkout,unsavedChanges,focusedField,storageReadable};}
+};
 const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 const bar=(p,c)=>`<div class="bar"><i style="width:${p}%;background:${c}"></i></div>`;
 const BASE={Chest:48,Shoulders:40,Triceps:36,Back:48,Biceps:36,Quads:60,Hamstrings:60,Glutes:54,Calves:30,Abs:28};

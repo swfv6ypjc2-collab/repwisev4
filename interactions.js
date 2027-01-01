@@ -8,9 +8,12 @@
     setTimeout(()=>{el.remove();if(notice===el)notice=null;},reduced.matches?0:260);
   }
   function toast(message,kind='info'){
+    const text=String(message);
+    // Repeated events describe the same visible notice and must not remount it.
+    if(notice && notice.dataset.message===text && notice.dataset.kind===kind)return;
     if(notice){notice.remove();clearTimeout(noticeTimer);}
     const el=document.createElement('div');notice=el;el.className='rw-glass-toast';el.setAttribute('role',kind==='warning'||kind==='error'?'alert':'status');
-    el.dataset.kind=kind;el.textContent=String(message);document.body.appendChild(el);
+    el.dataset.kind=kind;el.dataset.message=text;el.textContent=text;document.body.appendChild(el);
     let start=null,pointer=null,dy=0,previous=0,lastTime=0,velocity=0;
     const schedule=()=>{clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>dismissNotice(el),Math.max(2600,Math.min(5000,String(message).length*45)));};
     el.addEventListener('pointerdown',e=>{if(e.button!==0||start!==null)return;pointer=e.pointerId;start=e.clientY;previous=e.clientY;lastTime=performance.now();dy=0;velocity=0;clearTimeout(noticeTimer);try{el.setPointerCapture(e.pointerId);}catch{}el.classList.add('rw-toast-dragging');});

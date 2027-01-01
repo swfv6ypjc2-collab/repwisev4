@@ -8,6 +8,16 @@
   const channels = {
     staging: [
       {
+        version: 'v90', date: '2027-01-01',
+        summary: 'Check and review updates without interrupting your workout.',
+        changes: {
+          features: [],
+          visual: ['Aligned release notes and added an inline update-check indicator.'],
+          performance: [],
+          fixes: ['Separated update checks from installation safeguards.', 'Kept repeated update notices from replaying their entrance animation.']
+        }
+      },
+      {
         version: 'v89', date: '2027-01-01',
         summary: 'Review updates before installing and revisit release notes in Settings.',
         changes: {

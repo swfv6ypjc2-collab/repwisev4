@@ -62,3 +62,36 @@ html[data-repwise-update-available] .rw-update-dot{display:block}
   #rw-pwa-update-layer[data-mode="notice"] .rw-update-actions{margin-left:auto}
 }
 @media(prefers-reduced-motion:reduce){#rw-pwa-update-layer.is-closing #rw-pwa-update-card{animation:none}}
+
+/* The release sheet uses local layout rules so global SVG margins and button
+   alignment cannot distribute its headings and icons across the row. */
+#rw-pwa-update-card { animation:none; text-align:left; }
+#rw-pwa-update-layer.is-entering #rw-pwa-update-card {
+  animation:rw-update-in 220ms cubic-bezier(.2,.8,.3,1) both;
+}
+#rw-pwa-update-card .rw-release-group h3 {
+  display:grid; grid-template-columns:18px minmax(0,1fr);
+  align-items:center; justify-content:start; gap:8px;
+  text-align:left; font-size:15px; line-height:1.35; font-weight:650;
+  margin:0 0 6px;
+}
+#rw-pwa-update-card .rw-release-group h3 svg {
+  display:block; width:18px; height:18px; min-width:18px; margin:0;
+}
+#rw-pwa-update-card .rw-release-group { margin-top:14px; }
+#rw-pwa-update-card .rw-release-group ul { padding-left:26px; }
+#rw-pwa-update-card .rw-release-content { text-align:left; }
+#rw-pwa-update-layer[data-mode="installed"] .rw-update-actions button,
+#rw-pwa-update-layer[data-mode="history"] .rw-update-actions button {
+  width:100%; min-height:44px;
+}
+.rw-update-inline-status { display:inline; margin-left:8px; font-size:12px; color:var(--rw-muted); font-weight:500; }
+.rw-update-inline-status:empty { display:none; }
+.rw-update-spinner { display:none; width:16px; height:16px; flex:none; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; color:var(--rw-lilac); }
+.rw-release-row.is-checking .rw-update-spinner { display:block; animation:rw-update-spin 700ms linear infinite; }
+.rw-release-row.is-checking .rw-disclosure,.rw-release-row.is-checking .rw-update-dot { display:none; }
+@keyframes rw-update-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  #rw-pwa-update-layer.is-entering #rw-pwa-update-card { animation:none; }
+  .rw-release-row.is-checking .rw-update-spinner { animation:none; }
+}
