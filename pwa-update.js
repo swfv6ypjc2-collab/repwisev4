@@ -28,7 +28,7 @@
 
   let panelMode = '', previousFocus = null, manualProgress = false;
   let noticeVersion = '', checkPromise = null, manualPromise = null, inlineState = '', inlineTimer = 0;
-  let closeTimer = 0;
+  let closeTimer = 0, releaseModal = null;
   const updateIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
   function makePanel() {
     const layer = document.createElement('div');
@@ -94,6 +94,8 @@
     panelMode = mode;
     panel.hidden = false;
     panel.dataset.mode = mode;
+    if(modal && !releaseModal) releaseModal=RW_MODAL_SCROLL.lock(panel);
+    if(!modal && releaseModal){releaseModal();releaseModal=null;}
     const card = panel.querySelector('#rw-pwa-update-card');
     card.setAttribute('role', modal ? 'dialog' : 'region');
     if (modal) card.setAttribute('aria-modal', 'true'); else card.removeAttribute('aria-modal');
@@ -195,7 +197,7 @@
     if (panel.hidden || panel.classList.contains('is-closing')) return;
     const wasModal = ['confirm','hold','installed','history'].includes(panelMode);
     const finish = () => {
-      panel.hidden = true; panel.classList.remove('is-closing','is-entering'); panelMode = '';
+      panel.hidden = true; if(releaseModal){releaseModal();releaseModal=null;} panel.classList.remove('is-closing','is-entering'); panelMode = '';
       manualReviewWhileUnsafe = false;
       if (wasModal && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
       previousFocus = null;

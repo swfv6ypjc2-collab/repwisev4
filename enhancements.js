@@ -1663,7 +1663,7 @@ try {
    '<input type="search" placeholder="Search exercises" aria-label="Search exercises" data-rb-search enterkeyhint="done">'+
    '<div class="rw-rb-results"></div><footer>'+act('confirm-picker','Add selected','','go')+'</footer>';
   document.body.append(dialog);dialog.setAttribute('tabindex','-1');dialog.addEventListener('close',()=>{dialog.remove();picker=null;},{once:true});
-  fillPicker('');dialog.showModal();dialog.focus();
+  fillPicker('');RW_MODAL_SCROLL.open(dialog);dialog.focus();
  }
  function fillPicker(query){
   if(!picker)return;

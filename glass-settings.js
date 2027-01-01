@@ -72,7 +72,7 @@
     if(!duplicate&&(!suggestion||!selected.includes(suggestion)&&text.toLowerCase()!==suggestion.toLowerCase()))button('Add as custom',()=>commit(null));
     button('Cancel',close);
     dialog.addEventListener('close',close,{once:true});document.body.append(dialog);
-    if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+    RW_MODAL_SCROLL.open(dialog);
   }
   document.addEventListener('input',e=>{if(e.target.id==='rw-equipment-input')equipmentDraft=e.target.value;});
   document.addEventListener('keydown',e=>{if(e.target.id==='rw-equipment-input'&&e.key==='Enter'){e.preventDefault();finishEquipmentEntry();}});

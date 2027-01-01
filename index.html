@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script>try{const p=JSON.parse(localStorage.getItem("wl")||"{}").theme;document.documentElement.dataset.bootTheme=p==="light"||p==="dark"?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
 <link rel="stylesheet" href="update-ui.css">
+<link rel="stylesheet" href="modal-scroll.css">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>REPWISE — Training, Recovery & Progress</title>
 <link rel="manifest" href="manifest.json">
@@ -313,6 +314,7 @@ body{overflow-x:hidden;}
   <div id="r"></div>
   <nav id="n" aria-label="Main navigation"></nav>
 </div>
+<script src="modal-scroll.js"></script>
 <script src="body.js"></script>
 <script src="anatomy/viewer.js"></script>
 <script>

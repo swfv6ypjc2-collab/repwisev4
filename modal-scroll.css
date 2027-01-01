@@ -1,0 +1,15 @@
+/* The app scrolls in #v, including on iOS standalone. Keep the sheet scrollable. */
+html.rw-modal-locked,html.rw-modal-locked body {
+  overflow:hidden!important;
+  overscroll-behavior:none;
+}
+html.rw-modal-locked #v {
+  overflow:hidden!important;
+  overscroll-behavior:none;
+  touch-action:none;
+}
+html.rw-modal-locked dialog,
+html.rw-modal-locked #rw-pwa-update-card {
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}

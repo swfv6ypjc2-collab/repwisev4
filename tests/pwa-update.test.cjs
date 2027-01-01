@@ -17,7 +17,7 @@ function check(name, fn) {
 }
 
 const requiredAssets = [
-  'product.css',  'routine-builder.css', 'activity-chart.js', 'history-calendar.js', 'history-calendar.css', 'disclosures.css', 'disclosures.js', 'segments.css', 'segments.js', 'data-backup.js',
+  'modal-scroll.js','modal-scroll.css','product.css',  'routine-builder.css', 'activity-chart.js', 'history-calendar.js', 'history-calendar.css', 'disclosures.css', 'disclosures.js', 'segments.css', 'segments.js', 'data-backup.js',
   './', 'index.html', 'release-notes.js', 'viewport-diagnostics.js', 'pwa-update.js', 'exercise-catalog.js', 'body.js', 'anatomy.js', 'anatomy/viewer.js', 'anatomy/model.glb',
   'repwise_grouped_muscles.glb', 'extra.js', 'upgrade.js', 'week-tracker.js', 'week-tracker-ui.js', 'refinements.css', 'update-ui.css', 'mobile.css', 'glass.css', 'motion-settings.css', 'glass-settings.js', 'equipment.js', 'responsive-preview.html', 'mobile.js', 'glass.js', 'interactions.js', 'rest-overlay.js', 'activity-types.js', 'session-report.js', 'performance.js', 'head-targeting.js', 'enhancements.js',
   'v17.js', 'manifest.json', 'repwise-logo.svg', 'icon-180.png',
@@ -113,7 +113,7 @@ function mockClient(url, safe) {
 }
 
 check('new worker build includes every required app asset', () => {
-  assert.match(swSource, /const BUILD='v93'/);
+  assert.match(swSource, /const BUILD='v94'/);
   const block = swSource.match(/const ASSETS=\[([^\]]+)\]/)?.[1] || '';
   for (const asset of requiredAssets) assert.ok(block.includes(`'${asset}'`), `missing ${asset}`);
   assert.ok(block.includes('repwise_grouped_muscles.glb'));
@@ -164,8 +164,8 @@ check('worker waits for explicit approval and checks every scoped client', () =>
   await invokeWaitUntil(worker.listeners.install[0]);
   check('install fills a separate complete cache without activating early', () => {
     assert.equal(worker.skipped, 0);
-    assert.ok(worker.stores.has('repwise-staging-v93'));
-    assert.equal(worker.stores.get('repwise-staging-v93').size, requiredAssets.length);
+    assert.ok(worker.stores.has('repwise-staging-v94'));
+    assert.equal(worker.stores.get('repwise-staging-v94').size, requiredAssets.length);
   });
   await invokeWaitUntil(worker.listeners.activate[0]);
   check('activation claims pages and removes only old REPWISE caches', () => {
@@ -178,7 +178,7 @@ check('worker waits for explicit approval and checks every scoped client', () =>
   const failed = createWorker({ failInstall: true, cacheNames: ['repwise-staging-v62', 'repwise-v24'] });
   await assert.rejects(invokeWaitUntil(failed.listeners.install[0]), /network unavailable/);
   check('failed precache deletes only the incomplete new cache', () => {
-    assert.deepEqual(failed.deleted, ['repwise-staging-v93']);
+    assert.deepEqual(failed.deleted, ['repwise-staging-v94']);
     assert.ok(failed.stores.has('repwise-staging-v62'));
     assert.ok(failed.stores.has('repwise-v24'));
     assert.equal(failed.skipped, 0);

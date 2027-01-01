@@ -43,7 +43,7 @@
      localStorage.setItem('wl',JSON.stringify(restored));d=restored;dialog.close();location.reload();
     }catch(err){message.textContent='Restore could not be saved. Your current data is unchanged.';}
    };
-   dialog.addEventListener('close',()=>dialog.remove(),{once:true});dialog.showModal();
+   dialog.addEventListener('close',()=>dialog.remove(),{once:true});RW_MODAL_SCROLL.open(dialog);
   },true);
  }
  return {validate,mount};

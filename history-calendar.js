@@ -114,7 +114,7 @@
       dialog.addEventListener('touchend',e=>{if(touchY!==null&&e.changedTouches[0].clientY-touchY>70)closePicker();touchY=null;},{passive:true});
     }
     closing = false; dialog.classList.remove('is-closing'); drawPicker();
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) RW_MODAL_SCROLL.open(dialog);
   }
   function closePicker() {
     if (!dialog?.open || closing) return;

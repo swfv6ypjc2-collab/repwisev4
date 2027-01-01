@@ -8,6 +8,11 @@
   const channels = {
     staging: [
       {
+        version: 'v94', date: '2027-01-01',
+        summary: 'More reliable scrolling in sheets and dialogs.',
+        changes: { features: [], visual: [], performance: [], fixes: ['Keep the background fixed while a sheet is open and restore its position on dismissal.'] }
+      },
+      {
         version: 'v93', date: '2027-01-01',
         summary: 'Build routines more easily and explore training activity in Insights.',
         changes: {

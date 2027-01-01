@@ -67,7 +67,7 @@
       (w.id!=null?'<button type="button" data-week-action="view" data-index="'+i+'">View workout details</button>':'')+'</article>').join(''):
       '<p>'+ (slot.future?'No workouts yet.':'No completed workouts on this date.')+'</p>')+'</section>';
     dialog.innerHTML='<div class="rw-sheet-grab" aria-hidden="true"></div><header><div><div class="rw-sheet-label">This week</div><h2 id="rw-week-sheet-title">'+esc(date)+'</h2></div><button type="button" class="rw-sheet-close" data-week-action="close" aria-label="Close">×</button></header>'+planned+actual;
-    dialog.showModal();
+    RW_MODAL_SCROLL.open(dialog);
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-week-day]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();open(+b.dataset.weekDay);},true);
   root.RW_WEEK_UI={render,configure:c=>{config=c;},open};
