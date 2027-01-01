@@ -60,16 +60,42 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   check(await ev("document.querySelector('.rw-week-sheet').textContent.includes('Push')"),'Scheduled workout shown');
   await click('[data-week-action="close"]');await sleep(240);
   await ev("d.now={id:'test',name:'Push',routineId:777,routineDayId:'push',start:Date.now(),elapsedMs:0,runningSince:Date.now(),ex:[{n:'Bench',sets:[{ok:false}]}]};restLen=120;rest=Date.now()+120000;draw();tick()");
-  check(await ev("document.querySelectorAll('[data-dock-kind]').length===2"),'Both timers visible');
+  check(await ev("document.querySelectorAll('[data-dock-kind]').length===1&&!!document.querySelector('[data-dock-kind=rest]')"),'Rest replaces workout clock');
   await click('[data-dock-toggle="rest"]');await sleep(350);
   check(await ev("document.documentElement.dataset.dockExpanded==='rest'&&document.querySelector('#n button.on').dataset.a==='tab,Home'"),'Expand rest without navigation');
   await click('[data-rx="rest-pause"]');check(await ev("document.querySelector('[data-rx=rest-pause]').getAttribute('aria-label')==='Resume rest'"),'Pause rest');
   await click('.rw-nav-toggle');await click('[data-a="tab,Insights"]');
+  await click('[data-dock-toggle="rest"]');await sleep(350);
+  await click('[data-rx="rest-skip"]');
+  check(await ev("document.querySelectorAll('[data-dock-kind]').length===1&&!!document.querySelector('[data-dock-kind=workout]')"),'Skip restores workout clock');
   await click('[data-dock-toggle="workout"]');await sleep(350);
   await click('[data-rx="session-pause"]');
-  check(await ev("document.querySelectorAll('[data-dock-kind]').length===2&&document.querySelector('[data-dock-kind=workout] [data-dock-status]').textContent==='Paused'"),'Paused timers stay visible');
+  check(await ev("!d.now.runningSince&&document.querySelector('[data-dock-kind=workout] [data-dock-pause]').getAttribute('aria-label')==='Resume workout'"),'Paused workout clock stays visible');
   await click('[data-rx="session-pause"]');await click('.rw-nav-toggle');
   check(await ev("document.querySelector('#n button.on').dataset.a==='tab,Insights'"),'Timer toggles preserve page');
+  // Exercise replacement, clock visibility and interrupted dock toggles across states.
+  const matrix=await ev(`(()=>{
+    const failures=[];let cases=0;
+    for(const tab of ['Home','Training','Insights','History'])
+    for(const paused of [false,true])for(const resting of [false,true])
+    for(const restPaused of [false,true])for(const open of [false,true]){
+      document.querySelector('#n [data-a="tab,'+tab+'"]').click();
+      const workout={time:'1:02:03',paused},restData={time:'1:12',paused:restPaused,progress:60};
+      window.RW_DOCK.render({workout,rest:resting?restData:null});
+      const kind=resting?'rest':'workout',cards=[...document.querySelectorAll('[data-dock-kind]')];
+      if(cards.length!==1||cards[0].dataset.dockKind!==kind)failures.push('visible '+[tab,paused,resting]);
+      if(open)cards[0].querySelector('[data-dock-toggle]').click();
+      const root=document.documentElement;
+      if((root.dataset.dockExpanded||'')!==(open?kind:''))failures.push('open '+kind);
+      if(open){document.querySelector('.rw-nav-toggle').click();cards[0].querySelector('[data-dock-toggle]').click();cards[0].querySelector('[data-dock-toggle]').click();}
+      if(document.querySelector('#n button.on')?.dataset.a!=='tab,'+tab)failures.push('navigation '+tab);
+      cases++;
+    }
+    tick();return {cases,failures};
+  })()`);
+  check(matrix.cases===64&&matrix.failures.length===0,'Dock state matrix '+JSON.stringify(matrix));
+  await ev("rest=Date.now()-1;rwPausedRemaining=0;tick()");
+  check(await ev("!!document.querySelector('[data-dock-kind=workout]')&&!document.querySelector('[data-dock-kind=rest]')"),'Rest completion restores clock');
   // Isolated mixed workout, activity timers, report and edit flows.
   await ev("d.now={id:'mixed-test',name:'Mixed',start:Date.now(),elapsedMs:0,runningSince:Date.now(),ex:[{n:'Bench Press',m:'Chest',sets:[{wt:50,reps:8,rir:2,ok:true}]},{n:'Treadmill Run',m:'Cardio',sets:[{ok:false}]},{n:'Plank',m:'Abs',sets:[{ok:false}]}]};rest=0;rwPausedRemaining=0;document.body.insertAdjacentHTML('beforeend','<button id=fixture-go data-rx=continue-session>Go</button>');document.querySelector('#fixture-go').click();document.querySelector('#fixture-go').remove()");
   check(await ev("!!document.querySelector('[data-rx=\"activity-start|1,0\"]')&&!document.querySelector('[data-rx-set=\"1,0,wt\"]')"),'Cardio uses activity fields');

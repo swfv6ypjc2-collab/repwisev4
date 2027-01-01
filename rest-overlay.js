@@ -32,7 +32,7 @@
     const card=document.createElement('section');card.className='rw-dock-card';card.dataset.dockKind=kind;
     const rest=kind==='rest';
     card.innerHTML='<button type="button" class="rw-dock-mini" data-dock-toggle="'+kind+'"><b data-dock-time></b></button>'+
-      '<div class="rw-dock-detail"><button type="button" class="rw-dock-readout" data-dock-toggle="'+kind+'"><b data-dock-time></b><small data-dock-status></small></button>'+
+      '<div class="rw-dock-detail"><button type="button" class="rw-dock-readout" data-dock-toggle="'+kind+'" aria-label="Collapse '+(rest?'rest timer':'workout clock')+'"><b data-dock-time></b>'+(rest?'<small data-dock-status></small>':'')+'</button>'+
       '<div class="rw-dock-actions">'+(rest?'<button data-rx="rest-adjust|-30" aria-label="Subtract 30 seconds">&#8722;30</button><button data-rx="rest-adjust|30" aria-label="Add 30 seconds">+30</button>':'')+
       '<button type="button" data-rx="'+(rest?'rest-pause':'session-pause')+'" data-dock-pause></button>'+
       (rest?'<button type="button" data-rx="rest-skip" aria-label="Skip rest">'+svg(icons.skip)+'</button>':'')+'</div>'+
@@ -41,15 +41,19 @@
   }
   function render(next){
     state=next;
-    const kinds=['workout','rest'].filter(k=>state[k]);
-    if(!state[expanded])expanded='';
-    for(const card of host.querySelectorAll('[data-dock-kind]'))if(!state[card.dataset.dockKind])card.remove();
+    const kinds=state.rest?['rest']:state.workout?['workout']:[];
+    const previousExpanded=expanded;
+    if(!kinds.includes(expanded))expanded='';
+    let added=false;
+    for(const card of host.querySelectorAll('[data-dock-kind]'))if(!kinds.includes(card.dataset.dockKind))card.remove();
     for(const kind of kinds){
-      const data=state[kind],card=host.querySelector('[data-dock-kind="'+kind+'"]')||make(kind);
+      const data=state[kind];let card=host.querySelector('[data-dock-kind="'+kind+'"]');
+      if(!card){card=make(kind);added=true;}
       for(const time of card.querySelectorAll('[data-dock-time]'))if(time.textContent!==data.time)time.textContent=data.time;
       const mini=card.querySelector('.rw-dock-mini');mini.setAttribute('aria-label',(kind==='rest'?'Rest timer':'Workout clock')+', '+data.time+(data.paused?', paused':'')+'. Expand');
-      const status=card.querySelector('[data-dock-status]'),label=data.paused?'Paused':kind==='rest'?'Rest':'Workout';
-      if(status.textContent!==label)status.textContent=label;
+      const status=card.querySelector('[data-dock-status]'),label=data.paused?'Paused':'Rest';
+      if(status&&status.textContent!==label)status.textContent=label;
+      card.classList.toggle('rw-clock-long',data.time.length>5);
       const pause=card.querySelector('[data-dock-pause]'),mode=data.paused?'play':'pause';
       if(pause.dataset.mode!==mode){pause.dataset.mode=mode;pause.innerHTML=svg(icons[mode]);pause.setAttribute('aria-label',(data.paused?'Resume ':'Pause ')+kind);}
       if(kind==='rest'){
@@ -57,8 +61,8 @@
         if(track.getAttribute('aria-valuenow')!==v){track.setAttribute('aria-valuenow',v);track.firstElementChild.style.transform='scaleX('+pct/100+')';}
       }
     }
-    if(kinds.length)root.dataset.dockCount=String(kinds.length);else delete root.dataset.dockCount;
-    setExpanded(expanded);
+    if(kinds.length){if(root.dataset.dockCount!==String(kinds.length))root.dataset.dockCount=String(kinds.length);}else delete root.dataset.dockCount;
+    if(added||previousExpanded!==expanded)setExpanded(expanded);
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest?.('[data-dock-toggle],.rw-nav-toggle');if(!b)return;

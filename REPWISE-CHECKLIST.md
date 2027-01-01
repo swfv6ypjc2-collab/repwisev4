@@ -40,3 +40,18 @@ Use test workouts where practical. Destructive checks should use disposable reco
 | [ ] Regression | Offline | After an online load, go offline and open saved screens | Cached app and saved records remain accessible | Blank page or missing assets |
 
 Physical iPhone testing is required for WebKit, standalone safe areas, keyboard and lock/unlock behavior.
+
+## v86 recovery, timers and updates
+
+- [ ] Home anatomy — Open Home on the installed iPhone app. Check that the full body fits the card and the card background shows through without a rectangle.
+- [ ] Front and back — Switch both ways, drag horizontally, then scroll vertically from the model. The page should scroll normally and horizontal drags should rotate the body.
+- [ ] Muscle selection — Tap a muscle and watch the camera focus smoothly. Check the estimate and colour against your logged sets, then choose Front to return to the full body. Try the muscle list and the expand button.
+- [ ] Recovery detail — Expand from Home, select another muscle, go Back and check that Home and its scroll position return. Test light and dark modes. If 3D is unavailable, use the muscle list.
+- [ ] Workout clock — Start a disposable workout. Expand and collapse the elapsed clock without changing pages. Pause and resume from another tab; the paused time should remain frozen.
+- [ ] Rest timer — Start a rest. Only the rest control should appear. Expand it, try −30, +30, pause, resume and skip. Let a second rest finish naturally and check that the workout clock returns.
+- [ ] Rapid interactions — Switch tabs and rapidly expand and collapse the timer. Check highlight alignment, glass appearance, bottom clearance and absence of overlapping controls.
+- [ ] Update flow — Check for updates in Settings. If an update is available, review it, cancel and reopen. Confirm only after saving or finishing the workout. Check that the app opens with saved records intact.
+- [ ] Loading and offline — Cold-open online, then reopen offline after installation finishes. Check for a quick transition, no flashing background and access to saved data.
+- [ ] History — Open each month in the 365-day grid, select a date and select it again to clear. Check workout details and return navigation.
+- [ ] Training and Insights — Check routine cards, planned sets, schedule and workout start. Check that Cardio and other insight cards align and open the correct views.
+- [ ] Accessibility — Enable iOS Reduce Motion and Increase Contrast separately. Check labels, controls and model fallback. Confirm no essential action depends on animation.

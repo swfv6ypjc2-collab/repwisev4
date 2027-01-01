@@ -75,6 +75,14 @@ jobs:
         env:
           REPWISE_BROWSER: google-chrome
         run: node tests/nav-week-browser.cjs
+      - name: Verify update experience in browser
+        env:
+          REPWISE_BROWSER: google-chrome
+        run: node tests/update-experience-browser.cjs
+      - name: Verify recovery map in browser
+        env:
+          REPWISE_BROWSER: google-chrome
+        run: node tests/anatomy-browser.cjs
 
   deploy-staging:
     if: github.ref == 'refs/heads/staging' && github.event_name != 'pull_request'
@@ -103,7 +111,7 @@ jobs:
         run: |
           mkdir -p site/staging
           cp -R staging-source/anatomy site/staging/
-          cp staging-source/activity-types.js staging-source/session-report.js staging-source/week-tracker.js staging-source/week-tracker-ui.js staging-source/refinements.css staging-source/index.html staging-source/body.js staging-source/anatomy.js staging-source/mobile.css staging-source/glass.css staging-source/motion-settings.css staging-source/glass-settings.js staging-source/equipment.js staging-source/responsive-preview.html staging-source/mobile.js staging-source/glass.js staging-source/interactions.js staging-source/rest-overlay.js staging-source/viewport-diagnostics.js staging-source/performance.js staging-source/head-targeting.js staging-source/enhancements.js staging-source/extra.js staging-source/upgrade.js staging-source/v17.js staging-source/pwa-update.js staging-source/exercise-catalog.js staging-source/manifest.json staging-source/repwise-logo.svg staging-source/icon-180.png staging-source/icon-192.png staging-source/icon-512.png staging-source/repwise_grouped_muscles.glb staging-source/sw.js site/staging/
+          cp staging-source/update-ui.css staging-source/activity-types.js staging-source/session-report.js staging-source/week-tracker.js staging-source/week-tracker-ui.js staging-source/refinements.css staging-source/index.html staging-source/body.js staging-source/anatomy.js staging-source/mobile.css staging-source/glass.css staging-source/motion-settings.css staging-source/glass-settings.js staging-source/equipment.js staging-source/responsive-preview.html staging-source/mobile.js staging-source/glass.js staging-source/interactions.js staging-source/rest-overlay.js staging-source/viewport-diagnostics.js staging-source/performance.js staging-source/head-targeting.js staging-source/enhancements.js staging-source/extra.js staging-source/upgrade.js staging-source/v17.js staging-source/pwa-update.js staging-source/exercise-catalog.js staging-source/manifest.json staging-source/repwise-logo.svg staging-source/icon-180.png staging-source/icon-192.png staging-source/icon-512.png staging-source/repwise_grouped_muscles.glb staging-source/sw.js site/staging/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site files

@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{const p=JSON.parse(localStorage.getItem("wl")||"{}").theme;document.documentElement.dataset.bootTheme=p==="light"||p==="dark"?p:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){}</script>
+<link rel="stylesheet" href="update-ui.css">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>REPWISE — Training, Recovery & Progress</title>
 <link rel="manifest" href="manifest.json">
@@ -278,17 +280,15 @@ body{overflow-x:hidden;}
 .rw-brand-mark{overflow:hidden;padding:0!important;background:#09090D!important}
 .rw-brand-mark img{display:block;width:100%;height:100%;object-fit:cover;border-radius:11px}
 .rw-home-logo{display:block;width:38px;height:38px;flex:0 0 38px;object-fit:cover;border-radius:11px}
-#rw-startup{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 38%,rgba(139,92,246,.16),transparent 48%),#09090D;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
-#rw-startup.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.rw-startup-lockup{display:flex;flex-direction:column;align-items:center;text-align:center;gap:13px;transform:translateY(-3vh)}
-.rw-startup-logo{width:88px;height:88px;border-radius:23px;object-fit:cover;box-shadow:0 12px 42px #0009,0 0 0 1px #ffffff18}
-.rw-startup-name{font-size:25px;line-height:1;font-weight:850;letter-spacing:.045em;color:#FAFAFC}
-.rw-startup-tagline{font-size:13px;color:#A1A1AA;letter-spacing:.01em}
-.rw-startup-progress{width:76px;height:3px;border-radius:9px;background:#292936;overflow:hidden;margin-top:15px}
-.rw-startup-progress:after{content:"";display:block;width:38%;height:100%;border-radius:9px;background:linear-gradient(90deg,#8B5CF6,#C4B5FD);animation:rw-startup-load .85s ease-in-out infinite alternate}
-@keyframes rw-startup-load{from{transform:translateX(0)}to{transform:translateX(165%)}}
-@media(prefers-reduced-motion:reduce){#rw-startup{transition:none}.rw-startup-progress:after{animation:none;width:100%}}
-
+#rw-startup{position:fixed;inset:0;z-index:9999;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;background:var(--boot-bg,#09090D);color:var(--boot-fg,#FAFAFC);opacity:1;transition:opacity 180ms ease; }
+#rw-startup.is-hidden{opacity:0;pointer-events:none}
+.rw-startup-name{font:650 25px/1 -apple-system,system-ui,sans-serif;letter-spacing:.025em}
+#rw-startup button[hidden],#rw-startup p[hidden]{display:none!important}
+#rw-startup p{margin:0;font-size:14px}
+#rw-startup button{background:#7041c6;color:white;border:0;border-radius:12px;padding:10px 16px}
+:root[data-boot-theme="light"]{--boot-bg:#F4F4F7;--boot-fg:#22202b}
+@media(prefers-color-scheme:light){:root:not([data-boot-theme="dark"]){--boot-bg:#F4F4F7;--boot-fg:#22202b}}
+@media(prefers-reduced-motion:reduce){#rw-startup{transition:none}}
 .rw-head-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.rw-head-chips button{flex:1;padding:10px 4px;font-size:.8rem;min-height:44px;white-space:nowrap;min-width:max-content}.rw-head-chips i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}</style>
 <style>
 .rx-routine-card{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;min-height:76px}.rx-routine-card small{display:block;color:#a1a1aa;margin-top:5px}
@@ -302,13 +302,10 @@ body{overflow-x:hidden;}
 </style>
 </head>
 <body>
-<div id="rw-startup" role="status" aria-label="REPWISE is starting">
-  <div class="rw-startup-lockup">
-    <img class="rw-startup-logo" src="icon-180.png" alt="">
-    <div class="rw-startup-name">REPWISE</div>
-    <div class="rw-startup-tagline">Training, recovery &amp; progress</div>
-    <div class="rw-startup-progress" aria-hidden="true"></div>
-  </div>
+<div id="rw-startup" role="status" aria-label="Starting REPWISE">
+  <div class="rw-startup-name">REPWISE</div>
+  <p hidden id="rw-startup-error">REPWISE could not open.</p>
+  <button hidden id="rw-startup-retry" type="button" onclick="location.reload()">Try again</button>
 </div>
 
 <div class="rw-prototype-stage" id="app-stage">
@@ -469,7 +466,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
   if(a==='mo')month=new Date(month.getFullYear(),month.getMonth()+ +i,1);
   save();draw()});
 draw();
-requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rw-startup')?.classList.add('is-hidden'),850));
+
 </script>
 <script src="exercise-catalog.js"></script>
 <script src="extra.js"></script>
@@ -491,6 +488,24 @@ requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rw-startup')?.
 <script src="glass-settings.js"></script>
 
 <script src="pwa-update.js"></script>
+<script>
+(function(){
+  const boot=document.getElementById('rw-startup');
+  if(!boot)return;
+  if(!document.getElementById('v')?.children.length){
+    document.getElementById('rw-startup-error').hidden=false;
+    document.getElementById('rw-startup-retry').hidden=false;
+    return;
+  }
+  requestAnimationFrame(()=>{
+    boot.classList.add('is-hidden');
+    boot.setAttribute('aria-hidden','true');
+    const cleanup=()=>boot.remove();
+    boot.addEventListener('transitionend',cleanup,{once:true});
+    setTimeout(cleanup,250);
+  });
+})();
+</script>
 <style id="rw-layout-fixes">
 body .rx-search-results{display:flex;flex-direction:column;gap:8px;overflow-x:hidden}
 body .rx-search-results>.rw-list-row{display:flex;flex:0 0 auto;width:100%;box-sizing:border-box;margin:0;min-height:52px;padding:10px 12px;text-align:left;gap:10px}

@@ -1,0 +1,32 @@
+/* Update surfaces follow the application theme. */
+:root{--upd-bg:rgba(29,28,38,.95);--upd-fg:#f6f4fb;--upd-muted:#b5b2c2;--upd-line:rgba(211,203,235,.19);--upd-soft:rgba(180,167,220,.13);--upd-accent:#8050db;--upd-shadow:0 10px 32px #0004}
+:root[data-theme="light"]{--upd-bg:rgba(249,248,252,.96);--upd-fg:#22202b;--upd-muted:#615d70;--upd-line:rgba(62,49,91,.16);--upd-soft:rgba(89,65,142,.09);--upd-accent:#7041c6;--upd-shadow:0 10px 32px #30214626}
+#rw-pwa-update-layer{position:fixed;inset:auto 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:flex;justify-content:center;pointer-events:none;color:var(--upd-fg);font-family:-apple-system,system-ui,sans-serif}
+#rw-pwa-update-layer[hidden],#rw-pwa-update-layer [hidden]{display:none!important}
+#rw-pwa-update-card{box-sizing:border-box;width:min(100%,390px);padding:14px;border:1px solid var(--upd-line);border-radius:22px;background:var(--upd-bg);box-shadow:var(--upd-shadow);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:auto;animation:rw-update-in 220ms cubic-bezier(.2,.8,.3,1) both}
+.rw-update-heading{display:flex;align-items:center;gap:10px}
+.rw-update-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:11px;background:var(--upd-soft);color:var(--upd-accent)}
+.rw-update-icon svg{width:19px;height:19px}
+#rw-pwa-update-card h2{margin:0;color:var(--upd-fg);font-size:17px;line-height:1.25;font-weight:650;letter-spacing:-.02em}
+#rw-pwa-update-card p{margin:10px 0 0;color:var(--upd-muted);font-size:14px;line-height:1.45}
+.rw-update-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.rw-update-actions:has(>button:not([hidden])){min-height:40px}
+#rw-pwa-update-card button{min-height:40px;padding:0 15px;border:0;border-radius:13px;font:600 14px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}
+#rw-pwa-update-accept{background:var(--upd-accent);color:white}
+#rw-pwa-update-later{background:var(--upd-soft);color:var(--upd-fg)}
+#rw-pwa-update-layer[data-mode="notice"] #rw-pwa-update-card{display:flex;align-items:center;gap:10px;padding:10px 12px}
+#rw-pwa-update-layer[data-mode="notice"] .rw-update-actions{margin:0 0 0 auto;min-height:0;gap:5px}
+#rw-pwa-update-layer[data-mode="notice"] .rw-update-heading{flex:1;min-width:0}
+#rw-pwa-update-layer[data-mode="notice"] .rw-update-icon{width:32px;height:32px}
+#rw-pwa-update-layer[data-mode="notice"] button{min-height:36px;padding:0 10px}
+#rw-pwa-update-layer[data-mode="confirm"],#rw-pwa-update-layer[data-mode="hold"]{inset:0;align-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px));background:#08071070;pointer-events:auto}
+#rw-pwa-update-layer[data-mode="confirm"] #rw-pwa-update-card,#rw-pwa-update-layer[data-mode="hold"] #rw-pwa-update-card{padding:18px;width:min(100%,350px)}
+.rw-update-progress{display:flex;align-items:center;gap:10px;margin-top:12px;color:var(--upd-muted);font-size:12px;font-variant-numeric:tabular-nums}
+.rw-update-progress progress{flex:1;min-width:0;height:5px;border:0;border-radius:8px;overflow:hidden;accent-color:var(--upd-accent)}
+.rw-update-progress progress::-webkit-progress-bar{background:var(--upd-soft);border-radius:8px}
+.rw-update-progress progress::-webkit-progress-value{background:var(--upd-accent);border-radius:8px}
+.rw-update-progress progress::-moz-progress-bar{background:var(--upd-accent)}
+#rw-pwa-update-status{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483001;margin:auto;max-width:390px;padding:12px 15px;border:1px solid var(--upd-line);border-radius:16px;background:var(--upd-bg);color:var(--upd-fg);box-shadow:var(--upd-shadow);font:500 14px/1.4 -apple-system,system-ui,sans-serif}
+@keyframes rw-update-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#rw-pwa-update-card{animation:none}}
+@media(prefers-reduced-transparency:reduce){#rw-pwa-update-card{background:var(--upd-bg);-webkit-backdrop-filter:none;backdrop-filter:none}}

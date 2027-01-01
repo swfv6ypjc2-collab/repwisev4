@@ -1,13 +1,46 @@
-const BUILD='v85';
+const BUILD='v86';
 const CACHE=`repwise-staging-${BUILD}`;
-const ASSETS=['./','index.html','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','week-tracker.js','week-tracker-ui.js','refinements.css','mobile.css','glass.css','motion-settings.css','glass-settings.js','equipment.js','responsive-preview.html','mobile.js','glass.js','interactions.js','rest-overlay.js','viewport-diagnostics.js','activity-types.js','session-report.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
+const ASSETS=['./','index.html','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','week-tracker.js','week-tracker-ui.js','refinements.css','update-ui.css','mobile.css','glass.css','motion-settings.css','glass-settings.js','equipment.js','responsive-preview.html','mobile.js','glass.js','interactions.js','rest-overlay.js','viewport-diagnostics.js','activity-types.js','session-report.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
 const APP_SCOPE=new URL(self.registration.scope);
 const APP_PATHS=new Set(ASSETS.map(asset=>new URL(asset,APP_SCOPE).pathname));
+
+async function reportInstallProgress(completed,total){
+  try{
+    const clients=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+    for(const client of clients){
+      try{
+        const url=new URL(client.url);
+        if(url.origin===APP_SCOPE.origin&&url.pathname.startsWith(APP_SCOPE.pathname))
+          client.postMessage({type:'REPWISE_UPDATE_PROGRESS',completed,total});
+      }catch(error){}
+    }
+  }catch(error){}
+}
+
+async function fillBuildCache(cache){
+  let next=0,completed=0,failure=null;
+  await reportInstallProgress(0,ASSETS.length);
+  async function download(){
+    while(!failure&&next<ASSETS.length){
+      const asset=ASSETS[next++];
+      try{
+        const request=new Request(new URL(asset,APP_SCOPE),{cache:'reload'});
+        const response=await fetch(request);
+        if(!response.ok)throw new Error('Could not cache '+asset);
+        await cache.put(request,response);
+        completed++;
+        if(completed%4===0||completed===ASSETS.length)await reportInstallProgress(completed,ASSETS.length);
+      }catch(error){failure=error;}
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(6,ASSETS.length)},()=>download()));
+  if(failure)throw failure;
+}
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const existed=(await caches.keys()).includes(CACHE);
   if(existed)throw new Error(`Build cache ${CACHE} already exists; increment BUILD before deploying another worker.`);
-  try{const cache=await caches.open(CACHE);await cache.addAll(ASSETS.map(asset=>new Request(new URL(asset,APP_SCOPE),{cache:'reload'})));}
+  try{const cache=await caches.open(CACHE);await fillBuildCache(cache);}
   catch(error){await caches.delete(CACHE);throw error;}
 })()));
 

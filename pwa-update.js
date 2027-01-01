@@ -21,38 +21,22 @@
   let statusTimer = 0;
   let manualCheckUntil = 0;
 
-  const style = document.createElement('style');
-  style.textContent = `
-    #rw-pwa-update-layer{position:fixed;inset:auto 14px calc(14px + env(safe-area-inset-bottom)) 14px;z-index:2147483000;display:flex;justify-content:center;pointer-events:none;font-family:inherit;color:#f8f7fc}
-    #rw-pwa-update-layer[hidden]{display:none!important}
-    #rw-pwa-update-card{box-sizing:border-box;width:min(100%,460px);padding:18px 18px 16px;border:1px solid #60459b;border-radius:22px;background:#191720;box-shadow:0 18px 50px #0009;pointer-events:auto}
-    #rw-pwa-update-card .rw-update-eyebrow{margin:0 0 7px;color:#c5afff;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-    #rw-pwa-update-card h2{margin:0;color:#fff;font-size:19px;line-height:1.25}
-    #rw-pwa-update-card p{margin:8px 0 15px;color:#b8b5c3;font-size:14px;line-height:1.45}
-    #rw-pwa-update-card .rw-update-actions{display:flex;align-items:center;gap:10px}
-    #rw-pwa-update-card button{min-height:46px;border:0;border-radius:14px;padding:0 16px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-    #rw-pwa-update-accept{flex:1;background:#8b5cf6;color:#fff}
-    #rw-pwa-update-later{background:#26232e;color:#e8e5ee}
-    #rw-pwa-update-accept:disabled{opacity:.6;cursor:wait}
-    #rw-pwa-update-layer.rw-update-freeze{inset:0;padding:20px;align-items:center;background:#08070be8;pointer-events:auto}
-    #rw-pwa-update-layer.rw-update-freeze #rw-pwa-update-card{width:min(100%,420px)}
-    #rw-pwa-update-status{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:2147483001;margin:auto;max-width:460px;padding:13px 16px;border:1px solid #484451;border-radius:15px;background:#191720;color:#e4e1eb;box-shadow:0 12px 34px #0008;font:inherit;font-size:13px;font-weight:500;line-height:1.4}
-    @media(min-width:700px){#rw-pwa-update-layer:not(.rw-update-freeze){bottom:24px}}
-  `;
-  document.head.append(style);
 
+  let panelMode = '', previousFocus = null, manualProgress = false;
+  const updateIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
   function makePanel() {
     const layer = document.createElement('div');
     layer.id = 'rw-pwa-update-layer';
     layer.hidden = true;
-    layer.innerHTML = `<section id="rw-pwa-update-card" role="dialog" aria-labelledby="rw-pwa-update-title" aria-describedby="rw-pwa-update-message">
-      <div class="rw-update-eyebrow">REPWISE update</div>
-      <h2 id="rw-pwa-update-title">A new REPWISE version is available</h2>
-      <p id="rw-pwa-update-message">Update REPWISE to load the latest app assets. Your workout data stays on this device.</p>
-      <div class="rw-update-actions"><button id="rw-pwa-update-accept" type="button">Update REPWISE</button><button id="rw-pwa-update-later" type="button">Maybe later</button></div>
+    layer.innerHTML = `<section id="rw-pwa-update-card" aria-labelledby="rw-pwa-update-title" aria-describedby="rw-pwa-update-message">
+      <div class="rw-update-heading"><span class="rw-update-icon">${updateIcon}</span><h2 id="rw-pwa-update-title"></h2></div>
+      <p id="rw-pwa-update-message"></p>
+      <div class="rw-update-progress" hidden><progress aria-label="Update download progress"></progress><span></span></div>
+      <div class="rw-update-actions"><button id="rw-pwa-update-accept" type="button"></button><button id="rw-pwa-update-later" type="button"></button></div>
     </section>`;
     document.body.append(layer);
     layer.querySelector('#rw-pwa-update-later').addEventListener('click', () => {
+      if (panelMode === 'confirm') { showNotice(null, true); return; }
       manualCheckUntil = 0;
       if (waitingBuild) {
         dismissedThisSession = waitingBuild;
@@ -60,44 +44,78 @@
       }
       hidePanel();
     });
-    layer.querySelector('#rw-pwa-update-accept').addEventListener('click', applyUpdate);
+    layer.querySelector('#rw-pwa-update-accept').addEventListener('click', () => {
+      if (panelMode === 'notice') showConfirm();
+      else if (panelMode === 'confirm') applyUpdate();
+    });
+    layer.addEventListener('click', event => { if (event.target === layer && panelMode === 'confirm') showNotice(null, true); });
+    layer.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && panelMode === 'confirm') { event.preventDefault(); showNotice(null, true); }
+      if (event.key === 'Tab' && (panelMode === 'confirm' || panelMode === 'hold')) {
+        const buttons = [...layer.querySelectorAll('button:not([hidden]):not(:disabled)')];
+        if (!buttons.length) { event.preventDefault(); return; }
+        if (event.shiftKey && document.activeElement === buttons[0]) { event.preventDefault(); buttons.at(-1).focus(); }
+        else if (!event.shiftKey && document.activeElement === buttons.at(-1)) { event.preventDefault(); buttons[0].focus(); }
+      }
+    });
     return layer;
   }
-
   function text(id, value) {
     const el = panel?.querySelector(id);
     if (el) el.textContent = value;
   }
-
-  function showNotice(message, actionText = '') {
+  function present(mode, title, message, primary, secondary) {
     if (!panel) panel = makePanel();
+    const wasModal = panelMode === 'confirm' || panelMode === 'hold';
+    const modal = mode === 'confirm' || mode === 'hold';
+    if (modal && !wasModal) previousFocus = document.activeElement;
+    panelMode = mode;
     panel.hidden = false;
-    panel.classList.remove('rw-update-freeze');
-    text('#rw-pwa-update-title', 'A new REPWISE version is available');
-    text('#rw-pwa-update-message', message || 'Update REPWISE to load the latest app assets. Your workout data stays on this device.');
+    panel.dataset.mode = mode;
+    const card = panel.querySelector('#rw-pwa-update-card');
+    card.setAttribute('role', modal ? 'dialog' : 'region');
+    if (modal) card.setAttribute('aria-modal', 'true'); else card.removeAttribute('aria-modal');
+    text('#rw-pwa-update-title', title);
+    text('#rw-pwa-update-message', message);
+    panel.querySelector('#rw-pwa-update-message').hidden = !message;
     const accept = panel.querySelector('#rw-pwa-update-accept');
-    accept.disabled = false;
-    accept.textContent = 'Update REPWISE';
-    panel.querySelector('#rw-pwa-update-later').hidden = false;
-    if (actionText) text('#rw-pwa-update-message', actionText);
+    const later = panel.querySelector('#rw-pwa-update-later');
+    accept.hidden = !primary; accept.textContent = primary || '';
+    later.hidden = !secondary; later.textContent = secondary || '';
+    panel.querySelector('.rw-update-progress').hidden = true;
+    if (modal && !wasModal) {
+      card.tabIndex = -1;
+      (mode === 'confirm' ? later : card).focus({ preventScroll: true });
+    } else if (!modal && wasModal && previousFocus?.isConnected) {
+      previousFocus.focus({ preventScroll: true }); previousFocus = null;
+    }
   }
-
+  function showNotice(message, explicit = false) {
+    if (panelMode === 'confirm' && !explicit) return;
+    present('notice', 'Update available', message || '', 'Review', 'Later');
+  }
+  function showConfirm() {
+    if (!safeState().safe) { hidePanel(); return; }
+    present('confirm', 'Update REPWISE?', 'The app will restart. Your saved workouts and settings will stay on this device.', 'Update now', 'Cancel');
+  }
   function showHold(message) {
-    if (!panel) panel = makePanel();
-    panel.hidden = false;
-    panel.classList.add('rw-update-freeze');
-    text('#rw-pwa-update-title', 'Updating REPWISE');
-    text('#rw-pwa-update-message', message || 'Installing the new app version. Please wait.');
-    const accept = panel.querySelector('#rw-pwa-update-accept');
-    accept.disabled = true;
-    accept.textContent = 'Installing…';
-    panel.querySelector('#rw-pwa-update-later').hidden = true;
+    present('hold', 'Updating REPWISE', message || 'Preparing the new version.', '', '');
   }
-
+  function showDownloadProgress(completed, total) {
+    if (!manualProgress || !Number.isInteger(completed) || !Number.isInteger(total) || total < 1 || completed < 0 || completed > total) return;
+    present('checking', 'Downloading update', '', '', '');
+    const progress = panel.querySelector('.rw-update-progress');
+    const bar = progress.querySelector('progress');
+    bar.max = total; bar.value = completed;
+    progress.querySelector('span').textContent = `${completed} of ${total} files`;
+    progress.hidden = false;
+  }
   function hidePanel() {
     if (!panel) return;
-    panel.hidden = true;
-    panel.classList.remove('rw-update-freeze');
+    const wasModal = panelMode === 'confirm' || panelMode === 'hold';
+    panel.hidden = true; panelMode = '';
+    if (wasModal && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+    previousFocus = null;
   }
 
   function showFailure(message) {
@@ -333,7 +351,7 @@
       return;
     }
     const worker = waitingWorker;
-    setClientHold(true, 'Checking that every open REPWISE page is safe to update. Please wait.');
+    setClientHold(true, 'Checking open REPWISE pages.');
     const channel = new MessageChannel();
     const answer = await new Promise(resolve => {
       let done = false;
@@ -347,7 +365,8 @@
     });
     if (!answer?.ok) {
       setClientHold(false);
-      showNotice(answer?.reason || 'The update could not be activated. Your current version and saved data are unchanged. Try again when you are online.');
+      showFailure(answer?.reason || 'Update could not be installed. Try again when online.');
+      showNotice();
       return;
     }
     activationCommitted = true;
@@ -411,6 +430,13 @@
 
   navigator.serviceWorker.addEventListener('message', event => {
     const type = event.data?.type;
+    if (type === 'REPWISE_UPDATE_PROGRESS') {
+      try {
+        if (new URL(event.source?.scriptURL || '').href !== new URL('sw.js', document.baseURI).href) return;
+      } catch (error) { return; }
+      showDownloadProgress(event.data.completed, event.data.total);
+      return;
+    }
     if (type === 'REPWISE_UPDATE_SAFETY_CHECK' && event.ports?.[0]) {
       const state = safeState();
       if (state.safe) setClientHold(true, 'Installing the new app version. Please wait.');
@@ -466,25 +492,29 @@
         showFailure('Connect to the internet to check for updates.');
         return;
       }
-      manualCheckUntil = Date.now() + 15000;
+      manualCheckUntil = Date.now() + 60000;
+      manualProgress = true;
+      present('checking', 'Checking for updates', '', '', '');
       try {
         await registration.update();
         if (registration.installing) {
           const worker = registration.installing;
           await new Promise(resolve => {
             if (worker.state === 'installed' || worker.state === 'redundant') return resolve();
-            const timer = setTimeout(resolve, 10000);
+            const timer = setTimeout(resolve, 60000);
             worker.addEventListener('statechange', () => {
               if (worker.state === 'installed' || worker.state === 'redundant') { clearTimeout(timer); resolve(); }
             });
           });
         }
         await considerWaitingWorker();
-        if (!registration.waiting) showFailure('No update is waiting. REPWISE is up to date on this device.');
-        else if (!safeState().safe) showFailure('Finish your workout or save your changes before updating.');
+        if (registration.installing) { hidePanel(); showFailure('The update is still preparing. You can continue using REPWISE.'); }
+        else if (!registration.waiting) { hidePanel(); showFailure('REPWISE is up to date.'); }
+        else if (!safeState().safe) { hidePanel(); showFailure('Finish your workout or save your changes before updating.'); }
       } catch (error) {
+        hidePanel();
         showFailure('Could not check for updates. Try again when online.');
-      }
+      } finally { manualProgress = false; }
     };
   }
 
