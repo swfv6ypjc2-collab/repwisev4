@@ -194,17 +194,53 @@
       close.type = 'button'; close.textContent = 'Close';
       close.style.cssText = 'margin-top:16px;padding:10px 20px;border:0;border-radius:12px;background:#8b5cf6;color:white;font:inherit';
       card.append(title, details);
-      const measurements = window.repwiseViewportMeasurements?.();
-      if (measurements) {
+      const diagnostic = window.repwiseViewportDiagnostics;
+      if (diagnostic) {
         const section = document.createElement('details');
         const summary = document.createElement('summary');
         summary.textContent = 'Viewport measurements';
         section.append(summary);
-        for (const [label, value] of measurements) {
-          const line = document.createElement('p');
-          line.textContent = `${label}: ${value}`;
-          section.append(line);
-        }
+        const rows = document.createElement('div');
+        let auditRows = [];
+        let copyButton;
+        const showRows = () => {
+          rows.replaceChildren();
+          for (const [label, value] of [...diagnostic.measure(), ...auditRows]) {
+            const line = document.createElement('p');
+            line.textContent = `${label}: ${value}`;
+            rows.append(line);
+          }
+        };
+        const refresh = () => {
+          if (copyButton) copyButton.disabled = true;
+          showRows();
+          diagnostic.audit().then(result => { auditRows = result; showRows(); if (copyButton) copyButton.disabled = false; });
+        };
+        const addButton = (label, action) => {
+          const button = document.createElement('button');
+          button.type = 'button'; button.textContent = label;
+          button.style.cssText = 'margin:5px;padding:8px 10px;border:1px solid #70618b;border-radius:9px;background:#33264c;color:white;font:inherit';
+          button.addEventListener('click', action); section.append(button);
+          return button;
+        };
+        addButton('Refresh', refresh);
+        copyButton = addButton('Copy report', async () => {
+          const report = [...diagnostic.measure(), ...auditRows].map(([key, value]) => `${key}: ${value}`).join('\n');
+          try {
+            await navigator.clipboard.writeText(report);
+            copyButton.textContent = 'Copied';
+            window.setTimeout(() => { copyButton.textContent = 'Copy report'; }, 2000);
+          }
+          catch (error) {
+            const field = document.createElement('textarea');
+            field.readOnly = true; field.value = report; field.style.cssText = 'width:100%;height:140px;color:#111;background:white';
+            section.append(field); field.focus(); field.select();
+          }
+        });
+        addButton('Show layer colors', () => {
+          window.clearInterval(timer); overlay.remove(); diagnostic.setColors(true);
+        });
+        section.append(rows); refresh();
         card.append(section);
       }
       card.append(close); overlay.append(card); document.body.append(overlay);

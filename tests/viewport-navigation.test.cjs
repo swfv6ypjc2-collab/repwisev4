@@ -15,10 +15,21 @@ const document = { documentElement: root, getElementById(id) { return id === 'v'
 const window = { addEventListener() {}, matchMedia() { return { matches: false }; } };
 vm.runInNewContext(read('mobile.js'), { window, document, navigator: {}, MutationObserver: class { observe() {} },
   requestAnimationFrame(fn) { frames.push(fn); return frames.length; }, setTimeout() {} });
-function scroll(y) { scroller.scrollTop = y; listeners['scroll:scroll'](); while (frames.length) frames.shift()(); }
+let time = 0;
+function step() { time += 16; frames.shift()?.(time); }
+function scroll(y) {
+  scroller.scrollTop = y; listeners['scroll:scroll']();
+  let limit = 100;
+  while (frames.length && limit-- > 0) step();
+  assert.ok(limit > 0, 'animation settles');
+}
 const progress = () => properties['--rw-nav-progress'];
 const near = value => assert.ok(Math.abs(progress() - value) < 1e-9, `expected ${value}, got ${progress()}`);
 near(1);
+scroller.scrollTop = 14; listeners['scroll:scroll'](); step();
+assert.ok(properties['--rw-nav-progress'] < 1 && properties['--rw-nav-progress'] > .9, 'smooth first frame');
+while (frames.length) step();
+near(.9);
 scroll(14); near(.9); // even a small movement changes the size
 scroll(70); near(.5);
 scroll(70); near(.5); // no motion retains the intermediate size

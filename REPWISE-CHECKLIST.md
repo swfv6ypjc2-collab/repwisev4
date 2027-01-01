@@ -1,3 +1,15 @@
+## Current acceptance ? v64 viewport investigation
+
+- [x] Capture requested viewport and safe-area measurements on demand.
+- [x] Provide reversible per-layer background colors and a local copyable report.
+- [x] Audit manifest, standalone metadata and worker/cache scope.
+- [x] Preserve production caches during staging-worker cleanup.
+- [x] Run 21 Node suites and isolated browser diagnostic checks.
+- [ ] Obtain physical iPhone measurements and color screenshots.
+- [ ] Determine the cause of the physical strip and verify any eventual fix on that device.
+
+---
+
 ## Current acceptance ? v63 proportional navigation
 
 - [x] Scroll-linked sizing holds intermediate values and reverses immediately.

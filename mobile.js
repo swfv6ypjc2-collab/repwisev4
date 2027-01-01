@@ -7,50 +7,33 @@
   // One unit of travel spans the full size range. Keep the current value on
   // reversal and when scrolling stops, so the pill tracks the finger.
   const navTravel = 140;
-  let progress = 1, lastY = scroller?.scrollTop || 0, frame = 0;
-  function setProgress(value) {
-    progress = Math.max(0, Math.min(1, value));
+  let progress = 1, target = 1, lastY = scroller?.scrollTop || 0, frame = 0, lastTime = 0;
+  const clamp = value => Math.max(0, Math.min(1, value));
+  function paint(value) {
+    progress = clamp(value);
     nav?.style.setProperty('--rw-nav-progress', String(progress));
   }
-  setProgress(1);
-  function trackScroll() {
+  function tick(time) {
     frame = 0;
     if (!scroller || !nav) return;
     const y = Math.max(0, Math.min(scroller.scrollTop, scroller.scrollHeight - scroller.clientHeight));
     const delta = y - lastY;
     lastY = y;
-    if (delta) setProgress(Math.max(1 - y / navTravel, progress - delta / navTravel));
+    if (delta) target = clamp(Math.max(1 - y / navTravel, target - delta / navTravel));
+    // A short time-based filter softens noisy scroll samples while retaining
+    // proportional positioning and immediate reversal from the current value.
+    const elapsed = lastTime ? Math.min(32, Math.max(1, time - lastTime)) : 16;
+    lastTime = time;
+    const next = progress + (target - progress) * (1 - Math.exp(-elapsed / 32));
+    if (Math.abs(target - next) < .001) { paint(target); lastTime = 0; return; }
+    paint(next);
+    frame = requestAnimationFrame(tick);
   }
+  paint(1);
   scroller?.addEventListener('scroll', () => {
-    if (!frame) frame = requestAnimationFrame(trackScroll);
+    if (!frame) frame = requestAnimationFrame(tick);
   }, { passive: true });
-  nav?.addEventListener('focusin', () => setProgress(1));
-  // Read-only measurements for the staging diagnostics panel. No viewport
-  // dimensions are sent anywhere or used to guess a physical screen height.
-  window.repwiseViewportMeasurements = function () {
-    const probe = document.createElement('div');
-    probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;box-sizing:content-box;border:0;width:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);';
-    document.body.append(probe);
-    try {
-      const style = getComputedStyle(probe);
-      const safe = style.paddingTop + ' top / ' + style.paddingBottom + ' bottom';
-      const unit = value => {
-        if (!window.CSS?.supports('height', value)) return 'Unsupported';
-        probe.style.height = value;
-        return Math.round(probe.getBoundingClientRect().height - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom)) + ' px';
-      };
-      const stage = document.getElementById('app-stage')?.getBoundingClientRect();
-      const bar = nav?.getBoundingClientRect();
-      return [
-        ['Display mode', navigator.standalone || window.matchMedia?.('(display-mode: standalone)').matches ? 'Standalone' : 'Browser'],
-        ['Screen height', screen.height + ' px'], ['Window inner height', innerHeight + ' px'],
-        ['Document height', root.clientHeight + ' px'], ['Visual viewport', viewport ? Math.round(viewport.height) + ' px' : 'Unavailable'],
-        ['Viewport units', unit('100vh') + ' vh / ' + unit('100dvh') + ' dvh / ' + unit('100svh') + ' svh'],
-        ['Safe area', safe], ['Shell bottom', stage ? Math.round(stage.bottom) + ' px' : 'Unavailable'],
-        ['Navigation bottom', bar ? Math.round(bar.bottom) + ' px' : 'Unavailable']
-      ];
-    } finally { probe.remove(); }
-  };
+  nav?.addEventListener('focusin', () => { target = 1; paint(1); });
   function syncDisplayMode() {
     root.classList.toggle('rx-standalone', !!navigator.standalone || !!window.matchMedia?.('(display-mode: standalone)').matches);
     const theme = document.querySelector('meta[name="theme-color"]');

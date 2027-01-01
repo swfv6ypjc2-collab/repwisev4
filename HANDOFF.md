@@ -1,3 +1,15 @@
+## Current checkpoint ? v64 physical viewport diagnostics (staging only)
+
+- The reported bottom strip remains unresolved on the user's iPhone. No physical device measurements have been received. Desktop emulation cannot determine iOS compositor bounds.
+- Settings ? Staging Tools ? PWA diagnostics ? Viewport measurements now exposes screen, window, visual viewport, document, shell, scroll bounds, safe areas, display mode, and metadata. Refresh and Copy report collect values locally. Show layer colors enables temporary HTML red, body orange, app blue and scroll green backgrounds. Next layer isolates each; Exit colors restores the normal appearance. Nothing is persisted or uploaded.
+- The manifest specifies standalone display and a staging-relative scope/start URL. The HTML contains viewport-fit=cover and Apple web-app-capable metadata. No explicit Apple status-bar style is set. The worker precaches the complete staging asset set and reports its scope and caches in diagnostics.
+- The old staging worker removed all repwise-prefixed caches on activation, including production's legacy namespace. v64 uses and cleans only repwise-staging-* caches. Legacy caches are preserved because their ownership can be ambiguous. Production source remains unchanged.
+- The navigation retains its sizing and proportional scroll behavior, with a short time-based smoothing filter.
+- 21 Node suites and isolated 390 ? 844 Edge checks passed, including real local service-worker registration, diagnostic controls and smooth proportional navigation. Physical iOS viewport, colors and touch feel remain unverified.
+- A similar WebKit report is https://bugs.webkit.org/show_bug.cgi?id=313800. It does not establish the cause on this device. A native WKWebView host can control its frame, with signing and device testing required. No native wrapper was built.
+
+---
+
 ## Current checkpoint ? v63 proportional floating navigation (staging only)
 
 - The pill now interpolates its width, height, padding, icon size and selected indicator directly from scroll distance. It holds its intermediate position when scrolling stops and reverses immediately. Keyboard focus expands it; reduced-motion mode keeps it expanded.
