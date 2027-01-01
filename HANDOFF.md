@@ -1,3 +1,15 @@
+## v70 mobile, motion and Settings refinement — staging only
+
+- Reorganized Settings into grouped rows and dedicated Appearance and Training profiles screens. The glass control offers Off, Medium and Maximum, with a local live preview, pointer tracking, keyboard controls and locally persisted selection.
+- Added locally stored training profiles with independent multiple equipment selections. The optional My equipment library filter matches recorded catalog equipment labels and aliases. Unspecified equipment is excluded when a selection is set. Catalog tags do not establish every accessory requirement.
+- Added a staging-only Responsive preview under Settings. Automatic, iPhone 13 and Desktop use real iframe viewport widths. The preview shares staging browser storage and cannot emulate iOS WebKit, device pixel ratio, safe areas or installed PWA behavior.
+- Refined the shared motion and material tokens, navigation indicator geometry and scroll reset. The previous indicator measured moving button rectangles while the dock resized. Percentage geometry now follows the dock without repeated position measurements. Hold-to-drag activates after 120 ms or deliberate horizontal motion.
+- Rest controls remain independent overlays. Timer and workout storage logic are unchanged. Temporary banners use upward interactive dismissal and reading-time-aware expiry. Confirmation dialogs remain separate.
+- Reduced mobile glass blur and reflection weight, removed text opacity changes during page transitions, and deferred glass background sampling until scrolling settles.
+- All 25 CI regression suites passed locally. Edge emulation passed Settings, profile persistence, slider, preview, navigation, timer and notification checks at 320, 375, 390, 430 and 1100 CSS pixels. Light and dark themes were exercised. A headless dock sample recorded 40 intervals, p95 16.7ms, max 16.8ms, 24 layouts and 3.77ms layout time. Physical iPhone Safari/standalone rendering, touch feel and frame rate remain unverified.
+- Native Apple Liquid Glass, system Clear/Tinted settings and Taptic Engine behavior are not exposed to this PWA. Reduced motion, contrast and transparency are honored when supported by the browser. Production main was not modified.
+
+---
 ## v69 interaction refinement (staging only)
 
 - Added compact, swipe-dismissable glass status notices. Update checks during a workout leave the session and timer alone. The interactive update approval dialog remains available when it is safe to update.

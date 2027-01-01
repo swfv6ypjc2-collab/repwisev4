@@ -7,12 +7,12 @@ const classList = { toggle(name, value) { value ? classes.add(name) : classes.de
 const scroller = { scrollTop: 0, scrollHeight: 2000, clientHeight: 800,
   addEventListener(name, fn) { listeners['scroll:' + name] = fn; } };
 const properties = {};
-const nav = { classList, style: { setProperty(name, value) { properties[name] = +value; } },
+const nav = { querySelector() { return null; }, classList, style: { setProperty(name, value) { properties[name] = +value; } },
   addEventListener(name, fn) { listeners['nav:' + name] = fn; } };
 const root = { classList, dataset: {}, style: { setProperty() {}, removeProperty() {} } };
 const document = { documentElement: root, getElementById(id) { return id === 'v' ? scroller : id === 'n' ? nav : null; },
   querySelector() { return null; }, addEventListener() {} };
-const window = { addEventListener() {}, matchMedia() { return { matches: false }; } };
+const window = { addEventListener(name,fn) { listeners['window:'+name]=fn; }, matchMedia() { return { matches: false }; } };
 vm.runInNewContext(read('mobile.js'), { window, document, navigator: {}, MutationObserver: class { observe() {} },
   requestAnimationFrame(fn) { frames.push(fn); return frames.length; }, setTimeout() {} });
 let time = 0;

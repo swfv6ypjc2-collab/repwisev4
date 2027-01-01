@@ -1,0 +1,14 @@
+﻿const assert=require('node:assert/strict'),e=require('../equipment.js'),fs=require('node:fs');
+assert.deepEqual(e.normalize('Dumbbell'),['Dumbbell']);
+assert.deepEqual(e.normalize(['Dumbbell','Bench','Dumbbell','Unspecified']),['Dumbbell','Bench']);
+assert.equal(e.matches({equipment:'Pull-up bar or rings'},['Pull-up bar','Dumbbell']),true);
+assert.equal(e.matches({equipment:'Cable or band'},['Bands']),true);
+assert.equal(e.matches({equipment:'Dumbbell or kettlebell'},['Kettlebell']),true);
+assert.equal(e.matches({equipment:'Barbell'},['Dumbbell','Bench']),false);
+assert.equal(e.matches({equipment:'Unspecified'},['Dumbbell']),false);
+assert.equal(e.matches({equipment:'Unspecified'},[]),true);
+const settings=fs.readFileSync('glass-settings.js','utf8'),css=fs.readFileSync('motion-settings.css','utf8'),sw=fs.readFileSync('sw.js','utf8');
+for(const token of ['trainingProfiles','activeTrainingProfile','RW_EQUIPMENT_MATCH','aria-valuenow','pointercancel','prefers-reduced-motion'])assert.ok((settings+css).includes(token),token);
+assert.ok(sw.includes('appNavigation')&&sw.includes("'responsive-preview.html'"));
+assert.ok(css.includes('repeat(3,minmax(0,1fr))'));
+console.log('PASS equipment aliases, profile selection, glass controls, accessibility and preview cache');

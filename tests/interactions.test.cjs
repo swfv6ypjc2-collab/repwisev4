@@ -10,13 +10,13 @@ class Element{
 const body={appendChild(el){this.last=el;}};
 const document={body,createElement:()=>new Element(),addEventListener:(k,f)=>listeners[k]=f,getElementById:()=>null};
 const window={matchMedia:()=>({matches:false}),addEventListener:(k,f)=>windowListeners[k]=f};
-vm.runInNewContext(js,{document,window,clearTimeout:id=>timers.delete(id),setTimeout:(f,ms)=>{timers.set(++id,{f,ms});return id;}});
+vm.runInNewContext(js,{document,window,performance,clearTimeout:id=>timers.delete(id),setTimeout:(f,ms)=>{timers.set(++id,{f,ms});return id;}});
 window.REPWISE_TOAST('Finish your workout first.');
 let toast=body.last;
 assert.equal(toast.role,'status');assert.equal(toast.textContent,'Finish your workout first.');
-assert.ok([...timers.values()].some(t=>t.ms===2600));
-toast.handlers.pointerdown({button:0,clientY:20,pointerId:1});
-toast.handlers.pointermove({clientY:70});
+assert.ok([...timers.values()].some(t=>t.ms===2700));
+toast.handlers.pointerdown({button:0,clientY:70,pointerId:1});
+toast.handlers.pointermove({clientY:20});
 toast.handlers.pointerup();
 assert.equal(toast.dataset.closing,'true');
 for(const t of [...timers.values()])t.f();

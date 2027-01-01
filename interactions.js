@@ -3,40 +3,22 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let notice=null,noticeTimer=0;
   function dismissNotice(el){
-    if(!el||el.dataset.closing)return;
-    el.dataset.closing='true';
-    clearTimeout(noticeTimer);
-    el.classList.add('rw-toast-out');
-    setTimeout(()=>{el.remove();if(notice===el)notice=null;},reduced.matches?0:230);
+    if(!el||el.dataset.closing)return;el.dataset.closing='true';clearTimeout(noticeTimer);
+    el.classList.remove('rw-toast-dragging');el.classList.add('rw-toast-out');
+    setTimeout(()=>{el.remove();if(notice===el)notice=null;},reduced.matches?0:260);
   }
-  function toast(message){
+  function toast(message,kind='info'){
     if(notice){notice.remove();clearTimeout(noticeTimer);}
-    const el=document.createElement('div');
-    notice=el;el.className='rw-glass-toast';el.setAttribute('role','status');
-    el.textContent=message;document.body.appendChild(el);
-    let start=null,dy=0;
-    el.addEventListener('pointerdown',e=>{
-      if(e.button!==0)return;
-      start=e.clientY;dy=0;clearTimeout(noticeTimer);
-      el.setPointerCapture(e.pointerId);el.classList.add('rw-toast-dragging');
-    });
-    el.addEventListener('pointermove',e=>{
-      if(start===null)return;
-      dy=Math.max(0,e.clientY-start);
-      el.style.setProperty('--rw-toast-dy',dy+'px');
-    });
-    function end(cancel){
-      if(start===null)return;
-      start=null;el.classList.remove('rw-toast-dragging');
-      if(!cancel&&dy>32){dismissNotice(el);return;}
-      el.style.setProperty('--rw-toast-dy','0px');
-      noticeTimer=setTimeout(()=>dismissNotice(el),2600);
-    }
-    el.addEventListener('pointerup',()=>end(false));
-    el.addEventListener('pointercancel',()=>end(true));
-    noticeTimer=setTimeout(()=>dismissNotice(el),2600);
+    const el=document.createElement('div');notice=el;el.className='rw-glass-toast';el.setAttribute('role',kind==='warning'||kind==='error'?'alert':'status');
+    el.dataset.kind=kind;el.textContent=String(message);document.body.appendChild(el);
+    let start=null,dy=0,previous=0,lastTime=0,velocity=0;
+    const schedule=()=>{clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>dismissNotice(el),Math.max(2700,Math.min(8000,String(message).length*55)));};
+    el.addEventListener('pointerdown',e=>{if(e.button!==0)return;start=e.clientY;previous=e.clientY;lastTime=performance.now();dy=0;velocity=0;clearTimeout(noticeTimer);try{el.setPointerCapture(e.pointerId);}catch{}el.classList.add('rw-toast-dragging');});
+    el.addEventListener('pointermove',e=>{if(start===null)return;const now=performance.now();velocity=(e.clientY-previous)/Math.max(1,now-lastTime);previous=e.clientY;lastTime=now;dy=Math.min(0,e.clientY-start);el.style.setProperty('--rw-toast-dy',dy+'px');});
+    function end(cancel){if(start===null)return;start=null;el.classList.remove('rw-toast-dragging');if(!cancel&&(dy < -42||(dy < -12&&velocity < -.65&&performance.now()-lastTime<100))){dismissNotice(el);return;}el.style.setProperty('--rw-toast-dy','0px');schedule();}
+    el.addEventListener('pointerup',()=>end(false));el.addEventListener('pointercancel',()=>end(true));el.addEventListener('lostpointercapture',()=>end(true));
+    el.addEventListener('contextmenu',e=>e.preventDefault());schedule();
   }
-
   let actions={},key='',section='',trail=[],gesture=null,preview=null,settleTimer=0,committing=false;
   const trails=new Map();
   const clamp=n=>Math.max(0,Math.min(1,n));

@@ -1,0 +1,104 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process'),os=require('node:os');
+const root=path.resolve(__dirname,'..'),profile=fs.mkdtempSync(path.join(os.tmpdir(),'repwise-rest-edge-'));
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.svg':'image/svg+xml','.png':'image/png'};
+const server=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/staging\/?/,'')||'index.html';const f=path.resolve(root,p);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f));});
+const sleep=n=>new Promise(r=>setTimeout(r,n));
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const edge=cp.spawn(process.env.REPWISE_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true});
+ try{
+  let port;for(let i=0;i<100;i++){try{port=+fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{}await sleep(200)}
+  if(!port)throw Error('Browser debugging port unavailable');
+  const pages=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json(),ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
+  await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});let id=0;const pending=new Map(),errors=[];
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result)}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);};
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}))});
+  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
+  const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log('PASS',msg)};
+  const click=async selector=>{check(await ev('!!document.querySelector('+JSON.stringify(selector)+')'),'found '+selector);await ev('document.querySelector('+JSON.stringify(selector)+').click()');await sleep(220)};
+  await send('Runtime.enable');await send('Page.enable');
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
+  await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'standalone',{value:true,configurable:true})"});
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/staging/'});await sleep(2200);
+  await click('[data-a="settings"]');
+  await click('[data-settings-route="appearance"]');
+  check(await ev("!!document.querySelector('[role=slider]')&&!!document.querySelector('.rw-glass-preview')"),'appearance preview and slider');
+  await ev("document.querySelector('[role=slider]').focus()");
+  await send('Input.dispatchKeyEvent',{type:'keyDown',key:'End',code:'End'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'End',code:'End'});
+  check(await ev("document.documentElement.dataset.glass==='Maximum'"),'keyboard maximum applied');
+  await ev("document.querySelector('[role=slider]').focus()");await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Home',code:'Home'});await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Home',code:'Home'});
+  check(await ev("getComputedStyle(document.querySelector('#n')).backdropFilter==='none'"),'Off uses solid navigation');
+  const track=await ev("(()=>{const r=document.querySelector('.rw-slider-track').getBoundingClientRect();return {x:r.x,y:r.bottom-2,w:r.width}})()");
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:track.x,y:track.y,button:'left',clickCount:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:track.x+track.w*.5,y:track.y,button:'left',buttons:1});await sleep(80);
+  check(await ev("document.querySelector('.rw-glass-slider').classList.contains('is-dragging')&&Math.abs(+document.querySelector('.rw-glass-slider').style.getPropertyValue('--position')-.5)<.1"),'continuous slider drag');
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:track.x+track.w*.5,y:track.y,button:'left',clickCount:1});
+  check(await ev("document.documentElement.dataset.glass==='Medium'"),'slider settles to medium');
+  await click('[data-rw="back"]');await click('[data-settings-route="profile"]');await click('[data-settings-route="equipment"]');
+  await click('[data-equipment="Dumbbell"]');await click('[data-equipment="Bench"]');await click('[data-equipment="Pull-up bar"]');
+  check(await ev("document.querySelectorAll('[data-equipment][aria-pressed=true]').length===3"),'independent equipment selections');
+  check(await ev("JSON.parse(localStorage.getItem('wl')).trainingPreferences.equipment.length===3"),'equipment saved locally');
+  await send('Page.reload');await sleep(1500);
+  check(await ev("document.documentElement.dataset.glass==='Medium'"),'glass preference persists after reload');
+  await click('[data-a="settings"]');await click('[data-settings-route="profile"]');await click('[data-settings-route="equipment"]');
+  check(await ev("document.querySelectorAll('[data-equipment][aria-pressed=true]').length===3"),'equipment persists after reload');
+  await click('[data-equipment="Dumbbell"]');check(await ev("document.querySelectorAll('[data-equipment][aria-pressed=true]').length===2"),'equipment deselection');
+  await click('[data-rw="back"]');
+  await ev("window.prompt=()=> 'Travel'");await click('[data-profile-create]');
+  check(await ev("JSON.parse(localStorage.getItem('wl')).trainingProfiles.length===2"),'new profile saved');
+  await click('[data-settings-route="equipment"]');await click('[data-equipment="Any equipment"]');await click('[data-equipment="Cable"]');
+  await click('[data-rw="back"]');await click('[data-profile-id="default"]');
+  check(await ev("JSON.parse(localStorage.getItem('wl')).trainingPreferences.equipment.length===2"),'original profile retains its equipment');
+  await ev("document.querySelector('[data-rw=back]').click()");await sleep(250);
+  await click('[data-rw="back"]');
+  for(const width of [320,375,390,430,1100]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:3,mobile:width<600});await sleep(180);
+    await click('[data-a="settings"]');await click('[data-settings-route="appearance"]');
+    const dims=await ev("(()=>{const r=document.querySelector('.rw-appearance').getBoundingClientRect(),bs=[...document.querySelectorAll('.rw-appearance button')].map(b=>b.getBoundingClientRect());return {width:innerWidth,scroll:document.querySelector('#v').scrollWidth,rows:Math.max(...bs.map(b=>b.top))-Math.min(...bs.map(b=>b.top)),right:r.right}})()");
+    check(dims.scroll<=dims.width+1&&dims.rows<1&&dims.right<=dims.width+1,'settings layout at '+width);
+    await click('[data-rw="back"]');await click('[data-rw="back"]');
+    for(const tab of ['Training','Insights','History','Home']){await click('[data-a="tab,'+tab+'"]');const size=await ev("({w:innerWidth,s:document.querySelector('#v').scrollWidth})");check(size.s<=size.w+1,tab+' no horizontal overflow at '+width);}
+  }
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/staging/responsive-preview.html'});await sleep(800);
+  for(const [mode,width] of [['iphone',390],['desktop',1100]]){
+    await click('button[data-mode="'+mode+'"]');await sleep(200);
+    check(await ev("document.querySelector('iframe').contentWindow.innerWidth==="+width),'preview '+mode+' viewport');
+  }
+  await click('button[data-mode="auto"]');
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/staging/'});await sleep(1500);
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-color-scheme',value:'light'}]});await sleep(250);
+  await click('[data-a="settings"]');await click('[data-settings-route="appearance"]');
+  await click('[data-rw="theme|light"]');check(await ev("document.documentElement.dataset.theme==='light'"),'light theme');
+  await click('[data-rw="theme|dark"]');check(await ev("document.documentElement.dataset.theme==='dark'"),'dark theme');
+  await click('[data-rw="back"]');await click('[data-rw="back"]');
+  await ev("(()=>{const v=document.querySelector('#v');v.scrollTop=200;})()");await sleep(250);
+  await click('[data-a="tab,Training"]');await click('[data-a="tab,Home"]');
+  check(await ev("+document.querySelector('#n').style.getPropertyValue('--rw-nav-progress')===1"),'navigation expands on return');
+  await click('[data-a="tab,Training"]');await click('[data-rx^="routine-review|"]');await click('[data-rx="start-day|0"]');await click('[data-rx="set-done|0,0"]');
+  await sleep(400);
+  check(await ev("document.documentElement.dataset.restNav==='timer'&&!!document.querySelector('[data-rest-clock]')"),'rest timer visible');
+  await send('Performance.enable');
+  const metricsBefore=Object.fromEntries((await send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+  await ev("(()=>{window.__motionFrames=[];const start=performance.now();function tick(t){__motionFrames.push(t);if(t-start<650)requestAnimationFrame(tick)}requestAnimationFrame(tick)})()");
+  await ev("document.querySelector('#n [data-a=\"tab,Home\"]').click()");await sleep(70);
+  await ev("document.querySelector('[data-rest-mini]').click()");await sleep(450);
+  check(await ev("document.documentElement.dataset.restNav==='timer'&&!!document.querySelector('[data-rest-clock]')"),'interrupted dock settles without losing timer');
+  await sleep(150);const frames=await ev('window.__motionFrames');
+  const intervals=frames.slice(1).map((t,i)=>t-frames[i]).sort((a,b)=>a-b);
+  const metricsAfter=Object.fromEntries((await send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
+  check(intervals.length>=8,'dock animation sampled');
+  console.log('INFO headless dock sample',JSON.stringify({frames:intervals.length,p95Ms:+intervals[Math.floor(intervals.length*.95)].toFixed(2),maxMs:+intervals.at(-1).toFixed(2),layouts:metricsAfter.LayoutCount-metricsBefore.LayoutCount,layoutMs:+((metricsAfter.LayoutDuration-metricsBefore.LayoutDuration)*1000).toFixed(2)}));
+  await click('[data-rx="rest-skip"]');await sleep(400);
+  await ev("window.REPWISE_TOAST('Finish your workout first.','warning')");
+  check(await ev("!!document.querySelector('.rw-glass-toast[role=alert]')"),'warning banner');
+  await sleep(400);
+  const banner=await ev("(()=>{const r=document.querySelector('.rw-glass-toast').getBoundingClientRect();return {x:r.x+r.width/2,y:r.bottom-2}})()");
+  await send('Input.dispatchMouseEvent',{type:'mousePressed',x:banner.x,y:banner.y,button:'left',clickCount:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:banner.x,y:Math.max(1,banner.y-48),button:'left',buttons:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:banner.x,y:Math.max(1,banner.y-48),button:'left',clickCount:1});await sleep(350);
+  check(await ev("!document.querySelector('.rw-glass-toast')"),'upward swipe dismisses banner');
+  check(errors.length===0,'no runtime exceptions');ws.close();
+ }finally{edge.kill();server.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

@@ -45,7 +45,8 @@
   }
   function schedule() {
     if(root.dataset.restMoving)return;
-    if (!pending) pending = setTimeout(() => requestAnimationFrame(paint), 100);
+    clearTimeout(pending);
+    pending = setTimeout(() => requestAnimationFrame(paint), 180);
   }
   scroller.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);

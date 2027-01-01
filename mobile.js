@@ -17,7 +17,7 @@
     frame = 0;
     if (!scroller || !nav) return;
     const y = Math.max(0, Math.min(scroller.scrollTop, scroller.scrollHeight - scroller.clientHeight));
-    const delta = y - lastY;
+    const delta = restoring ? 0 : y - lastY;
     lastY = y;
     if (delta) target = clamp(Math.max(1 - y / navTravel, target - delta / navTravel));
     // A short time-based filter softens noisy scroll samples while retaining
@@ -29,39 +29,31 @@
     paint(next);
     frame = requestAnimationFrame(tick);
   }
+  function expand(){target=1;lastY=scroller?.scrollTop||0;if(!frame)frame=requestAnimationFrame(tick);}
+  let restoring=false;
+  window.addEventListener('repwise:section-change',()=>{restoring=true;target=1;paint(1);requestAnimationFrame(()=>requestAnimationFrame(()=>{lastY=scroller?.scrollTop||0;restoring=false;}));});
+  nav?.addEventListener('pointerdown',expand,{capture:true});
+  nav?.addEventListener('focusin',expand);
   paint(1);
   // Keep a single selection surface alive while the app re-renders its tabs.
   // Its position follows the selected button, including during dock resizing.
   let selectedTab = '', tabTimer = 0, tabAnimatingUntil = 0;
   function placeTabIndicator(animate = false) {
-    const button = nav?.querySelector?.('button.on');
-    if (!button) return;
-    const box = nav.getBoundingClientRect(), tabBox = button.getBoundingClientRect();
-    if (!box.width || !tabBox.width) return;
-    const name = button.dataset.a;
-    const changed = !!selectedTab && name !== selectedTab;
-    // Some routes render navigation more than once. Leave an in-flight
-    // transition alone when the selected destination has not changed.
-    if (animate && selectedTab === name) return;
-    if ((!animate || !changed) && performance.now() >= tabAnimatingUntil) nav.dataset.tabSnap = 'true';
-    nav.style.setProperty('--rw-tab-x', (tabBox.left - box.left - nav.clientLeft) + 'px');
-    nav.style.setProperty('--rw-tab-y', (tabBox.top - box.top - nav.clientTop) + 'px');
-    nav.style.setProperty('--rw-tab-w', tabBox.width + 'px');
-    nav.style.setProperty('--rw-tab-h', tabBox.height + 'px');
-    nav.dataset.tabReady = 'true';
-    if (nav.dataset.tabSnap) {
-      getComputedStyle(nav, '::before').transform;
-      delete nav.dataset.tabSnap;
+    const button=nav?.querySelector('button.on');
+    if(!button)return;
+    const index=Array.from(nav.querySelectorAll('button')).indexOf(button);
+    if(index<0)return;
+    const name=button.dataset.a,changed=!!selectedTab&&name!==selectedTab;
+    if(animate&&name===selectedTab)return;
+    if(!changed&&!nav.dataset.tabSettle)nav.dataset.tabSnap='true';
+    nav.style.setProperty('--rw-tab-x',(index*100)+'%');
+    nav.dataset.tabReady='true';
+    if(nav.dataset.tabSnap){getComputedStyle(nav,'::before').transform;delete nav.dataset.tabSnap;}
+    if(animate&&changed){
+      clearTimeout(tabTimer);button.classList.remove("rw-tab-bounce");void button.offsetWidth;
+      button.classList.add("rw-tab-bounce");tabTimer=setTimeout(()=>button.classList.remove("rw-tab-bounce"),340);
     }
-    if (animate && changed) {
-      tabAnimatingUntil = performance.now() + 450;
-      clearTimeout(tabTimer);
-      button.classList.remove('rw-tab-bounce');
-      void button.offsetWidth;
-      button.classList.add('rw-tab-bounce');
-      tabTimer = setTimeout(() => button.classList.remove('rw-tab-bounce'), 450);
-    }
-    selectedTab = name;
+    selectedTab=name;
   }
   if (nav) {
     new MutationObserver(() => placeTabIndicator(true)).observe(nav, { childList: true });
@@ -119,11 +111,12 @@
         press.held=true;nav.dataset.tabDrag='true';
         try{nav.setPointerCapture(press.id);}catch{}
         haptic();moveGlass(press.lastX);
-      },320);
+      },120);
     });
     document.addEventListener('pointermove',e=>{
       if(!press||e.pointerId!==press.id)return;
-      if(!press.held&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10){finishPress(true);return;}
+      if(!press.held&&Math.abs(e.clientX-press.x)>8&&Math.abs(e.clientX-press.x)>Math.abs(e.clientY-press.y)*1.4){clearTimeout(hold);press.held=true;nav.dataset.tabDrag='true';try{nav.setPointerCapture(press.id);}catch{}haptic();}
+      else if(!press.held&&Math.abs(e.clientY-press.y)>10){finishPress(true);return;}
       if(press.held){if(e.cancelable)e.preventDefault();moveGlass(e.clientX);}
     },{passive:false});
     document.addEventListener('pointerup',e=>{if(press?.id===e.pointerId)finishPress(false);});

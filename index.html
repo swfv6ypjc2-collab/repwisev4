@@ -352,6 +352,7 @@ function rwApplyAppearance(preference){
  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=isDark?'#09090D':'#F4F4F7';
 }
 rwApplyAppearance(d.theme);
+document.documentElement.dataset.glass=['Off','Medium','Maximum'].includes(d.glassLevel)?d.glassLevel:'Medium';
 const rwSystemAppearanceChanged=()=>{if(!['light','dark'].includes(d.theme))rwApplyAppearance('system');};
 if(rwSystemAppearance?.addEventListener)rwSystemAppearance.addEventListener('change',rwSystemAppearanceChanged);
 else rwSystemAppearance?.addListener?.(rwSystemAppearanceChanged);
@@ -489,6 +490,8 @@ requestAnimationFrame(()=>setTimeout(()=>document.getElementById('rw-startup')?.
 <script src="head-targeting.js"></script>
 <script src="enhancements.js"></script>
 <script src="v17.js"></script>
+<script src="equipment.js"></script>
+<script src="glass-settings.js"></script>
 <script src="pwa-update.js"></script>
 <style id="rw-layout-fixes">
 body .rx-search-results{display:flex;flex-direction:column;gap:8px;overflow-x:hidden}
@@ -513,3 +516,4 @@ body .rx-add>.rx-search-box>b{display:none}
 
 <link rel="stylesheet" href="mobile.css">
 <link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="motion-settings.css">
