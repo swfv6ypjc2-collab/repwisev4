@@ -1,8 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process'),os=require('node:os'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),profile=fs.mkdtempSync(path.join(os.tmpdir(),'rw-nav-')),headed=!!process.env.REPWISE_HEADED;
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.svg':'image/svg+xml','.png':'image/png'};
-let version=87;
-const server=http.createServer((req,res)=>{const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/staging\/?/,'')||'index.html',f=path.resolve(root,p);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');let data=fs.readFileSync(f);if(p==='sw.js')data=Buffer.from(data.toString().replace("const BUILD='v87'","const BUILD='v"+version+"'"));res.end(data);});
+let version=88;
+const server=http.createServer((req,res)=>{const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/staging\/?/,'')||'index.html',f=path.resolve(root,p);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');let data=fs.readFileSync(f);if(p==='sw.js')data=Buffer.from(data.toString().replace("const BUILD='v88'","const BUILD='v"+version+"'"));res.end(data);});
 const sleep=n=>new Promise(r=>setTimeout(r,n));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -29,7 +29,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await until("!document.querySelector('#rw-startup')||document.querySelector('#rw-startup').classList.contains('is-hidden')");
   check(await ev("!!document.querySelector('#v').children.length"),'Startup opens application');
   await ev("window.__updates=[];navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='REPWISE_UPDATE_PROGRESS')__updates.push(e.data)});d.past=[{id:'safe-test',name:'Test session',date:new Date().toISOString(),sets:[]}];save()");
-version=88;
+version=89;
   await ev("window.checkRepwiseUpdate()");
   await until("document.querySelector('#rw-pwa-update-layer')?.dataset.mode==='notice'");
   check(await ev("document.querySelector('#rw-pwa-update-title').textContent==='Update available'"),'Update notice');
@@ -46,7 +46,7 @@ version=88;
   await until("document.querySelector('#rw-pwa-update-layer')?.dataset.mode==='notice'&&!document.querySelector('#rw-pwa-update-layer').hidden");
   await click('#rw-pwa-update-accept');
   await ev("setTimeout(()=>document.querySelector('#rw-pwa-update-accept').click(),50);true");
-await until("!!navigator.serviceWorker.controller&&localStorage.getItem('repwise.update.installed')==='v88'&&!!document.querySelector('#v')&&typeof d!=='undefined'");
+await until("!!navigator.serviceWorker.controller&&localStorage.getItem('repwise.update.installed')==='v89'&&!!document.querySelector('#v')&&typeof d!=='undefined'");
   await until("document.readyState==='complete'&&typeof d!=='undefined'&&d.past.some(w=>w.id==='safe-test')");
   check(await ev("d.past.some(w=>w.id==='safe-test')"),'Saved workout survives update');
   console.log('UPDATE_BROWSER '+JSON.stringify({passed,failed}));
