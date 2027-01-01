@@ -61,7 +61,7 @@
     const title=document.createElement('h2');title.textContent=suggestion&&selected.includes(suggestion)?'Looks like you already have '+suggestion:suggestion?(exact?'Equipment match: '+suggestion:'Did you mean '+suggestion+'?'):'Review equipment';
     const detail=document.createElement('p');detail.textContent=suggestion&&selected.includes(suggestion)?'This equipment is already selected.':duplicate?'This item is already added.':suggestion?'Add the matching equipment to your profile.':'Add this as a custom equipment name.';
     dialog.append(title,detail);
-    function close(){dialog.remove();}
+    function close(){if(dialog.open)dialog.close();dialog.remove();}
     function commit(type){
       if(type){prefs.equipment=[...new Set([...selected,type])];}
       else if(!duplicate){prefs.equipmentOther=[...entries,text].join('; ');prefs.equipmentOtherEnabled=true;}

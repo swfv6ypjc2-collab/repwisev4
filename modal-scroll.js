@@ -30,11 +30,24 @@
   }
   function open(dialog){
     if(dialog.open)return;
-    const release=lock(dialog);
-    const observer=new MutationObserver(()=>{if(!dialog.isConnected){observer.disconnect();release();}});
+    const focus=document.activeElement,release=lock(dialog),nativeClose=dialog.close;
+    const observer=new MutationObserver(()=>{if(!dialog.isConnected)finish();});
+    const finish=()=>{
+      observer.disconnect();dialog.removeEventListener('close',onClose);
+      if(dialog.close===wrapped)delete dialog.close;
+      release();
+      const top=locks[locks.length-1]?.surface;
+      if(focus?.isConnected&&(!top||top.contains(focus)))focus.focus({preventScroll:true});
+    };
+    const onClose=()=>{if(!dialog.open)finish();};
+    const wrapped=typeof nativeClose==='function'?function(...args){
+      const result=nativeClose.apply(dialog,args);
+      if(!dialog.open)finish();
+      return result;
+    }:null;
+    if(wrapped)dialog.close=wrapped;
     observer.observe(document.body,{childList:true,subtree:true});
-    const finish=()=>{observer.disconnect();dialog.removeEventListener('close',finish);release();};
-    dialog.addEventListener('close',finish,{once:true});
+    dialog.addEventListener('close',onClose);
     try{if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');}
     catch(error){finish();throw error;}
   }

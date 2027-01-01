@@ -35,6 +35,7 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
   const until=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(100);}throw Error('Timeout '+expression);};
   const click=async selector=>{const ok=await ev("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");if(!b)return false;b.click();return true})()");if(!ok)throw Error('Missing '+selector);};
   const tab=async name=>{
+   await until("!document.querySelector('#app-stage').inert");
    await ev("document.querySelector('.rw-nav-toggle:not([inert])')?.click();true");
    await click('[data-a="tab,'+name+'"]');await sleep(300);
    await until("document.querySelector('#n button.on')?.dataset.a==="+JSON.stringify('tab,'+name));
@@ -58,7 +59,7 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
     await ev("document.querySelector('#v').scrollTop=100+Math.floor(Math.random()*300);true");await sleep(360);
     check(await ev("(()=>{const n=document.querySelector('#n'),b=n.querySelector('button.on'),r=n.getBoundingClientRect(),t=b.getBoundingClientRect(),p=getComputedStyle(n,'::before'),m=new DOMMatrix(p.transform);return Math.abs(r.left+parseFloat(p.left)+m.m41+parseFloat(p.width)/2-t.left-t.width/2)<2})()"),'highlight geometry');
    },
-   week:async()=>{await fixture();const day=rand(7);await click('[data-week-day="'+day+'"]');check(await ev("!!document.querySelector('.rw-week-sheet[open]')"),'week sheet');await click('[data-week-action="close"]');await sleep(180);},
+   week:async()=>{await fixture();const day=rand(7);await click('[data-week-day="'+day+'"]');check(await ev("!!document.querySelector('.rw-week-sheet[open]')"),'week sheet');await click('[data-week-action="close"]');await until("!document.querySelector('.rw-week-sheet[open]')&&!document.querySelector('#app-stage').inert");},
    timers:async()=>{
     await fixture();await ev("d.now={id:'fixture',name:'Push',routineId:777,routineDayId:'push',start:Date.now(),elapsedMs:0,runningSince:Date.now(),ex:[{n:'Bench',sets:[{ok:false}]}]};restLen=120;rest=Date.now()+120000;save();draw();tick();true");
     await click('[data-dock-toggle="rest"]');await click('[data-rx="rest-pause"]');check(await ev("document.querySelectorAll('[data-dock-kind]').length===1&&document.querySelector('[data-dock-pause]').getAttribute('aria-label')==='Resume rest'"),'paused rest');
@@ -174,7 +175,7 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
    await send('Emulation.setDeviceMetricsOverride',{width:size[0],height:size[1],deviceScaleFactor:1,mobile:size[0]<600});
    const frameSample=report.rounds%10===0;
    if(frameSample)await ev("window.__rwFrames=[];window.__rwFrameOn=true;window.__rwFrameLast=0;requestAnimationFrame(function f(t){if(__rwFrameLast)__rwFrames.push(t-__rwFrameLast);__rwFrameLast=t;if(__rwFrameOn)requestAnimationFrame(f)});true");
-   try{await scenarios[name]();}catch(e){report.failed++;if(report.failures.length<100)report.failures.push({round:report.rounds,name,error:String(e)});publish();try{await send('Page.reload');await until("!!document.querySelector('.rw-product-home')");}catch{}}
+   try{await scenarios[name]();}catch(e){report.failed++;if(report.failures.length<100)report.failures.push({round:report.rounds,name,error:String(e)});publish();try{const origin=await ev('performance.timeOrigin');await send('Page.reload');await until("performance.timeOrigin!=="+origin+"&&!!document.querySelector('.rw-product-home')");}catch{}}
    if(frameSample){
     const frames=await ev("(()=>{window.__rwFrameOn=false;const a=(window.__rwFrames||[]).slice().sort((x,y)=>x-y);return {count:a.length,p95:a[Math.floor(a.length*.95)]||0,over25:a.filter(x=>x>25).length}})()");
     report.samples.push({round:report.rounds,name,frames});
@@ -189,6 +190,6 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
   }
   report.elapsedMs=Date.now()-started;report.finishedAt=new Date().toISOString();report.runtimeExceptions=exceptions.slice(0,20);publish();
   console.log('SOAK_COMPLETE '+JSON.stringify({rounds:report.rounds,passed:report.passed,failed:report.failed,elapsedMs:report.elapsedMs,scenarios:report.scenarios}));
-  if(report.failed||exceptions.length)process.exitCode=1;
+  if(report.failed||exceptions.length){const detail=JSON.stringify({failures:report.failures,exceptions:exceptions.slice(0,20)});console.error('SOAK_FAILURES '+detail);if(process.env.GITHUB_ACTIONS)console.error('::error title=Seeded browser smoke failed::'+detail.replaceAll('%','%25').replaceAll('\n','%0A').slice(0,1500));process.exitCode=1;}
  }finally{ws?.close();browser.kill();server.close();}
-})().catch(e=>{console.error(e);process.exitCode=1;});
+})().catch(e=>{console.error(e);if(process.env.GITHUB_ACTIONS)console.error('::error title=Browser smoke startup failed::'+String(e).replaceAll('%','%25').replaceAll('\n','%0A'));process.exitCode=1;});
