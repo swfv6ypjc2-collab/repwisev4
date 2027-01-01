@@ -451,3 +451,28 @@
   :root #n::before, :root #n[data-tab-animate]::before, :root #n[data-tab-settle]::before,
   :root[data-rest-moving][data-rest-nav="navigation"] #n button { transition: none !important; }
 }
+
+/* Inset both the tab slots and their indicator from the dock edge. */
+:root { --rw-nav-inset: 6px; }
+:root #n button { width: calc((100% - 2 * var(--rw-nav-inset)) / 4); }
+:root #n button:nth-child(1) { left: calc(var(--rw-nav-inset) + (100% - 2 * var(--rw-nav-inset)) * .125); }
+:root #n button:nth-child(2) { left: calc(var(--rw-nav-inset) + (100% - 2 * var(--rw-nav-inset)) * .375); }
+:root #n button:nth-child(3) { left: calc(var(--rw-nav-inset) + (100% - 2 * var(--rw-nav-inset)) * .625); }
+:root #n button:nth-child(4) { left: calc(var(--rw-nav-inset) + (100% - 2 * var(--rw-nav-inset)) * .875); }
+:root #n::before { left: var(--rw-nav-inset); width: calc((100% - 2 * var(--rw-nav-inset)) / 4); }
+:root[data-rest-motion][data-rest-nav="timer"]:not([data-rest-exiting]) #n button:first-child { left: 50%; width: 100%; }
+
+.rw-equipment-help, .rw-equipment-other small {
+  color: var(--rw-muted); font-size: 12px; line-height: 1.4;
+}
+.rw-equipment-help { margin: 4px 0 12px; }
+.rw-equipment-other { display: flex; flex-direction: column; gap: 7px; padding: 8px 0 14px; }
+.rw-equipment-other textarea { width: 100%; box-sizing: border-box; resize: vertical; }
+@media (max-width: 600px) {
+  #v .rw-settings-group .rw-setting-row:has(.rw-appearance) {
+    gap: 8px; min-height: 0; padding-block: 12px;
+  }
+  #v .rw-settings-group .rw-setting-row:has(.rw-appearance) .rw-setting-copy {
+    flex: 0 0 auto; margin: 0;
+  }
+}

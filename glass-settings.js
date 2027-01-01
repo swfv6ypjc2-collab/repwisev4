@@ -10,12 +10,19 @@
   const normalizeEquipment=RW_EQUIPMENT.normalize;
   if(!Array.isArray(d.trainingProfiles)||!d.trainingProfiles.length){d.trainingProfiles=[{id:'default',name:'Default',preferences:{...(d.trainingPreferences||{}),equipment:normalizeEquipment(d.trainingPreferences?.equipment)}}];}
   let profile=d.trainingProfiles.find(p=>p.id===d.activeTrainingProfile)||d.trainingProfiles[0];
-  profile.preferences=profile.preferences||{};profile.preferences.equipment=normalizeEquipment(profile.preferences.equipment);
+  for(const item of d.trainingProfiles){
+    const prefs=item.preferences=item.preferences||{};
+    prefs.equipment=normalizeEquipment(prefs.equipment);
+    if(typeof prefs.equipmentRestricted!=='boolean')prefs.equipmentRestricted=!!prefs.equipment.length;
+    prefs.equipmentOther=prefs.equipmentOther||'';
+  }
   d.activeTrainingProfile=profile.id;d.trainingPreferences=profile.preferences;
   function current(){return d.trainingProfiles.find(p=>p.id===d.activeTrainingProfile)||d.trainingProfiles[0];}
   function activate(p){profile=p;d.activeTrainingProfile=p.id;d.trainingPreferences=p.preferences;save();draw();}
-  window.RW_EQUIPMENT_MATCH=record=>RW_EQUIPMENT.matches(record,d.trainingPreferences?.equipment);
+  window.RW_EQUIPMENT_MATCH=record=>!d.trainingPreferences?.equipmentRestricted||RW_EQUIPMENT.matches(record,d.trainingPreferences.equipment,d.trainingPreferences.equipmentOtherEnabled?d.trainingPreferences.equipmentOther:'');
+  window.RW_EQUIPMENT_PRIORITIZE=records=>RW_EQUIPMENT.prioritize(records,{...d.trainingPreferences,equipmentOther:d.trainingPreferences?.equipmentOtherEnabled?d.trainingPreferences.equipmentOther:''});
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function equipmentDetection(value){const entries=RW_EQUIPMENT.parseOther(value);return entries.map(x=>x+' ? '+(RW_EQUIPMENT.identify(x)||'custom name')).join(' ? ');}
   const icons={
     Appearance:'<path d="M12 3a9 9 0 1 0 0 18V3z"/>',
     'Training profile':'<path d="M4 8h16M4 16h16M8 5v6M16 13v6"/>',
@@ -40,11 +47,13 @@
     if(page==='profile'){
       const p=current(),base=document.createElement('template');base.innerHTML=original();
       const rows=Array.from(base.content.querySelectorAll('.rw-setting-row')).filter(r=>['Training goal','Experience level','Exercise preference'].includes(r.querySelector('.rw-setting-copy span')?.textContent.trim())).map(r=>r.outerHTML).join('');
-      return '<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Training profiles</h1></div>'+section('Profiles',d.trainingProfiles.map(x=>'<button class="rw-category-row" data-profile-id="'+esc(x.id)+'" aria-pressed="'+(x.id===p.id)+'"><span><b>'+esc(x.name)+'</b></span><span class="rw-check">'+(x.id===p.id?'✓':'')+'</span></button>').join('')+'<button class="rw-category-row" data-profile-create>＋ Create profile</button>')+section('Preferences',rows+category('Available equipment',normalizeEquipment(p.preferences.equipment).join(', ')||'Any equipment','equipment'));
+      return '<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Training profiles</h1></div>'+section('Profiles',d.trainingProfiles.map(x=>'<button class="rw-category-row" data-profile-id="'+esc(x.id)+'" aria-pressed="'+(x.id===p.id)+'"><span><b>'+esc(x.name)+'</b></span><span class="rw-check">'+(x.id===p.id?'✓':'')+'</span></button>').join('')+'<button class="rw-category-row" data-profile-create>＋ Create profile</button>')+section('Preferences',rows+category('Available equipment',p.preferences.equipmentRestricted?([...normalizeEquipment(p.preferences.equipment),...(p.preferences.equipmentOtherEnabled&&p.preferences.equipmentOther?[p.preferences.equipmentOther]:[])].join(', ')||'Choose equipment'):'Any equipment','equipment'));
     }
     if(page==='equipment'){
-      const selected=normalizeEquipment(current().preferences.equipment);
-      return '<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Available equipment</h1></div>'+section('Equipment', ['Any equipment',...equipment].map(x=>{const checked=x==='Any equipment'?!selected.length:selected.includes(x);return '<button class="rw-category-row" data-equipment="'+esc(x)+'" aria-pressed="'+checked+'"><span><b>'+esc(x)+'</b></span><span class="rw-check">'+(checked?'✓':'')+'</span></button>';}).join(''));
+      const prefs=current().preferences,selected=normalizeEquipment(prefs.equipment),restricted=!!prefs.equipmentRestricted;
+      const row=(x,checked,attr)=>'<button class="rw-category-row" '+attr+'="'+esc(x)+'" aria-pressed="'+checked+'"><span><b>'+esc(x)+'</b></span><span class="rw-check">'+(checked?'&#10003;':'')+'</span></button>';
+      const choices=restricted?section('Select all that apply',equipment.map(x=>row(x,selected.includes(x),'data-equipment')).join('')+row('Other',!!prefs.equipmentOtherEnabled,'data-equipment-other')+(prefs.equipmentOtherEnabled?'<label class="rw-equipment-other">Other equipment<textarea data-equipment-text rows="3" placeholder="e.g. adjustable dumbbells, cable crossover">'+esc(prefs.equipmentOther||'')+'</textarea><small>Separate items with commas or new lines.</small><small data-equipment-detected aria-live="polite">'+esc(equipmentDetection(prefs.equipmentOther))+'</small></label>':'')) : '';
+      return '<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">&#8249;</button><h1>Available equipment</h1></div>'+section('Equipment access',row('Any equipment',!restricted,'data-equipment-any')+'<p class="rw-equipment-help">Turn off Any equipment to select what you have. Matching exercises appear first; all exercises remain available.</p>')+choices;
     }
     const template=document.createElement('template');template.innerHTML=original();
     const content=template.content,rows=Array.from(content.querySelectorAll('.rw-setting-row'));
@@ -74,12 +83,17 @@
     window.RW_OPEN_SETTINGS_PAGE?.(b.dataset.settingsRoute);
   },true);
   document.addEventListener('click',e=>{
-    const b=e.target.closest('[data-profile-id],[data-profile-create],[data-equipment]');if(!b)return;
+    const b=e.target.closest('[data-profile-id],[data-profile-create],[data-equipment],[data-equipment-any],[data-equipment-other]');if(!b)return;
     e.preventDefault();e.stopImmediatePropagation();
     if(b.hasAttribute('data-profile-id')){const p=d.trainingProfiles.find(x=>x.id===b.dataset.profileId);if(p&&p!==current())activate(p);return;}
     if(b.hasAttribute('data-profile-create')){const name=prompt('Profile name');if(!name?.trim())return;const p={id:'profile-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name:name.trim().slice(0,60),preferences:{...current().preferences,equipment:[...normalizeEquipment(current().preferences.equipment)]}};d.trainingProfiles.push(p);activate(p);return;}
-    const x=b.dataset.equipment,selected=normalizeEquipment(current().preferences.equipment);current().preferences.equipment=x==='Any equipment'?[]:selected.includes(x)?selected.filter(v=>v!==x):[...selected,x];save();draw();
+    const prefs=current().preferences;
+    if(b.hasAttribute('data-equipment-any'))prefs.equipmentRestricted=!prefs.equipmentRestricted;
+    else if(b.hasAttribute('data-equipment-other'))prefs.equipmentOtherEnabled=!prefs.equipmentOtherEnabled;
+    else {const x=b.dataset.equipment,selected=normalizeEquipment(prefs.equipment);prefs.equipment=selected.includes(x)?selected.filter(v=>v!==x):[...selected,x];}
+    save();draw();
   },true);
+  document.addEventListener('input',e=>{if(e.target.matches('[data-equipment-text]')){current().preferences.equipmentOther=e.target.value;const status=document.querySelector('[data-equipment-detected]');if(status)status.textContent=equipmentDetection(e.target.value);save();}});
   let drag=null,frame=0,position=0,slider=null,trackRect=null,latestX=0;
   const clamp=v=>Math.max(0,Math.min(1,v));
   function preview(el,p){

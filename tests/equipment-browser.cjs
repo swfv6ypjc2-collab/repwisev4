@@ -1,0 +1,45 @@
+const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process'),os=require('node:os'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),profile=fs.mkdtempSync(path.join(os.tmpdir(),'repwise-equipment-'));
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.svg':'image/svg+xml','.png':'image/png'};
+const server=http.createServer((req,res)=>{
+ const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/staging\/?/,'')||'index.html',f=path.resolve(root,p);
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}
+ res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.end(fs.readFileSync(f));
+});
+const sleep=n=>new Promise(r=>setTimeout(r,n));
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const edge=cp.spawn(process.env.REPWISE_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true});
+ let ws;
+ try{
+  let port;for(let i=0;i<100;i++){try{port=+fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break;}catch{}await sleep(200);}
+  if(!port)throw Error('Edge unavailable');
+  const pages=await(await fetch('http://127.0.0.1:'+port+'/json/list')).json();ws=new WebSocket(pages.find(p=>p.type==='page').webSocketDebuggerUrl);
+  await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});
+  let id=0;const pending=new Map(),errors=[];
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(m.error):p.resolve(m.result);}else if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.text);};
+  const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+  const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value;};
+  const click=async selector=>{assert.ok(await ev('!!document.querySelector('+JSON.stringify(selector)+')'),selector);await ev('document.querySelector('+JSON.stringify(selector)+').click()');await sleep(180);};
+  await send('Runtime.enable');await send('Page.enable');
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
+  await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'standalone',{value:true,configurable:true})"});
+  await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/staging/'});await sleep(1200);
+  assert.ok(await ev("(()=>{const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),r=n.getBoundingClientRect();return b.left-r.left>=5})()"),'selected tab inset');
+  await click('[data-a="settings"]');await click('[data-settings-route="appearance"]');
+  const gap=await ev("(()=>{const s=document.querySelector('.rw-appearance').getBoundingClientRect(),t=document.querySelector('.rw-setting-row:has(.rw-appearance) .rw-setting-copy').getBoundingClientRect();return s.top-t.bottom})()");
+  assert.ok(gap>=0&&gap<=16,'compact theme gap '+gap);
+  await click('[data-rw="back"]');await click('[data-settings-route="profile"]');await click('[data-settings-route="equipment"]');
+  assert.equal(await ev("document.querySelectorAll('[data-equipment]').length"),0);
+  await click('[data-equipment-any]');await click('[data-equipment="Dumbbell"]');await click('[data-equipment="Cable"]');await click('[data-equipment-other]');
+  await ev("(()=>{const t=document.querySelector('[data-equipment-text]');t.value='adjustable dumbbells, leg press machine';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  assert.ok(await ev("document.querySelector('[data-equipment-detected]').textContent.includes('Dumbbell')"));
+  assert.deepEqual(await ev("window.REPWISE_AUDIT.getData().trainingPreferences.equipment"),['Dumbbell','Cable']);
+  assert.ok(await ev("RW_EQUIPMENT_PRIORITIZE([{n:'Curl',equipment:'Barbell'},{n:'Row',equipment:'Cable'}])[0].n==='Row'"));
+  await click('[data-rw="back"]');await click('[data-settings-route="equipment"]');
+  assert.equal(await ev("document.querySelector('[data-equipment-text]').value"),'adjustable dumbbells, leg press machine');
+  assert.equal(await ev("document.querySelectorAll('[data-equipment][aria-pressed=true]').length"),2);
+  assert.deepEqual(errors,[]);
+  console.log('PASS mobile theme spacing, nav inset, equipment multi-select, custom text and prioritization');
+ }finally{ws?.close();edge.kill();server.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

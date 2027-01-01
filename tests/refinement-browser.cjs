@@ -80,7 +80,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    await dockTouch('touchMove',touchTabs[1].x,touchTabs[1].y);
    await dockTouch('touchEnd',0,0);await sleep(450);
    check(await ev("document.querySelector('#n button.on').dataset.a==='tab,Training'"),'touch drag survives pointer capture transfer');
-   check(await ev("(()=>{const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),p=getComputedStyle(n,'::before'),r=n.getBoundingClientRect();return Math.abs(r.left+n.clientLeft+parseFloat(p.width)/2+new DOMMatrix(p.transform).m41-(b.left+b.width/2))<2})()"),'highlight centers on selected tab');
+   check(await ev("(()=>{const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),p=getComputedStyle(n,'::before'),r=n.getBoundingClientRect();return Math.abs(r.left+n.clientLeft+parseFloat(p.left)+parseFloat(p.width)/2+new DOMMatrix(p.transform).m41-(b.left+b.width/2))<2})()"),'highlight centers on selected tab');
       await click('[data-a="tab,Home"]');
    await ev("window.REPWISE_TOAST('Automatic dismissal')");await sleep(3000);check(await ev("!document.querySelector('.rw-glass-toast')"),'automatic dismissal');
   }
@@ -97,10 +97,10 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    const narrow=await ev("(()=>{const c=document.querySelector('.rw-rest-card').getBoundingClientRect(),b=[...document.querySelectorAll('.rw-rest-actions button')].map(e=>e.getBoundingClientRect()),r=document.querySelector('.rw-rest-readout').getBoundingClientRect();return {left:c.left,right:c.right,readRight:r.right,buttons:b.map(x=>({left:x.left,right:x.right,y:x.y}))}})()");
    check(narrow.readRight<=narrow.buttons[0].left&&narrow.buttons.every(b=>b.left>=narrow.left&&b.right<=narrow.right&&b.y===narrow.buttons[0].y),'narrow timer controls fit and align');
    await ev("document.querySelector('[data-rest-open]').click()");
-   const errorsDuringExpand=await ev("(async()=>{const values=[];for(let i=0;i<12;i++){await new Promise(requestAnimationFrame);const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),p=getComputedStyle(n,'::before'),r=n.getBoundingClientRect();values.push(Math.abs(r.left+n.clientLeft+parseFloat(p.width)/2+new DOMMatrix(p.transform).m41-(b.left+b.width/2)))}return values})()");
+   const errorsDuringExpand=await ev("(async()=>{const values=[];for(let i=0;i<12;i++){await new Promise(requestAnimationFrame);const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),p=getComputedStyle(n,'::before'),r=n.getBoundingClientRect();values.push(Math.abs(r.left+n.clientLeft+parseFloat(p.left)+parseFloat(p.width)/2+new DOMMatrix(p.transform).m41-(b.left+b.width/2)))}return values})()");
    check(Math.max(...errorsDuringExpand)<2,'highlight stays centered throughout expansion');
    await sleep(400);
-   const align=await ev("(()=>{const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),p=getComputedStyle(n,'::before'),r=n.getBoundingClientRect();return Math.abs(r.left+n.clientLeft+parseFloat(p.width)/2+new DOMMatrix(p.transform).m41-(b.left+b.width/2))})()");
+   const align=await ev("(()=>{const n=document.querySelector('#n'),b=n.querySelector('button.on').getBoundingClientRect(),p=getComputedStyle(n,'::before'),r=n.getBoundingClientRect();return Math.abs(r.left+n.clientLeft+parseFloat(p.left)+parseFloat(p.width)/2+new DOMMatrix(p.transform).m41-(b.left+b.width/2))})()");
    check(align<2,'expanded dock highlight aligns with current tab');
    const restTabs=await ev("[...document.querySelectorAll('#n button')].map(b=>{const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})");
    const restTouch=(type,x,y)=>send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
@@ -117,7 +117,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    await click('[data-rx="rest-skip"]');
    await sleep(400);
    check(await ev("!!document.querySelector('[data-workout-clock]')&&!document.querySelector('[data-rest-clock]')"),'workout elapsed dock replaces skipped rest');
-   await ev("(()=>{const d=window.REPWISE_AUDIT.getData();d.past.push({name:d.now.name,routineId:d.now.routineId,mins:40,durationMs:2400000,date:new Date().toISOString(),sets:d.now.ex.flatMap(e=>(e.sets||[]).filter(s=>!s.w).map(()=>({ex:e.n})))});tick();})()");
+   await ev("(()=>{const d=window.REPWISE_AUDIT.getData();const sample={name:d.now.name,routineId:d.now.routineId,mins:40,durationMs:2400000,date:new Date().toISOString(),sets:d.now.ex.flatMap(e=>(e.sets||[]).filter(s=>!s.w).map(()=>({ex:e.n})))};d.past.push({...sample},{...sample},{...sample});tick();})()");
    check(await ev("document.querySelector('[data-workout-finish]').textContent.startsWith('Finish ~')"),'finish time uses comparable saved history');
    await capture('workout-clock');
    await ev("document.querySelector('[data-workout-expand]').click()");await sleep(400);
@@ -132,4 +132,4 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   }
   ws.close();
  }finally{edge.kill();server.close();}
-})().catch(e=>{console.error(e);process.exitCode=1});
+})().catch(e=>{console.error(e);process.exit(1)});

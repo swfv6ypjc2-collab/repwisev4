@@ -1,3 +1,23 @@
+## v77 equipment and mobile settings ? staging only
+
+- Available equipment supports multiple selections and custom entries. Turn off Any equipment to reveal the choices. Matching exercises appear first while the full library remains available.
+- Recognized equipment variations are mapped locally. Specific custom names are matched against catalog names and equipment labels.
+- Removed the excess vertical gap in the mobile Theme selector.
+- [ ] On iPhone, select multiple items, enter custom equipment, reopen Settings and check persistence.
+- [ ] Check matching exercises appear first in the library and exercise picker, with other exercises still accessible.
+- [ ] Check the Theme label and selector are close together on iPhone.
+
+---
+
+## v76 staging review
+
+- Finish estimates require at least three matching saved sessions and use up to eight.
+- Inset the selected navigation surface for balanced spacing at the dock edges.
+- [ ] Check navigation edge spacing and dragging on iPhone.
+- [ ] Verify no finish estimate with one or two matching sessions, and an estimate with three.
+
+---
+
 ## v75 dock review
 
 - [ ] From Home, expand navigation, then tap the compact rest clock. Confirm the workout opens with the rest controls expanded.

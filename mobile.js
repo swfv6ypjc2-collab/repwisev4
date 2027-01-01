@@ -38,6 +38,7 @@
   paint(1);
   // The highlight and the buttons share four equal, relative slots. The same
   // transform is used for dragging and settling, even while the dock resizes.
+  const navInset=()=>parseFloat(getComputedStyle(nav).getPropertyValue('--rw-nav-inset'))||0;
   let selectedTab='', press=null, dragFrame=0, dragX=0, suppressUntil=0;
   function placeTabIndicator(animate=false){
     const button=nav?.querySelector('button.on');if(!button)return;
@@ -62,9 +63,9 @@
     placeTabIndicator();
     function paintDrag(){
       dragFrame=0;if(!press?.held)return;
-      const box=nav.getBoundingClientRect(), width=box.width-nav.clientLeft*2;
+      const box=nav.getBoundingClientRect(), inset=navInset(), width=box.width-nav.clientLeft*2-inset*2;
       if(width<=0)return;
-      const raw=(dragX-box.left-nav.clientLeft)/width*4-.5-press.offset;
+      const raw=(dragX-box.left-nav.clientLeft-inset)/width*4-.5-press.offset;
       const clamped=Math.max(0,Math.min(3,raw)), nearest=Math.round(clamped);
       if(press.nearest!==nearest){press.nearest=nearest;try{navigator.vibrate?.(8);}catch{}}
       const distance=Math.abs(clamped-nearest);
@@ -93,9 +94,9 @@
     nav.addEventListener('pointerdown',e=>{
       const button=e.target.closest('button');
       if(e.button!==0||!button||root.dataset.restNav==='timer')return;
-      const box=nav.getBoundingClientRect(),w=box.width-nav.clientLeft*2;
+      const box=nav.getBoundingClientRect(),inset=navInset(),w=box.width-nav.clientLeft*2-inset*2;
       if(w<=0)return;
-      const slot=(e.clientX-box.left-nav.clientLeft)/w*4-.5;
+      const slot=(e.clientX-box.left-nav.clientLeft-inset)/w*4-.5;
       const nearest=Math.max(0,Math.min(3,Math.round(slot)));
       press={id:e.pointerId,x:e.clientX,y:e.clientY,offset:slot-nearest,nearest,held:false,button};
       // Capture on the original button. Moving capture to the nav fires a

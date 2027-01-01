@@ -6,9 +6,14 @@ const ctx={};vm.runInNewContext(source.slice(start,end),ctx);
 const workout={name:'Push A',routineId:4,ex:[{n:'Bench',sets:[{ok:true},{ok:false},{w:true,ok:false}]},{n:'Press',sets:[{ok:false}]}]};
 const history=[{name:'Push A',routineId:4,mins:30,sets:Array.from({length:10},()=>({ex:'Bench'}))},
  {name:'Other',mins:100,sets:[{ex:'Squat'}]}];
-const result=ctx.rwWorkoutDockSummary(workout,history,3*60000,1000000);
-assert.equal(result.remaining,2);assert.equal(result.samples,1);assert.equal(result.finish,1000000+6*60000);
-const later=ctx.rwWorkoutDockSummary(workout,history,4*60000,1060000);
+for(let n=0;n<3;n++){
+ const result=ctx.rwWorkoutDockSummary(workout,Array(n).fill(history[0]),3*60000,1000000);
+ assert.equal(result.remaining,2);assert.equal(result.samples,n);assert.equal(result.finish,null);
+}
+const enough=Array(3).fill(history[0]);
+const result=ctx.rwWorkoutDockSummary(workout,enough,3*60000,1000000);
+assert.equal(result.remaining,2);assert.equal(result.samples,3);assert.equal(result.finish,1000000+6*60000);
+const later=ctx.rwWorkoutDockSummary(workout,enough,4*60000,1060000);
 assert.equal(later.finish,result.finish,'finish stays stable between completed sets');
 assert.equal(ctx.rwWorkoutDockSummary(workout,[],0,0).finish,null);
 workout.ex[0].sets[1].ok=true;workout.ex[1].sets[0].ok=true;
