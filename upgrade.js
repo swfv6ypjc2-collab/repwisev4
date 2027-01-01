@@ -90,7 +90,7 @@ function rwStatsView(){
   const byMuscle={},byExercise={}; sets.forEach(s=>{if(s.m)byMuscle[s.m]=(byMuscle[s.m]||0)+1;if(s.ex)byExercise[s.ex]=(byExercise[s.ex]||0)+1});
   const muscles=Object.entries(byMuscle).sort((a,b)=>b[1]-a[1]),exercises=Object.entries(byExercise).sort((a,b)=>b[1]-a[1]);
   const tile=(label,value)=>`<div class="c rw-stat-tile"><span class="m">${label}</span><b>${value}</b></div>`;
-  return `<div class="rw-page-head"><button class="rw-back" data-rw="back">‹</button><h1>Statistics</h1></div><div class="chips rw-periods">${[[7,'7D'],[30,'30D'],[90,'90D'],[180,'6M'],[365,'1Y'],[0,'All']].map(([v,l])=>`<button class="${per===v?'on':''}" data-rw="period|${v}">${l}</button>`).join('')}</div>
+  return `<div class="rw-page-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Statistics</h1></div><div class="chips rw-periods">${[[7,'7D'],[30,'30D'],[90,'90D'],[180,'6M'],[365,'1Y'],[0,'All']].map(([v,l])=>`<button class="${per===v?'on':''}" data-rw="period|${v}">${l}</button>`).join('')}</div>
     ${sets.length?`<div class="rw-stat-grid">${tile('Workouts',cur.length)}${tile('Total Volume',`${Math.round(vol).toLocaleString()} ${units}`)}${tile('Exercises',exercises.length)}${tile('Avg Reps',(sets.reduce((a,s)=>a+(+s.reps||0),0)/sets.length).toFixed(1))}</div>
     <section class="c"><div class="rw-card-heading"><b>Training Overview</b><span class="m">${per?`Last ${per} days`:'All time'}</span></div><div class="rw-stat-highlight"><span>Most trained muscle</span><b>${muscles[0]?.[0]||'—'}</b></div><div class="rw-stat-highlight"><span>Most performed exercise</span><b>${esc(exercises[0]?.[0]||'—')}</b></div></section>
     <section class="c rw-muscle-balance"><b>Muscle Balance</b>${muscles.map(([m,n])=>`<button class="rw-muscle-stat" data-rw="muscle|${esc(m)}"><span>${esc(m)}</span><span>${Math.round(n/sets.length*100)}%</span></button><div class="rw-balance-track" aria-hidden="true"><i style="width:${n/sets.length*100}%"></i></div>`).join('')}</section>
@@ -456,7 +456,7 @@ rwStatsView=function(){
   const orderedMuscles=muscles.slice().sort((a,b)=>Number(priorities.includes(b[0]))-Number(priorities.includes(a[0]))||b[1]-a[1]);
   const tile=(l,v)=>`<div class="c rw-stat-tile"><span class="m">${l}</span><b>${v}</b></div>`;
   const periodLabels=[[7,'1W'],[30,'1M'],[90,'3M'],[180,'6M'],[365,'1Y'],[0,'All']];
-  return `<div class="rw-page-head"><button class="rw-back" data-rw="back">‹</button><h1>Statistics</h1></div><div class="chips rw-periods">${periodLabels.map(([v,l])=>`<button class="${per===v?'on':''}" data-rw="period|${v}">${l}</button>`).join('')}</div>
+  return `<div class="rw-page-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Statistics</h1></div><div class="chips rw-periods">${periodLabels.map(([v,l])=>`<button class="${per===v?'on':''}" data-rw="period|${v}">${l}</button>`).join('')}</div>
   ${sets.length?`<div class="rw-stat-grid">${tile('Total Workouts',cur.length)}${tile('Total Volume',`${Math.round(volume(sets)).toLocaleString()} ${units}`)}${tile('Total Exercises',new Set(sets.map(s=>s.ex)).size)}${tile('Average Reps / Set',(sets.reduce((a,s)=>a+(+s.reps||0),0)/sets.length).toFixed(1))}</div><p class="m rw-period-compare">${per?`Previous equivalent period: ${prev.length} workouts · ${Math.round(volume(prev.flatMap(w=>(w.sets||[]).filter(s=>!s.w&&!s.warmup)))).toLocaleString()} ${units} volume`:'All recorded time'}</p>
   <section class="c"><b>Training Highlights</b><div class="rw-stat-highlight"><span>Most trained muscle</span><b>${esc(muscles[0]?.[0]||'—')}</b></div><div class="rw-stat-highlight"><span>Most performed exercise</span><b>${esc(exercises[0]?.[0]||'—')}</b></div></section>
   <section class="c"><b>Priority Muscles</b><p class="m">Choose the muscle groups you want to monitor. This does not change your routines.</p><div class="rw-priority-grid">${M.map(m=>`<button class="rw-priority-chip ${priorities.includes(m)?'selected':''}" data-rw="priority|${esc(m)}">${esc(m)}</button>`).join('')}</div></section>
@@ -507,7 +507,7 @@ draw();
 // Exercise Library: searchable across all groups, with richer custom-exercise fields.
 libView=function(){
   const options=M.map(m=>`<option>${esc(m)}</option>`).join('');
-  return `<div class="rw-page-head"><button class="rw-back" data-rw="back">‹</button><h1>Exercise Library</h1></div>
+  return `<div class="rw-page-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Exercise Library</h1></div>
     <input id="q" value="${esc(q)}" placeholder="Search exercise or muscle group" aria-label="Search all exercises">
     <div class="chips">${['All','Favorites','Custom','Barbell','Dumbbell','Machine','Cable','Bodyweight'].map(f=>B('flt|'+f,f,flt===f)).join('')}</div>
     <div class="rw-library-count m">${M.flatMap(m=>(LIB[m]||'').split(',')).length} movements across ${M.length} muscle groups</div>

@@ -1,7 +1,5 @@
-const assert=require('node:assert/strict'),fs=require('node:fs');
-const s=fs.readFileSync('enhancements.js','utf8');
-const home=s.slice(s.indexOf('function rxHomeCompact(){'),s.indexOf('function rxCompactWeek(){'));
-assert.doesNotMatch(home,/slides\(|id="a3d"|id="car"/);
-for(const marker of ['rx-week-strip','rxHomeProgress()','rxInsightPreview()','open|recovery','open|sessions','open|measurements'])assert.ok(home.includes(marker),marker);
-assert.match(s,/function rxUnifiedView\(\)/);
-console.log('PASS Home omits anatomy, retains calendar, progress, sessions and Insights access');
+const a=require('node:assert/strict'),fs=require('node:fs');const s=fs.readFileSync('enhancements.js','utf8');const home=s.slice(s.indexOf('rxHomeCompact=function(){'),s.indexOf("window.addEventListener('click'",s.indexOf('rxHomeCompact=function(){')));
+for(const x of ['rxWeekOverview()','rw-home-summary','Last session','Muscle recovery','id="a3d"','rxHomeNotes()','daysSince','continue-session'])a.ok(home.includes(x),x);
+for(const x of ['rxHomeProgress()','rxInsightPreview()','open|bodyweight'])a.ok(!home.includes(x),x);
+a.ok(s.includes('function rxHomeNotes()')&&s.includes('note-save')&&s.includes('note-delete'));
+console.log('PASS concise Home overview, weekly tracker, recovery map, notes and primary action');

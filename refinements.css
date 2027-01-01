@@ -181,3 +181,69 @@
 :root[data-theme] #n button.on {background:transparent!important;box-shadow:none!important;}
 .rw-week-sheet {transition:transform var(--rw-settle),opacity 190ms ease;}
 .rw-week-sheet.closing {transform:translate3d(0,100%,0);opacity:0;}
+
+/* Page-level hierarchy uses the same spacing scale across mobile and desktop. */
+#v .rw-home-overview {gap:var(--rw-space-4);}
+#v .rw-home-overview .rx-compact-header {margin:0;}
+.rw-home-date {text-align:center;color:var(--rw-muted);font-size:14px;margin-top:calc(-1 * var(--rw-space-3));}
+.rw-home-summary,.rw-overview-grid,.rw-insight-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--rw-space-3);}
+#v .rw-home-summary .rx-metric {min-height:82px;}
+.rw-home-action,.rw-home-last,.rw-training-day,.rw-routine-selector,.rw-training-plan,.rw-insight-overview {display:grid;gap:var(--rw-space-3);}
+#v .rw-home-action > *,#v .rw-home-last > * {margin:0;}
+#v .rw-home-map h2,#v .rw-training-plan h2,#v .rw-training-day small {margin:0;}
+#v .rw-home-map #a3d {height:160px;min-height:0;pointer-events:none;overflow:hidden;}
+#v .rw-home-notes summary {cursor:pointer;min-height:36px;display:list-item;}
+#v .rw-home-notes textarea {width:100%;margin-top:var(--rw-space-2);}
+.rw-section-head,.rw-training-day {display:flex;align-items:center;justify-content:space-between;gap:var(--rw-space-3);}
+#v .rw-section-head h1,#v .rw-section-head h2 {margin:0;}
+#v .rw-training-overview > * {margin-block:0;}
+#v .rw-training-overview {display:grid;gap:var(--rw-space-4);}
+#v .rw-routine-selector {display:flex;flex-wrap:wrap;gap:var(--rw-space-2);}
+#v .rw-routine-choice {min-height:44px;}
+#v .rw-training-plan .rx-week-strip {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--rw-space-1);}
+#v .rw-training-plan .rx-week-strip b {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;}
+.rw-training-day > div:first-child {display:grid;gap:var(--rw-space-1);min-width:0;}
+.rw-tile-actions {display:flex;gap:var(--rw-space-2);}
+.rw-overview-grid > div {display:grid;gap:var(--rw-space-1);}
+.rw-overview-grid b {font-size:22px;font-variant-numeric:tabular-nums;}
+.rw-overview-grid small,.rw-training-day small {color:var(--rw-muted);}
+#v .rw-insight-links .rw-shortcut {display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:52px;margin:0;}
+@media(max-width:420px){.rw-insight-links{grid-template-columns:1fr;}#v .rw-training-day{flex-wrap:wrap;}}
+
+/* Activity entry and session reports share the existing spacing and surface system. */
+.rw-activity-entry{padding:12px 0;border-bottom:1px solid var(--line,#ffffff20)}
+.rw-activity-clock,.rw-activity-actions,.rw-report-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rw-activity-clock b{font-size:1.5rem;font-variant-numeric:tabular-nums;margin-right:auto}
+.rw-activity-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;padding:12px 0}
+.rw-activity-fields .rw-field{min-width:0;margin:0}
+.rw-activity-fields input,.rw-activity-fields textarea{width:100%;min-width:0;box-sizing:border-box}
+.rw-activity-entry summary,.rw-report-exercise summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
+.rw-report-exercise summary{justify-content:space-between;list-style:none}
+.rw-report-exercise summary:after{content:'›';font-size:1.4rem;color:var(--muted,#aaa)}
+.rw-report-exercise[open] summary:after{transform:rotate(90deg)}
+.rw-report-exercise summary small{margin-left:auto;opacity:.7}
+.rw-session-model .rw-anatomy-canvas{height:180px!important;max-height:180px!important}
+.rw-session-anatomy:not(.expanded) .rw-anatomy-canvas{pointer-events:none;touch-action:pan-y}
+.rw-session-anatomy.expanded .rw-anatomy-canvas{height:clamp(310px,75vw,440px)!important;max-height:440px!important}
+#session-muscle-panel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#session-muscle-panel p,#session-muscle-panel b{flex-basis:100%;margin:0}
+#session-muscle-panel button{min-height:44px}
+.rw-activity-result{padding:8px 0;font-variant-numeric:tabular-nums}
+@media(max-width:420px){.rw-activity-fields{gap:8px}.rw-activity-clock{gap:6px}.rw-activity-clock button{padding-inline:10px}.rw-report-exercise summary small{font-size:.75rem}}
+
+/* Shared directional icon uses a vector mask so the glyph is independent of fonts. */
+.rw-back{display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:0!important;min-width:44px;min-height:44px}
+.rw-back::before{content:"";display:block;width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 5-7 7 7 7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m15 5-7 7 7 7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* Daily overview keeps the three metrics aligned at mobile widths. */
+#v .rw-home-summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+#v .rw-home-summary .rx-metric{min-width:0;padding:12px;align-items:flex-start;text-align:left}
+#v .rw-home-summary .rx-metric small,#v .rw-home-summary .rx-metric span{white-space:normal;overflow-wrap:anywhere}
+#v .rw-home-map #a3d .rw-anatomy-canvas{height:150px!important;max-height:150px!important;touch-action:pan-y}
+#v .rw-home-map #a3d :is(.seg,.rw-turns,.muscle-detail,details){display:none}
+.rw-home-notes{display:grid;gap:var(--rw-space-3)}
+.rw-home-notes h2{margin:0}
+.rw-note-row{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rw-border);padding:8px 0}
+.rw-note-row p{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.rw-home-notes textarea{width:100%;min-height:80px;box-sizing:border-box}
+@media(max-width:360px){#v .rw-home-summary .rx-metric{padding:8px}}

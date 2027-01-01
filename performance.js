@@ -3,7 +3,7 @@
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.RepwisePerformance = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
-  function valid(s) { return !!s && !s.w && !s.warmup && +s.wt > 0 && +s.reps > 0; }
+  function valid(s) { const a=typeof module==='object'&&module.exports?require('./activity-types.js'):globalThis.RepwiseActivity; return !!s && (!a||a.isStrength(s)) && !s.w && !s.warmup && +s.wt > 0 && +s.reps > 0; }
   function records(sets, weight = s => +s.wt) {
     const result = { weight: 0, repsByWeight: {}, estimated: 0 };
     for (const s of sets || []) {

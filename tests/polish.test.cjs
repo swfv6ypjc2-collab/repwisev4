@@ -1,15 +1,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const source=fs.readFileSync('enhancements.js','utf8');
 const compact=source.slice(source.indexOf('function rxCompactTraining(){'),source.indexOf('const rxAnatomyNames='));
-const context={d:{rid:1,routines:[{id:1,n:'Upper',days:[{},{}]},{id:2,n:'Lower',days:[{}]}]},rxEsc:String,rxRoutineDialog:()=>''};
-vm.runInNewContext(compact,context);
-const html=context.rxCompactTraining();
-assert.equal((html.match(/class="c rx-routine-tile"/g)||[]).length,2);
-assert.match(html,/2 workout days/);
-assert.match(html,/Active/);
-assert.match(html,/routine-review\|2/);
-assert.match(html,/routine-start\|2/);
-assert.doesNotMatch(html,/Weekly plan/);
+const context={d:{rid:1,routines:[{id:1,n:'Upper',days:[{n:'Push',e:[]}],week:[0,-1,-1,-1,-1,-1,-1]},{id:2,n:'Lower',days:[]}]},rxEsc:String};
+vm.runInNewContext(compact,context);const html=context.rxCompactTraining();
+for(const x of ['Weekly plan','routine-activate|2','day-edit|0','start-day|0','open|library','Routine management','Calendar'])assert.ok(html.includes(x),x);
 assert.match(source,/<details class="c rx-week-preview"/);
 assert.match(source,/grid\.slice\(0,182\)/);
 assert.match(source,/grid\.slice\(182\)/);

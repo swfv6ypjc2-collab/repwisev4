@@ -8,3 +8,4 @@ a.match(css,/\.rw-week-sheet\.closing/);a.match(sheet,/touchcancel/);
 a.match(mobile,/data\.dockExpanded|dataset\.dockExpanded/);
 a.match(mobile,/pointercancel/);a.match(gestures,/prefers-reduced-motion/);
 console.log('PASS animation contracts and accessibility');
+const app=read('enhancements.js');a.match(app,/if\(nav\)window\.dispatchEvent\(new Event\('repwise:nav-selection'\)\)/);
