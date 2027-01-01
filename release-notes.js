@@ -8,6 +8,16 @@
   const channels = {
     staging: [
       {
+        version: 'v93', date: '2027-01-01',
+        summary: 'Build routines more easily and explore training activity in Insights.',
+        changes: {
+          features: ['Added a connected routine builder with saved drafts and multi-exercise selection.', 'Added interactive training charts for working sets, volume and duration.'],
+          visual: ['Simplified exercise library rows and workout controls.'],
+          performance: [],
+          fixes: ['Preserved exercise library creation without adding to an active workout.', 'Added undo for removed workout exercises and sets.']
+        }
+      },
+      {
         version: 'v92', date: '2027-01-01',
         summary: 'A simpler History page and more reliable update checks.',
         changes: {

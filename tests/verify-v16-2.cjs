@@ -9,7 +9,7 @@ const checks=[
  ['Home uses a wordmark without an icon',!enh.includes('class="rw-home-mark" src="icon-180.png"')],
  ['iOS touch icon is configured',html.includes('rel="apple-touch-icon" href="icon-180.png"')],
  ['PWA manifest has 192 and 512 icons',manifest.icons.some(x=>x.src==='icon-192.png')&&manifest.icons.some(x=>x.src==='icon-512.png')],
- ['cache version matches the shipped service worker',sw.includes("const BUILD='v92'")&&sw.includes('const CACHE=`repwise-staging-${BUILD}`')],
+ ['cache version matches the shipped service worker',sw.includes("const BUILD='v93'")&&sw.includes('const CACHE=`repwise-staging-${BUILD}`')],
  ['settings version updated',enh.includes("html=html.replace('v14.0','v16.2')")],
  ['session elapsed clock and pause/resume exist',enh.includes('rx-session-clock')&&enh.includes("a==='session-pause'")],
  ['rest timer is persisted and restored',enh.includes('d.restState')&&enh.includes('rxRestoreRest')&&enh.includes('rxPersistRest')],
@@ -17,7 +17,7 @@ const checks=[
  ['active workout omits primary/secondary labels',!enh.slice(enh.indexOf('function rxActiveWorkout'),enh.indexOf('function rxLibraryView')).includes('Primary:')],
  ['active workout omits separate session feedback',!enh.slice(enh.indexOf('function rxActiveWorkout'),enh.indexOf('function rxLibraryView')).includes('Session feedback')],
  ['completion recovery rating remains',enh.includes('How recovered / ready did you feel?')],
- ['previous performance selects most recent workout',enh.includes('const priorWorkout=(d.past||[]).find')],
+ ['previous performance selects most recent workout',enh.includes('const prior=rxExerciseHistory(ex)[0]?.at(-1)')&&enh.includes('new Date(b.date)-new Date(a.date)')],
  ['current date styling exists',html.includes('button.today')&&enh.includes("today?'today':''")],
  ['service worker precaches brand icons',sw.includes("'icon-180.png'")&&sw.includes("'icon-512.png'")]
 ];

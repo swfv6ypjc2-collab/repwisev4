@@ -142,12 +142,14 @@ document.addEventListener('click',e=>{
   }
   if(action==='delete-weight'){d.weightLogs=(d.weightLogs||[]).filter(x=>x.id!==value);}
   if(action==='export'){
-    const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='repwise-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    const backup={...d,routineDrafts:window.RepwiseRoutineBuilder?.exportDrafts()||{}};
+    const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='repwise-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   if(action==='reset-cancel'){rwResetArmed=false;draw();return;}
   if(action==='reset'){
     if(!rwResetArmed){rwResetArmed=true;draw();return;}
     window.rxClearRest?.();
+    window.RepwiseRoutineBuilder?.clearDrafts();
     d={...JSON.parse(JSON.stringify(rwFreshBase)),weightLogs:[],theme:d.theme||'system',unit:units,auto:true,restDuration:180};
     d.routines=[{id:1,n:'Default routine',days:d.days,week:d.week}];d.rid=1;
     window.REPWISE_TOAST?.('App data reset.');

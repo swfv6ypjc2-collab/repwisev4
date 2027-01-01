@@ -71,6 +71,9 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
     await ev("document.querySelector('.rw-muscle-picker').open=true;true");
     const groups=await ev("[...document.querySelectorAll('.rw-muscle-list button')].map(b=>b.dataset.group)");
     await click('.rw-muscle-list button[data-group="'+groups[rand(groups.length)]+'"]');check(await ev("!document.querySelector('#rw-home-recovery-selection').hidden"),'muscle selection');
+    // A selected muscle can have a front-facing full-body view. Force a changed
+    // orientation before asserting that the contextual reset is available.
+    await click('[data-anatomy-view="back"]');
     await until("!!document.querySelector('.rw-anatomy-reset:not([hidden])')");
     await click('.rw-anatomy-reset:not([hidden])');check(await ev("!window.REPWISE_ANATOMY_AUDIT.state('a3d').selected"),'reset anatomy');
    },
@@ -96,14 +99,62 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
    },
    logging:async()=>{
     await fixture();await tab('Training');await click('[data-rx="unplanned-start"]');
-    await until("!!d.now&&!!document.querySelector('.rx-add')");await click('.rx-add summary');
-    await until("!!document.querySelector('#rx-ex-search')");
-    await ev("(()=>{let x=document.querySelector('#rx-ex-search');x.value='Bench Press';x.dispatchEvent(new Event('input',{bubbles:true}));})()");
-    await click('[data-rx^=choose-exercise]');await until("!!document.querySelector('[data-rx^=set-done]')");
+    await until("!!d.now&&!!document.querySelector('.rx-add')");await click('.rx-add summary');await click('[data-rb=pick-session]');
+    await until("!!document.querySelector('[data-rb-search]')");
+    await ev("(()=>{let x=document.querySelector('[data-rb-search]');x.value='Bench Press';x.dispatchEvent(new Event('input',{bubbles:true}));})()");
+    await click('[data-rb-choice]');await click('[data-rb=confirm-picker]');await until("!!document.querySelector('[data-rx^=set-done]')");
     await ev("(()=>{for(let x of document.querySelectorAll('[data-rx-set]'))if(/,(wt|reps)$/.test(x.dataset.rxSet)){x.value=x.dataset.rxSet.endsWith('wt')?'20':'8';x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));}})()");
     await click('[data-rx^=set-done]');check(await ev("d.now.ex[0].sets[0].ok"),'completed set');
     await click('[data-rx="finish"]');await until("!d.now&&d.past.length===1");
     check(await ev("d.past[0].sets.some(s=>s.ex==='Bench Press')"),'saved workout');
+   },
+   routineBuilder:async()=>{
+    await fixture();await tab('Training');await click('[data-rx=routine-new]');
+    await ev("(()=>{const x=document.querySelector('[data-rb-field=n]');x.value='Soak routine';x.dispatchEvent(new Event('input',{bubbles:true}));})()");
+    await click('[data-rb=add-day]');await click('[data-rb=pick]');
+    const term=rand(2)?'Bench Press':'Squat';
+    await ev("(()=>{const x=document.querySelector('[data-rb-search]');x.value="+JSON.stringify(term)+";x.dispatchEvent(new Event('input',{bubbles:true}));})()");
+    await click('[data-rb-choice]');await click('[data-rb=confirm-picker]');
+    await until("!document.querySelector('.rw-rb-dialog')");
+    const day=rand(7);
+    await ev("(()=>{const x=document.querySelector('[data-rb-week=\""+day+"\"]');x.value='0';x.dispatchEvent(new Event('change',{bubbles:true}));})()");
+    await click('[data-rb=save-active]');
+    await until("d.routines.some(r=>r.n==='Soak routine')");
+    check(await ev("d.routines.find(r=>r.id===d.rid)?.week["+day+"]===0&&d.past.length===0"),'routine activation and independent history');
+    await click('[data-rx=open-active-routine]');await click('[data-rb=delete-routine]');await click('[data-rb=delete-routine]');
+    check(await ev("!d.routines.some(r=>r.n==='Soak routine')&&d.rid===777"),'routine deletion restores active routine');
+   },
+   activityChart:async()=>{
+    await fixture();
+    await ev("d.past=Array.from({length:12},(_,i)=>({id:'chart-'+i,name:'Session '+i,date:new Date(Date.now()-i*86400000).toISOString(),durationMs:(i+1)*60000,sets:Array.from({length:i%4+1},()=>({ex:'Bench Press',wt:20,reps:8,ok:true}))}));save();draw();true");
+    await tab('Insights');
+    const metric=['sets','volume','duration'][rand(3)];
+    await click('[data-chart-metric="'+metric+'"]');
+    await ev("(()=>{const x=document.querySelector('[data-ia-period]');x.value='7';x.dispatchEvent(new Event('change',{bubbles:true}));})()");
+    await click('[data-chart-bin="'+rand(7)+'"]');
+    check(await ev("document.querySelector('[data-chart-metric="+metric+"]')?.getAttribute('aria-pressed')==='true'&&document.querySelectorAll('[data-chart-bin]').length===7&&!!document.querySelector('.rw-chart-detail b')"),'activity chart range and selection');
+   },
+   activeWorkout:async()=>{
+    await fixture();await tab('Training');await click('[data-rx="unplanned-start"]');
+    await until("!!document.querySelector('.rx-add')");await click('.rx-add summary');await click('[data-rb=pick-session]');
+    await ev("(()=>{const x=document.querySelector('[data-rb-search]');x.value='Bench Press';x.dispatchEvent(new Event('input',{bubbles:true}));})()");
+    await click('[data-rb-choice]');await click('[data-rb=confirm-picker]');
+    await until("!!document.querySelector('[data-rx^=set-done]')");
+    await click('[data-rb=session-remove]');await click('[data-rb=undo-session]');
+    check(await ev("d.now.ex[0].n==='Bench Press'"),'undo exercise removal');
+    await ev("(()=>{for(const x of document.querySelectorAll('[data-rx-set]'))if(/,(wt|reps)$/.test(x.dataset.rxSet)){x.value=x.dataset.rxSet.endsWith('wt')?'25':'8';x.dispatchEvent(new Event('input',{bubbles:true}));x.dispatchEvent(new Event('change',{bubbles:true}));}})()");
+    await click('[data-rx^=set-done]');await click('[data-rx=session-pause]');
+    const elapsed=await ev("d.now.elapsedMs");
+    const origin=await ev("performance.timeOrigin");await send('Page.reload');await until("performance.timeOrigin!=="+origin+"&&typeof d!=='undefined'&&!!d.now");
+    check(await ev("!d.now.runningSince&&d.now.elapsedMs==="+elapsed),'paused workout survives reopening');
+    await tab('Training');await click('[data-rx=session-pause]');await click('[data-rx=finish]');
+    await until("!d.now&&d.past.length===1");
+    check(await ev("d.past[0].sets.some(s=>s.ex==='Bench Press'&&+s.wt===25&&+s.reps===8)"),'resumed workout saves exact set');
+   },
+   visualLayout:async()=>{
+    const theme=rand(2)?'light':'dark';await ev("d.theme="+JSON.stringify(theme)+";save();rwApplyAppearance(d.theme);true");
+    const name=['Home','Training','Insights','History'][rand(4)];await tab(name);
+    check(await ev("(()=>{const v=document.querySelector('#v'),n=document.querySelector('#n'),r=n.getBoundingClientRect(),b=n.querySelector('button.on').getBoundingClientRect();return r.width>0&&b.left>=r.left&&b.right<=r.right&&v.scrollWidth<=v.clientWidth+2&&document.documentElement.dataset.theme==="+JSON.stringify(theme)+"})()"),'responsive layout '+name+' '+theme);
    },
    journal:async()=>{
     await tab('Training');await click('[data-rx="open|training-notes"]');await until("!!document.querySelector('[data-rx=note-new]')");
@@ -115,8 +166,11 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
    appearance:async()=>{await tab('Home');const theme=rand(2)?'light':'dark';await ev("d.theme="+JSON.stringify(theme)+";save();rwApplyAppearance(d.theme);true");check(await ev("document.documentElement.dataset.theme==="+JSON.stringify(theme)),'theme');await click('[data-a="settings"]');await until("!!document.querySelector('[data-release-action=installed]')");await click('[data-release-action=installed]');await until("document.querySelectorAll('.rw-release-group h3').length>0");check(await ev("[...document.querySelectorAll('.rw-release-group h3')].every(h=>{const a=h.querySelector('svg').getBoundingClientRect(),b=h.querySelector('span').getBoundingClientRect();return Math.abs(b.left-a.right-8)<2})"),'release notes alignment');await click('#rw-pwa-update-later');await sleep(180);}
   };
   const names=Object.keys(scenarios),started=Date.now(),duration=minutes*60000;
+  report.activeStartedAt=new Date(started).toISOString();report.cycles=0;report.scenarioCount=names.length;
+  let bag=[];
+  const nextScenario=()=>{if(!bag.length){bag=names.slice();for(let i=bag.length-1;i>0;i--){const j=rand(i+1);[bag[i],bag[j]]=[bag[j],bag[i]];}}return bag.pop();};
   while((!limit||report.rounds<limit)&&(!duration||Date.now()-started<duration)){
-   const name=names[rand(names.length)],sizes=[[390,844],[320,700],[430,932],[768,1024]],size=sizes[rand(sizes.length)];
+   const name=nextScenario(),sizes=[[390,844],[320,700],[430,932],[768,1024]],size=sizes[rand(sizes.length)];
    await send('Emulation.setDeviceMetricsOverride',{width:size[0],height:size[1],deviceScaleFactor:1,mobile:size[0]<600});
    const frameSample=report.rounds%10===0;
    if(frameSample)await ev("window.__rwFrames=[];window.__rwFrameOn=true;window.__rwFrameLast=0;requestAnimationFrame(function f(t){if(__rwFrameLast)__rwFrames.push(t-__rwFrameLast);__rwFrameLast=t;if(__rwFrameOn)requestAnimationFrame(f)});true");
@@ -126,6 +180,7 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
     report.samples.push({round:report.rounds,name,frames});
    }
    report.rounds++;report.scenarios[name]=(report.scenarios[name]||0)+1;
+   report.cycles=Math.floor(report.rounds/names.length);report.elapsedMs=Date.now()-started;
    if(report.rounds%25===0){
     const metrics=Object.fromEntries((await send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));
     const sample={round:report.rounds,elapsedMs:Date.now()-started,heap:metrics.JSHeapUsedSize,layoutCount:metrics.LayoutCount,taskDuration:metrics.TaskDuration,exceptions:exceptions.length};

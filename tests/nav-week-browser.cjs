@@ -7,6 +7,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const bin=process.env.REPWISE_BROWSER||(process.platform==='win32'?'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe':'google-chrome');
  const args=['--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'--window-size=440,940','about:blank'];
+ if(headed)args.unshift('--disable-background-timer-throttling','--disable-renderer-backgrounding');
  if(!headed)args.unshift('--headless=new','--disable-gpu');
  const browser=cp.spawn(bin,args,{stdio:'ignore',windowsHide:!headed});let ws,passed=0,failed=0;
  const check=(condition,label)=>{if(condition)passed++;else{failed++;throw Error(label);}if(headed)console.log('PASS',label);};
@@ -29,7 +30,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    await ev("document.documentElement.dataset.theme='"+theme+"'");
    for(const tab of ['Home','Training','Insights','History']){
     await click('[data-a="tab,'+tab+'"]');
-    const settled=await ev(`(async()=>{const n=document.querySelector('#n'),start=performance.now();let stable=0,last=0;while(performance.now()-start<1800){await new Promise(requestAnimationFrame);const b=n.querySelector('button.on').getBoundingClientRect(),r=n.getBoundingClientRect(),p=getComputedStyle(n,'::before'),m=new DOMMatrix(p.transform),left=r.left+parseFloat(p.left)+m.m41;last=Math.abs(left+parseFloat(p.width)/2-b.left-b.width/2);if(last<.75){if(++stable>=3)return {ok:true,ms:performance.now()-start};}else stable=0;}return {ok:false,err:last,style:n.style.cssText,flags:n.dataset.tabAnimate||''};})()`);
+    const settled=await ev(`(async()=>{const n=document.querySelector('#n'),start=performance.now();let stable=0,last=0;while(performance.now()-start<${headed?30000:5000}){await Promise.race([new Promise(requestAnimationFrame),new Promise(r=>setTimeout(r,250))]);const b=n.querySelector('button.on').getBoundingClientRect(),r=n.getBoundingClientRect(),p=getComputedStyle(n,'::before'),m=new DOMMatrix(p.transform),left=r.left+parseFloat(p.left)+m.m41;last=Math.abs(left+parseFloat(p.width)/2-b.left-b.width/2);if(last<.75){if(++stable>=3)return {ok:true,ms:performance.now()-start};}else stable=0;}return {ok:false,err:last,style:n.style.cssText,flags:n.dataset.tabAnimate||''};})()`);
     check(settled.ok,'selection settles '+width+' '+theme+' '+tab+' '+JSON.stringify(settled));
     for(const q of [0,.25,.5,.75,1]){
      const g=await ev("(()=>{const n=document.querySelector('#n');n.style.setProperty('--rw-nav-progress','"+q+"');const b=n.querySelector('button.on').getBoundingClientRect(),r=n.getBoundingClientRect(),p=getComputedStyle(n,'::before'),m=new DOMMatrix(p.transform),left=r.left+parseFloat(p.left)+m.m41;return {err:Math.abs(left+parseFloat(p.width)/2-(b.left+b.width/2)),width:b.width,highlight:parseFloat(p.width)}})()");

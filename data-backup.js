@@ -10,6 +10,7 @@
   visit(value,0);
   if(value.past.some(w=>!w||typeof w!=='object'||!Array.isArray(w.sets)))throw Error('A workout record is invalid.');
   if(value.routines!=null&&(!Array.isArray(value.routines)||value.routines.some(r=>!r||!Array.isArray(r.days)||!Array.isArray(r.week))))throw Error('A routine is invalid.');
+  if(value.routineDrafts!=null&&(typeof value.routineDrafts!=='object'||Array.isArray(value.routineDrafts)||Object.values(value.routineDrafts).some(x=>!x?.routine||!Array.isArray(x.routine.days)||!Array.isArray(x.routine.week))))throw Error('A routine draft is invalid.');
   if(value.now||value.pendingCompletion)throw Error('Finish the workout before restoring a backup.');
   return value;
  }
@@ -35,7 +36,7 @@
    confirm.onclick=()=>{
     if(!candidate||d.now||d.pendingCompletion){message.textContent='Finish your workout before restoring.';return;}
     try{
-     const restored={...JSON.parse(JSON.stringify(rwFreshBase)),...candidate};
+     const restored={...JSON.parse(JSON.stringify(rwFreshBase)),...candidate,routineDrafts:candidate.routineDrafts||{}};
      const active=(restored.routines||[]).find(r=>String(r.id)===String(restored.rid));
      if(active){restored.days=active.days;restored.week=active.week;}
      // Storage writes are atomic. Keep the current data if storage is unavailable or full.

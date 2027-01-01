@@ -26,3 +26,17 @@ Use the staging URL in Safari and in the installed Home Screen app. Use a backup
 - Test offline after a successful online load. Reopen the installed app, log a test set and reconnect. Confirm records remain available.
 - Check update notifications can be swiped away and that installation never interrupts an active workout.
 - Report any visible frame skips or touch delays with a screen recording and the device settings.
+## v93 routine builder and workout logging
+
+- Create a routine from scratch, add and rename workouts, select several exercises, configure working sets and warm-ups, and assign a workout to multiple days. Save without activating, then activate it from Training.
+- Duplicate a routine and edit its schedule. Confirm the original remains unchanged. Navigate back from the builder and reopen its saved draft. Check swipe-back and scroll restoration.
+- Start an unplanned workout. Enter weight, reps and effort, mark and unmark a set, add a warm-up, edit notes, reorder exercises and undo a removal. Check previous performance against a known prior session.
+- Pause and resume the workout and rest timer, lock the phone, reopen the app, and verify the elapsed values. Finish a mixed strength/cardio test session and inspect the summary.
+- In Insights, switch between working sets, volume and duration across each period. Tap and drag bars, verify units and dates, and open an associated session. Check empty periods and larger text sizes.
+- Check all of the above in light and dark appearance, with Reduce Motion enabled and disabled. Test keyboard dismissal and small touch targets.
+
+## v93 update verification
+
+- On an isolated test profile, check for updates during an active workout. Review and postpone an available update. Verify installation is deferred until the workout is finished.
+- After installation, confirm Home opens, the test session and routine remain present, and What's New and Update History show the installed release.
+- Repeat offline and after reopening. Verify no personal data is changed by checking for updates.
