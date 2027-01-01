@@ -1,122 +1,71 @@
-/* Coordinate the two independent glass overlays without changing the scrollport. */
-(function () {
-  const host=document.getElementById('r'), nav=document.getElementById('n');
-  const root=document.documentElement, stage=document.getElementById('app-stage');
-  if(!host||!nav||!stage)return;
-  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let active=false, mode='timer', presence=0, share=0, frame=0, finishTimer=0, ghost=null;
-  function paint(p=presence,s=share){
-    const w=window.innerWidth, mobile=w<=600, circle=58, gap=8;
-    const dock=Math.min(420,Math.max(0,w-28)), side=(w-dock)/2;
-    const q=Math.max(0,Math.min(1,parseFloat(nav.style.getPropertyValue('--rw-nav-progress'))||0));
-    const normalWidth=mobile?w-60+28*q:Math.min(390+30*q,w-60+24*q);
-    const normalHeight=mobile?52+6*q:56+10*q;
-    const navTarget=circle+Math.max(0,dock-2*circle-gap)*s;
-    const timerTarget=Math.max(0,dock-gap-navTarget);
-    const set=(key,value)=>root.style.setProperty(key,value.toFixed(2)+'px');
-    // Navigation stays anchored on the left while the timer grows on the right.
-    set('--rw-rest-nav-left',((w-normalWidth)/2)*(1-p)+side*p);
-    set('--rw-rest-nav-width',normalWidth*(1-p)+navTarget*p);
-    set('--rw-rest-timer-width',timerTarget*p);
-    set('--rw-rest-side',side);
-    set('--rw-rest-height',normalHeight*(1-p)+circle*p);
-    set('--rw-rest-content-width',Math.max(0,dock-circle-gap));
-  }
-  function controls(){
-    const compact=active&&mode==='timer';
-    const buttons=Array.from(nav.querySelectorAll('button'));
-    for(const [index,button] of buttons.entries()){
-      button.inert=compact&&index!==0;
-      if(compact&&index===0)button.setAttribute('aria-label','Expand navigation');
-      else button.removeAttribute('aria-label');
+/* Independent, interruptible timer controls. No navigation or scroll changes on toggle. */
+(function(){
+  const root=document.documentElement,host=document.getElementById('r'),nav=document.getElementById('n');
+  if(!host||!nav)return;
+  let expanded='',state={workout:null,rest:null},toggle=null,iconPage='';
+  const icons={
+    pause:'<path d="M8 5v14m8-14v14"/>',play:'<path d="m8 5 11 7-11 7z"/>',
+    skip:'<path d="m5 5 10 7-10 7zM19 5v14"/>'};
+  const svg=path=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
+  function syncNav(){
+    if(!toggle||!toggle.isConnected){
+      toggle=document.createElement('button');toggle.type='button';toggle.className='rw-nav-toggle';toggle.setAttribute('aria-label','Expand navigation');nav.append(toggle);iconPage='';
     }
-    let icon=nav.querySelector?.('.rw-dock-current-icon');
-    const selected=nav.querySelector?.('button.on');
-    const svg=selected?.querySelector('svg');
-    if(compact&&svg){
-      if(!icon){icon=nav.ownerDocument.createElement('span');icon.className='rw-dock-current-icon';icon.setAttribute('aria-hidden','true');nav.append(icon);}
-      if(icon.dataset.page!==selected.dataset.a){icon.replaceChildren(svg.cloneNode(true));icon.dataset.page=selected.dataset.a;}
-    }else if(icon)icon.remove();
-    const body=host.querySelector('.rw-rest-body'), mini=host.querySelector('[data-rest-mini]');
-    if(body){body.inert=active&&mode==='navigation';body.setAttribute('aria-hidden',String(active&&mode==='navigation'));}
-    if(mini){mini.inert=mode!=='navigation';mini.setAttribute('aria-hidden',String(mode!=='navigation'));mini.tabIndex=mode==='navigation'?0:-1;}
+    const current=nav.querySelector('button.on[data-a]'),page=current?.dataset.a||'';
+    if(current&&page!==iconPage){toggle.innerHTML=current.querySelector('svg')?.outerHTML||'';iconPage=page;}
+    for(const b of nav.querySelectorAll('button[data-a]'))b.inert=!!expanded;
+    toggle.inert=!expanded;toggle.tabIndex=expanded?0:-1;
   }
-  function animateTo(p,s){
-    cancelAnimationFrame(frame);
-    clearTimeout(finishTimer);
-    const initial=!root.dataset.restMotion;
-    if(initial){
-      root.dataset.restInitial='true';
-      paint(0,0);
-      root.dataset.restMotion='true';
-      // Establish the starting geometry once. CSS handles the transition.
-      void nav.offsetWidth;
-      delete root.dataset.restInitial;
+  function setExpanded(next){
+    expanded=next&&state[next]?next:'';
+    if(expanded)root.dataset.dockExpanded=expanded;else delete root.dataset.dockExpanded;
+    for(const card of host.querySelectorAll('[data-dock-kind]')){
+      const open=card.dataset.dockKind===expanded;
+      card.dataset.open=String(open);
+      const mini=card.querySelector('.rw-dock-mini'),detail=card.querySelector('.rw-dock-detail');
+      mini.inert=open;mini.tabIndex=open?-1:0;detail.inert=!open;
+      mini.setAttribute('aria-expanded',String(open));detail.setAttribute('aria-hidden',String(!open));
     }
-    function finish(){
-      frame=0;finishTimer=0;
-      delete root.dataset.restMoving;
-      if(!active&&p===0){delete root.dataset.restNav;delete root.dataset.restMotion;delete root.dataset.restExiting;delete root.dataset.dockKind;controls();ghost?.remove();ghost=null;}
-      window.dispatchEvent(new Event('repwise:dock-settled'));
-    }
-    function target(){
-      presence=p;share=s;paint();frame=0;
-      if(reduced.matches){finish();return;}
-      finishTimer=setTimeout(finish,360);
-    }
-    root.dataset.restMoving='true';
-    if(initial&&!reduced.matches)frame=requestAnimationFrame(target);
-    else target();
+    syncNav();
   }
-  function setMode(next){
-    if(!active||mode===next)return;
-    mode=next;root.dataset.restNav=mode;controls();animateTo(1,mode==='navigation'?1:0);
+  function make(kind){
+    const card=document.createElement('section');card.className='rw-dock-card';card.dataset.dockKind=kind;
+    const rest=kind==='rest';
+    card.innerHTML='<button type="button" class="rw-dock-mini" data-dock-toggle="'+kind+'"><b data-dock-time></b></button>'+
+      '<div class="rw-dock-detail"><button type="button" class="rw-dock-readout" data-dock-toggle="'+kind+'"><b data-dock-time></b><small data-dock-status></small></button>'+
+      '<div class="rw-dock-actions">'+(rest?'<button data-rx="rest-adjust|-30" aria-label="Subtract 30 seconds">&#8722;30</button><button data-rx="rest-adjust|30" aria-label="Add 30 seconds">+30</button>':'')+
+      '<button type="button" data-rx="'+(rest?'rest-pause':'session-pause')+'" data-dock-pause></button>'+
+      (rest?'<button type="button" data-rx="rest-skip" aria-label="Skip rest">'+svg(icons.skip)+'</button>':'')+'</div>'+
+      (rest?'<div class="rw-dock-progress" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div>':'')+'</div>';
+    host.append(card);return card;
   }
-  function sync(){
-    const card=host.querySelector('.rw-rest-card');
-    if(card)root.dataset.dockKind=card.hasAttribute?.('data-workout-dock')?'workout':'rest';
-    if(card&&active&&lastCard&&card!==lastCard){
-      mode='timer';root.dataset.restNav=mode;controls();animateTo(1,0);
-    }else if(card&&!active){
-      ghost?.remove();ghost=null;delete root.dataset.restExiting;active=true;mode='timer';
-      root.dataset.restNav=mode;controls();animateTo(1,0);
-    }else if(!card&&active){
-      active=false;
-      // Retain a noninteractive visual copy while the timer contracts away.
-      if(!reduced.matches&&lastCard){
-        ghost=lastCard.cloneNode(true);ghost.classList.add('rw-rest-exit');
-        ghost.setAttribute('aria-hidden','true');ghost.inert=true;stage.appendChild(ghost);
+  function render(next){
+    state=next;
+    const kinds=['workout','rest'].filter(k=>state[k]);
+    if(!state[expanded])expanded='';
+    for(const card of host.querySelectorAll('[data-dock-kind]'))if(!state[card.dataset.dockKind])card.remove();
+    for(const kind of kinds){
+      const data=state[kind],card=host.querySelector('[data-dock-kind="'+kind+'"]')||make(kind);
+      for(const time of card.querySelectorAll('[data-dock-time]'))if(time.textContent!==data.time)time.textContent=data.time;
+      const mini=card.querySelector('.rw-dock-mini');mini.setAttribute('aria-label',(kind==='rest'?'Rest timer':'Workout clock')+', '+data.time+(data.paused?', paused':'')+'. Expand');
+      const status=card.querySelector('[data-dock-status]'),label=data.paused?'Paused':kind==='rest'?'Rest':'Workout';
+      if(status.textContent!==label)status.textContent=label;
+      const pause=card.querySelector('[data-dock-pause]'),mode=data.paused?'play':'pause';
+      if(pause.dataset.mode!==mode){pause.dataset.mode=mode;pause.innerHTML=svg(icons[mode]);pause.setAttribute('aria-label',(data.paused?'Resume ':'Pause ')+kind);}
+      if(kind==='rest'){
+        const track=card.querySelector('.rw-dock-progress'),pct=Math.max(0,Math.min(100,data.progress||0)),v=String(Math.round(pct));
+        if(track.getAttribute('aria-valuenow')!==v){track.setAttribute('aria-valuenow',v);track.firstElementChild.style.transform='scaleX('+pct/100+')';}
       }
-      root.dataset.restExiting='true';controls();animateTo(0,0);
     }
-    if(card)lastCard=card;
+    if(kinds.length)root.dataset.dockCount=String(kinds.length);else delete root.dataset.dockCount;
+    setExpanded(expanded);
   }
-  let lastCard=null;
-  // Capture before the application's delegated tab handler can navigate Home.
-  document.addEventListener('click',event=>{
-    const toggle=event.target.closest?.('#n button:first-child');
-    if(active&&mode==='timer'&&toggle){event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;}
-    if(active&&event.target.closest?.('[data-rest-open]')){
-      event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;
-    }
-    if(active&&event.target.closest?.('[data-workout-expand]')){
-      event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;
-    }
-    if(active&&event.target.closest?.('[data-workout-return]')){
-      event.preventDefault();event.stopImmediatePropagation();window.RW_OPEN_ACTIVE_WORKOUT?.();setMode('timer');return;
-    }
-    if(active&&event.target.closest?.('[data-rest-mini]')){
-      event.preventDefault();event.stopImmediatePropagation();
-      // Expand the timer and return to the running workout in the same tap.
-      const shouldReturn=window.RW_IS_WORKOUT_OPEN&&!window.RW_IS_WORKOUT_OPEN();
-      setMode('timer');
-      if(shouldReturn)window.RW_OPEN_ACTIVE_WORKOUT?.();
-    }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest?.('[data-dock-toggle],.rw-nav-toggle');if(!b)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    const kind=b.dataset.dockToggle||'';setExpanded(kind&&kind!==expanded?kind:'');
   },true);
-  window.addEventListener('repwise:nav-selection',controls);
-  new MutationObserver(sync).observe(host,{childList:true});
-  new MutationObserver(controls).observe(nav,{childList:true});
-  window.addEventListener('resize',()=>{if(root.dataset.restMotion)paint();});
-  reduced.addEventListener?.('change',()=>{if(reduced.matches&&root.dataset.restMotion)animateTo(active?1:0,active&&mode==='navigation'?1:0);});
-  sync();
+  window.addEventListener('repwise:nav-selection',syncNav);
+  new MutationObserver(syncNav).observe(nav,{childList:true});
+  syncNav();window.RW_DOCK={render};
 })();

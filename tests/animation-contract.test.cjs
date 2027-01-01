@@ -1,0 +1,10 @@
+const a=require('node:assert/strict'),fs=require('node:fs'),read=f=>fs.readFileSync(f,'utf8');
+const css=read('refinements.css'),mobile=read('mobile.js'),sheet=read('week-tracker-ui.js'),gestures=read('interactions.js');
+a.match(css,/--rw-spring:320ms cubic-bezier\(\.22,1\.08,\.36,1\)/);
+a.match(css,/transform:translate3d\(var\(--rw-tab-x,0%\),0,0\)/);
+a.match(css,/transition:transform var\(--rw-settle\)/);
+a.match(css,/prefers-reduced-motion:reduce/);
+a.match(css,/\.rw-week-sheet\.closing/);a.match(sheet,/touchcancel/);
+a.match(mobile,/data\.dockExpanded|dataset\.dockExpanded/);
+a.match(mobile,/pointercancel/);a.match(gestures,/prefers-reduced-motion/);
+console.log('PASS animation contracts and accessibility');

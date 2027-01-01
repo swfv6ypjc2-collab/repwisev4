@@ -109,8 +109,11 @@ const per=Number(process.env.REPWISE_CASES_PER_FAMILY||10000),results=[];
 let passed=0,failed=0;const started=Date.now();
 for(const [name,run] of Object.entries(families)){
   const t=Date.now();let ok=0,bad=0;
-  for(let i=0;i<per;i++){try{run();ok++;}catch(e){bad++;if(bad<=2)console.error(name,i,e.message);}}
+  for(let i=0;i<per;i++){try{run();ok++;}catch(e){bad++;if(bad<=2)console.error(name,i,e.message);}
+    if(process.env.REPWISE_PROGRESS_FILE&&(i%1000===999||i===per-1)){const p=process.env.REPWISE_PROGRESS_FILE;const data={task:name,seed,passed:passed+ok,failed:failed+bad,total:per*Object.keys(families).length,elapsedMs:Date.now()-started,updatedAt:new Date().toISOString(),status:"running"};fs.writeFileSync(p+".tmp",JSON.stringify(data));fs.renameSync(p+".tmp",p);}
+  }
   passed+=ok;failed+=bad;results.push({name,passed:ok,failed:bad,ms:Date.now()-t});
 }
+if(process.env.REPWISE_PROGRESS_FILE){const p=process.env.REPWISE_PROGRESS_FILE;fs.writeFileSync(p,JSON.stringify({task:"Complete",seed,passed,failed,total:passed+failed,elapsedMs:Date.now()-started,updatedAt:new Date().toISOString(),status:failed?"failed":"passed"}));}
 console.log(JSON.stringify({seed,iterations:passed+failed,passed,failed,elapsedMs:Date.now()-started,results},null,2));
 if(failed)process.exitCode=1;

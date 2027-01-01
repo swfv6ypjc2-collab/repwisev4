@@ -97,7 +97,7 @@
     }
     nav.addEventListener('pointerdown',e=>{
       const button=e.target.closest('button');
-      if(e.button!==0||!button||root.dataset.restNav==='timer')return;
+      if(e.button!==0||!button?.matches('[data-a]')||root.dataset.dockExpanded)return;
       const box=nav.getBoundingClientRect(),inset=navInset(),w=box.width-nav.clientLeft*2-inset*2;
       if(w<=0)return;
       const slot=(e.clientX-box.left-nav.clientLeft-inset)/w*4-.5;
