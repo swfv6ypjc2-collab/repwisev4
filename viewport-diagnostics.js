@@ -3,6 +3,26 @@
   if (!/\/staging\/(?:index\.html)?$/.test(window.location.pathname)) return;
   const colors = { html: '#ff1744', body: '#ff9100', root: '#245bff', scroll: '#00c68a' };
   const id = 'rw-viewport-color-tools';
+  const launchSamples = [], launchTime = Date.now();
+  function sampleLaunch() {
+    const viewport = window.visualViewport, stage = document.getElementById('app-stage')?.getBoundingClientRect();
+    launchSamples.push(`${Date.now() - launchTime} ms: inner ${window.innerHeight}, visual ${viewport?.height?.toFixed(1) ?? 'n/a'}, root ${stage?.height?.toFixed(1) ?? 'n/a'}`);
+  }
+  sampleLaunch();
+  for (const delay of [250, 750, 1500, 3000]) window.setTimeout?.(sampleLaunch, delay);
+  function viewportUnits() {
+    const probe = document.createElement('div'), rows = [];
+    probe.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;box-sizing:content-box;width:0;padding:0;border:0;margin:0;min-height:0;max-height:none;';
+    document.body.append(probe);
+    try {
+      for (const unit of ['100vh', '100lvh', '100dvh', '100svh']) {
+        if (!window.CSS?.supports('height', unit)) { rows.push([unit, 'Unsupported']); continue; }
+        probe.style.height = unit;
+        rows.push([unit, `${probe.getBoundingClientRect().height.toFixed(1)} px`]);
+      }
+      return rows;
+    } finally { probe.remove(); }
+  }
   function rect(element) {
     if (!element) return 'Unavailable';
     const r = element.getBoundingClientRect();
@@ -28,6 +48,7 @@
         ['HTML bounds', rect(html)], ['Body bounds', rect(body)], ['Application root bounds', rect(stage)],
         ['Scroll container bounds', rect(scroll)], ['Scroll container clientHeight', scroll ? `${scroll.clientHeight} px` : 'Unavailable'],
         ['Safe area top', safe.paddingTop], ['Safe area bottom', safe.paddingBottom],
+        ...viewportUnits(), ...launchSamples.map((value, index) => [`Launch sample ${index + 1}`, value]),
         ['Viewport meta', meta('viewport')], ['Apple capable', meta('apple-mobile-web-app-capable')],
         ['Apple status bar style', meta('apple-mobile-web-app-status-bar-style')], ['Theme color', meta('theme-color')],
         ['Manifest URL', document.querySelector('link[rel="manifest"]')?.href || 'Not set']

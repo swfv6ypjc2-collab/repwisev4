@@ -307,6 +307,16 @@ html, body { background-color: var(--rw-bg); }
   .rx-keyboard #n, .rx-keyboard #r { display: none; }
   .rx-keyboard #v { padding-bottom: 12px; scroll-padding-bottom: 12px; }
 }
+/* Installed iOS experiment. Some WebKit versions report a shorter dynamic
+   viewport at launch. Size the root and shell together using the large vh
+   viewport, and allow WebKit's resize to propagate naturally. Browser tabs
+   retain the dynamic viewport above. No safe-area inset is added to height. */
+@media (max-width: 600px) {
+  html.rx-standalone, html.rx-standalone body { height: 100vh; min-height: 100vh; }
+  html.rx-standalone #app-stage { height: 100vh; }
+  html.rx-standalone.rx-keyboard, html.rx-standalone.rx-keyboard body { height: auto; min-height: 0; }
+  html.rx-standalone.rx-keyboard #app-stage { height: var(--rx-visual-height, 100dvh); }
+}
 @media (prefers-reduced-motion: reduce) {
   #n { --rw-nav-progress: 1 !important; }
 }

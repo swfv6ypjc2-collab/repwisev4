@@ -1,3 +1,14 @@
+## Current acceptance ? v65 edge-to-edge experiment
+
+- [x] Add requested Apple status-bar metadata and retain viewport-fit=cover.
+- [x] Size standalone root and shell with 100vh, with safe areas applied once to controls/content.
+- [x] Record viewport units and launch samples in diagnostics.
+- [x] Run 21 regression suites and isolated browser checks.
+- [ ] Reinstall and confirm actual iPhone scroll content reaches the physical bottom.
+- [ ] Compare fresh launch and settled viewport measurements.
+
+---
+
 ## Current acceptance ? v64 viewport investigation
 
 - [x] Capture requested viewport and safe-area measurements on demand.

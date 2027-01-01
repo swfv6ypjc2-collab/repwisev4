@@ -1,3 +1,13 @@
+## Current checkpoint ? v65 standalone viewport experiment
+
+- Restored Apple capable=yes and status-bar-style=black-translucent with viewport-fit=cover. Mobile installed mode uses 100vh for HTML, body and app shell together. Browser tabs retain 100dvh; safe-area padding stays on the scroll content and pill positioning only. Keyboard behavior retains visual-viewport sizing. Navigation animation and dimensions are unchanged.
+- User reported 844 px screen, 797 px viewport, 47 px top inset and orange body-colored strip with green scroll content. Canvas background painting can extend beyond the scrollport. This does not establish that content can paint or receive input there.
+- A reported 100vh workaround on one device motivates this experiment: https://livingsparks10.github.io/ios-pwa-status-bar-gap/. WebKit also tracks related standalone problems at https://bugs.webkit.org/show_bug.cgi?id=316008 and https://bugs.webkit.org/show_bug.cgi?id=313800. Behavior may depend on iOS and install-time configuration.
+- Diagnostics now include 100vh, 100lvh, 100dvh, 100svh and launch samples through three seconds. Copy report after a fresh Home Screen installation and compare the visible strip.
+- All 21 Node suites and isolated Edge standalone simulation passed. Physical iPhone rendering remains unverified. User said existing local data is not needed for reinstall. Production unchanged.
+
+---
+
 ## Current checkpoint ? v64 physical viewport diagnostics (staging only)
 
 - The reported bottom strip remains unresolved on the user's iPhone. No physical device measurements have been received. Desktop emulation cannot determine iOS compositor bounds.
