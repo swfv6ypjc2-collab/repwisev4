@@ -47,7 +47,7 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
   };
   const check=(ok,label)=>{if(ok){report.passed++;return;}throw Error(label);};
   const fixture=async()=>{await ev("d.now=null;d.pendingCompletion=null;d.past=[];d.routines=[{id:777,n:'Test routine',days:[{n:'Push',rwDayId:'push',e:[{n:'Bench Press'}]},{n:'Legs',rwDayId:'legs',e:[]}],week:[0,0,0,0,0,1,-1]}];d.rid=777;d.days=d.routines[0].days;d.week=d.routines[0].week;save();draw();true");await tab('Home');};
-  await send('Runtime.enable');await send('Page.enable');await send('Performance.enable');
+  await send('Runtime.enable');await send('Page.enable');await send('Page.bringToFront');await send('Performance.enable');
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
   await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'standalone',{value:true,configurable:true})"});
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/staging/'});await until("!!document.querySelector('.rw-product-home')&&!!navigator.serviceWorker.controller&&!!window.RepwiseUpdateUI?.installedVersion()");
@@ -82,6 +82,18 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
    },
    updates:async()=>{await tab('Home');await click('[data-a="settings"]');await until("!!document.querySelector('[data-release-action=check]')");await ev("window.checkRepwiseUpdate()");const status=await ev("document.querySelector('.rw-update-inline-status')?.textContent");check(status?.includes('up to date'),'inline update result: '+status);await tab('Home');},
    history:async()=>{await tab('History');check(await ev("document.querySelector('#v h1')?.textContent==='History'"),'history root');await tab('Insights');check(await ev("document.querySelectorAll('.rw-product-insight-link').length===4"),'insights links');},
+   calendar:async()=>{
+    await fixture();await tab('History');
+    await ev("sel='';d.past=[{id:'calendar-a',name:'First',date:new Date().toISOString(),sets:[]},{id:'calendar-b',name:'Second',date:new Date().toISOString(),sets:[]}];draw();true");
+    await click('[data-hc="open"]');
+    const day=await ev("RepwiseHistory.dayKey(new Date())");
+    await click('[data-hc="pick"][data-value="'+day+'"]');
+    await until("!document.querySelector('.rw-hc-dialog').open");
+    check(await ev("document.querySelectorAll('.rw-hc-month').length===12&&document.querySelectorAll('.rw-hc-results .rw-history-session').length===2"),'calendar selection');
+    await click('[data-hc="clear"]');
+    check(await ev("document.querySelector('.rw-hc-results h2').textContent==='Recent workouts'"),'calendar clear');
+    await ev("d.past=[];save();draw();true");
+   },
    logging:async()=>{
     await fixture();await tab('Training');await click('[data-rx="unplanned-start"]');
     await until("!!d.now&&!!document.querySelector('.rx-add')");await click('.rx-add summary');

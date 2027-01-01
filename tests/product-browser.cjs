@@ -88,14 +88,31 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const tabClick=async name=>ev("(()=>{const b=[...document.querySelectorAll('#n button')].find(b=>b.textContent.trim()==="+JSON.stringify(name)+");if(!b)return false;b.click();return true})()");
   await tabClick('History');
   await until("!!document.querySelector('.rw-history-page')");
-  await ev("window.__historyPast=d.past;d.past=[{id:'hc-a',name:'First session',date:new Date(new Date().getFullYear()-1,1,15,12).toISOString(),sets:[]},{id:'hc-b',name:'Second session',date:new Date(new Date().getFullYear()-1,1,15,13).toISOString(),sets:[]}];sel='';draw();true");
+  await ev("window.__historyPast=d.past;d.past=[{id:'hc-a',name:'First session',date:new Date(2024,1,15,12).toISOString(),sets:[]},{id:'hc-b',name:'Second session',date:new Date(2024,1,15,13).toISOString(),sets:[]}];sel='';draw();true");
   check(await ev("document.querySelectorAll('.rw-hc-month').length===12&&!document.querySelector('.rw-history-page .g')"),'History shows only the calendar-year activity');
-  await click('[data-hc="year-prev"]');
-  const historyDay=await ev("String(new Date().getFullYear()-1)+'-02-15'");
+  for(let i=0;i<10&&(await ev("+document.querySelector('.rw-hc-nav b').textContent"))>2024;i++)await click('[data-hc="year-prev"]');
+  const historyDay='2024-02-15';
   await click('[data-hc="day"][data-value="'+historyDay+'"]');
-  check(await ev("document.querySelector('.rw-hc-picker b').textContent.includes('"+String(new Date().getFullYear()-1)+"')&&document.querySelectorAll('.rw-hc-results .rw-history-session').length===2"),'Annual date synchronizes selector and all sessions');
+  check(await ev("document.querySelector('.rw-hc-picker b').textContent.includes('2024')&&document.querySelectorAll('.rw-hc-results .rw-history-session').length===2"),'Annual date synchronizes selector and all sessions');
   await click('[data-hc="open"]');
   check(await ev("document.querySelector('.rw-hc-dialog').open"),'Date picker opens in a sheet');
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  const previousTheme=await ev("document.documentElement.dataset.theme");
+  for(const theme of ['light','dark']){
+   await ev("document.documentElement.dataset.theme='"+theme+"';true");await sleep(300);
+   const clip=await ev("(()=>{const r=document.querySelector('.rw-hc-dialog').getBoundingClientRect();return {x:Math.ceil(r.x)+12,y:Math.ceil(r.y)+12,width:340,height:260,scale:1}})()");
+   const shot=await send('Page.captureScreenshot',{format:'png',clip,fromSurface:true});
+   const file=path.join(__dirname,'baselines','history-picker-'+theme+'.png');
+   if(process.env.REPWISE_UPDATE_BASELINES){fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,Buffer.from(shot.data,'base64'));}
+   else{
+    check(fs.existsSync(file),'History picker baseline '+theme);
+    const ref=fs.readFileSync(file).toString('base64');
+    const diff=await ev("(async()=>{const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src='data:image/png;base64,'+s});const [a,b]=await Promise.all([load('"+shot.data+"'),load('"+ref+"')]);if(a.width!==b.width||a.height!==b.height)return 1;const c=document.createElement('canvas');c.width=a.width;c.height=a.height;const x=c.getContext('2d');x.drawImage(a,0,0);const p=x.getImageData(0,0,c.width,c.height).data;x.clearRect(0,0,c.width,c.height);x.drawImage(b,0,0);const q=x.getImageData(0,0,c.width,c.height).data;let bad=0;for(let i=0;i<p.length;i+=4)if(Math.max(Math.abs(p[i]-q[i]),Math.abs(p[i+1]-q[i+1]),Math.abs(p[i+2]-q[i+2]))>35)bad++;return bad/(p.length/4)})()");
+    check(diff<.20,'History picker visual difference '+theme+' '+diff);
+   }
+  }
+  await ev("document.documentElement.dataset.theme="+JSON.stringify(previousTheme||'dark')+";true");
+  await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
   await click('[data-hc="month-next"]');
   await click('[data-hc="month-prev"]');
   await click('[data-hc="pick"][data-value="'+historyDay+'"]');
