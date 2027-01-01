@@ -2,6 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('nod
 const source=fs.readFileSync('enhancements.js','utf8');
 const cut=(a,b)=>{const i=source.indexOf(a),j=source.indexOf(b,i);assert.ok(i>=0&&j>i,a);return source.slice(i,j)};
 const ctx={d:{past:[],now:{runningSince:Date.now()-1000,elapsedMs:0,ex:[{n:'Bench Press',m:'Chest',sets:[{ok:false,wt:20,reps:8},{ok:false,wt:20,reps:8}]}]},auto:true},rest:0,restLen:15,rwPausedRemaining:0,rxScreen:'',rxStack:[],tab:'Training',rxReceiptGroup:null,units:'kg',saves:0,confirm:()=>true,alert:()=>{throw Error('Unexpected alert')},save(){ctx.saves++},draw(){},tick(){},rxHaptic(){},rxMeta:()=>({primary:['Chest'],secondary:[]}),rxWeights:()=>[{m:'Chest',w:1}],rxExNote:()=>'',rxHasEntered:s=>!!s.ok,restFor:()=>15,$:()=>({scrollTop:0,innerHTML:''})};
+ctx.rxChosenRest=(ex,s)=>ctx.restFor(ex,s);
 ctx.rxSessionElapsed=()=>ctx.d.now?(ctx.d.now.elapsedMs||0)+(ctx.d.now.runningSince?Date.now()-ctx.d.now.runningSince:0):0;
 ctx.rxPersistRest=()=>{ctx.d.restState=ctx.rest?{endsAt:ctx.rest}:ctx.rwPausedRemaining?{pausedRemainingSec:ctx.rwPausedRemaining}:null;ctx.save()};
 vm.createContext(ctx);

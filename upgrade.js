@@ -68,7 +68,7 @@ function rwSettingsView(){
     </section>
     <div class="rw-settings-section-title">YOUR DATA</div><section class="rw-settings-card">
       ${row('Export Data','Download your workouts, routines and measurements',`<button class="rw-value" data-rw="export">Export JSON ↗</button>`)}
-      ${row('Reset App Data','Permanently clear locally saved workout data',`<button class="rw-danger" data-rw="reset">${rwResetArmed?'Confirm reset':'Reset data'}</button>`)}
+      ${row('Reset App Data','Permanently clear locally saved workout data',`<span class="rw-confirm-actions"><button class="rw-danger" data-rw="reset">${rwResetArmed?'Confirm reset':'Reset data'}</button>${rwResetArmed?'<button data-rw="reset-cancel">Cancel</button>':''}</span>`)}
     </section>
     ${new URL(document.baseURI).pathname.includes('/staging/') ? `<div class="rw-settings-section-title">STAGING TOOLS · Deferred update retry</div><section class="rw-settings-card">
       ${row('Check for updates','Check for a newer installed update',`<button type="button" class="rw-value" onclick="window.checkRepwiseUpdate?.()">Check for updates</button>`)}
@@ -144,6 +144,7 @@ document.addEventListener('click',e=>{
   if(action==='export'){
     const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='repwise-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
+  if(action==='reset-cancel'){rwResetArmed=false;draw();return;}
   if(action==='reset'){
     if(!rwResetArmed){rwResetArmed=true;draw();return;}
     window.rxClearRest?.();

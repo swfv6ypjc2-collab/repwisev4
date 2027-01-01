@@ -1,3 +1,7 @@
+## v80 staging only
+
+Refined Home weekly progress, search return behavior, header spacing, cardio entry, confirmation controls and rest setup. See OPTIMIZATION-REPORT.md for the ongoing verification log.
+
 ## v79 staging only
 
 Workout Details no longer repeats the anatomy viewer. Interface text is nonselectable, and tapping the current tab scrolls to the top.

@@ -1,3 +1,10 @@
+## v80 staging checklist
+
+- [ ] Search the exercise library, open a result and go back. The search should be empty. Press Done on the keyboard to dismiss it.
+- [ ] Check the Home weekly card against the active routine and completed sessions.
+- [ ] Check the centered Home header, Settings spacing, cardio-only start and unplanned workout.
+- [ ] Check delete confirmation and Cancel using test data.
+
 ## v79 staging checklist
 
 - [ ] Workout Details has no duplicate body viewer. Workout insights still opens the body viewer. Back does not return to Workout Complete.

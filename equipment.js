@@ -51,6 +51,8 @@
     // machine into a generic machine or guess from very short fragments.
     if(!text||text.length>40||/\b(press|curl|extension|row|squat|pulldown)\b/.test(text))return null;
     const aliases=[...types.map(x=>[clean(x),x]),['dumbbells','Dumbbell'],['barbells','Barbell'],['kettlebells','Kettlebell'],['band','Bands'],['resistance bands','Bands'],['treadmills','Treadmill'],['exercise bike','Bike']];
+    const prefix=aliases.filter(([label])=>text.length>=3&&label.startsWith(text)).sort((a,b)=>a[0].length-b[0].length);
+    if(prefix.length)return prefix[0][1];
     const candidates=aliases.map(([label,type])=>({type,d:distance(text,label),label})).filter(x=>x.label.length>=4&&x.d<=2&&x.d/Math.max(text.length,x.label.length)<=.27).sort((a,b)=>a.d-b.d);
     return candidates[0]?.type||null;
   }

@@ -522,3 +522,59 @@ body { -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 input, textarea, [contenteditable="true"], [contenteditable=""] {
   -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
 }
+
+/* Shared header spacing and safe-area clearance. */
+@media (min-width:601px) {
+  #app-stage { inset:0; }
+  #v { max-width:960px; padding:24px clamp(20px,4vw,44px) calc(var(--rw-nav-height) + var(--rw-nav-bottom) + 16px); }
+}
+#v .rx-compact-home .rx-compact-header {
+  display:grid; grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr);
+  align-items:center; min-height:48px; margin:0 0 18px; gap:8px;
+}
+#v .rx-compact-home .rx-brand { grid-column:2; grid-row:1; display:flex; align-items:center; gap:10px; }
+#v .rx-compact-home .rw-home-mark { display:block; width:36px; height:36px; border-radius:11px; }
+#v .rx-compact-home .rx-brand h1 { margin:0; font-size:clamp(22px,4vw,28px); font-weight:750; letter-spacing:-.045em; line-height:1.15; }
+#v .rx-compact-home .rx-compact-header > button { grid-column:3; grid-row:1; justify-self:end; min-width:44px; min-height:44px; margin:0; }
+#v .rw-page-head { min-height:48px; gap:12px; margin:0 0 18px; align-items:center; }
+#v .rw-page-head h1 { margin:0; line-height:1.2; }
+#v .rw-page-head .rw-back { min-width:44px; min-height:44px; }
+@media (max-width:600px) {
+  #v, .rx-keyboard #v { padding-top:calc(env(safe-area-inset-top, 0px) + 18px); }
+}
+.rx-week-overview { display:grid; gap:12px; }
+.rx-week-heading,.rx-week-progress,.rx-cardio-entry,.rx-pre-rest { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+#v .rx-week-heading h2,#v .rx-cardio-entry h2 { margin:3px 0 0; }
+#v .rw-week-link { min-height:40px; white-space:nowrap; }
+.rx-week-progress { justify-content:flex-start; align-items:baseline; gap:8px; color:var(--rw-muted); }
+.rx-week-progress b { color:var(--rw-text); font-size:24px; letter-spacing:-.04em; }
+.rx-week-track { height:6px; border-radius:20px; background:var(--rw-border); overflow:hidden; }
+.rx-week-track i { display:block; height:100%; border-radius:inherit; background:var(--rw-purple); transition:width .35s ease; }
+.rx-week-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px; }
+.rx-week-days div { display:grid; justify-items:center; gap:4px; padding:7px 2px; border:1px solid var(--rw-border); border-radius:12px; color:var(--rw-muted); }
+.rx-week-days .done { color:var(--rw-lilac); background:#8b5cf61f; }
+.rx-week-days .today { border-color:var(--rw-purple); }
+.rx-pre-rest { margin:12px 0 18px; padding:12px; border:1px solid var(--rw-border); border-radius:16px; }
+.rx-pre-rest select { min-height:44px; }
+.rx-library-categories { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:12px 0; }
+.rx-library-categories .rx-categories { margin:0; }
+.rx-cardio-entry { margin-top:16px; }
+.rx-search-box { overflow-anchor:none; }
+.rx-search-results { min-height:120px; max-height:min(42vh,380px); overflow-y:auto; overscroll-behavior:contain; overflow-anchor:none; }
+#rx-lib-results { overflow-anchor:none; }
+.rx-discard-actions { display:flex; justify-content:center; margin:18px 0; }
+.rw-confirm-actions { display:inline-flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+#v .rw-confirm-actions button,#v [data-rx="discard-live"],#v [data-rx="cancel-live-discard"],
+#v [data-rx="clear-workouts"],#v [data-rx="clear-workouts-cancel"],#v [data-rx="cancel-discard"],
+#v [data-rx="discard-completion"] {
+  min-height:44px; min-width:104px; padding:10px 14px; border-radius:12px; font-size:14px; line-height:1.2;
+}
+.rw-discard-actions { gap:8px; }
+.rw-setting-row .rw-confirm-actions { flex-shrink:0; }
+#v button { transition-timing-function:cubic-bezier(.2,.8,.25,1); }
+#v button:active { transform:scale(.97); }
+#n[data-tab-settle]::before { transition-timing-function:cubic-bezier(.2,.9,.3,1.1); }
+@media (prefers-reduced-motion:reduce) {
+  #v button:active { transform:none; }
+  .rx-week-track i { transition:none; }
+}

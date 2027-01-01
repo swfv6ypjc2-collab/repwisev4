@@ -20,3 +20,5 @@ console.log('PASS equipment selection, variations, specific machines and stable 
 assert.equal(equipment.suggest('dumbbel'),'Dumbbell');
 assert.equal(equipment.suggest('tredmill'),'Treadmill');
 assert.equal(equipment.suggest('leg press machine'),null);
+
+assert.equal(equipment.suggest('stair'),'Stair climber');

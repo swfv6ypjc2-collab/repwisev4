@@ -56,7 +56,8 @@
     const suggestion=RW_EQUIPMENT.suggest(text),selected=normalizeEquipment(prefs.equipment);
     const duplicate=entries.some(x=>x.toLowerCase()===text.toLowerCase());
     const dialog=document.createElement('dialog');dialog.className='rw-equipment-dialog';
-    const title=document.createElement('h2');title.textContent=suggestion?'Did you mean '+suggestion+'?':'Review equipment';
+    const exact=!!suggestion&&(RW_EQUIPMENT.identify(text)===suggestion||suggestion.toLowerCase().startsWith(text.toLowerCase()));
+    const title=document.createElement('h2');title.textContent=suggestion&&selected.includes(suggestion)?'Looks like you already have '+suggestion:suggestion?(exact?'Equipment match: '+suggestion:'Did you mean '+suggestion+'?'):'Review equipment';
     const detail=document.createElement('p');detail.textContent=suggestion&&selected.includes(suggestion)?'This equipment is already selected.':duplicate?'This item is already added.':suggestion?'Add the matching equipment to your profile.':'Add this as a custom equipment name.';
     dialog.append(title,detail);
     function close(){dialog.remove();}
