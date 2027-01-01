@@ -25,6 +25,17 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const appearance=()=>ev('document.documentElement.dataset.theme');
   const navStyle=()=>ev("(()=>{const s=getComputedStyle(document.getElementById('n'));return [s.backdropFilter,s.backgroundColor,s.getPropertyValue('--rw-glass-tint').trim()]})()");
   check(await ev("document.documentElement.classList.contains('rx-standalone')"),'standalone mode simulation');
+  const tabX=()=>ev("new DOMMatrix(getComputedStyle(document.getElementById('n'),'::before').transform).m41");
+  for(const name of ['Training','Insights','History','Home']){
+    const from=await tabX();
+    await ev("document.querySelector('[data-a=\"tab,"+name+"\"]').click()");
+    await sleep(130);
+    const mid=await tabX();
+    await sleep(450);
+    const end=await tabX();
+    console.log('INFO tab motion',name,{from,mid,end});
+    check(Math.abs(end-from)>5&&Math.abs(mid-from)>1&&Math.abs(mid-end)>1,'sliding tab highlight to '+name);
+  }
   await media([{name:'prefers-color-scheme',value:'dark'}]);
   check(await appearance()==='dark','system dark appearance');
   let style=await navStyle();check(style[0].includes('blur(12px)')&&!!style[2],'blur and adaptive tint on navigation');

@@ -35,8 +35,8 @@
 :root[data-theme] #n button { color: var(--rw-glass-ink); }
 :root[data-theme] #n button.on {
   color: var(--rw-glass-selected-ink);
-  background: var(--rw-glass-selected);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+  background: transparent;
+  box-shadow: none;
 }
 :root[data-theme] #r .rw-rest-actions button {
   background: rgba(255,255,255,.10);
@@ -76,4 +76,39 @@
     backdrop-filter: none;
   }
   :root[data-theme] #n button.on { outline: 2px solid Highlight; color: Highlight; }
+}
+
+/* A single moving highlight stays in place when the tab buttons are replaced. */
+#n button { position: relative; z-index: 1; }
+#n::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 999px;
+  background: var(--rw-glass-selected);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+  width: var(--rw-tab-w, 0px);
+  height: var(--rw-tab-h, 0px);
+  transform: translate(var(--rw-tab-x, 0px), var(--rw-tab-y, 0px));
+  opacity: 0;
+  transition: transform 420ms cubic-bezier(.22,1.22,.36,1), width 420ms ease, height 420ms ease, opacity 160ms ease;
+}
+#n[data-tab-ready="true"]::before { opacity: 1; }
+#n[data-tab-snap]::before { transition: none; }
+:root[data-rest-nav="timer"]:not([data-rest-exiting]) #n::before { opacity: 0; }
+@keyframes rw-tab-bounce {
+  0%, 100% { transform: scale(1); }
+  48% { transform: scale(1.14); }
+  75% { transform: scale(.97); }
+}
+#n .rw-tab-bounce svg { animation: rw-tab-bounce 420ms cubic-bezier(.2,.75,.3,1); }
+@media (prefers-reduced-motion: reduce) {
+  #n::before { transition: none; }
+  #n .rw-tab-bounce svg { animation: none; }
+}
+@media (forced-colors: active) {
+  #n::before { background: Highlight; box-shadow: none; }
 }

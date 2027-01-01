@@ -30,6 +30,45 @@
     frame = requestAnimationFrame(tick);
   }
   paint(1);
+  // Keep a single selection surface alive while the app re-renders its tabs.
+  // Its position follows the selected button, including during dock resizing.
+  let selectedTab = '', tabTimer = 0, tabAnimatingUntil = 0;
+  function placeTabIndicator(animate = false) {
+    const button = nav?.querySelector?.('button.on');
+    if (!button) return;
+    const box = nav.getBoundingClientRect(), tabBox = button.getBoundingClientRect();
+    if (!box.width || !tabBox.width) return;
+    const name = button.dataset.a;
+    const changed = !!selectedTab && name !== selectedTab;
+    // Some routes render navigation more than once. Leave an in-flight
+    // transition alone when the selected destination has not changed.
+    if (animate && selectedTab === name) return;
+    if ((!animate || !changed) && performance.now() >= tabAnimatingUntil) nav.dataset.tabSnap = 'true';
+    nav.style.setProperty('--rw-tab-x', (tabBox.left - box.left - nav.clientLeft) + 'px');
+    nav.style.setProperty('--rw-tab-y', (tabBox.top - box.top - nav.clientTop) + 'px');
+    nav.style.setProperty('--rw-tab-w', tabBox.width + 'px');
+    nav.style.setProperty('--rw-tab-h', tabBox.height + 'px');
+    nav.dataset.tabReady = 'true';
+    if (nav.dataset.tabSnap) {
+      getComputedStyle(nav, '::before').transform;
+      delete nav.dataset.tabSnap;
+    }
+    if (animate && changed) {
+      tabAnimatingUntil = performance.now() + 450;
+      clearTimeout(tabTimer);
+      button.classList.remove('rw-tab-bounce');
+      void button.offsetWidth;
+      button.classList.add('rw-tab-bounce');
+      tabTimer = setTimeout(() => button.classList.remove('rw-tab-bounce'), 450);
+    }
+    selectedTab = name;
+  }
+  if (nav) {
+    new MutationObserver(() => placeTabIndicator(true)).observe(nav, { childList: true });
+    if (window.ResizeObserver) new ResizeObserver(() => placeTabIndicator()).observe(nav);
+    window.addEventListener('resize', () => placeTabIndicator());
+    placeTabIndicator();
+  }
   scroller?.addEventListener('scroll', () => {
     if (!frame) frame = requestAnimationFrame(tick);
   }, { passive: true });

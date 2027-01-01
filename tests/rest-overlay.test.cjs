@@ -11,6 +11,7 @@ class Observer{constructor(fn){this.fn=fn;}observe(el){observers.push([el,this.f
 vm.runInNewContext(read('rest-overlay.js'),{document,window,MutationObserver:Observer,cancelAnimationFrame(){},performance:{now:()=>0}});
 card={};observers[0][1]();
 assert.equal(root.dataset.restNav,'timer');assert.equal(props['--rw-rest-nav-width'],'58.00px');
+assert.equal(props['--rw-rest-nav-left'],'318.00px');
 assert.equal(props['--rw-rest-timer-width'],'296.00px');assert.equal(buttons[0]['aria-label'],'Expand navigation');
 assert.equal(buttons[1].inert,true);assert.equal(mini.tabIndex,-1);
 let stopped=0;

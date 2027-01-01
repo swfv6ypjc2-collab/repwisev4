@@ -1,3 +1,11 @@
+## v68 navigation motion (staging only)
+
+- Rest controls now grow on the left while the Home circle moves to the right. Both glass surfaces share the same height and bottom alignment. Expanded navigation remains on the right with the compact countdown on the left.
+- A persistent selection highlight slides between all four tabs with a small spring overshoot. The selected icon settles with a subtle bounce. Reduced-motion preferences disable the decorative animation.
+- Physical iPhone rendering and touch feel still require review. Production is unchanged.
+
+---
+
 ## v67 coordinated rest timer and navigation (staging only)
 
 - The rest timer and navigation share a single floating row. During rest, Home becomes an expansion control and the timer takes the remaining width. Expanding navigation condenses the timer to a tappable countdown. Neither action changes the current page.

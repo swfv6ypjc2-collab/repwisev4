@@ -351,7 +351,7 @@ html, body { background-color: var(--rw-bg); }
   position: absolute; opacity: 0; pointer-events: none;
 }
 :root[data-rest-motion] #r, .rw-rest-exit {
-  position: fixed; inset: auto var(--rw-rest-side) var(--rw-rest-base) auto;
+  position: fixed; inset: auto auto var(--rw-rest-base) var(--rw-rest-side);
   width: var(--rw-rest-timer-width); height: var(--rw-rest-height);
   max-width: none; margin: 0; transform: none; z-index: 28;
 }

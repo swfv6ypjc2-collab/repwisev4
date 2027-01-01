@@ -14,7 +14,8 @@
     const navTarget=circle+Math.max(0,dock-2*circle-gap)*share;
     const timerTarget=Math.max(0,dock-gap-navTarget);
     const set=(key,value)=>root.style.setProperty(key,value.toFixed(2)+'px');
-    set('--rw-rest-nav-left',((w-normalWidth)/2)*(1-presence)+side*presence);
+    // The Home control travels to the right edge as the timer grows on the left.
+    set('--rw-rest-nav-left',((w-normalWidth)/2)*(1-presence)+(side+dock-navTarget)*presence);
     set('--rw-rest-nav-width',normalWidth*(1-presence)+navTarget*presence);
     set('--rw-rest-timer-width',timerTarget*presence);
     set('--rw-rest-side',side);

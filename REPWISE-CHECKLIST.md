@@ -1,3 +1,11 @@
+## v68 navigation motion
+
+- [x] Align timer and navigation surfaces at equal height, with Home on the right during rest.
+- [x] Animate the Home circle into position and slide the tab selection highlight between destinations.
+- [ ] Review motion and touch behavior on the physical iPhone.
+
+---
+
 ## v67 floating rest and navigation
 
 - [x] Rest timer and navigation exchange horizontal space in one floating row.
