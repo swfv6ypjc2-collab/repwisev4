@@ -6,7 +6,7 @@
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
   let active=false, mode='timer', presence=0, share=0, frame=0, finishTimer=0, ghost=null;
   function paint(p=presence,s=share){
-    const w=window.innerWidth, mobile=w<=600, circle=root.dataset.dockKind==='workout'?64:58, gap=8;
+    const w=window.innerWidth, mobile=w<=600, circle=58, gap=8;
     const dock=Math.min(420,Math.max(0,w-28)), side=(w-dock)/2;
     const q=Math.max(0,Math.min(1,parseFloat(nav.style.getPropertyValue('--rw-nav-progress'))||0));
     const normalWidth=mobile?w-60+28*q:Math.min(390+30*q,w-60+24*q);
@@ -107,8 +107,10 @@
     }
     if(active&&event.target.closest?.('[data-rest-mini]')){
       event.preventDefault();event.stopImmediatePropagation();
-      if(window.RW_IS_WORKOUT_OPEN&&!window.RW_IS_WORKOUT_OPEN())window.RW_OPEN_ACTIVE_WORKOUT?.();
+      // Expand the timer and return to the running workout in the same tap.
+      const shouldReturn=window.RW_IS_WORKOUT_OPEN&&!window.RW_IS_WORKOUT_OPEN();
       setMode('timer');
+      if(shouldReturn)window.RW_OPEN_ACTIVE_WORKOUT?.();
     }
   },true);
   new MutationObserver(sync).observe(host,{childList:true});

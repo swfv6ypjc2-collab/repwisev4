@@ -576,21 +576,21 @@ function rwWorkoutDockSummary(workout,history,elapsed,now){
  const working=s=>!s.w&&!s.warmup;
  const all=(workout.ex||[]).flatMap(e=>e.sets||[]).filter(working);
  const remaining=all.filter(s=>!s.ok).length;
- const names=new Set((workout.ex||[]).map(e=>(e.n||'').trim().toLowerCase()).filter(Boolean));
  const norm=x=>(x||'').trim().toLowerCase();
- const candidates=(history||[]).map(w=>{
-  const sets=(w.sets||[]).filter(working),duration=+w.durationMs||(+w.mins||0)*60000;
-  const other=new Set(sets.map(s=>norm(s.ex)).filter(Boolean));
-  const overlap=[...names].filter(n=>other.has(n)).length;
-  const similarity=overlap/Math.max(1,new Set([...names,...other]).size);
-  const sameName=norm(w.name)===norm(workout.name)&&!!norm(w.name);
-  const sameRoutine=workout.routineId!=null&&w.routineId!=null&&String(workout.routineId)===String(w.routineId);
-  const rank=sameName&&(sameRoutine||!workout.routineId)?3:sameName?2:similarity>=.5?1:0;
-  return {rank,similarity,sets:sets.length,duration,date:Date.parse(w.date)||0};
- }).filter(x=>x.rank&&x.sets>0&&Number.isFinite(x.duration)&&x.duration>0)
- .sort((a,b)=>b.rank-a.rank||b.similarity-a.similarity||b.date-a.date);
+ // A workout is the named day within its routine. Do not substitute
+ // similarly named days or workouts that merely share exercises.
+ const sameWorkout=w=>{
+  if(!norm(workout.name)||norm(w.name)!==norm(workout.name))return false;
+  if(workout.routineId!=null&&w.routineId!=null)return String(workout.routineId)===String(w.routineId);
+  if(norm(workout.routineName)&&norm(w.routineName))return norm(workout.routineName)===norm(w.routineName);
+  return workout.routineId==null&&w.routineId==null&&!norm(workout.routineName)&&!norm(w.routineName);
+ };
+ const candidates=(history||[]).filter(sameWorkout).map(w=>({
+  sets:(w.sets||[]).filter(working).length,duration:+w.durationMs||(+w.mins||0)*60000,date:Date.parse(w.date)||0
+ })).filter(x=>x.sets>0&&Number.isFinite(x.duration)&&x.duration>0)
+ .sort((a,b)=>b.date-a.date);
  if(!remaining||!candidates.length)return {remaining,finish:null,samples:0};
- const best=candidates.filter(x=>x.rank===candidates[0].rank).slice(0,8);
+ const best=candidates.slice(0,8);
  const rates=best.map(x=>x.duration/x.sets).sort((a,b)=>a-b),mid=Math.floor(rates.length/2);
  const rate=rates.length%2?rates[mid]:(rates[mid-1]+rates[mid])/2;
  // Observed time per working set includes rest. Account for elapsed time

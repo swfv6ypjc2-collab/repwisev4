@@ -1,3 +1,11 @@
+## v75 timer return and stable navigation — staging only
+
+- The compact rest clock expands and returns to the active workout in one tap, matching the workout clock shortcut. The full rest readout still expands navigation when tapped.
+- Removed tab icon bounce and overshooting selection transitions. The selection stays in its equal-width slot as the dock expands. A stronger navigation tint reduces purple content bleeding through the glass.
+- Finish estimates now require the same named workout and matching routine identity. Up to eight recent matching sessions supply the median elapsed time per working set. Remaining sets and elapsed time determine the approximate local finish time. Unmatched history produces No estimate.
+
+---
+
 ## v74 dock interaction and workout timing — staging only
 
 - Fixed pointer capture cancellation during touch dragging. The highlight and tab buttons now share equal relative slots and the same transform for drag and release. Removed pointer-triggered dock expansion and competing button-position transitions.

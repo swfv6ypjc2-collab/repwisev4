@@ -38,7 +38,7 @@
   paint(1);
   // The highlight and the buttons share four equal, relative slots. The same
   // transform is used for dragging and settling, even while the dock resizes.
-  let selectedTab='', bounceTimer=0, press=null, dragFrame=0, dragX=0, suppressUntil=0;
+  let selectedTab='', press=null, dragFrame=0, dragX=0, suppressUntil=0;
   function placeTabIndicator(animate=false){
     const button=nav?.querySelector('button.on');if(!button)return;
     const index=Array.from(nav.querySelectorAll('button')).indexOf(button);if(index<0)return;
@@ -48,11 +48,13 @@
       nav.style.setProperty('--rw-tab-stretch','1');
     }
     nav.dataset.tabReady='true';
-    if(animate&&changed){
-      clearTimeout(bounceTimer);button.classList.remove('rw-tab-bounce');
-      button.classList.add('rw-tab-bounce');
-      bounceTimer=setTimeout(()=>button.classList.remove('rw-tab-bounce'),340);
+    // A selection can slide once between slots. Expanding the dock never
+    // animates the selection away from its current slot.
+    if(animate&&changed&&!press?.held&&root.dataset.restNav!=='timer'&&!root.dataset.restMoving&&!nav.dataset.tabSettle){
+      nav.dataset.tabAnimate='true';clearTimeout(nav._tabAnimateTimer);
+      nav._tabAnimateTimer=setTimeout(()=>delete nav.dataset.tabAnimate,260);
     }
+
   }
   if(nav){
     new MutationObserver(()=>placeTabIndicator(true)).observe(nav,{childList:true});
@@ -103,7 +105,7 @@
     document.addEventListener('pointermove',e=>{
       if(!press||e.pointerId!==press.id)return;
       if(!press.held&&Math.abs(e.clientX-press.x)>3&&Math.abs(e.clientX-press.x)>Math.abs(e.clientY-press.y)){
-        press.held=true;nav.dataset.tabDrag='true';delete nav.dataset.tabSettle;
+        press.held=true;nav.dataset.tabDrag='true';delete nav.dataset.tabSettle;delete nav.dataset.tabAnimate;
       }else if(!press.held&&Math.abs(e.clientY-press.y)>12){finish(true);return;}
       if(press.held){if(e.cancelable)e.preventDefault();dragX=e.clientX;if(!dragFrame)dragFrame=requestAnimationFrame(paintDrag);}
     },{passive:false});

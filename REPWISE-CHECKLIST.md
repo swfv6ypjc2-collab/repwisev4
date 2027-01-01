@@ -1,3 +1,13 @@
+## v75 dock review
+
+- [ ] From Home, expand navigation, then tap the compact rest clock. Confirm the workout opens with the rest controls expanded.
+- [ ] Expand and collapse the dock repeatedly on each tab. Check equal spacing, a centered highlight and no icon bounce.
+- [ ] Scroll over a bright purple button. Check the dock remains readable and its tint stays consistent.
+- [ ] Compare the finish estimate with past sessions of the same workout and routine. Check No estimate when no matching history exists.
+- [ ] Verify on the installed iPhone app. Browser emulation cannot establish physical touch feel.
+
+---
+
 ## v74 dock review
 
 - [x] Automated regression suites and local Edge touch/viewport checks passed.
