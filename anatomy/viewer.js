@@ -233,7 +233,7 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   draw();raf=live?requestAnimationFrame(tick):0;}
  /* Where the camera should end up for the current selection. */
  function shot(){
-  if(home||!selected)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
+  if(!selected)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
   const parts=headsOf(gpu,selected),own=head?parts.filter(m=>matchesHead(keyOf(m))):[],focus=own.length?own:parts;
   if(!focus.length)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
   const spec=own.length?(headsFor(selected)?.find(x=>x.id===head)?.shot||{turn:14,tilt:7}):{turn:isPaired(parts)?24:14,tilt:7};

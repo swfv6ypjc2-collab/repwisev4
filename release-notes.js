@@ -8,6 +8,16 @@
   const channels = {
     staging: [
       {
+        version: 'v91', date: '2027-01-01',
+        summary: 'Refine theme contrast, navigation and anatomical selection.',
+        changes: {
+          features: [],
+          visual: ['Unified light and dark control surfaces and safe-area spacing.'],
+          performance: [],
+          fixes: ['Kept the current navigation icon visible with expanded timers.', 'Restored focused muscle framing on Home.']
+        }
+      },
+      {
         version: 'v90', date: '2027-01-01',
         summary: 'Check and review updates without interrupting your workout.',
         changes: {

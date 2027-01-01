@@ -3,6 +3,13 @@
   const root=document.documentElement,host=document.getElementById('r'),nav=document.getElementById('n');
   if(!host||!nav)return;
   let expanded='',state={workout:null,rest:null},toggle=null,iconPage='';
+  // The dock and the navigation share the same paths, even during a redraw.
+  const navPaths=window.RW_NAV_PATHS=Object.freeze({
+    Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',
+    Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',
+    Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',
+    History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'
+  });
   const icons={
     pause:'<path d="M8 5v14m8-14v14"/>',play:'<path d="m8 5 11 7-11 7z"/>',
     skip:'<path d="m5 5 10 7-10 7zM19 5v14"/>'};
@@ -11,8 +18,13 @@
     if(!toggle||!toggle.isConnected){
       toggle=document.createElement('button');toggle.type='button';toggle.className='rw-nav-toggle';toggle.setAttribute('aria-label','Expand navigation');nav.append(toggle);iconPage='';
     }
-    const current=nav.querySelector('button.on[data-a]'),page=current?.dataset.a||'';
-    if(current&&page!==iconPage){toggle.innerHTML=current.querySelector('svg')?.outerHTML||'';iconPage=page;}
+    const current=nav.querySelector('button[aria-current="page"][data-a],button.on[data-a]');
+    const selected=current?.dataset.a?.split(',')[1];
+    const page=navPaths[selected]?selected:navPaths[iconPage]?iconPage:'Home';
+    if(page!==iconPage||!toggle.querySelector('svg')){
+      toggle.innerHTML=svg('<path d="'+navPaths[page]+'"/>');iconPage=page;
+      toggle.setAttribute('aria-label','Expand navigation, current page: '+page);
+    }
     for(const b of nav.querySelectorAll('button[data-a]'))b.inert=!!expanded;
     toggle.inert=!expanded;toggle.tabIndex=expanded?0:-1;
   }

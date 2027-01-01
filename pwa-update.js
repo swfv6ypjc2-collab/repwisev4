@@ -155,7 +155,7 @@
     box.replaceChildren(); box.hidden = false;
     if (mode === 'history') {
       const all = releases.entries(releaseChannel);
-      const index = all.findIndex(item=>item.version===installedBuild);
+      const index = all.findIndex(item=>item.version===(installedBuild || all[0]?.version));
       const history = index < 0 ? [] : all.slice(index);
       if (!history.length) { const p=document.createElement('p'); p.textContent='No release history is available on this channel yet.'; box.append(p); }
       for (const item of history) {
@@ -165,7 +165,7 @@
         details.append(label, releaseContent(item,item.version)); box.append(details);
       }
     } else {
-      const version = isUpdate ? waitingBuild : installedBuild;
+      const version = isUpdate ? waitingBuild : installedBuild || releases.entries(releaseChannel)[0]?.version;
       const item = isUpdate ? waitingRelease : releases.find(releaseChannel,version);
       box.append(releaseContent(item,version || 'Installed version'));
     }
@@ -392,6 +392,7 @@
     if (!worker || !navigator.serviceWorker.controller) {
       waitingWorker = null; waitingBuild = ''; waitingRelease = null;
       document.documentElement.removeAttribute('data-repwise-update-available');
+      renderAvailableVersion();
       if (panelMode === 'notice') hidePanel(true);
       return false;
     }
@@ -404,12 +405,14 @@
     if (!candidate || !isNewerBuild(candidate, installed)) {
       waitingWorker = null; waitingBuild = ''; waitingRelease = null;
       document.documentElement.removeAttribute('data-repwise-update-available');
+      renderAvailableVersion();
       if (panelMode === 'notice') hidePanel(true);
       return false;
     }
     waitingWorker = worker; waitingBuild = candidate;
     waitingRelease = info?.build === candidate && info.channel === releaseChannel ? info.release : releases.find(releaseChannel,candidate);
     document.documentElement.setAttribute('data-repwise-update-available','true');
+    renderAvailableVersion();
     if (!updateDismissed(candidate) && !safeState().activeWorkout && ((!shownNotices.has(candidate) && !panelMode) || (panelMode === 'notice' && noticeVersion !== candidate))) showNotice();
     else if (safeState().activeWorkout && !updateDismissed(candidate)) pendingSafeNotice = true;
     return true;
@@ -579,11 +582,19 @@
     const status = row.querySelector('.rw-update-inline-status');
     if (status) status.textContent = inlineState;
   }
+  function renderAvailableVersion() {
+    const row = document.querySelector('[data-rw-latest-row]');
+    if (!row) return;
+    row.hidden = !waitingBuild;
+    const value = row.querySelector('[data-rw-latest-version]');
+    if (value) value.textContent = waitingBuild;
+  }
   function setInline(value) {
     clearTimeout(inlineTimer); inlineState = value; renderInline();
     if (value) inlineTimer = setTimeout(() => { inlineState = ''; renderInline(); }, 5000);
   }
   window.RepwiseUpdateUI = {installedVersion:()=>installedBuild || releases.entries(releaseChannel)[0]?.version || '',
+    availableVersion:()=>waitingBuild,
     openInstalled:()=>showRelease('installed'), openHistory:()=>showRelease('history')};
   document.addEventListener('click', event => {
     const action = event.target.closest?.('[data-release-action]')?.dataset.releaseAction;

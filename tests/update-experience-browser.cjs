@@ -1,8 +1,8 @@
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),cp=require('node:child_process'),os=require('node:os'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),profile=fs.mkdtempSync(path.join(os.tmpdir(),'rw-nav-')),headed=!!process.env.REPWISE_HEADED;
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.glb':'model/gltf-binary','.svg':'image/svg+xml','.png':'image/png'};
-let version=90;
-const server=http.createServer((req,res)=>{const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/staging\/?/,'')||'index.html',f=path.resolve(root,p);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');let data=fs.readFileSync(f);if(p==='sw.js')data=Buffer.from(data.toString().replace("const BUILD='v90'","const BUILD='v"+version+"'"));if(p==='release-notes.js'&&version===91)data=Buffer.from(data.toString().replace("version: 'v90'","version: 'v91'").replace('Check and review updates without interrupting your workout.','Fixture release for testing'));res.end(data);});
+let version=91;
+const server=http.createServer((req,res)=>{const p=decodeURIComponent(new URL(req.url,'http://localhost').pathname).replace(/^\/staging\/?/,'')||'index.html',f=path.resolve(root,p);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){res.writeHead(404);return res.end();}res.setHeader('Content-Type',mime[path.extname(f)]||'application/octet-stream');res.setHeader('Cache-Control','no-store');let data=fs.readFileSync(f);if(p==='sw.js')data=Buffer.from(data.toString().replace("const BUILD='v91'","const BUILD='v"+version+"'"));if(p==='release-notes.js'&&version===92)data=Buffer.from(data.toString().replace("version: 'v91'","version: 'v92'").replace('Refine theme contrast, navigation and anatomical selection.','Fixture release for testing'));res.end(data);});
 const sleep=n=>new Promise(r=>setTimeout(r,n));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
@@ -38,7 +38,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await ev("ServiceWorkerRegistration.prototype.update=__update;true");
   await click('[data-a="tab,Home"]');
   await ev("window.__updates=[];navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='REPWISE_UPDATE_PROGRESS')__updates.push(e.data)});d.past=[{id:'safe-test',name:'Test session',date:new Date().toISOString(),sets:[]}];save()");
-version=91;
+version=92;
   await ev("window.__noticeEntrances=0;document.addEventListener('animationstart',e=>{if(e.animationName==='rw-update-in'&&document.querySelector('#rw-pwa-update-layer')?.dataset.mode==='notice')__noticeEntrances++});navigator.serviceWorker.getRegistration().then(r=>r.update())");
   await until("document.querySelector('#rw-pwa-update-layer')?.dataset.mode==='notice'");
   check(await ev("document.querySelector('#rw-pwa-update-title').textContent==='Update available'"),'Update notice');
@@ -48,14 +48,25 @@ version=91;
   check(await ev("__noticeEntrances===1"),'Repeated detection has one entrance');
   await click('#rw-pwa-update-accept');
   check(await ev("document.querySelector('#rw-pwa-update-layer').dataset.mode==='confirm'"),'Review opens confirmation');
-  check(await ev("document.querySelector('.rw-release-meta').textContent.includes('v91')&&document.querySelector('.rw-release-content').textContent.includes('Fixture release')"),'Review uses waiting worker release notes');
+  check(await ev("document.querySelector('.rw-release-meta').textContent.includes('v92')&&document.querySelector('.rw-release-content').textContent.includes('Fixture release')"),'Review uses waiting worker release notes');
   for(const theme of ['light','dark']){
     await ev("rwApplyAppearance("+JSON.stringify(theme)+");true");
     check(await ev("[...document.querySelectorAll('.rw-release-group h3')].every(h=>{const a=h.querySelector('svg').getBoundingClientRect(),b=h.querySelector('span').getBoundingClientRect();return Math.abs(b.left-a.right-8)<2&&Math.abs((a.top+a.bottom)-(b.top+b.bottom))<4})"),'Release headings align in '+theme+' at 390px');
+    await sleep(300);
+    const clip=await ev("(()=>{const r=document.querySelector('#rw-pwa-update-card').getBoundingClientRect();return {x:Math.ceil(r.x)+12,y:Math.ceil(r.y)+12,width:340,height:300,scale:1}})()");
+    const shot=await send('Page.captureScreenshot',{format:'png',clip,fromSurface:true});
+    const baseline=path.join(__dirname,'baselines','release-'+theme+'.png');
+    if(process.env.REPWISE_UPDATE_BASELINES){fs.mkdirSync(path.dirname(baseline),{recursive:true});fs.writeFileSync(baseline,Buffer.from(shot.data,'base64'));}
+    else {
+      check(fs.existsSync(baseline),'Release baseline exists '+theme);
+      const ref=fs.readFileSync(baseline).toString('base64');
+      const diff=await ev("(async()=>{const load=s=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src='data:image/png;base64,'+s});const [a,b]=await Promise.all([load('"+shot.data+"'),load('"+ref+"')]);if(a.width!==b.width||a.height!==b.height)return 1;const c=document.createElement('canvas');c.width=a.width;c.height=a.height;const x=c.getContext('2d');x.drawImage(a,0,0);const p=x.getImageData(0,0,c.width,c.height).data;x.clearRect(0,0,c.width,c.height);x.drawImage(b,0,0);const q=x.getImageData(0,0,c.width,c.height).data;let bad=0;for(let i=0;i<p.length;i+=4)if(Math.max(Math.abs(p[i]-q[i]),Math.abs(p[i+1]-q[i+1]),Math.abs(p[i+2]-q[i+2]))>35)bad++;return bad/(p.length/4)})()");
+      check(diff<.20,'Release visual difference '+theme+' '+diff);
+    }
   }
   await click('#rw-pwa-update-later');
   await until("document.querySelector('#rw-pwa-update-layer').hidden");
-  check(await ev("!!JSON.parse(localStorage.getItem('repwise.update.reminders.v1'))['staging:v91']"),'Maybe Later persists reminder');
+  check(await ev("!!JSON.parse(localStorage.getItem('repwise.update.reminders.v1'))['staging:v92']"),'Maybe Later persists reminder');
   await send('Page.reload');
   await until("document.readyState==='complete'&&!!window.RepwiseUpdateUI&&!!navigator.serviceWorker.controller");
   await sleep(1300);
@@ -79,13 +90,13 @@ version=91;
   await ev("d.now=null;d.pendingCompletion=d.past[0];d.completionReceiptId=d.past[0].id;save()");
   await until("document.querySelector('#rw-pwa-update-layer')?.dataset.mode==='confirm'&&!document.querySelector('#rw-pwa-update-accept').disabled");
   await ev("setTimeout(()=>document.querySelector('#rw-pwa-update-accept').click(),50);true");
-await until("!!navigator.serviceWorker.controller&&localStorage.getItem('repwise.update.installed')==='v91'&&!!document.querySelector('#v')&&typeof d!=='undefined'");
+await until("!!navigator.serviceWorker.controller&&localStorage.getItem('repwise.update.installed')==='v92'&&!!document.querySelector('#v')&&typeof d!=='undefined'");
   await until("document.readyState==='complete'&&typeof d!=='undefined'&&d.past.some(w=>w.id==='safe-test')");
   check(await ev("d.past.some(w=>w.id==='safe-test')"),'Saved workout survives update');
   check(await ev("!d.pendingCompletion&&tab==='Home'"),'Update returns to Home without reopening completion');
-  check(await ev("!JSON.parse(localStorage.getItem('repwise.update.reminders.v1')||'{}')['staging:v91']&&!document.documentElement.hasAttribute('data-repwise-update-available')"),'Installed update clears reminder and indicator');
+  check(await ev("!JSON.parse(localStorage.getItem('repwise.update.reminders.v1')||'{}')['staging:v92']&&!document.documentElement.hasAttribute('data-repwise-update-available')"),'Installed update clears reminder and indicator');
   await ev("window.RepwiseUpdateUI.openInstalled()");
-  check(await ev("document.querySelector('.rw-release-content').textContent.includes('v91')"),'Installed release notes');
+  check(await ev("document.querySelector('.rw-release-content').textContent.includes('v92')"),'Installed release notes');
   await click('#rw-pwa-update-later');
   await ev("window.RepwiseUpdateUI.openHistory()");
   check(await ev("document.querySelectorAll('.rw-release-content details').length>=2"),'Expandable release history');

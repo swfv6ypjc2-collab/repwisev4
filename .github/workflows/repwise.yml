@@ -82,6 +82,10 @@ jobs:
         env:
           REPWISE_BROWSER: google-chrome
         run: node tests/update-experience-browser.cjs
+      - name: Run seeded interaction smoke test
+        env:
+          REPWISE_BROWSER: google-chrome
+        run: node tests/quality-soak-browser.cjs --rounds=12 --seed=83721
       - name: Verify recovery map in browser
         env:
           REPWISE_BROWSER: google-chrome

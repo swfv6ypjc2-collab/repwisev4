@@ -87,6 +87,7 @@ html[data-repwise-update-available] .rw-update-dot{display:block}
 }
 .rw-update-inline-status { display:inline; margin-left:8px; font-size:12px; color:var(--rw-muted); font-weight:500; }
 .rw-update-inline-status:empty { display:none; }
+[data-rw-latest-row][hidden] { display:none!important; }
 .rw-update-spinner { display:none; width:16px; height:16px; flex:none; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; color:var(--rw-lilac); }
 .rw-release-row.is-checking .rw-update-spinner { display:block; animation:rw-update-spin 700ms linear infinite; }
 .rw-release-row.is-checking .rw-disclosure,.rw-release-row.is-checking .rw-update-dot { display:none; }

@@ -1,6 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
 const app=fs.readFileSync('enhancements.js','utf8'),viewer=fs.readFileSync('anatomy/viewer.js','utf8');
-assert.match(app,/const icons=\{Home:.*Insights:.*History:/);
+const dock=fs.readFileSync('rest-overlay.js','utf8');
+assert.match(app,/const icons=window\.RW_NAV_PATHS/);
+for(const name of ['Home','Training','Insights','History'])assert.match(dock,new RegExp(name+":'M"));
 assert.match(app,/\['Home','Training','Insights','History'\]/);
 for(const id of ['chest_upper','chest_mid','chest_lower'])assert.ok(viewer.includes(id));
 assert.match(app,/const sectionRow=id=>summary.rows.find/);

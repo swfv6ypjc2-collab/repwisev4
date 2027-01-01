@@ -1182,7 +1182,7 @@ draw=function(){
  const nav=$('n');let navChanged=false;
  if(nav&&!nav.querySelector('[data-a="tab,Insights"]')){
   navChanged=true;
-  const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'};
+  const icons=window.RW_NAV_PATHS;
   nav.innerHTML=Object.entries(icons).map(([name,icon])=>'<button class="'+(tab===name?'on':'')+'" data-a="tab,'+name+'" '+(tab===name?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg><span>'+name+'</span></button>').join('');
  }
  if(nav)for(const button of nav.querySelectorAll('[data-a^="tab,"]')){

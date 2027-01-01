@@ -104,7 +104,9 @@
       if(name==='Check for updates')continue;
       if(name==='Version'){
         const version=window.RepwiseUpdateUI?.installedVersion()||'Checking…';
+        const latest=window.RepwiseUpdateUI?.availableVersion?.();
         groups['About & updates'].push('<div class="rw-setting-row"><div class="rw-setting-copy"><span>Installed version</span></div><span class="rw-value static">'+esc(version)+'</span></div>'+
+          '<div class="rw-setting-row" data-rw-latest-row '+(latest?'':'hidden')+'><div class="rw-setting-copy"><span>Latest available</span></div><span class="rw-value static" data-rw-latest-version>'+esc(latest||'')+'</span></div>'+
           releaseRow('Check for updates','check','<path d="M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5m-4 7a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/>')+
           releaseRow('What’s New','installed','<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>')+
           releaseRow('Update History','history','<path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-2v6l4 2"/>'));

@@ -1,6 +1,12 @@
 
 /* Shared spacing and hierarchy for the root screens. */
 :root{--rw-space-1:4px;--rw-space-2:8px;--rw-space-3:12px;--rw-space-4:16px;--rw-space-6:24px;--rw-space-8:32px}
+/* Compatibility names resolve to the same semantic surfaces in both themes. */
+:root {
+  --card:var(--rw-surface); --card2:var(--rw-raised); --text:var(--rw-text);
+  --muted:var(--rw-muted); --line:var(--rw-border); --accent:var(--rw-lilac);
+  --rw-safe-top:env(safe-area-inset-top, 0px);
+}
 #v .rw-product-home,#v .rw-product-training{display:grid;gap:var(--rw-space-4)}
 #v .rw-product-home .c,#v .rw-product-training .c{margin:0}
 #v .rw-product-home h1,#v .rw-product-training h1,#v .rw-product-insight-head h1{font-size:clamp(28px,7.4vw,32px);letter-spacing:-.045em;line-height:1.12;margin:0}
@@ -86,4 +92,25 @@
  #v .rw-product-week small{font-size:13px;flex:none}
  #v .rw-product-week b{font-size:14px;white-space:normal;overflow-wrap:anywhere}
  #v .rw-product-insight-links{grid-template-columns:1fr;gap:8px}
+}
+
+/* Icon SVGs must not inherit the legacy diagram's automatic margins. */
+svg[aria-hidden="true"] { margin:0; }
+#v .rw-product-routine select,#v .rw-product-insight-head select,
+#v .rw-product-week button,#v .rw-product-icon,#v .rw-product-library>button {
+  background:var(--rw-raised); color:var(--rw-text); border-color:var(--rw-border);
+}
+#v .go,#v .p { color:#fff; }
+#v .rw-product-week button small { color:var(--rw-muted); }
+@media(max-width:600px) {
+  #v,.rx-keyboard #v { padding-top:calc(var(--rw-safe-top) + var(--rw-space-4)); }
+  body::before {
+    height:var(--rw-safe-top); z-index:2; pointer-events:none;
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);
+    mask-image:linear-gradient(to bottom,#000 55%,transparent);
+  }
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  body::before { -webkit-backdrop-filter:none; backdrop-filter:none; }
 }
