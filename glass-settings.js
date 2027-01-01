@@ -51,7 +51,7 @@
     const groups={'Training profile':[],'Workout & rest':[],'Data & storage':[],'About & updates':[]};
     for(const row of rows){
       const name=row.querySelector('.rw-setting-copy span')?.textContent.trim();
-      if(name==='Appearance')continue;
+      if(name==='Appearance'||name==='Units')continue;
       if(['Training goal','Experience level','Available equipment','Exercise preference'].includes(name))continue;
       const group=['Training goal','Experience level','Available equipment','Exercise preference'].includes(name)?'Training profile':
         ['Automatic Rest Time','Recommended Rest Periods','Default Rest Duration'].includes(name)?'Workout & rest':
@@ -62,7 +62,7 @@
     const header='<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Settings</h1></div>';
     return header+section('General',category('Appearance',(d.theme||'system')+' · '+valid(d.glassLevel)+' glass','appearance')+
       (rows.find(r=>r.querySelector('.rw-setting-copy span')?.textContent==='Units')?.outerHTML||'')+
-      (rows.find(r=>r.querySelector('.rw-setting-copy span')?.textContent==='Data Mode')?.outerHTML||'')+category('Training profile',current().name,'profile'))+
+      category('Training profile',current().name,'profile'))+
       Object.entries(groups).map(([name,items])=>items.length?section(name,items.join('')+(name==='Data & storage'?offline:'')):'').join('')+
       (location.pathname.includes('/staging/')?section('Staging tools','<a class="rw-category-row" href="responsive-preview.html" target="_blank" rel="noopener"><span><b>Responsive preview</b><small>Inspect mobile and desktop layouts</small></span><span class="rw-disclosure">›</span></a>'):'')+
       '<p class="rw-settings-foot">REPWISE · Workout data is stored locally on this device.</p>';

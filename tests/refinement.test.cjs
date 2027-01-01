@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const read=f=>fs.readFileSync(f,'utf8');
+const css=read('motion-settings.css'),settings=read('glass-settings.js'),interactions=read('interactions.js'),mobile=read('mobile.js'),diag=read('viewport-diagnostics.js');
+assert.match(css,/body::before\s*\{[^}]*pointer-events:\s*none/s);
+assert.match(css,/padding-top:\s*calc\(env\(safe-area-inset-top, 0px\) \+ 12px\)/);
+assert.match(css,/rw-rest-duration-row[\s\S]*width: 12rem/);
+assert.match(settings,/name==='Appearance'\|\|name==='Units'/);
+assert.equal((settings.match(/textContent==='Data Mode'/g)||[]).length,0);
+assert.match(interactions,/dy=Math\.max\(0,e\.clientY-start\)/);
+assert.match(interactions,/dy > 42/);
+assert.match(interactions,/adoptedStyleSheets/);
+assert.match(mobile,/requestAnimationFrame\(paintDrag\)/);
+assert.match(diag,/top:calc\(max\(8px,env\(safe-area-inset-top,0px\)\) \+ 8px\)/);
+console.log('PASS safe-area foreground, Settings deduplication, downward notices and animation paths');

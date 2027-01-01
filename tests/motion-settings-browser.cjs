@@ -5,7 +5,7 @@ const server=http.createServer((req,res)=>{let p=decodeURIComponent(new URL(req.
 const sleep=n=>new Promise(r=>setTimeout(r,n));
 (async()=>{
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
- const edge=cp.spawn(process.env.REPWISE_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true});
+ const edge=cp.spawn(process.env.REPWISE_BROWSER||'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',['--headless=new','--disable-gpu','--no-first-run','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--remote-debugging-port=0','--user-data-dir='+profile,'about:blank'],{stdio:'ignore',windowsHide:true});
  try{
   let port;for(let i=0;i<100;i++){try{port=+fs.readFileSync(path.join(profile,'DevToolsActivePort'),'utf8').split('\n')[0];break}catch{}await sleep(200)}
   if(!port)throw Error('Browser debugging port unavailable');
@@ -16,7 +16,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const ev=async expression=>{const r=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(r.exceptionDetails.exception?.description||r.exceptionDetails.text);return r.result.value};
   const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log('PASS',msg)};
   const click=async selector=>{check(await ev('!!document.querySelector('+JSON.stringify(selector)+')'),'found '+selector);await ev('document.querySelector('+JSON.stringify(selector)+').click()');await sleep(220)};
-  await send('Runtime.enable');await send('Page.enable');
+  await send('Runtime.enable');await send('Page.enable');await send('Page.bringToFront');await send('Emulation.setFocusEmulationEnabled',{enabled:true});
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
   await send('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(navigator,'standalone',{value:true,configurable:true})"});
@@ -85,7 +85,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await ev("document.querySelector('#n [data-a=\"tab,Home\"]').click()");await sleep(70);
   await ev("document.querySelector('[data-rest-mini]').click()");await sleep(450);
   check(await ev("document.documentElement.dataset.restNav==='timer'&&!!document.querySelector('[data-rest-clock]')"),'interrupted dock settles without losing timer');
-  await sleep(150);const frames=await ev('window.__motionFrames');
+  await sleep(300);const frames=await ev('window.__motionFrames');
   const intervals=frames.slice(1).map((t,i)=>t-frames[i]).sort((a,b)=>a-b);
   const metricsAfter=Object.fromEntries((await send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value]));
   check(intervals.length>=8,'dock animation sampled');
@@ -96,9 +96,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await sleep(400);
   const banner=await ev("(()=>{const r=document.querySelector('.rw-glass-toast').getBoundingClientRect();return {x:r.x+r.width/2,y:r.bottom-2}})()");
   await send('Input.dispatchMouseEvent',{type:'mousePressed',x:banner.x,y:banner.y,button:'left',clickCount:1});
-  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:banner.x,y:Math.max(1,banner.y-48),button:'left',buttons:1});
-  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:banner.x,y:Math.max(1,banner.y-48),button:'left',clickCount:1});await sleep(350);
-  check(await ev("!document.querySelector('.rw-glass-toast')"),'upward swipe dismisses banner');
+  await send('Input.dispatchMouseEvent',{type:'mouseMoved',x:banner.x,y:Math.max(1,banner.y+48),button:'left',buttons:1});
+  await send('Input.dispatchMouseEvent',{type:'mouseReleased',x:banner.x,y:Math.max(1,banner.y+48),button:'left',clickCount:1});await sleep(350);
+  check(await ev("!document.querySelector('.rw-glass-toast')"),'downward swipe dismisses banner');
   check(errors.length===0,'no runtime exceptions');ws.close();
  }finally{edge.kill();server.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

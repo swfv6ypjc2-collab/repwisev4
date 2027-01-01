@@ -252,3 +252,51 @@
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   }
 }
+
+/* The status-bar material only samples the scrolling layer. Foreground
+   notices and diagnostics are independent, sharp, interactive overlays. */
+@media (max-width: 600px) {
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    z-index: 12; pointer-events: none;
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  }
+  #v, .rx-keyboard #v { padding-top: calc(env(safe-area-inset-top, 0px) + 12px); }
+}
+.rw-glass-toast { top: calc(max(10px, env(safe-area-inset-top, 0px)) + 8px); }
+.rw-glass-toast.rw-toast-out { transform: translate3d(-50%, 36px, 0); }
+.rw-glass-toast:focus-visible { outline: 2px solid var(--rw-lilac); outline-offset: 2px; }
+#v .rw-rest-duration-row .rw-rest-controls { min-width: 0; max-width: 100%; }
+#v .rw-rest-duration-row .rw-rest-controls select {
+  width: 12rem; min-width: 0; max-width: 100%; padding-right: 28px;
+  text-overflow: clip; box-sizing: border-box;
+}
+@media (max-width: 380px) {
+  #v .rw-rest-duration-row { flex-direction: column; align-items: stretch; }
+  #v .rw-rest-duration-row .rw-rest-controls { justify-items: start; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  body::before { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+/* Move the dock with a transform; only its changing width needs layout. */
+:root[data-rest-motion] #n {
+  left: 0; transform: translate3d(var(--rw-rest-nav-left), 0, 0);
+}
+:root[data-rest-moving] #n {
+  transition: transform 340ms cubic-bezier(.22,.8,.25,1), width 340ms cubic-bezier(.22,.8,.25,1), height 340ms cubic-bezier(.22,.8,.25,1);
+}
+:root[data-rest-moving] #r, :root[data-rest-moving] .rw-rest-exit {
+  transition: width 340ms cubic-bezier(.22,.8,.25,1), height 340ms cubic-bezier(.22,.8,.25,1);
+}
+#n[data-tab-drag]::before { transform: translate3d(var(--rw-drag-x, 0px), var(--rw-tab-y, 0px), 0) scaleX(var(--rw-drag-stretch, 1.04)); }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-rest-moving] #n, :root[data-rest-moving] #r, :root[data-rest-moving] .rw-rest-exit { transition: none !important; }
+}
+
+/* Give the expanded countdown a little more breathing room at the leading edge. */
+:root[data-rest-motion] .rw-rest-body .rw-rest-readout { margin-inline-start: 8px; }
+@media (max-width: 360px) {
+  :root[data-rest-motion] .rw-rest-body .rw-rest-readout { margin-inline-start: 4px; }
+}

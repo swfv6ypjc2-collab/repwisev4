@@ -1,3 +1,17 @@
+## v71 safe-area, gesture and Settings refinement (staging only)
+
+- Added a decorative, non-interactive status-area backdrop on mobile. Initial scroll content starts below the safe inset with a small gap. Notifications and diagnostic panels remain separate foreground overlays. The diagnostic color banner previously began at the safe-area boundary and ordinary banners dismissed upward.
+- Temporary notices now follow a downward drag, settle back on cancellation and normally dismiss after 2.6 seconds. Longer messages have up to five seconds. Escape, Enter or Space dismiss a focused notice. Diagnostic dialogs respect the top and bottom safe areas.
+- Removed duplicate Units and Data Mode rows. Units remains in General and Data Mode appears in Data & storage. Widened the rest-duration selector and allowed the row to stack on narrow screens.
+- Added a small leading inset to the expanded timer countdown, with a smaller inset on narrow screens. The compact countdown stays centered.
+- Coalesced tab dragging into animation frames and cached tab bounds until resize. The dock now translates its navigation surface instead of animating left. Deferred and reused the swipe-preview stylesheet, and reused the existing snapshot during gestures. Background glass sampling is cancelled when superseded. The existing scroll-driven navigation, timer geometry and local data remain intact.
+- Reviewed sampled frames from the three supplied recordings, including the Photos library and Instagram navigation. The samples support independent highlights and clear foreground controls. Exact native animation timing and physical iPhone performance cannot be established from these samples or desktop emulation.
+- All 26 Node regression suites passed locally. Edge at 390 × 844 passed downward dismissal, diagnostic controls, tab hold/drag, edge-back cancellation and completion, timer interruption, and runtime checks. The broader Edge suite passed at 320, 375, 390, 430 and 1100 pixels in light and dark themes.
+- A local headless dock sample before changes recorded 39 intervals, p95 16.7 ms, 23 layouts and 3.16 ms layout time. A later sample recorded 38 intervals, p95 16.7 ms, 23 layouts and 2.89 ms. These short samples vary and do not establish a physical-device frame rate. Installed iPhone safe-area behavior and touch feel still need review.
+- Production and workout data were untouched.
+
+---
+
 ## v70 mobile, motion and Settings refinement — staging only
 
 - Reorganized Settings into grouped rows and dedicated Appearance and Training profiles screens. The glass control offers Off, Medium and Maximum, with a local live preview, pointer tracking, keyboard controls and locally persisted selection.

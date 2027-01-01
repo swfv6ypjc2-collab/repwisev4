@@ -63,25 +63,35 @@
     window.addEventListener('repwise:dock-settled',()=>placeTabIndicator());
     window.addEventListener('resize', () => placeTabIndicator());
     placeTabIndicator();
-    let press=null, hold=0, suppressUntil=0, settleTimer=0;
+    let press=null, hold=0, suppressUntil=0, settleTimer=0, dragFrame=0, geometry=null, dragX=0;
+    window.addEventListener('resize',()=>{geometry=null;});
+    if(window.ResizeObserver)new ResizeObserver(()=>{geometry=null;}).observe(nav);
     const haptic=()=>{try{navigator.vibrate?.(8);}catch{}};
-    function moveGlass(x) {
+    function paintDrag() {
+      dragFrame=0;
       if(!press?.held)return;
-      const box=nav.getBoundingClientRect(), buttons=Array.from(nav.querySelectorAll('button:not([inert])'));
-      if(!buttons.length)return;
-      const rects=buttons.map(b=>b.getBoundingClientRect()), width=rects[0].width;
-      const min=rects[0].left-box.left-nav.clientLeft;
-      const max=rects.at(-1).right-box.left-nav.clientLeft-width;
-      const left=Math.max(min,Math.min(max,x-box.left-nav.clientLeft-width/2));
-      const nearest=rects.reduce((best,r,i)=>Math.abs(r.left+r.width/2-x)<Math.abs(rects[best].left+rects[best].width/2-x)?i:best,0);
+      if(!geometry){
+        const box=nav.getBoundingClientRect(), buttons=Array.from(nav.querySelectorAll('button:not([inert])'));
+        geometry={left:box.left+nav.clientLeft,rects:buttons.map(b=>b.getBoundingClientRect())};
+      }
+      const {left,rects}=geometry;if(!rects.length)return;
+      const width=rects[0].width, min=rects[0].left-left;
+      const max=rects.at(-1).right-left-width;
+      const x=Math.max(min,Math.min(max,dragX-left-width/2));
+      const nearest=rects.reduce((best,r,i)=>Math.abs(r.left+r.width/2-dragX)<Math.abs(rects[best].left+rects[best].width/2-dragX)?i:best,0);
       if(press.nearest!==nearest){press.nearest=nearest;haptic();}
-      nav.style.setProperty('--rw-drag-x',left+'px');
-      nav.style.setProperty('--rw-drag-stretch',String(1+Math.min(.07,Math.abs(x-press.lastX)/1800)));
-      press.lastX=x;
+      nav.style.setProperty('--rw-drag-x',x+'px');
+      nav.style.setProperty('--rw-drag-stretch',String(1.04+Math.min(.06,Math.abs(dragX-press.lastX)/1800)));
+      press.lastX=dragX;
+    }
+    function moveGlass(x){
+      dragX=x;
+      if(!dragFrame)dragFrame=requestAnimationFrame(paintDrag);
     }
     function finishPress(cancel) {
       clearTimeout(hold);
       if(!press)return;
+      if(dragFrame){cancelAnimationFrame(dragFrame);paintDrag();} dragFrame=0;geometry=null;
       const p=press;press=null;
       if(!p.held)return;
       suppressUntil=performance.now()+500;
@@ -104,7 +114,7 @@
     }
     nav.addEventListener('pointerdown',e=>{
       if(e.button!==0||document.documentElement.dataset.restNav==='timer'||!e.target.closest('button'))return;
-      clearTimeout(hold);
+      clearTimeout(hold);geometry=null;
       press={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,held:false,nearest:0};
       hold=setTimeout(()=>{
         if(!press)return;

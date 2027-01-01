@@ -6,7 +6,7 @@
   const host = document.getElementById('r');
   const nav = document.getElementById('n');
   if (!scroller || !host || !nav) return;
-  let pending = 0;
+  let pending = 0, frame = 0;
   const clamp = x => Math.max(0, Math.min(1, x));
   function luminance(color) {
     const values = color.match(/[\d.]+/g)?.map(Number);
@@ -26,7 +26,7 @@
     return fallback;
   }
   function paint() {
-    pending = 0;
+    pending = 0; frame = 0;
     if(root.dataset.restMoving)return;
     const light = root.dataset.theme === 'light';
     for (const el of [nav, host.querySelector('.rw-rest-card')]) {
@@ -46,7 +46,8 @@
   function schedule() {
     if(root.dataset.restMoving)return;
     clearTimeout(pending);
-    pending = setTimeout(() => requestAnimationFrame(paint), 180);
+    if(frame)cancelAnimationFrame(frame);
+    pending = setTimeout(() => {frame=requestAnimationFrame(paint);}, 180);
   }
   scroller.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);

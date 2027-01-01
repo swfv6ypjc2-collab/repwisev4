@@ -14,9 +14,9 @@ vm.runInNewContext(js,{document,window,performance,clearTimeout:id=>timers.delet
 window.REPWISE_TOAST('Finish your workout first.');
 let toast=body.last;
 assert.equal(toast.role,'status');assert.equal(toast.textContent,'Finish your workout first.');
-assert.ok([...timers.values()].some(t=>t.ms===2700));
+assert.ok([...timers.values()].some(t=>t.ms===2600));
 toast.handlers.pointerdown({button:0,clientY:70,pointerId:1});
-toast.handlers.pointermove({clientY:20});
+toast.handlers.pointermove({clientY:120});
 toast.handlers.pointerup();
 assert.equal(toast.dataset.closing,'true');
 for(const t of [...timers.values()])t.f();

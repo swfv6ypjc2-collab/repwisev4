@@ -102,7 +102,7 @@
     document.head.append(style);
     const banner = document.createElement('aside');
     banner.id = id;
-    banner.style.cssText = 'position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:8px;right:8px;z-index:2147482000;background:#161622;color:white;border:1px solid #777;border-radius:12px;padding:8px;font:12px/1.4 system-ui;box-shadow:0 2px 8px #0005';
+    banner.style.cssText = 'position:fixed;top:calc(max(8px,env(safe-area-inset-top,0px)) + 8px);left:8px;right:8px;z-index:2147482000;background:#161622;color:white;border:1px solid #777;border-radius:12px;padding:8px;font:12px/1.4 system-ui;box-shadow:0 2px 8px #0005';
     const legend = document.createElement('div');
     const updateLegend = () => { legend.textContent = `Viewport colors (${layer}) · HTML red · Body orange · App blue · Scroll green`; };
     updateLegend();

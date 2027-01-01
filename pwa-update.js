@@ -186,7 +186,7 @@
       if (document.getElementById('rw-pwa-diagnostics')) return;
       const overlay = document.createElement('div');
       overlay.id = 'rw-pwa-diagnostics';
-      overlay.style.cssText = 'position:fixed;inset:0;z-index:2147482999;background:#08070bd9;display:grid;place-items:center;padding:18px;color:#fff';
+      overlay.style.cssText = 'position:fixed;inset:0;z-index:2147482999;background:#08070bd9;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 12px) 18px calc(env(safe-area-inset-bottom,0px) + 12px);color:#fff';
       const card = document.createElement('section');
       card.setAttribute('role', 'dialog');
       card.setAttribute('aria-label', 'PWA diagnostics');

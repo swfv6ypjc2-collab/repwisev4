@@ -1,3 +1,18 @@
+## v71 review checklist (staging only)
+
+- [x] 26 Node regression suites passed locally.
+- [x] Edge emulation checked Settings at 320, 375, 390, 430 and 1100 pixels, both themes, and responsive preview.
+- [x] Edge checked unique Units/Data Mode, full Automatic selector, downward dismissal, auto-dismissal and diagnostic controls.
+- [x] Edge checked held tab dragging without early navigation, release navigation, edge-back cancellation and completion, and interrupted timer docking.
+- [ ] On the installed iPhone app, verify initial headers are sharp below the status area and scrolling content fades beneath it.
+- [ ] Swipe a notification down, cancel a short drag, and confirm ordinary notices disappear after roughly 2–3 seconds.
+- [ ] Open Settings and PWA diagnostics. Check controls remain sharp and tappable, Units and Data Mode appear once, and Automatic is fully visible.
+- [ ] During a workout, check the countdown has a little more left inset, then switch between timer and navigation repeatedly. Check touch feel, countdown accuracy and smoothness on the physical device.
+- [ ] Hold and drag the navigation highlight, reverse direction during a scroll, and try a left-edge back swipe and cancellation.
+- [ ] Verify the installed staging PWA updates and retains local workout data. Production remains unchanged.
+
+---
+
 ## v70 mobile, motion and Settings refinement — staging only
 
 - Reorganized Settings into grouped rows and dedicated Appearance and Training profiles screens. The glass control offers Off, Medium and Maximum, with a local live preview, pointer tracking, keyboard controls and locally persisted selection.
