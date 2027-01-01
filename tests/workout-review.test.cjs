@@ -8,7 +8,7 @@ const ctx={d:{past:[workout]},rxInsightWorkoutId:'w1',rxAnatomyNames:{chest:'Che
 vm.runInNewContext(cut(app,'function rxInsightWorkout()','function rxWorkoutInsightView()'),ctx);
 const rows=ctx.rxWorkoutInsightRows();assert.ok(rows.has('chest'));assert.ok(rows.has('biceps'));assert.ok(!rows.has('quads'));
 assert.equal(rows.get('chest').exercises.get('Incline Barbell Bench Press').sets,1);
-const heads=ctx.rxReceiptHeads('chest');assert.equal(heads.length,3);assert.equal(heads.find(x=>x.id==='chest_upper').sets,1);assert.equal(heads.find(x=>x.id==='chest_lower').sets,0);
+const heads=ctx.rxReceiptHeads('chest');assert.equal(heads.length,3);assert.equal(heads.find(x=>x.id==='chest_upper').sets,1);assert.equal(heads.find(x=>x.id==='chest_lower').sets,1);
 assert.ok(Array.from(ctx.rxUnmappedWorkoutGroups({sets:[{ex:'External Rotation',reps:8}]})).includes('Rotator Cuff'));
 const setsCtx={d:{now:{ex:[{sets:[{ok:true}]},{sets:[{ok:false}]}]}}};
 vm.runInNewContext(cut(app,'function rxFinalWorkoutSetDone()','function rxClearRest()'),setsCtx);

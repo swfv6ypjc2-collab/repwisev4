@@ -14,8 +14,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -48,6 +81,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -55,11 +89,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -98,8 +134,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -134,6 +194,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -141,11 +202,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -184,8 +247,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -210,6 +297,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -217,11 +305,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -249,8 +339,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -273,6 +396,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -280,11 +404,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -312,8 +438,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -346,6 +505,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -353,11 +513,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -389,8 +551,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -423,6 +618,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -430,11 +626,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -466,8 +664,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -490,6 +721,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -497,11 +729,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -533,11 +767,35 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
-          "label": "Upper Chest"
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -572,6 +830,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -579,11 +838,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -615,8 +876,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -639,6 +933,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -646,11 +941,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -678,8 +975,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -712,6 +1042,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -719,11 +1050,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -755,8 +1088,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -789,6 +1155,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -796,11 +1163,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -832,8 +1201,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -856,6 +1258,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -863,11 +1266,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -895,8 +1300,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -929,6 +1367,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -936,11 +1375,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -979,8 +1420,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -1015,6 +1480,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1022,11 +1488,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1058,8 +1526,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1092,6 +1593,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1099,11 +1601,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1135,8 +1639,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1169,6 +1706,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1176,11 +1714,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1212,8 +1752,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1246,6 +1819,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1253,11 +1827,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1289,8 +1865,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1323,6 +1932,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1330,11 +1940,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1373,8 +1985,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -1409,6 +2045,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1416,11 +2053,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1452,8 +2091,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1476,6 +2148,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1483,11 +2156,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1522,8 +2197,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -1548,6 +2247,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1555,11 +2255,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1587,8 +2289,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1611,6 +2346,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1618,11 +2354,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1650,8 +2388,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1684,6 +2455,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1691,11 +2463,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1727,8 +2501,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1761,6 +2568,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1768,11 +2576,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1804,8 +2614,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -1838,6 +2681,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1845,11 +2689,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1881,8 +2727,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1915,6 +2794,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1922,11 +2802,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -1958,8 +2840,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -1992,6 +2907,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -1999,11 +2915,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2035,8 +2953,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -2069,6 +3020,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2076,11 +3028,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2112,8 +3066,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -2136,6 +3123,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2143,11 +3131,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2175,8 +3165,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -2209,6 +3232,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2216,11 +3240,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2259,8 +3285,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -2295,6 +3345,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2302,11 +3353,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2345,8 +3398,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -2381,6 +3458,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2388,11 +3466,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2431,8 +3511,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -2467,6 +3571,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2474,11 +3579,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2517,8 +3624,32 @@ const records=[
           "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Incline may alter regional demand; other chest fibers contribute.",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
           "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
         }
       ],
       "contributions": [
@@ -2543,6 +3674,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2550,11 +3682,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2582,8 +3716,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -2606,6 +3773,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2613,11 +3781,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2645,8 +3815,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -2669,6 +3872,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2676,11 +3880,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2708,8 +3914,41 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.chest_upper",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Clavicular fibers contribute to arm adduction and flexion.",
+          "label": "Upper Chest"
+        },
+        {
+          "muscleId": "muscle.chest_mid",
+          "role": "possible emphasis",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Middle sternocostal region; a regional model label.",
+          "label": "Middle Chest"
+        },
+        {
+          "muscleId": "muscle.chest_lower",
+          "role": "regional participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Lower sternocostal region; a regional model label.",
+          "label": "Lower Chest"
+        },
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Anterior deltoid assists shoulder motion in pressing and fly variations.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.chest",
@@ -2732,6 +3971,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2739,11 +3979,13 @@ const records=[
           "weight": null
         }
       ],
-      "reviewNote": "Typical execution; contributions vary with technique.",
+      "reviewNote": "Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
         "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
-        "https://www.mdpi.com/2076-3417/13/8/5203/"
+        "https://www.mdpi.com/2076-3417/13/8/5203/",
+        "https://www.ncbi.nlm.nih.gov/books/NBK545241/",
+        "https://pubmed.ncbi.nlm.nih.gov/20512064/"
       ]
     },
     "legacy": {
@@ -2775,10 +4017,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -2786,7 +4028,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -2812,6 +4054,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2827,7 +4070,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -2859,10 +4104,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -2870,7 +4115,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -2896,6 +4141,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2911,7 +4157,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -2962,6 +4210,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -2972,7 +4221,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3029,6 +4280,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3039,7 +4291,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3101,6 +4355,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3111,7 +4366,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3162,6 +4419,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3172,7 +4430,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3218,6 +4478,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3228,7 +4489,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3274,6 +4537,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3284,7 +4548,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3307,55 +4573,34 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_anterior",
-          "role": "participating",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
-          "label": "Front Deltoid"
-        },
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "participating",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
-          "label": "Side Deltoid"
-        }
-      ],
+      "headAvailability": "unavailable",
+      "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.shoulders",
+          "groupId": "group.traps",
           "role": "primary",
           "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
           "anatomyCandidates": [
             "muscle.delt_anterior",
             "muscle.delt_lateral",
             "muscle.delt_posterior"
           ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.35,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
-          "role": "stabilizing",
-          "weight": null
-        },
-        {
-          "groupId": "group.upper_back",
           "role": "stabilizing",
           "weight": null
         }
@@ -3363,16 +4608,18 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
       "primary": [
-        "Shoulders"
+        "Trapezius"
       ],
       "secondary": [
         {
-          "m": "Triceps",
+          "m": "Shoulders",
           "w": 0.35
         }
       ]
@@ -3395,10 +4642,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -3406,7 +4653,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -3432,6 +4679,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3447,7 +4695,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3498,6 +4748,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3508,7 +4759,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3535,10 +4788,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -3546,7 +4799,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -3572,6 +4825,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3587,7 +4841,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3638,6 +4894,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3648,7 +4905,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3675,10 +4934,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -3686,7 +4945,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -3712,6 +4971,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3727,7 +4987,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3759,10 +5021,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -3770,7 +5032,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -3796,6 +5058,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3811,7 +5074,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3862,6 +5127,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3872,7 +5138,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -3929,6 +5197,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -3939,7 +5208,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4001,6 +5272,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4011,7 +5283,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4062,6 +5336,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4072,7 +5347,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4118,6 +5395,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4128,7 +5406,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4155,10 +5435,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -4166,7 +5446,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -4192,6 +5472,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4207,7 +5488,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4239,10 +5522,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -4250,7 +5533,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -4276,6 +5559,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4291,7 +5575,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4323,10 +5609,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -4334,7 +5620,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -4360,6 +5646,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4375,7 +5662,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4407,10 +5696,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -4418,7 +5707,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -4444,6 +5733,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4459,7 +5749,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4487,55 +5779,34 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_anterior",
-          "role": "participating",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
-          "label": "Front Deltoid"
-        },
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "participating",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
-          "label": "Side Deltoid"
-        }
-      ],
+      "headAvailability": "unavailable",
+      "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.shoulders",
+          "groupId": "group.traps",
           "role": "primary",
           "weight": 1,
+          "anatomyCandidates": [
+            "muscle.traps_upper",
+            "muscle.traps_middle",
+            "muscle.traps_lower"
+          ]
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
           "anatomyCandidates": [
             "muscle.delt_anterior",
             "muscle.delt_lateral",
             "muscle.delt_posterior"
           ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.35,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
-          "role": "stabilizing",
-          "weight": null
-        },
-        {
-          "groupId": "group.upper_back",
           "role": "stabilizing",
           "weight": null
         }
@@ -4543,16 +5814,18 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
       "primary": [
-        "Shoulders"
+        "Trapezius"
       ],
       "secondary": [
         {
-          "m": "Triceps",
+          "m": "Shoulders",
           "w": 0.35
         }
       ]
@@ -4579,20 +5852,38 @@ const records=[
           "role": "primary",
           "weight": 1,
           "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
+          "anatomyCandidates": [
+            "muscle.delt_anterior",
+            "muscle.delt_lateral",
+            "muscle.delt_posterior"
+          ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
       "primary": [
         "Rotator Cuff"
       ],
-      "secondary": []
+      "secondary": [
+        {
+          "m": "Shoulders",
+          "w": 0.35
+        }
+      ]
     }
   },
   {
@@ -4608,73 +5899,44 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "qualitative estimate",
-      "headTargets": [
-        {
-          "muscleId": "muscle.delt_anterior",
-          "role": "participating",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
-          "label": "Front Deltoid"
-        },
-        {
-          "muscleId": "muscle.delt_lateral",
-          "role": "participating",
-          "weight": null,
-          "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
-          "label": "Side Deltoid"
-        }
-      ],
+      "headAvailability": "unavailable",
+      "headTargets": [],
       "contributions": [
         {
-          "groupId": "group.shoulders",
+          "groupId": "group.rotator_cuff",
           "role": "primary",
           "weight": 1,
+          "anatomyCandidates": []
+        },
+        {
+          "groupId": "group.shoulders",
+          "role": "secondary",
+          "weight": 0.35,
           "anatomyCandidates": [
             "muscle.delt_anterior",
             "muscle.delt_lateral",
             "muscle.delt_posterior"
           ]
-        },
-        {
-          "groupId": "group.triceps",
-          "role": "secondary",
-          "weight": 0.4,
-          "anatomyCandidates": [
-            "muscle.triceps_long",
-            "muscle.triceps_lateral",
-            "muscle.triceps_medial"
-          ]
         }
       ],
-      "stabilizers": [
-        {
-          "groupId": "group.rotator_cuff",
-          "role": "stabilizing",
-          "weight": null
-        },
-        {
-          "groupId": "group.upper_back",
-          "role": "stabilizing",
-          "weight": null
-        }
-      ],
+      "tertiary": [],
+      "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
       "primary": [
-        "Shoulders"
+        "Rotator Cuff"
       ],
       "secondary": [
         {
-          "m": "Triceps",
-          "w": 0.4
+          "m": "Shoulders",
+          "w": 0.35
         }
       ]
     }
@@ -4715,6 +5977,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4725,7 +5988,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4752,10 +6017,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -4763,7 +6028,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -4789,6 +6054,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4804,7 +6070,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4836,10 +6104,10 @@ const records=[
       "headTargets": [
         {
           "muscleId": "muscle.delt_anterior",
-          "role": "participating",
+          "role": "possible emphasis",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Anterior fibers assist shoulder flexion during typical presses.",
           "label": "Front Deltoid"
         },
         {
@@ -4847,7 +6115,7 @@ const records=[
           "role": "participating",
           "weight": null,
           "confidence": "qualitative estimate",
-          "note": "Anatomical participation; no isolated activation estimate.",
+          "note": "Lateral fibers assist abduction; contribution varies with arm path.",
           "label": "Side Deltoid"
         }
       ],
@@ -4873,6 +6141,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4888,7 +6157,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -4939,6 +6210,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -4949,7 +6221,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -5006,6 +6280,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -5016,7 +6291,9 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://www.ncbi.nlm.nih.gov/books/NBK537056/",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -5083,6 +6360,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5155,6 +6433,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5188,8 +6467,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -5222,6 +6510,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -5264,8 +6553,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -5298,6 +6596,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -5379,6 +6678,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5435,6 +6735,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5508,6 +6809,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5580,6 +6882,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5613,8 +6916,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -5647,6 +6959,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -5712,6 +7025,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5746,8 +7060,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -5780,6 +7103,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -5861,6 +7185,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -5933,6 +7258,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6005,6 +7331,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6061,6 +7388,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6095,8 +7423,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -6129,6 +7466,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -6171,8 +7509,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -6205,6 +7552,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -6286,6 +7634,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6358,6 +7707,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6430,6 +7780,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6463,8 +7814,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -6497,6 +7857,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -6578,6 +7939,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6650,6 +8012,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6683,8 +8046,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_anterior",
+          "role": "secondary participation",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Shoulder demand varies with the dip or press technique.",
+          "label": "Front Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.triceps",
@@ -6717,6 +8089,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -6798,6 +8171,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6870,6 +8244,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -6942,6 +8317,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -7014,6 +8390,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -7070,6 +8447,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -7143,6 +8521,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -7215,6 +8594,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -7279,6 +8659,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7321,8 +8702,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -7363,6 +8753,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7378,7 +8775,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -7414,8 +8812,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -7456,6 +8863,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7471,7 +8885,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -7538,6 +8953,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7580,8 +8996,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -7622,6 +9047,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7632,7 +9064,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -7668,8 +9101,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -7710,6 +9152,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7720,7 +9169,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -7787,6 +9237,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7860,6 +9311,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7924,6 +9376,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -7962,8 +9415,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8004,6 +9466,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8019,7 +9488,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8055,8 +9525,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8097,6 +9576,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8112,7 +9598,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8148,8 +9635,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8190,6 +9686,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8205,7 +9708,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8263,6 +9767,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8332,6 +9837,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8374,8 +9880,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8416,6 +9931,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8426,7 +9948,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8462,8 +9985,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8504,6 +10036,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8514,7 +10053,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8550,8 +10090,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8592,6 +10141,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8607,7 +10163,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8643,8 +10200,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8685,6 +10251,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8700,7 +10273,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8736,8 +10310,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -8778,6 +10361,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8793,7 +10383,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -8860,6 +10451,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -8933,6 +10525,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9006,6 +10599,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9079,6 +10673,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9121,8 +10716,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9163,6 +10767,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9178,7 +10789,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9214,8 +10826,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9256,6 +10877,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9266,7 +10894,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9302,8 +10931,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9344,6 +10982,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9354,7 +10999,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9390,8 +11036,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9432,6 +11087,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9447,7 +11109,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9483,8 +11146,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9525,6 +11197,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9540,7 +11219,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9576,8 +11256,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9618,6 +11307,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9633,7 +11329,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9669,8 +11366,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9711,6 +11417,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9721,7 +11434,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9757,8 +11471,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9799,6 +11522,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9809,7 +11539,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9845,8 +11576,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9887,6 +11627,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9902,7 +11649,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -9938,8 +11686,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -9980,6 +11737,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -9995,7 +11759,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -10062,6 +11827,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -10135,6 +11901,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -10208,6 +11975,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -10281,6 +12049,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -10354,6 +12123,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -10436,6 +12206,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10491,6 +12262,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10563,6 +12335,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10635,6 +12408,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10707,6 +12481,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10779,6 +12554,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10834,6 +12610,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10906,6 +12683,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -10978,6 +12756,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11050,6 +12829,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11122,6 +12902,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11194,6 +12975,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11266,6 +13048,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11338,6 +13121,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11410,6 +13194,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11482,6 +13267,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11554,6 +13340,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11626,6 +13413,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11681,6 +13469,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11736,6 +13525,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11791,6 +13581,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11863,6 +13654,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11918,6 +13710,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -11990,6 +13783,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12062,6 +13856,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12134,6 +13929,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12206,6 +14002,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12278,6 +14075,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12350,6 +14148,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12422,6 +14221,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12477,6 +14277,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12532,6 +14333,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12604,6 +14406,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12676,6 +14479,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12748,6 +14552,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12820,6 +14625,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -12900,6 +14706,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -12992,6 +14799,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -13084,6 +14892,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -13156,6 +14965,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -13231,6 +15041,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -13314,6 +15125,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -13389,6 +15201,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -13481,6 +15294,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -13562,6 +15376,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -13654,6 +15469,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -13746,6 +15562,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -13838,6 +15655,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -13919,6 +15737,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14011,6 +15830,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14103,6 +15923,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14195,6 +16016,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14287,6 +16109,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14379,6 +16202,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14471,6 +16295,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -14552,6 +16377,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -14633,6 +16459,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -14714,6 +16541,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14806,6 +16634,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14898,6 +16727,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -14981,6 +16811,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -15056,6 +16887,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15148,6 +16980,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15240,6 +17073,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15332,6 +17166,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15424,6 +17259,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15516,6 +17352,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15608,6 +17445,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -15700,6 +17538,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -15772,6 +17611,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -15838,6 +17678,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -15888,6 +17729,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -15954,6 +17796,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16036,6 +17879,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16086,6 +17930,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16168,6 +18013,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16218,6 +18064,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16309,6 +18156,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16380,6 +18228,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16446,6 +18295,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16496,6 +18346,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16578,6 +18429,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16644,6 +18496,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16694,6 +18547,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16760,6 +18614,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16826,6 +18681,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -16917,6 +18773,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -16988,6 +18845,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -17038,6 +18896,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17104,6 +18963,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17170,6 +19030,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17236,6 +19097,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17302,6 +19164,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17368,6 +19231,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17434,6 +19298,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17500,6 +19365,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17566,6 +19432,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -17648,6 +19515,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -17714,6 +19582,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -17780,6 +19649,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -17846,6 +19716,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -17905,6 +19776,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -17969,6 +19841,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18033,6 +19906,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18097,6 +19971,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18161,6 +20036,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18225,6 +20101,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18289,6 +20166,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18349,6 +20227,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18409,6 +20288,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18473,6 +20353,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18537,6 +20418,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -18623,6 +20505,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -18699,6 +20582,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18763,6 +20647,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18827,6 +20712,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18891,6 +20777,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -18955,6 +20842,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19035,6 +20923,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -19102,6 +20991,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.lower_back",
@@ -19199,6 +21089,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19268,6 +21159,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19332,6 +21224,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19396,6 +21289,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19460,6 +21354,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19522,6 +21417,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19572,6 +21468,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19610,6 +21507,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
       "references": [
@@ -19667,6 +21565,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19705,6 +21604,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
       "references": [
@@ -19762,6 +21662,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19820,6 +21721,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19878,6 +21780,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19936,6 +21839,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -19994,6 +21898,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20052,6 +21957,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20102,6 +22008,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20160,6 +22067,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20218,6 +22126,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20276,6 +22185,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20334,6 +22244,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20384,6 +22295,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20422,6 +22334,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
       "references": [
@@ -20459,6 +22372,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Ankle dorsiflexion; the supplied model has no tibialis anterior mesh.",
       "references": [
@@ -20508,6 +22422,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20566,6 +22481,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20624,6 +22540,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20682,6 +22599,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20732,6 +22650,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20790,6 +22709,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20830,6 +22750,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20877,6 +22798,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
       "references": [
@@ -20921,6 +22843,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -20960,6 +22883,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21007,6 +22931,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
       "references": [
@@ -21051,6 +22976,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21090,6 +23016,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21137,6 +23064,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
       "references": [
@@ -21181,6 +23109,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21220,6 +23149,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21259,6 +23189,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21306,6 +23237,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
       "references": [
@@ -21358,6 +23290,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Trunk control depends on pelvic motion; hip flexors also contribute and are not segmented in the model.",
       "references": [
@@ -21402,6 +23335,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21441,6 +23375,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21480,6 +23415,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21519,6 +23455,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21566,6 +23503,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21618,6 +23556,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21670,6 +23609,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21722,6 +23662,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21766,6 +23707,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21805,6 +23747,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21844,6 +23787,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21883,6 +23827,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21922,6 +23867,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -21969,6 +23915,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22026,6 +23973,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22083,6 +24031,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22115,8 +24064,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -22157,6 +24115,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -22172,7 +24137,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -22208,8 +24174,17 @@ const records=[
     "metadataNote": "Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.",
     "mapping": {
       "confidence": "mechanics-based estimate",
-      "headAvailability": "unavailable",
-      "headTargets": [],
+      "headAvailability": "qualitative estimate",
+      "headTargets": [
+        {
+          "muscleId": "muscle.delt_posterior",
+          "role": "possible supporting involvement",
+          "weight": null,
+          "confidence": "qualitative estimate",
+          "note": "Posterior deltoid contribution varies with elbow path.",
+          "label": "Rear Deltoid"
+        }
+      ],
       "contributions": [
         {
           "groupId": "group.upper_back",
@@ -22250,6 +24225,13 @@ const records=[
           ]
         }
       ],
+      "tertiary": [
+        {
+          "groupId": "group.shoulders",
+          "role": "supporting",
+          "weight": null
+        }
+      ],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -22265,7 +24247,8 @@ const records=[
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
         "https://openstax.org/books/anatomy-and-physiology/pages/11-5-muscles-of-the-pectoral-girdle-and-upper-limbs",
-        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs"
+        "https://openstax.org/books/anatomy-and-physiology/pages/11-6-muscles-of-the-pelvic-girdle-and-lower-limbs",
+        "https://pubmed.ncbi.nlm.nih.gov/39593452/"
       ]
     },
     "legacy": {
@@ -22326,6 +24309,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22389,6 +24373,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -22453,6 +24438,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -22513,6 +24499,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.rotator_cuff",
@@ -22565,6 +24552,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22606,6 +24594,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22647,6 +24636,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22688,6 +24678,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22729,6 +24720,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22770,6 +24762,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22811,6 +24804,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22852,6 +24846,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22893,6 +24888,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22930,6 +24926,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -22967,6 +24964,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23004,6 +25002,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23041,6 +25040,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23122,6 +25122,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -23198,6 +25199,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23249,6 +25251,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23300,6 +25303,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23360,6 +25364,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23420,6 +25425,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23480,6 +25486,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -23544,6 +25551,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -23612,6 +25620,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -23680,6 +25689,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -23761,6 +25771,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -23833,6 +25844,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -23901,6 +25913,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -23969,6 +25982,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -24037,6 +26051,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Cyclic conditioning movement; contribution varies with intensity and technique.",
       "references": [
@@ -24104,6 +26119,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -24177,6 +26193,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -24250,6 +26267,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.abs",
@@ -24312,6 +26330,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24364,6 +26383,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24406,6 +26426,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24443,6 +26464,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24480,6 +26502,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24517,6 +26540,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24558,6 +26582,7 @@ const records=[
           ]
         }
       ],
+      "tertiary": [],
       "stabilizers": [],
       "reviewNote": "Typical execution; contributions vary with technique.",
       "references": [
@@ -24595,6 +26620,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -24638,6 +26664,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -24681,6 +26708,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",
@@ -24724,6 +26752,7 @@ const records=[
           "anatomyCandidates": []
         }
       ],
+      "tertiary": [],
       "stabilizers": [
         {
           "groupId": "group.shoulders",

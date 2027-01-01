@@ -35,7 +35,9 @@ for(const x of catalog.records){
   assert.ok(['bilateral','unilateral','unspecified'].includes(x.laterality));
 }
 assert.ok(catalog.find('Cable Lateral Raise').mapping.headTargets.some(x=>x.muscleId==='muscle.delt_lateral'));
-assert.equal(catalog.find('Barbell Bench Press').mapping.headAvailability,'unavailable');
+assert.equal(catalog.find('Barbell Bench Press').mapping.headAvailability,'qualitative estimate');
+assert.ok(catalog.find('Barbell Bench Press').mapping.headTargets.some(x=>x.muscleId==='muscle.chest_mid'));
+assert.ok(catalog.find('Shoulder Press').mapping.headTargets.some(x=>x.muscleId==='muscle.delt_anterior'));
 const primary=n=>catalog.groupNames[catalog.find(n).mapping.contributions[0].groupId];
 assert.equal(primary('Leg Press Calf Raise'),'Calves');
 assert.equal(primary('Tibialis Wall Raise'),'Tibialis anterior');

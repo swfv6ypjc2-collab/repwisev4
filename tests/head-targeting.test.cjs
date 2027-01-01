@@ -8,13 +8,15 @@ const incline=catalog.find('Incline Dumbbell Press'),flat=catalog.find('Flat Dum
 const workout={id:'w1',date:'2026-12-12T12:00:00Z',sets:[
  {exerciseId:incline.id},{exerciseId:incline.id},{exerciseId:incline.id,w:true},{exerciseId:flat.id}]};
 const run=(opts={})=>summarize({catalog,workouts:[workout],group:'chest',heads,...opts});
-test('incline tags count logged working sets without attributing flat press to upper chest',()=>{
- const x=run();assert.equal(x.rows[0].sets,2);assert.equal(x.rows[0].sessions,1);
- assert.equal(x.rows[0].exercises[0].name,incline.name);assert.equal(x.groupSets,3);assert.equal(x.unclassifiedSets,1);
+test('regional chest associations include flat and incline with qualified emphasis',()=>{
+ const x=run();assert.equal(x.rows[0].sets,3);assert.equal(x.rows[0].sessions,1);
+ assert.equal(x.rows[0].exercises[0].name,incline.name);assert.equal(x.groupSets,3);assert.equal(x.unclassifiedSets,0);
+ assert.equal(incline.mapping.headTargets.find(t=>t.muscleId==='muscle.chest_upper').role,'possible emphasis');
+ assert.equal(flat.mapping.headTargets.find(t=>t.muscleId==='muscle.chest_upper').role,'regional participation');
 });
 test('unsupported sections are distinguishable from supported sections with no logged sets',()=>{
- const x=run({workouts:[]});assert.equal(x.rows[0].supported,true);assert.equal(x.rows[0].sets,0);
- assert.equal(x.rows[1].supported,false);
+ const x=run({workouts:[],heads:[...heads,{id:'unmapped'}]});assert.equal(x.rows[0].supported,true);assert.equal(x.rows[0].sets,0);
+ assert.equal(x.rows[1].supported,true);assert.equal(x.rows[3].supported,false);
 });
 test('date bounds, warmups and unknown exercises are respected',()=>{
  assert.equal(run({from:Date.parse('2026-12-13')}).rows[0].sets,0);

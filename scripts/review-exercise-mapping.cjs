@@ -29,7 +29,11 @@ const sources={
  squat:'https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/',
  calf:'https://pubmed.ncbi.nlm.nih.gov/38156065/',
  press:'https://www.mdpi.com/2076-3417/13/8/5203/',
- triceps:'https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279'
+ triceps:'https://onlinelibrary.wiley.com/doi/10.1080/17461391.2022.2100279',
+ pectoral:'https://www.ncbi.nlm.nih.gov/books/NBK545241/',
+ incline:'https://pubmed.ncbi.nlm.nih.gov/20512064/',
+ deltoid:'https://www.ncbi.nlm.nih.gov/books/NBK537056/',
+ deltoidReview:'https://pubmed.ncbi.nlm.nih.gov/39593452/'
 };
 function review(name,category){
  const n=name.toLowerCase().replace(/[-]/g,' ');
@@ -68,13 +72,22 @@ function review(name,category){
   if(/fly|pec deck|squeeze|svend|press around|crossover|press around/.test(n))set('Chest',['Shoulders'],['Rotator Cuff']);
   if(/close grip/.test(n))set('Triceps',['Chest','Shoulders'],['Rotator Cuff']);
   refs.push(sources.press);
-  if(/incline|low to high/.test(n))head('chest_upper','possible emphasis','Incline may alter regional demand; other chest fibers contribute.');
+  refs.push(sources.pectoral,sources.incline);
+  const incline=(/incline|low to high/.test(n)&&!/push up/.test(n)),decline=/decline|high to low/.test(n);
+  head('chest_upper',incline?'possible emphasis':'regional participation','Clavicular fibers contribute to arm adduction and flexion.');
+  head('chest_mid',!incline&&!decline?'possible emphasis':'regional participation','Middle sternocostal region; a regional model label.');
+  head('chest_lower',decline?'possible emphasis':'regional participation','Lower sternocostal region; a regional model label.');
+  note='Regional labels approximate pectoralis major fiber regions. Technique and angle affect demand.';
  }else if(category==='Shoulders'){
   if(/lateral raise|lu raise|scaption/.test(n)){set('Shoulders',[],['Rotator Cuff']);head('delt_lateral','possible emphasis');}
   else if(/front raise/.test(n)){set('Shoulders',[],['Rotator Cuff']);head('delt_anterior','possible emphasis');}
   else if(/rear delt|reverse pec|face pull/.test(n)){set('Shoulders',['Upper Back'],['Rotator Cuff']);head('delt_posterior','possible emphasis');}
-  else if(/external rotation/.test(n)){set('Rotator Cuff',[],[]);}
-  else {head('delt_anterior');head('delt_lateral');}
+  else if(/external rotation|cuban/.test(n)){set('Rotator Cuff',['Shoulders'],[]);}
+  else if(/y raise/.test(n)){set('Trapezius',['Shoulders'],['Rotator Cuff']);}
+  else if(/press|jerk/.test(n)){set('Shoulders',['Triceps'],['Rotator Cuff','Upper Back']);
+    head('delt_anterior','possible emphasis','Anterior fibers assist shoulder flexion during typical presses.');
+    head('delt_lateral','participating','Lateral fibers assist abduction; contribution varies with arm path.');}
+  refs.push(sources.deltoid,sources.deltoidReview);
  }else if(category==='Triceps'){
   if(/dip|press|push up/.test(n))set('Triceps',['Chest','Shoulders'],['Rotator Cuff']);
   else {for(const id of ['triceps_long','triceps_lateral','triceps_medial'])head(id);}
@@ -94,7 +107,15 @@ function review(name,category){
   if(/rowing/.test(n))set('Back',['Quads','Glutes','Biceps'],[]);
   note='Cyclic conditioning movement; contribution varies with intensity and technique.';
  }
- return {primary,secondary:[...new Set(secondary)].filter(x=>x!==primary),
+ // Cross-category associations make secondary regions discoverable in Most Trained.
+ if(category==='Chest'&&secondary.includes('Shoulders'))head('delt_anterior','secondary participation','Anterior deltoid assists shoulder motion in pressing and fly variations.');
+ if(category==='Triceps'&&secondary.includes('Shoulders'))head('delt_anterior','secondary participation','Shoulder demand varies with the dip or press technique.');
+ if(['Back','Upper Back'].includes(category)&&/row/.test(n)&&!(/rowing machine|cardio/.test(n))){
+  head('delt_posterior','possible supporting involvement','Posterior deltoid contribution varies with elbow path.');
+  refs.push(sources.deltoidReview);
+ }
+ const tertiary=['Back','Upper Back'].includes(category)&&/row/.test(n)&&!(/rowing machine|cardio/.test(n))&&!secondary.includes('Shoulders')?['Shoulders']:[];
+ return {primary,secondary:[...new Set(secondary)].filter(x=>x!==primary),tertiary,
   stabilizers:[...new Set(stabilizers)].filter(x=>x!==primary&&!secondary.includes(x)),
   heads,refs:[...new Set(refs)],note};
 }

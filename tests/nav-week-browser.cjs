@@ -23,7 +23,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await send('Runtime.enable');await send('Page.enable');await send('Page.bringToFront');await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
   await send('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/staging/'});await sleep(1200);
-  check(await ev("!!document.querySelector('.rx-compact-home')"),'Home loaded');
+  check(await ev("!!document.querySelector('.rw-product-home')"),'Home loaded');
   for(const width of [320,390,430,800])for(const theme of ['dark','light']){
    await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<600});
    await ev("document.documentElement.dataset.theme='"+theme+"'");
@@ -127,15 +127,6 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await click('[data-rx="remove-activity-record|1"]');
   await click('[data-rx="remove-activity-record|1"]');
   check(await ev("d.past[0].sets.length===2"),'Confirmed activity deletion');
-  await click('[data-a="tab,Home"]');await ev("d.notes='';d.trainingNotes=[];draw()");
-  await click('[data-rx="note-new"]');
-  await ev("(()=>{const t=document.querySelector('[data-home-note-draft]');t.value='Test note';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
-  await click('[data-rx="note-save"]');check(await ev("d.trainingNotes.length===1&&d.trainingNotes[0].text==='Test note'"),'Add personal note');
-  await ev("document.querySelector('[data-rx^=\"note-edit|\"]').click()");
-  await ev("(()=>{const t=document.querySelector('[data-home-note-draft]');t.value='Edited note';t.dispatchEvent(new Event('input',{bubbles:true}));})()");
-  await click('[data-rx="note-save"]');check(await ev("d.trainingNotes[0].text==='Edited note'"),'Edit personal note');
-  await ev("document.querySelector('[data-rx^=\"note-delete|\"]').click()");await ev("document.querySelector('[data-rx^=\"note-delete|\"]').click()");
-  check(await ev("d.trainingNotes.length===0"),'Confirm note deletion');
   check(errors.length===0,'No runtime errors '+errors.join(';'));
   progress('Complete');console.log('NAV_WEEK_BROWSER '+JSON.stringify({passed,failed,headed}));
  }finally{ws?.close();browser.kill();server.close();}

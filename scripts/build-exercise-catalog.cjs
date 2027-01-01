@@ -182,6 +182,7 @@ const records = JSON.parse(catalog).map(r => {
     laterality,difficulty,instructions:cues[movementFamily]||null,
     metadataNote:'Difficulty estimates setup and coordination demands for typical execution. Unspecified fields require user clarification.',
     mapping:{confidence:'mechanics-based estimate',headAvailability:audit.heads.length?'qualitative estimate':'unavailable',headTargets:audit.heads.map(h=>({...h,label:anatomy.muscles.find(m=>m.id===h.muscleId).label})),contributions,
+      tertiary:audit.tertiary.map(m=>({groupId:groupId(m),role:'supporting',weight:null})),
       stabilizers:audit.stabilizers.map(m=>({groupId:groupId(m),role:'stabilizing',weight:null})),reviewNote:audit.note,references:audit.refs},
     legacy:{primary:[audit.primary],secondary}};
 });

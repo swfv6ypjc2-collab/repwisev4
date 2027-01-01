@@ -1,0 +1,14 @@
+
+/* Consistent disclosure rows across the application. */
+details:not(.rw-product-menu)>summary{display:flex!important;align-items:center;gap:10px;min-height:44px;box-sizing:border-box;list-style:none!important;cursor:pointer;font-weight:600}
+details:not(.rw-product-menu)>summary::-webkit-details-marker{display:none}
+details:not(.rw-product-menu)>summary::marker{content:""}
+details:not(.rw-product-menu)>summary::after{content:""!important;display:block;flex:0 0 8px;width:8px;height:8px;margin-left:auto;margin-right:5px;border:solid currentColor;border-width:0 1.7px 1.7px 0;opacity:.65;transform:rotate(-45deg);transition:transform 220ms cubic-bezier(.2,.75,.25,1)}
+details:not(.rw-product-menu)[open]>summary::after{transform:rotate(45deg)}
+details:not(.rw-product-menu)>summary:focus-visible{outline:2px solid var(--accent,#a98aff);outline-offset:2px;border-radius:8px}
+.rw-muscle-picker>summary .rw-disclosure-list-icon{display:grid;place-items:center;width:20px;height:20px;opacity:.8}
+.rw-disclosure-list-icon svg,.rw-anatomy-reset svg{width:20px;height:20px}
+.rw-anatomy-stage{position:relative;display:block}
+.rw-anatomy-reset{position:absolute;right:8px;top:8px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--card2,#242630);color:inherit;border:1px solid var(--line,rgba(128,128,145,.25));z-index:1}
+.rw-anatomy-reset[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){details:not(.rw-product-menu)>summary::after{transition:none}}

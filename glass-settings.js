@@ -108,6 +108,7 @@
       groups[group].push(row.outerHTML);
     }
     if(window.RW_CLEAR_WORKOUTS_CONTROL)groups['Data & storage'].push(window.RW_CLEAR_WORKOUTS_CONTROL());
+    groups['Data & storage'].push('<button class="rw-category-row" data-backup-restore><span><b>Restore local backup</b><small>Import a REPWISE JSON export</small></span><span class="rw-disclosure">›</span></button>');
     const offline=content.querySelector('.rw-offline-availability')?.outerHTML||'';
     const header='<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Settings</h1></div>';
     return header+section('General',category('Appearance',(d.theme||'system')+' · '+valid(d.glassLevel)+' glass','appearance')+
