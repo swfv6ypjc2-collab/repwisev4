@@ -1,3 +1,10 @@
+## v72 timer alignment (staging only)
+
+- Aligned the expanded countdown and progress track to equal side insets. The four controls now share equal grid cells and a common center line. Narrow screens use a compact grid. The paused label sits below the countdown without shifting it.
+- Timer behavior, navigation and stored data remain unchanged. Check alignment and touch targets on the installed iPhone app.
+
+---
+
 ## v71 safe-area, gesture and Settings refinement (staging only)
 
 - Added a decorative, non-interactive status-area backdrop on mobile. Initial scroll content starts below the safe inset with a small gap. Notifications and diagnostic panels remain separate foreground overlays. The diagnostic color banner previously began at the safe-area boundary and ordinary banners dismissed upward.

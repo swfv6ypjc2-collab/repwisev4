@@ -72,10 +72,20 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   }
   await send('Page.bringToFront');await sleep(300);
   await click('[data-a="tab,Training"]');await click('[data-rx^="routine-review|"]');await click('[data-rx="start-day|0"]');await click('[data-rx="set-done|0,0"]');await sleep(400);
-  if(!process.argv.includes('--baseline'))check(await ev("parseFloat(getComputedStyle(document.querySelector('.rw-rest-readout')).marginInlineStart)>=4"),'expanded countdown has a leading inset');
+  if(!process.argv.includes('--baseline')){
+   const layout=await ev("(()=>{const b=[...document.querySelectorAll('.rw-rest-actions button')].map(e=>e.getBoundingClientRect()),r=document.querySelector('.rw-rest-readout').getBoundingClientRect(),t=document.querySelector('.rw-rest-track').getBoundingClientRect(),c=document.querySelector('.rw-rest-card').getBoundingClientRect();return {widths:b.map(x=>x.width),ys:b.map(x=>x.y+x.height/2),readY:r.y+r.height/2,readX:r.x,trackX:t.x,trackRight:c.right-t.right,cardX:c.x}})()");
+   check(Math.max(...layout.widths)-Math.min(...layout.widths)<1&&Math.max(...layout.ys)-Math.min(...layout.ys)<1&&Math.abs(layout.readY-layout.ys[0])<2&&Math.abs(layout.readX-layout.trackX)<2&&Math.abs(layout.trackRight-(layout.trackX-layout.cardX))<2,'countdown, controls and track align evenly');
+  }
   await capture('rest-timer');await sample();
   if(!process.argv.includes('--baseline')){
    check(await ev("document.documentElement.dataset.restNav==='timer'&&!!document.querySelector('[data-rest-clock]')"),'interrupted dock retains timer');
+   await send('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:3,mobile:true});await sleep(400);
+   const narrow=await ev("(()=>{const c=document.querySelector('.rw-rest-card').getBoundingClientRect(),b=[...document.querySelectorAll('.rw-rest-actions button')].map(e=>e.getBoundingClientRect()),r=document.querySelector('.rw-rest-readout').getBoundingClientRect();return {left:c.left,right:c.right,readRight:r.right,buttons:b.map(x=>({left:x.left,right:x.right,y:x.y}))}})()");
+   check(narrow.readRight<=narrow.buttons[0].left&&narrow.buttons.every(b=>b.left>=narrow.left&&b.right<=narrow.right&&b.y===narrow.buttons[0].y),'narrow timer controls fit and align');
+   await click('[data-rx="rest-pause"]');
+   check(await ev("document.querySelector('[data-rest-status]').textContent==='Paused'"),'paused label remains available');
+   await click('[data-rx="rest-pause"]');
+   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:3,mobile:true});await sleep(400);
    await click('[data-rx="rest-skip"]');
    check(errors.length===0,'no runtime exceptions');
   }

@@ -1,3 +1,11 @@
+## v72 timer alignment review
+
+- [ ] Check that the countdown, −30, +30, pause/resume and skip share a horizontal center line.
+- [ ] Check the progress line has equal side insets and the paused label does not move the countdown.
+- [ ] Try timer controls and navigation on the installed iPhone app, including narrow layouts.
+
+---
+
 ## v71 review checklist (staging only)
 
 - [x] 26 Node regression suites passed locally.
