@@ -45,7 +45,9 @@
     return row[b.length];
   }
   function suggest(value){
-    const text=clean(value),known=identify(value);
+    const text=clean(value);
+    if(/\b(press|curl|extension|row|squat|pulldown)\b/.test(text))return null;
+    const known=identify(value);
     if(known)return known;
     // Match a misspelled equipment word conservatively. Do not turn a named
     // machine into a generic machine or guess from very short fragments.

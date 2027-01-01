@@ -1,3 +1,9 @@
+## v81 staging checklist
+
+- [ ] Open the exercise library, use Show more, search and return from a detail. Search should clear and the full catalog should remain searchable.
+- [ ] Switch tabs during a workout. Check the selected highlight and timer on the installed iPhone app.
+- [ ] Enter a specific equipment name and an exercise name in Other. Confirm suggestions remain appropriate.
+
 ## v80 staging checklist
 
 - [ ] Search the exercise library, open a result and go back. The search should be empty. Press Done on the keyboard to dismiss it.

@@ -1,3 +1,7 @@
+## v81 staging only
+
+Library batching, navigation DOM reuse and equipment suggestion corrections. See OPTIMIZATION-REPORT.md.
+
 ## v80 staging only
 
 Refined Home weekly progress, search return behavior, header spacing, cardio entry, confirmation controls and rest setup. See OPTIMIZATION-REPORT.md for the ongoing verification log.

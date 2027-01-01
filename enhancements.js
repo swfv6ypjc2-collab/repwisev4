@@ -769,7 +769,7 @@ draw=function(){
   }
   A3D.mount($('a3d'),d,worked,select);
  }
- $('n').innerHTML=['Home','Training','Insights','History'].map(t=>`<button class="${t===tab?'on':''}" data-a="tab,${t}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'}[t]}"/></svg>${t}</button>`).join('');
+
 };
 
 // Navigation and app interactions use one delegated handler; Home/History/Training all share the same records.
@@ -980,9 +980,13 @@ draw=function(){
  rxDrawWithTransitions();
  if(!d.now?.runningSince)$('r').innerHTML='';
  const nav=$('n');
- if(nav){
+ if(nav&&!nav.querySelector('[data-a="tab,Insights"]')){
   const icons={Home:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Training:'M3 9v6M7 6v12M7 12h10M17 6v12M21 9v6',Insights:'M5 20v-7h3v7M10 20V8h3v12M15 20V4h3v16',History:'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4'};
   nav.innerHTML=Object.entries(icons).map(([name,icon])=>'<button class="'+(tab===name?'on':'')+'" data-a="tab,'+name+'" '+(tab===name?'aria-current="page"':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icon+'"/></svg><span>'+name+'</span></button>').join('');
+ }
+ if(nav)for(const button of nav.querySelectorAll('[data-a^="tab,"]')){
+  const selected=button.dataset.a==='tab,'+tab;button.classList.toggle('on',selected);
+  if(selected)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
  }
  if(page!==rxLastPage){
   const previous=rxLastPage,direction=depth<rxLastDepth?-1:1;
@@ -1002,7 +1006,8 @@ function rxPickerResults(context) {
 rxExerciseSearch=function(context) {
   return '<section class="c rx-search-box"><b>Add Exercise</b><input id="rx-ex-search" enterkeyhint="done" value="'+rxEsc(rxSearchTerm)+'" placeholder="Search exercises" autocomplete="off"><div class="rx-search-results">'+rxPickerResults(context)+'</div><button class="rw-secondary-action" data-rx="create-open|'+context+'">Create exercise</button></section>';
 };
-function rxLibraryResults() {
+let rxLibraryLimit=60;
+function rxLibraryResults(start=0) {
   const q=(rxSearchTerm||'').trim().toLowerCase();
   const filtered=rxCatalog.filter(x=>{
     if(rxMuscleFilter&&x.group!==rxMuscleFilter&&!x.groups.includes(rxMuscleFilter))return false;
@@ -1013,7 +1018,9 @@ function rxLibraryResults() {
     if(!['All','Favorites','Custom','My equipment'].includes(rxLibraryFilter)&&(x.equipment||eq(x.n))!==rxLibraryFilter)return false;
     return true;
   });
-  return window.RW_EQUIPMENT_PRIORITIZE(filtered).map(x=>'<div class="rw-library-card"><button class="rw-library-main" data-rx="exercise-detail|'+rxEsc(x.n)+'"><span class="rw-library-glyph">'+rxEsc(x.group.slice(0,2).toUpperCase())+'</span><span><b>'+rxEsc(x.n)+'</b><small>'+rxEsc(x.group)+' &#183; '+rxEsc(x.equipment||eq(x.n))+'</small><small>Primary: '+(x.primary||[]).map(rxEsc).join(', ')+'</small></span></button><button class="rw-favorite" data-rx="favorite|'+rxEsc(x.n)+'" aria-label="Toggle favorite">'+(d.fav?.includes(x.n)?'&#9733;':'&#9734;')+'</button></div>').join('')||rwEmpty('','No exercises found','Try another search or category.');
+  const ranked=window.RW_EQUIPMENT_PRIORITIZE(filtered);
+  const cards=ranked.slice(start,rxLibraryLimit).map(x=>'<div class="rw-library-card"><button class="rw-library-main" data-rx="exercise-detail|'+rxEsc(x.n)+'"><span class="rw-library-glyph">'+rxEsc(x.group.slice(0,2).toUpperCase())+'</span><span><b>'+rxEsc(x.n)+'</b><small>'+rxEsc(x.group)+' &#183; '+rxEsc(x.equipment||eq(x.n))+'</small><small>Primary: '+(x.primary||[]).map(rxEsc).join(', ')+'</small></span></button><button class="rw-favorite" data-rx="favorite|'+rxEsc(x.n)+'" aria-label="Toggle favorite">'+(d.fav?.includes(x.n)?'&#9733;':'&#9734;')+'</button></div>').join('');
+  return (cards||(start===0?rwEmpty('','No exercises found','Try another search or category.'):''))+(rxLibraryLimit<ranked.length?'<button class="rw-secondary-action" data-rx="library-more">Show more exercises</button>':'');
 }
 rxLibraryView=function() {
   const filters=['All','Favorites','Custom','My equipment','Barbell','Dumbbell','Machine','Cable','Bodyweight'];
@@ -1034,6 +1041,7 @@ window.addEventListener('input',e=>{
   const t=e.target;
   if(t.id!=='rx-ex-search'&&t.id!=='rx-lib-search')return;
   rxSearchTerm=t.value;
+  if(t.id==='rx-lib-search')rxLibraryLimit=60;
   const results=t.id==='rx-ex-search'?t.closest('.rx-search-box')?.querySelector('.rx-search-results'):document.getElementById('rx-lib-results');
   if(results)results.innerHTML=t.id==='rx-ex-search'?rxPickerResults():rxLibraryResults();
   e.stopImmediatePropagation();
@@ -1053,12 +1061,17 @@ window.addEventListener('change',e=>{
 window.addEventListener('click',e=>{
   const b=e.target.closest('[data-rx]');if(!b)return;
   const [action]=b.dataset.rx.split('|');
+  if(action==='library-more'){
+    e.preventDefault();e.stopImmediatePropagation();
+    const start=rxLibraryLimit;rxLibraryLimit+=60;b.outerHTML=rxLibraryResults(start);return;
+  }
   if(action==='lib-cardio'||action==='open-cardio-library'){
     e.preventDefault();e.stopImmediatePropagation();
-    rxMuscleFilter=action==='lib-cardio'&&rxMuscleFilter==='Cardio'?'':'Cardio';rxLibraryFilter='All';rxSearchTerm='';
+    rxLibraryLimit=60;rxMuscleFilter=action==='lib-cardio'&&rxMuscleFilter==='Cardio'?'':'Cardio';rxLibraryFilter='All';rxSearchTerm='';
     if(action==='open-cardio-library')rxNavigate('library');else draw();
     return;
   }
+  if(['lib-filter','lib-muscle'].includes(action))rxLibraryLimit=60;
   if(action==='lib-filter'){rxMuscleFilter='';}
 },true);
 
