@@ -24,12 +24,19 @@
   }
   function controls(){
     const compact=active&&mode==='timer';
-    for(const button of nav.querySelectorAll('button')){
-      const home=button.dataset.a==='tab,Home';
-      button.inert=compact&&!home;
-      if(compact&&home)button.setAttribute('aria-label','Expand navigation');
+    const buttons=Array.from(nav.querySelectorAll('button'));
+    for(const [index,button] of buttons.entries()){
+      button.inert=compact&&index!==0;
+      if(compact&&index===0)button.setAttribute('aria-label','Expand navigation');
       else button.removeAttribute('aria-label');
     }
+    let icon=nav.querySelector?.('.rw-dock-current-icon');
+    const selected=nav.querySelector?.('button.on');
+    const svg=selected?.querySelector('svg');
+    if(compact&&svg){
+      if(!icon){icon=nav.ownerDocument.createElement('span');icon.className='rw-dock-current-icon';icon.setAttribute('aria-hidden','true');nav.append(icon);}
+      if(icon.dataset.page!==selected.dataset.a){icon.replaceChildren(svg.cloneNode(true));icon.dataset.page=selected.dataset.a;}
+    }else if(icon)icon.remove();
     const body=host.querySelector('.rw-rest-body'), mini=host.querySelector('[data-rest-mini]');
     if(body){body.inert=active&&mode==='navigation';body.setAttribute('aria-hidden',String(active&&mode==='navigation'));}
     if(mini){mini.inert=mode!=='navigation';mini.setAttribute('aria-hidden',String(mode!=='navigation'));mini.tabIndex=mode==='navigation'?0:-1;}
@@ -67,7 +74,9 @@
   }
   function sync(){
     const card=host.querySelector('.rw-rest-card');
-    if(card&&!active){
+    if(card&&active&&lastCard&&card!==lastCard){
+      mode='timer';root.dataset.restNav=mode;controls();animateTo(1,0);
+    }else if(card&&!active){
       ghost?.remove();ghost=null;active=true;mode='timer';
       root.dataset.restNav=mode;controls();animateTo(1,0);
     }else if(!card&&active){
@@ -84,8 +93,14 @@
   let lastCard=null;
   // Capture before the application's delegated tab handler can navigate Home.
   document.addEventListener('click',event=>{
-    const home=event.target.closest?.('#n [data-a="tab,Home"]');
-    if(active&&mode==='timer'&&home){event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;}
+    const toggle=event.target.closest?.('#n button:first-child');
+    if(active&&mode==='timer'&&toggle){event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;}
+    if(active&&event.target.closest?.('[data-workout-expand]')){
+      event.preventDefault();event.stopImmediatePropagation();setMode('navigation');return;
+    }
+    if(active&&event.target.closest?.('[data-workout-return]')){
+      event.preventDefault();event.stopImmediatePropagation();window.RW_OPEN_ACTIVE_WORKOUT?.();setMode('timer');return;
+    }
     if(active&&event.target.closest?.('[data-rest-mini]')){
       event.preventDefault();event.stopImmediatePropagation();setMode('timer');
     }

@@ -19,12 +19,12 @@ const curve=chart.rwSmoothPath([1,4,2,5],320,112,12,1,4);assert.ok(curve.startsW
 const compact=chart.rwCompactRows([1,2,3,4,5],x=>'<i>'+x+'</i>','items');assert.ok(compact.includes('See all items'));assert.equal((compact.match(/<details/g)||[]).length,1);
 const nodes={};for(const key of ['[data-rest-clock]','[data-rest-status]','[data-rx="rest-pause"]','.rw-rest-track'])nodes[key]={style:{},dataset:{},setAttribute(){},firstElementChild:{style:{}}};
 const host={innerHTML:'old',querySelector(key){return this.innerHTML.includes('rw-rest-card')?nodes[key]:null;}};
-const timer={d:{now:{runningSince:1,ex:[{sets:[{ok:false}]}]}},tab:'Home',rxScreen:'',rest:Date.now()+15000,rwPausedRemaining:0,$:()=>host,rxClearRest(){timer.rest=0;timer.rwPausedRemaining=0;timer.d.restState=null;},save(){},rxHaptic(){},restLen:15};
+const timer={d:{now:{runningSince:1,ex:[{sets:[{ok:false}]}]}},tab:'Home',rxScreen:'',rest:Date.now()+15000,rwPausedRemaining:0,$:()=>host,rxClearRest(){timer.rest=0;timer.rwPausedRemaining=0;timer.d.restState=null;},save(){},rwWorkoutDock(){host.innerHTML='workout dock';},rxHaptic(){},restLen:15};
 vm.runInNewContext(cut(app,'function rxFinalWorkoutSetDone()','function rxClearRest()'),timer);
 vm.runInNewContext(cut(app,'tick=function(){','// Persist data migrations'),timer);
 timer.tick();assert.ok(host.innerHTML.includes('rw-rest-card'),'timer remains visible across tabs');timer.tab='Training';timer.d.now.runningSince=0;host.innerHTML='old';timer.tick();assert.equal(host.innerHTML,'');
 timer.d.now.runningSince=1;timer.tick();assert.ok(host.innerHTML.includes('rw-rest-card'));assert.equal(nodes['[data-rest-clock]'].textContent,'0:15');
-timer.d.now.ex[0].sets[0].ok=true;timer.tick();assert.equal(host.innerHTML,'');assert.equal(timer.rest,0);
+timer.d.now.ex[0].sets[0].ok=true;timer.tick();assert.equal(host.innerHTML,'workout dock');assert.equal(timer.rest,0);
 let resumed=0;const resume={d:{now:{runningSince:0,restPausedByWorkout:true}},rwPausedRemaining:12,rest:0,rxFinalWorkoutSetDone:()=>false,rxClearRest(){},rxPersistRest(){},tick(){resumed++;}};
 vm.runInNewContext(cut(app,'function rxResumeWorkout','function rxSaveCompletion'),resume);resume.rxResumeWorkout();
 assert.ok(resume.d.now.runningSince);assert.ok(resume.rest>Date.now());assert.equal(resumed,1);

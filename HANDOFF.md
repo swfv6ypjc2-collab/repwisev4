@@ -1,3 +1,11 @@
+## v73 navigation drag and workout clock — staging only
+
+- Navigation now uses the current tab icon when condensed. Drag starts with horizontal movement, without a hold. Text selection and long-press callouts are suppressed on the dock. The highlight magnetically approaches slots, stretches at the ends and springs to the selected slot on release.
+- While a workout runs without an active rest countdown, the floating dock shows elapsed workout time. Tap it to expand navigation, then tap the compact clock to return to the active workout. Rest controls take priority while a rest countdown is active.
+- All Node regression suites and the local 390 × 844 Edge test passed, including immediate drag, edge stretch, final highlight alignment, the workout shortcut and current-tab icon. A short headless dock sample recorded p95 16.8 ms and 20 layouts. Physical iPhone touch feel and frame rate remain unverified. Production was untouched.
+
+---
+
 ## v72 timer alignment (staging only)
 
 - Aligned the expanded countdown and progress track to equal side insets. The four controls now share equal grid cells and a common center line. Narrow screens use a compact grid. The paused label sits below the countdown without shifting it.

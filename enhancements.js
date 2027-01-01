@@ -568,6 +568,25 @@ function rxAddExerciseToContext(name){const meta=rxMeta(name);if(rxSearchContext
 rxBuildCatalog();save();draw();}
 function rxCreateCustom(){const name=$('rx-new-name')?.value.trim();if(!name){$('rx-new-name')?.focus();return;}if(rxCatalog.some(x=>x.n.toLowerCase()===name.toLowerCase())){window.REPWISE_TOAST('An exercise with that name already exists.',"warning");return;}if(!rxSelectedPrimary.length){window.REPWISE_TOAST('Select at least one primary muscle.',"warning");return;}const eqv=$('rx-new-equip')?.value||'Other',description=$('rx-new-description')?.value||'',group=rxSelectedPrimary[0],item={n:name,m:group,eq:eqv,primaryMuscles:[...rxSelectedPrimary],secondaryMuscles:[...rxSelectedSecondary],description};d.custom=d.custom||[];d.custom.push(item);LIB[group]=(LIB[group]||'')+','+name;
 rxBuildCatalog();rxSelectedExercise=name;rxCreateOpen=false;rxSelectedPrimary=[];rxSelectedSecondary=[];rxAddExerciseToContext(name);}
+// The elapsed shortcut shares the floating dock with the rest timer. Its
+// clock reads the session's existing timestamp, including after navigation.
+function rwWorkoutDock(host){
+ if(!d.now?.runningSince){host.innerHTML='';return;}
+ let card=host.querySelector('[data-workout-dock]');
+ if(!card){
+  host.innerHTML='<div class="c rw-rest-card" data-workout-dock><div class="rw-rest-body"><button type="button" class="rw-workout-expand" data-workout-expand aria-label="Expand navigation"><b data-workout-clock></b><small>Workout</small></button></div><button type="button" class="rw-rest-mini" data-rest-mini data-workout-return tabindex="-1"><b data-workout-mini></b></button></div>';
+  card=host.querySelector('[data-workout-dock]');
+ }
+ const t=Math.floor(rxSessionElapsed()/1000),h=Math.floor(t/3600),m=Math.floor(t/60)%60,ss=String(t%60).padStart(2,'0');
+ const label=(h?h+':'+String(m).padStart(2,'0'):m)+':'+ss;
+ for(const el of card.querySelectorAll('[data-workout-clock],[data-workout-mini]'))if(el.textContent!==label)el.textContent=label;
+ card.querySelector('[data-workout-return]').setAttribute('aria-label','Return to workout, '+label+' elapsed');
+}
+window.RW_OPEN_ACTIVE_WORKOUT=()=>{
+ if(!d.now)return;
+ rxScreen='';tab='Training';view='';edit=null;subScreen=null;rwScreen='';
+ draw();$('v').scrollTop=0;tick();
+};
 function rxFinalWorkoutSetDone(){const sets=(d.now?.ex||[]).flatMap(ex=>ex.sets||[]);return sets.length>0&&!!sets.at(-1).ok;}
 function rxClearRest(){rest=0;rwPausedRemaining=0;d.restState=null;if(d.now)delete d.now.restPausedByWorkout;}
 function rxPauseWorkout(){if(!d.now?.runningSince)return;d.now.elapsedMs=rxSessionElapsed();d.now.runningSince=0;if(rest>0){rwPausedRemaining=Math.max(0,Math.ceil((rest-Date.now())/1000));rest=0;d.now.restPausedByWorkout=true;}rxPersistRest();}
@@ -613,13 +632,13 @@ tick=function(){
  // A completed session must never revive a stale timer on resume or pageshow.
  if(!d.now||rxFinalWorkoutSetDone()){
   const hadRest=!!(rest||rwPausedRemaining||d.restState);
-  rxClearRest();host.innerHTML='';if(hadRest)save();return;
+  rxClearRest();if(d.now)rwWorkoutDock(host);else host.innerHTML='';if(hadRest)save();return;
  }
  if(!d.now.runningSince){host.innerHTML='';return;}
  const now=Date.now();
  if(rest>0&&rest<=now){rest=0;rwPausedRemaining=0;d.restState=null;save();rxHaptic(12);}
  const running=rest>0,left=running?Math.max(0,Math.ceil((rest-now)/1000)):rwPausedRemaining;
- if(!left){host.innerHTML='';return;}
+ if(!left){rwWorkoutDock(host);return;}
  const label=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
  let clock=host.querySelector('[data-rest-clock]');
  if(!clock){
@@ -864,7 +883,7 @@ const rxSaveOriginal=save;
 if(d.pendingCompletion){const saved=d.pendingCompletion.id?(d.past||[]).find(w=>w.id===d.pendingCompletion.id):null;rxSaveCompletion(saved||d.pendingCompletion);save();}
  try{rxRestoreRest();}catch(e){}
 if(d.now){if(d.now.runningSince==null)d.now.runningSince=d.now.paused?0:(d.now.start||Date.now());if(d.now.elapsedMs==null)d.now.elapsedMs=0;}
-setInterval(()=>{if(d.now?.runningSince){const el=$('rx-session-clock');if(el){const t=rxSessionElapsed(),m=Math.floor(t/60000),ss=Math.floor(t/1000)%60;el.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(ss).padStart(2,'0')} elapsed`;}}if(rest>0||rwPausedRemaining>0)tick();},1000);
+setInterval(()=>{if(d.now?.runningSince){const el=$('rx-session-clock');if(el){const t=rxSessionElapsed(),m=Math.floor(t/60000),ss=Math.floor(t/1000)%60;el.textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}:${String(ss).padStart(2,'0')} elapsed`;}}if(d.now?.runningSince||rest>0||rwPausedRemaining>0)tick();},1000);
 window.addEventListener('pageshow',()=>{try{rxRestoreRest();tick();}catch(e){}});
 window.addEventListener('pagehide',()=>{try{rxPersistRest();if(d.now?.runningSince){d.now.elapsedMs=rxSessionElapsed();d.now.runningSince=Date.now();save();}}catch(e){}});
 // Request persistent browser storage where the platform supports it; this is best-effort.

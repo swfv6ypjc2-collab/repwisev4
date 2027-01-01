@@ -1,3 +1,13 @@
+## v73 navigation and workout clock review
+
+- [x] Node regressions and Edge 390 × 844 navigation, timer and shortcut checks passed.
+- [ ] On iPhone, drag tabs immediately without holding. Check the end stretch, rebound and absence of text selection.
+- [ ] Start a workout, skip a rest, tap the elapsed clock to expand navigation, then tap the compact clock to return to the workout.
+- [ ] Navigate to each destination during a rest and check that the compact dock shows its icon.
+- [ ] Check touch feel and PWA behavior on the installed iPhone app. Physical-device testing remains pending.
+
+---
+
 ## v72 timer alignment review
 
 - [ ] Check that the countdown, −30, +30, pause/resume and skip share a horizontal center line.

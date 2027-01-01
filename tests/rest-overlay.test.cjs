@@ -16,7 +16,7 @@ assert.equal(props['--rw-rest-timer-width'],'296.00px');assert.equal(buttons[0][
 assert.equal(buttons[1].inert,true);assert.equal(mini.tabIndex,-1);
 let stopped=0;
 const click=selector=>events.click({target:{closest:s=>s===selector?{}:null},preventDefault(){stopped++},stopImmediatePropagation(){stopped++}});
-click('#n [data-a="tab,Home"]');
+click('#n button:first-child');
 assert.equal(root.dataset.restNav,'navigation');assert.equal(props['--rw-rest-nav-width'],'296.00px');
 assert.equal(props['--rw-rest-timer-width'],'58.00px');assert.equal(body.inert,true);assert.equal(mini.tabIndex,0);
 click('[data-rest-mini]');assert.equal(root.dataset.restNav,'timer');assert.equal(stopped,4);
