@@ -1,6 +1,7 @@
-const BUILD='v88';
+importScripts('./release-notes.js');
+const BUILD='v89';
 const CACHE=`repwise-staging-${BUILD}`;
-const ASSETS=['./','index.html','product.css','segments.css','segments.js','disclosures.css','disclosures.js','data-backup.js','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','week-tracker.js','week-tracker-ui.js','refinements.css','update-ui.css','mobile.css','glass.css','motion-settings.css','glass-settings.js','equipment.js','responsive-preview.html','mobile.js','glass.js','interactions.js','rest-overlay.js','viewport-diagnostics.js','activity-types.js','session-report.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
+const ASSETS=['./','index.html','release-notes.js','product.css','segments.css','segments.js','disclosures.css','disclosures.js','data-backup.js','pwa-update.js','exercise-catalog.js','body.js','anatomy.js','anatomy/viewer.js','anatomy/model.glb','repwise_grouped_muscles.glb','extra.js','upgrade.js','week-tracker.js','week-tracker-ui.js','refinements.css','update-ui.css','mobile.css','glass.css','motion-settings.css','glass-settings.js','equipment.js','responsive-preview.html','mobile.js','glass.js','interactions.js','rest-overlay.js','viewport-diagnostics.js','activity-types.js','session-report.js','performance.js','head-targeting.js','enhancements.js','v17.js','manifest.json','repwise-logo.svg','icon-180.png','icon-192.png','icon-512.png'];
 const APP_SCOPE=new URL(self.registration.scope);
 const APP_PATHS=new Set(ASSETS.map(asset=>new URL(asset,APP_SCOPE).pathname));
 
@@ -66,6 +67,10 @@ async function askClientToPrepare(client){
 self.addEventListener('message',event=>{
   const type=event.data?.type,port=event.ports?.[0];
   if(type==='REPWISE_GET_BUILD'){port?.postMessage({build:BUILD});return;}
+  if(type==='REPWISE_GET_RELEASE'){
+    const channel=RepwiseReleases.channelForPath(APP_SCOPE.pathname);
+    port?.postMessage({build:BUILD,channel,release:RepwiseReleases.find(channel,BUILD)});return;
+  }
   if(type!=='REPWISE_ACTIVATE_UPDATE')return;
   event.waitUntil((async()=>{
     const openClients=(await self.clients.matchAll({type:'window',includeUncontrolled:true})).filter(client=>{try{return new URL(client.url).origin===APP_SCOPE.origin&&new URL(client.url).pathname.startsWith(APP_SCOPE.pathname);}catch(error){return false;}});

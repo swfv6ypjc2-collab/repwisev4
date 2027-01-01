@@ -4,9 +4,14 @@
   if (!('serviceWorker' in navigator)) return;
 
   const INSTALLED_KEY = 'repwise.update.installed';
-  const DISMISSED_KEY = 'repwise.update.dismissed';
   const APP_PREFIX = new URL('./', document.baseURI).pathname;
   const bridge = window.RepwiseUpdateBridge;
+  const releases = window.RepwiseReleases;
+  const releaseChannel = releases.channelForPath(APP_PREFIX);
+  const automaticEligibility = new Map();
+  const shownNotices = new Set();
+  let installedBuild = '', waitingRelease = null, pendingSafeNotice = false;
+  let manualReviewWhileUnsafe = false;
   let registration = null;
   let waitingWorker = null;
   let waitingBuild = '';
@@ -16,13 +21,13 @@
   let lastCheckAt = 0;
   let checking = false;
   let failureNoticeShown = false;
-  let dismissedThisSession = '';
   let panel;
   let statusTimer = 0;
   let manualCheckUntil = 0;
 
 
   let panelMode = '', previousFocus = null, manualProgress = false;
+  let closeTimer = 0;
   const updateIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>';
   function makePanel() {
     const layer = document.createElement('div');
@@ -30,29 +35,35 @@
     layer.hidden = true;
     layer.innerHTML = `<section id="rw-pwa-update-card" aria-labelledby="rw-pwa-update-title" aria-describedby="rw-pwa-update-message">
       <div class="rw-update-heading"><span class="rw-update-icon">${updateIcon}</span><h2 id="rw-pwa-update-title"></h2></div>
-      <p id="rw-pwa-update-message"></p>
+      <p id="rw-pwa-update-message"></p><div class="rw-release-content" hidden></div>
       <div class="rw-update-progress" hidden><progress aria-label="Update download progress"></progress><span></span></div>
       <div class="rw-update-actions"><button id="rw-pwa-update-accept" type="button"></button><button id="rw-pwa-update-later" type="button"></button></div>
     </section>`;
     document.body.append(layer);
     layer.querySelector('#rw-pwa-update-later').addEventListener('click', () => {
-      if (panelMode === 'confirm') { showNotice(null, true); return; }
+      if (panelMode === 'history' || panelMode === 'installed') { hidePanel(true); return; }
       manualCheckUntil = 0;
       if (waitingBuild) {
-        dismissedThisSession = waitingBuild;
-        try { localStorage.setItem(DISMISSED_KEY, waitingBuild); } catch (error) {}
+        releases.defer(localStorage, releaseChannel, waitingBuild, Date.now());
+        automaticEligibility.set(waitingBuild, false);
       }
-      hidePanel();
+      hidePanel(true);
     });
     layer.querySelector('#rw-pwa-update-accept').addEventListener('click', () => {
       if (panelMode === 'notice') showConfirm();
       else if (panelMode === 'confirm') applyUpdate();
     });
-    layer.addEventListener('click', event => { if (event.target === layer && panelMode === 'confirm') showNotice(null, true); });
+    layer.addEventListener('click', event => { if (event.target === layer && ['confirm','installed','history'].includes(panelMode)) {
+      if (panelMode === 'confirm' && waitingBuild) { releases.defer(localStorage,releaseChannel,waitingBuild,Date.now()); automaticEligibility.set(waitingBuild,false); }
+      hidePanel(true);
+    } });
     layer.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && panelMode === 'confirm') { event.preventDefault(); showNotice(null, true); }
-      if (event.key === 'Tab' && (panelMode === 'confirm' || panelMode === 'hold')) {
-        const buttons = [...layer.querySelectorAll('button:not([hidden]):not(:disabled)')];
+      if (event.key === 'Escape' && ['confirm','installed','history'].includes(panelMode)) { event.preventDefault();
+        if (panelMode === 'confirm' && waitingBuild) { releases.defer(localStorage,releaseChannel,waitingBuild,Date.now()); automaticEligibility.set(waitingBuild,false); }
+        hidePanel(true);
+      }
+      if (event.key === 'Tab' && ['confirm','hold','installed','history'].includes(panelMode)) {
+        const buttons = [...layer.querySelectorAll('button:not([hidden]):not(:disabled),summary')].filter(el=>el.getClientRects().length);
         if (!buttons.length) { event.preventDefault(); return; }
         if (event.shiftKey && document.activeElement === buttons[0]) { event.preventDefault(); buttons.at(-1).focus(); }
         else if (!event.shiftKey && document.activeElement === buttons.at(-1)) { event.preventDefault(); buttons[0].focus(); }
@@ -66,8 +77,9 @@
   }
   function present(mode, title, message, primary, secondary) {
     if (!panel) panel = makePanel();
-    const wasModal = panelMode === 'confirm' || panelMode === 'hold';
-    const modal = mode === 'confirm' || mode === 'hold';
+    clearTimeout(closeTimer); panel.classList.remove('is-closing');
+    const wasModal = ['confirm','hold','installed','history'].includes(panelMode);
+    const modal = ['confirm','hold','installed','history'].includes(mode);
     if (modal && !wasModal) previousFocus = document.activeElement;
     panelMode = mode;
     panel.hidden = false;
@@ -80,9 +92,10 @@
     panel.querySelector('#rw-pwa-update-message').hidden = !message;
     const accept = panel.querySelector('#rw-pwa-update-accept');
     const later = panel.querySelector('#rw-pwa-update-later');
-    accept.hidden = !primary; accept.textContent = primary || '';
+    accept.hidden = !primary; accept.disabled = false; accept.textContent = primary || '';
     later.hidden = !secondary; later.textContent = secondary || '';
     panel.querySelector('.rw-update-progress').hidden = true;
+    panel.querySelector('.rw-release-content').hidden = true;
     if (modal && !wasModal) {
       card.tabIndex = -1;
       (mode === 'confirm' ? later : card).focus({ preventScroll: true });
@@ -92,11 +105,68 @@
   }
   function showNotice(message, explicit = false) {
     if (panelMode === 'confirm' && !explicit) return;
-    present('notice', 'Update available', message || '', 'Review', 'Later');
+    if (waitingBuild) shownNotices.add(waitingBuild);
+    present('notice', 'Update available', message || '', 'Review', 'Maybe Later');
+  }
+  function releaseContent(item, version) {
+    const box = document.createElement('div');
+    const meta = document.createElement('p');
+    const date = item?.date ? new Date(item.date + 'T12:00:00') : null;
+    meta.className = 'rw-release-meta';
+    meta.textContent = [version, date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}) : ''].filter(Boolean).join(' · ');
+    box.append(meta);
+    const summary = document.createElement('p');
+    summary.textContent = item?.summary || 'Release notes are unavailable for this version.';
+    box.append(summary);
+    for (const [key, label] of [['features','New features'],['visual','Visual improvements'],['performance','Performance'],['fixes','Bug fixes']]) {
+      const values = item?.changes?.[key];
+      if (!values?.length) continue;
+      const section = document.createElement('section');
+      section.className = 'rw-release-group';
+      const heading = document.createElement('h3');
+      const glyph = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      glyph.setAttribute('viewBox','0 0 24 24'); glyph.setAttribute('aria-hidden','true');
+      glyph.innerHTML = '<path d="'+({features:'M12 3v18M3 12h18',visual:'m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',performance:'M3 13h4l3-8 4 14 3-6h4',fixes:'m5 12 4 4L19 6'}[key])+'"/>';
+      heading.append(glyph,document.createTextNode(label)); section.append(heading);
+      const list = document.createElement('ul');
+      for (const value of values) { const li = document.createElement('li'); li.textContent = value; list.append(li); }
+      section.append(list); box.append(section);
+    }
+    return box;
+  }
+  function showRelease(mode) {
+    const isUpdate = mode === 'confirm';
+    present(mode, mode === 'history' ? 'Update History' : 'What’s New', '', isUpdate ? 'Update REPWISE' : '', isUpdate ? 'Maybe Later' : 'Close');
+    const box = panel.querySelector('.rw-release-content');
+    box.replaceChildren(); box.hidden = false;
+    if (mode === 'history') {
+      const all = releases.entries(releaseChannel);
+      const index = all.findIndex(item=>item.version===installedBuild);
+      const history = index < 0 ? [] : all.slice(index);
+      if (!history.length) { const p=document.createElement('p'); p.textContent='No release history is available on this channel yet.'; box.append(p); }
+      for (const item of history) {
+        const details = document.createElement('details');
+        const label = document.createElement('summary');
+        label.textContent = item.version + ' · ' + item.date;
+        details.append(label, releaseContent(item,item.version)); box.append(details);
+      }
+    } else {
+      const version = isUpdate ? waitingBuild : installedBuild;
+      const item = isUpdate ? waitingRelease : releases.find(releaseChannel,version);
+      box.append(releaseContent(item,version || 'Installed version'));
+    }
+    if (isUpdate) updateInstallAvailability();
+  }
+  function updateInstallAvailability() {
+    if (panelMode !== 'confirm') return;
+    const state=safeState(), button=panel.querySelector('#rw-pwa-update-accept');
+    button.disabled=!state.safe;
+    const message=panel.querySelector('#rw-pwa-update-message');
+    message.hidden=state.safe;
+    message.textContent=state.safe?'':state.activeWorkout?'Finish your workout before installing this update.':'Save your changes before installing this update.';
   }
   function showConfirm() {
-    if (!safeState().safe) { hidePanel(); return; }
-    present('confirm', 'Update REPWISE?', 'The app will restart. Your saved workouts and settings will stay on this device.', 'Update now', 'Cancel');
+    showRelease('confirm');
   }
   function showHold(message) {
     present('hold', 'Updating REPWISE', message || 'Preparing the new version.', '', '');
@@ -110,12 +180,19 @@
     progress.querySelector('span').textContent = `${completed} of ${total} files`;
     progress.hidden = false;
   }
-  function hidePanel() {
+  function hidePanel(animate = false) {
     if (!panel) return;
-    const wasModal = panelMode === 'confirm' || panelMode === 'hold';
-    panel.hidden = true; panelMode = '';
-    if (wasModal && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
-    previousFocus = null;
+    const wasModal = ['confirm','hold','installed','history'].includes(panelMode);
+    const finish = () => {
+      panel.hidden = true; panel.classList.remove('is-closing'); panelMode = '';
+      manualReviewWhileUnsafe = false;
+      if (wasModal && previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
+      previousFocus = null;
+    };
+    clearTimeout(closeTimer);
+    if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      panel.classList.add('is-closing'); closeTimer = setTimeout(finish,160);
+    } else finish();
   }
 
   function showFailure(message) {
@@ -168,8 +245,8 @@
   }
 
   function updateDismissed(build) {
-    try { return dismissedThisSession === build || localStorage.getItem(DISMISSED_KEY) === build; }
-    catch (error) { return dismissedThisSession === build; }
+    if (!automaticEligibility.has(build)) automaticEligibility.set(build, releases.due(localStorage,releaseChannel,build,Date.now()));
+    return !automaticEligibility.get(build);
   }
 
   function askWorker(worker, type, timeout = 1600) {
@@ -304,6 +381,7 @@
     if (!registration?.waiting || !navigator.serviceWorker.controller) {
       waitingWorker = null;
       waitingBuild = '';
+      document.documentElement.removeAttribute('data-repwise-update-available');
       hidePanel();
       return;
     }
@@ -326,13 +404,21 @@
     }
     waitingWorker = worker;
     waitingBuild = candidate;
+    document.documentElement.setAttribute('data-repwise-update-available','true');
+    const info = await askWorker(worker, 'REPWISE_GET_RELEASE');
+    if (worker !== registration.waiting) return considerWaitingWorker();
+    waitingRelease = info?.build === candidate && info.channel === releaseChannel ? info.release : releases.find(releaseChannel,candidate);
     if (updateDismissed(candidate) && Date.now() > manualCheckUntil) {
       hidePanel();
       return;
     }
     const state = safeState();
-    if (state.safe) showNotice();
-    else hidePanel();
+    if (state.safe) {
+      pendingSafeNotice = false;
+      if ((!shownNotices.has(candidate) || Date.now() < manualCheckUntil) && (!panelMode || panelMode === 'notice' || panelMode === 'checking')) showNotice();
+    }
+    else if (panelMode==='confirm' && manualReviewWhileUnsafe) updateInstallAvailability();
+    else { pendingSafeNotice = true; hidePanel(); }
   }
 
   function setClientHold(value, message) {
@@ -374,10 +460,11 @@
   }
 
   function refreshPrompt() {
-    if (!waitingWorker || !waitingBuild || updateDismissed(waitingBuild) || activationCommitted) return;
+    if (!waitingWorker || !waitingBuild || activationCommitted) return;
     const state = safeState();
-    if (state.safe) showNotice();
-    else hidePanel();
+    if (panelMode==='confirm' && manualReviewWhileUnsafe) { updateInstallAvailability(); return; }
+    if (!state.safe && ['notice','confirm'].includes(panelMode)) { pendingSafeNotice = !updateDismissed(waitingBuild) || Date.now() < manualCheckUntil; hidePanel(); }
+    else if (state.safe && pendingSafeNotice && (!updateDismissed(waitingBuild) || Date.now() < manualCheckUntil) && !panelMode) { pendingSafeNotice=false; showNotice(); }
   }
 
   document.addEventListener('input', event => {
@@ -424,6 +511,13 @@
 
   document.addEventListener('focusout', () => setTimeout(refreshPrompt, 0), true);
   window.addEventListener('repwise:statechange', refreshPrompt);
+  window.addEventListener('storage', event => {
+    if (event.key !== releases.REMINDER_KEY || !waitingBuild) return;
+    if (!releases.due(localStorage,releaseChannel,waitingBuild,Date.now())) {
+      automaticEligibility.set(waitingBuild,false);
+      if (panelMode === 'notice' && Date.now() >= manualCheckUntil) hidePanel(true);
+    }
+  });
   window.addEventListener('pageshow', () => { checkForUpdates(true); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkForUpdates(true); });
   window.addEventListener('online', () => { clearFailure(); checkForUpdates(true); });
@@ -455,6 +549,8 @@
     const state = safeState();
     if (state.safe) {
       controllerReloaded = true;
+      try { sessionStorage.setItem('repwise.update.return-home','1'); } catch (error) {}
+      if (build) releases.clear(localStorage,releaseChannel,build);
       location.reload();
     }
   });
@@ -480,14 +576,22 @@
     }
   }
 
-  if (APP_PREFIX.endsWith('/staging/')) {
+  window.RepwiseUpdateUI = {installedVersion:()=>installedBuild || releases.entries(releaseChannel)[0]?.version || '',
+    openInstalled:()=>showRelease('installed'), openHistory:()=>showRelease('history')};
+  document.addEventListener('click', event => {
+    const action = event.target.closest?.('[data-release-action]')?.dataset.releaseAction;
+    if (!action) return;
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (action === 'installed') showRelease('installed');
+    else if (action === 'history') showRelease('history');
+    else if (action === 'check') window.checkRepwiseUpdate();
+  },true);
+  {
     window.checkRepwiseUpdate = async () => {
       clearFailure();
       const current = safeState();
-      if (!current.safe) {
-        showFailure(current.activeWorkout ? 'Finish your workout before checking for updates.' : 'Save your changes before checking for updates.');
-        return;
-      }
+      manualReviewWhileUnsafe = !current.safe;
+      if (manualReviewWhileUnsafe && waitingWorker && waitingBuild) { showRelease('confirm'); return; }
       if (!registration || !navigator.onLine) {
         showFailure('Connect to the internet to check for updates.');
         return;
@@ -510,7 +614,7 @@
         await considerWaitingWorker();
         if (registration.installing) { hidePanel(); showFailure('The update is still preparing. You can continue using REPWISE.'); }
         else if (!registration.waiting) { hidePanel(); showFailure('REPWISE is up to date.'); }
-        else if (!safeState().safe) { hidePanel(); showFailure('Finish your workout or save your changes before updating.'); }
+        else if (!safeState().safe && waitingWorker) { manualReviewWhileUnsafe=true; showRelease('confirm'); }
       } catch (error) {
         hidePanel();
         showFailure('Could not check for updates. Try again when online.');
@@ -531,6 +635,8 @@
       });
       const activeBuild = await readWorkerBuild(navigator.serviceWorker.controller || registration.active);
       if (activeBuild) {
+        installedBuild = activeBuild;
+        releases.clear(localStorage,releaseChannel,activeBuild);
         let stored = '';
         try { stored = localStorage.getItem(INSTALLED_KEY) || ''; } catch (error) {}
         if (!stored || isNewerBuild(activeBuild, stored)) try { localStorage.setItem(INSTALLED_KEY, activeBuild); } catch (error) {}

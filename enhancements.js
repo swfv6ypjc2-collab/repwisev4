@@ -1526,6 +1526,18 @@ rxMuscleDetail=function(m){
 };
 
 rxBuildCatalog();
+try {
+  const releaseChannel=window.RepwiseReleases?.channelForPath(location.pathname);
+  const pageBuild=window.RepwiseReleases?.entries(releaseChannel)[0]?.version;
+  const firstLaunch=pageBuild && localStorage.getItem('repwise.update.home-version')!==pageBuild;
+  const legacyUpgrade=firstLaunch && localStorage.getItem('repwise.update.installed')===pageBuild &&
+    !!d.pendingCompletion?.id && (d.past||[]).some(w=>w.id===d.pendingCompletion.id);
+  if(firstLaunch)localStorage.setItem('repwise.update.home-version',pageBuild);
+  if(sessionStorage.getItem('repwise.update.return-home')==='1' || legacyUpgrade){
+    sessionStorage.removeItem('repwise.update.return-home');
+    if(!d.now){d.pendingCompletion=null;d.completionReceiptId=null;tab='Home';rxScreen='dashboard';}
+  }
+} catch(error) {}
 if(d.pendingCompletion)rxScreen='completion';
 save();
 draw();

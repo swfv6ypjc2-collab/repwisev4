@@ -1,0 +1,61 @@
+/* Release metadata is shared by the app and its service worker. */
+(function(root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.RepwiseReleases = api;
+})(globalThis, function() {
+  'use strict';
+  const channels = {
+    staging: [
+      {
+        version: 'v89', date: '2027-01-01',
+        summary: 'Review updates before installing and revisit release notes in Settings.',
+        changes: {
+          features: ['Added What’s New and Update History to About & Updates.'],
+          visual: ['Refined the update review sheet and availability indicator.'],
+          performance: [],
+          fixes: ['Remembered update reminders for 24 hours without interrupting workouts.', 'Return to Home after installing an update.']
+        }
+      },
+      {
+        version: 'v88', date: '2027-01-01',
+        summary: 'Recovery calculations and anatomy selection stay consistent across refreshes.',
+        changes: {features: [], visual: [], performance: ['Cached recovery calculations by saved-data revision.'], fixes: ['Retained anatomy selection across refreshes.']}
+      },
+      {
+        version: 'v87', date: '2027-01-01',
+        summary: 'Refined product navigation, anatomy controls and analytics.',
+        changes: {features: ['Added local backup restore controls.'], visual: ['Refined page hierarchy and expandable controls.'], performance: ['Reduced unnecessary anatomy and analytics work.'], fixes: []}
+      }
+    ],
+    // Production releases are maintained independently when explicitly published.
+    production: []
+  };
+  const REMINDER_KEY = 'repwise.update.reminders.v1';
+  const DAY = 24 * 60 * 60 * 1000;
+  function channelForPath(path) { return /(?:^|\/)staging(?:\/|$)/i.test(path || '') ? 'staging' : 'production'; }
+  function entries(channel) { return (channels[channel] || []).slice(); }
+  function find(channel, version) { return entries(channel).find(item => item.version === version) || null; }
+  function readReminders(storage) {
+    try {
+      const value = JSON.parse(storage.getItem(REMINDER_KEY) || '{}');
+      return value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+    } catch (_) { return {}; }
+  }
+  function reminderKey(channel, version) { return channel + ':' + version; }
+  function defer(storage, channel, version, now) {
+    const records = readReminders(storage);
+    records[reminderKey(channel, version)] = now;
+    try { storage.setItem(REMINDER_KEY, JSON.stringify(records)); } catch (_) {}
+  }
+  function due(storage, channel, version, now) {
+    const time = readReminders(storage)[reminderKey(channel, version)];
+    return !Number.isFinite(time) || time > now || now - time >= DAY;
+  }
+  function clear(storage, channel, version) {
+    const records = readReminders(storage);
+    delete records[reminderKey(channel, version)];
+    try { storage.setItem(REMINDER_KEY, JSON.stringify(records)); } catch (_) {}
+  }
+  return {channelForPath, entries, find, defer, due, clear, REMINDER_KEY, DAY};
+});

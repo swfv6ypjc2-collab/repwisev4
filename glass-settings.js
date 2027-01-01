@@ -33,6 +33,7 @@
   function icon(name){return '<span class="rw-setting-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">'+(icons[name]||'')+'</svg></span>';}
   function section(name,html){return '<h2 class="rw-settings-group-title">'+esc(name)+'</h2><section class="rw-settings-card rw-settings-group">'+html+'</section>';}
   function category(name,detail,route){return '<button class="rw-category-row" data-settings-route="'+route+'">'+icon(name)+'<span><b>'+esc(name)+'</b><small>'+esc(detail)+'</small></span><span class="rw-disclosure" aria-hidden="true">›</span></button>';}
+  function releaseRow(name,action,paths){return '<button type="button" class="rw-category-row rw-release-row" data-release-action="'+action+'"><span class="rw-setting-symbol"><svg viewBox="0 0 24 24" aria-hidden="true">'+paths+'</svg></span><span><b>'+name+'</b></span>'+(action==='check'?'<i class="rw-update-dot" aria-label="Update available"></i>':'')+'<span class="rw-disclosure" aria-hidden="true">&#8250;</span></button>';}
   function appearance(){
     const level=valid(d.glassLevel),index=levels.indexOf(level);
     const modes=['system','dark','light'].map(mode=>'<button class="'+((d.theme||'system')===mode?'active':'')+'" aria-pressed="'+((d.theme||'system')===mode)+'" data-rw="theme|'+mode+'">'+mode[0].toUpperCase()+mode.slice(1)+'</button>').join('');
@@ -100,6 +101,15 @@
     const groups={'Training profile':[],'Workout & rest':[],'Data & storage':[],'About & updates':[]};
     for(const row of rows){
       const name=row.querySelector('.rw-setting-copy span')?.textContent.trim();
+      if(name==='Check for updates')continue;
+      if(name==='Version'){
+        const version=window.RepwiseUpdateUI?.installedVersion()||'Checking…';
+        groups['About & updates'].push('<div class="rw-setting-row"><div class="rw-setting-copy"><span>Installed version</span></div><span class="rw-value static">'+esc(version)+'</span></div>'+
+          releaseRow('Check for updates','check','<path d="M20 8a8 8 0 0 0-14-2L3 9m0-5v5h5m-4 7a8 8 0 0 0 14 2l3-3m0 5v-5h-5"/>')+
+          releaseRow('What’s New','installed','<path d="m12 3 2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/>')+
+          releaseRow('Update History','history','<path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-2v6l4 2"/>'));
+        continue;
+      }
       if(name==='Appearance'||name==='Units')continue;
       if(['Training goal','Experience level','Available equipment','Exercise preference'].includes(name))continue;
       const group=['Training goal','Experience level','Available equipment','Exercise preference'].includes(name)?'Training profile':
