@@ -17,12 +17,12 @@
     prefs.equipmentOther=prefs.equipmentOther||'';
   }
   d.activeTrainingProfile=profile.id;d.trainingPreferences=profile.preferences;
-  function current(){return d.trainingProfiles.find(p=>p.id===d.activeTrainingProfile)||d.trainingProfiles[0];}
+  function current(){if(!Array.isArray(d.trainingProfiles)||!d.trainingProfiles.length){d.trainingProfiles=[{id:'default',name:'Default',preferences:{equipment:[],equipmentRestricted:false,equipmentOther:''}}];d.activeTrainingProfile='default';}const p=d.trainingProfiles.find(p=>p.id===d.activeTrainingProfile)||d.trainingProfiles[0];d.trainingPreferences=p.preferences;return p;}
   function activate(p){profile=p;d.activeTrainingProfile=p.id;d.trainingPreferences=p.preferences;save();draw();}
   window.RW_EQUIPMENT_MATCH=record=>!d.trainingPreferences?.equipmentRestricted||RW_EQUIPMENT.matches(record,d.trainingPreferences.equipment,d.trainingPreferences.equipmentOtherEnabled?d.trainingPreferences.equipmentOther:'');
   window.RW_EQUIPMENT_PRIORITIZE=records=>RW_EQUIPMENT.prioritize(records,{...d.trainingPreferences,equipmentOther:d.trainingPreferences?.equipmentOtherEnabled?d.trainingPreferences.equipmentOther:''});
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  function equipmentDetection(value){const entries=RW_EQUIPMENT.parseOther(value);return entries.map(x=>x+' ? '+(RW_EQUIPMENT.identify(x)||'custom name')).join(' ? ');}
+
   const icons={
     Appearance:'<path d="M12 3a9 9 0 1 0 0 18V3z"/>',
     'Training profile':'<path d="M4 8h16M4 16h16M8 5v6M16 13v6"/>',
@@ -42,6 +42,45 @@
       '<div class="rw-glass-slider" role="slider" tabindex="0" aria-label="Liquid Glass intensity" aria-valuemin="0" aria-valuemax="2" aria-valuenow="'+index+'" aria-valuetext="'+level+'" style="--position:'+index/2+'"><span class="rw-slider-end" aria-hidden="true">○</span><div class="rw-slider-track"><i></i><span class="rw-slider-mark"></span><span class="rw-slider-mark"></span><span class="rw-slider-mark"></span><span class="rw-slider-thumb"></span></div><span class="rw-slider-end" aria-hidden="true">◉</span></div>'+
       '<div class="rw-slider-labels"><span>Off</span><span>Medium</span><span>Maximum</span></div><p class="rw-glass-description">Adjust the material used on navigation and floating controls. This setting is specific to REPWISE.</p></div>');
   }
+  let equipmentDraft='';
+  function equipmentEditor(prefs){
+    const entries=RW_EQUIPMENT.parseOther(prefs.equipmentOther);
+    return '<div class="rw-equipment-other"><label for="rw-equipment-input">Add equipment</label>'+
+      '<div class="rw-equipment-input-row"><input id="rw-equipment-input" value="'+esc(equipmentDraft)+'" placeholder="e.g. adjustable dumbbells" autocomplete="off"><button type="button" data-equipment-add>Add</button></div>'+
+      '<small>Enter one item, then tap Add to review it.</small>'+
+      entries.map((x,i)=>'<div class="rw-list-row"><span>'+esc(x)+'</span><button type="button" data-equipment-remove="'+i+'" aria-label="Remove '+esc(x)+'">Remove</button></div>').join('')+'</div>';
+  }
+  function finishEquipmentEntry(){
+    const text=equipmentDraft.trim();if(!text){document.getElementById('rw-equipment-input')?.focus();return;}
+    const prefs=current().preferences,entries=RW_EQUIPMENT.parseOther(prefs.equipmentOther);
+    const suggestion=RW_EQUIPMENT.suggest(text),selected=normalizeEquipment(prefs.equipment);
+    const duplicate=entries.some(x=>x.toLowerCase()===text.toLowerCase());
+    const dialog=document.createElement('dialog');dialog.className='rw-equipment-dialog';
+    const title=document.createElement('h2');title.textContent=suggestion?'Did you mean '+suggestion+'?':'Review equipment';
+    const detail=document.createElement('p');detail.textContent=suggestion&&selected.includes(suggestion)?'This equipment is already selected.':duplicate?'This item is already added.':suggestion?'Add the matching equipment to your profile.':'Add this as a custom equipment name.';
+    dialog.append(title,detail);
+    function close(){dialog.remove();}
+    function commit(type){
+      if(type){prefs.equipment=[...new Set([...selected,type])];}
+      else if(!duplicate){prefs.equipmentOther=[...entries,text].join('; ');prefs.equipmentOtherEnabled=true;}
+      equipmentDraft='';close();save();draw();
+    }
+    function button(label,action){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',action);dialog.append(b);}
+    if(suggestion&&!selected.includes(suggestion))button('Add '+suggestion,()=>commit(suggestion));
+    if(!duplicate&&(!suggestion||!selected.includes(suggestion)&&text.toLowerCase()!==suggestion.toLowerCase()))button('Add as custom',()=>commit(null));
+    button('Cancel',close);
+    dialog.addEventListener('close',close,{once:true});document.body.append(dialog);
+    if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+  }
+  document.addEventListener('input',e=>{if(e.target.id==='rw-equipment-input')equipmentDraft=e.target.value;});
+  document.addEventListener('keydown',e=>{if(e.target.id==='rw-equipment-input'&&e.key==='Enter'){e.preventDefault();finishEquipmentEntry();}});
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-equipment-add],[data-equipment-remove]');if(!b)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(b.hasAttribute('data-equipment-add')){finishEquipmentEntry();return;}
+    const prefs=current().preferences,entries=RW_EQUIPMENT.parseOther(prefs.equipmentOther);
+    entries.splice(+b.dataset.equipmentRemove,1);prefs.equipmentOther=entries.join('; ');save();draw();
+  },true);
   rwSettingsView=function(page){
     if(page==='appearance')return appearance();
     if(page==='profile'){
@@ -52,7 +91,7 @@
     if(page==='equipment'){
       const prefs=current().preferences,selected=normalizeEquipment(prefs.equipment),restricted=!!prefs.equipmentRestricted;
       const row=(x,checked,attr)=>'<button class="rw-category-row" '+attr+'="'+esc(x)+'" aria-pressed="'+checked+'"><span><b>'+esc(x)+'</b></span><span class="rw-check">'+(checked?'&#10003;':'')+'</span></button>';
-      const choices=restricted?section('Select all that apply',equipment.map(x=>row(x,selected.includes(x),'data-equipment')).join('')+row('Other',!!prefs.equipmentOtherEnabled,'data-equipment-other')+(prefs.equipmentOtherEnabled?'<label class="rw-equipment-other">Other equipment<textarea data-equipment-text rows="3" placeholder="e.g. adjustable dumbbells, cable crossover">'+esc(prefs.equipmentOther||'')+'</textarea><small>Separate items with commas or new lines.</small><small data-equipment-detected aria-live="polite">'+esc(equipmentDetection(prefs.equipmentOther))+'</small></label>':'')) : '';
+      const choices=restricted?section('Select all that apply',equipment.map(x=>row(x,selected.includes(x),'data-equipment')).join('')+row('Other',!!prefs.equipmentOtherEnabled,'data-equipment-other')+(prefs.equipmentOtherEnabled?equipmentEditor(prefs):'')) : '';
       return '<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">&#8249;</button><h1>Available equipment</h1></div>'+section('Equipment access',row('Any equipment',!restricted,'data-equipment-any')+'<p class="rw-equipment-help">Turn off Any equipment to select what you have. Matching exercises appear first; all exercises remain available.</p>')+choices;
     }
     const template=document.createElement('template');template.innerHTML=original();
@@ -67,6 +106,7 @@
         ['Version','Check for updates','PWA diagnostics'].includes(name)?'About & updates':'Data & storage';
       groups[group].push(row.outerHTML);
     }
+    if(window.RW_CLEAR_WORKOUTS_CONTROL)groups['Data & storage'].push(window.RW_CLEAR_WORKOUTS_CONTROL());
     const offline=content.querySelector('.rw-offline-availability')?.outerHTML||'';
     const header='<div class="rw-page-head rw-settings-head"><button class="rw-back" data-rw="back" aria-label="Back">‹</button><h1>Settings</h1></div>';
     return header+section('General',category('Appearance',(d.theme||'system')+' · '+valid(d.glassLevel)+' glass','appearance')+
@@ -93,7 +133,6 @@
     else {const x=b.dataset.equipment,selected=normalizeEquipment(prefs.equipment);prefs.equipment=selected.includes(x)?selected.filter(v=>v!==x):[...selected,x];}
     save();draw();
   },true);
-  document.addEventListener('input',e=>{if(e.target.matches('[data-equipment-text]')){current().preferences.equipmentOther=e.target.value;const status=document.querySelector('[data-equipment-detected]');if(status)status.textContent=equipmentDetection(e.target.value);save();}});
   let drag=null,frame=0,position=0,slider=null,trackRect=null,latestX=0;
   const clamp=v=>Math.max(0,Math.min(1,v));
   function preview(el,p){

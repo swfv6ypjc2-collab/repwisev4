@@ -1,3 +1,9 @@
+## v79 staging only
+
+Workout Details no longer repeats the anatomy viewer. Interface text is nonselectable, and tapping the current tab scrolls to the top.
+
+Added cardio-only and unplanned workout starts, routine creation repair, combined exercise details and performance history, equipment review suggestions, confirmed workout clearing and live workout discard. Deleting a workout returns to its source screen. Home uses a centered text-only title and diagnostic-aware notification placement.
+
 ## v78 notification and header review ? staging only
 
 - Notices now follow upward swipes and dismiss upward. Downward drags do not move the notice.

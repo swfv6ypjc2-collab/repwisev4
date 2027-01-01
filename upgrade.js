@@ -146,7 +146,10 @@ document.addEventListener('click',e=>{
   }
   if(action==='reset'){
     if(!rwResetArmed){rwResetArmed=true;draw();return;}
-    d={...base,weightLogs:[],theme:d.theme||'system',unit:units,auto:true,restDuration:180};
+    window.rxClearRest?.();
+    d={...JSON.parse(JSON.stringify(rwFreshBase)),weightLogs:[],theme:d.theme||'system',unit:units,auto:true,restDuration:180};
+    d.routines=[{id:1,n:'Default routine',days:d.days,week:d.week}];d.rid=1;
+    window.REPWISE_TOAST?.('App data reset.');
     view='';edit=null;rwScreen='';subScreen=null;rwResetArmed=false;localStorage.removeItem('wl');
   }
   if(action!=='rest-duration')save();

@@ -84,8 +84,11 @@
     } catch (error) { rows.push(['Worker/cache audit', String(error.message || error)]); }
     return rows;
   }
+  let diagnosticObserver=null;
   function setColors(enabled) {
     document.getElementById(id)?.remove();
+    document.documentElement.style.removeProperty('--rw-diagnostic-bottom');
+    diagnosticObserver?.disconnect();diagnosticObserver=null;
     document.getElementById(id + '-style')?.remove();
     document.documentElement.classList.toggle('rw-viewport-colors', enabled);
     if (!enabled) return;
@@ -115,6 +118,9 @@
       button.addEventListener('click', action); banner.append(button);
     }
     document.body.append(banner);
+    const position=()=>document.documentElement.style.setProperty('--rw-diagnostic-bottom',banner.getBoundingClientRect().bottom+'px');
+    position();if(typeof ResizeObserver==='function'){diagnosticObserver=new ResizeObserver(position);diagnosticObserver.observe(banner);}
+
   }
   window.repwiseViewportDiagnostics = { measure, audit, setColors };
   window.repwiseViewportMeasurements = measure;

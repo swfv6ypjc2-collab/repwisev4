@@ -35,6 +35,25 @@
     if(s==='machine'||s==='machines')return 'Machine';
     return null;
   }
+  function distance(a,b){
+    let row=Array.from({length:b.length+1},(_,i)=>i);
+    for(let i=1;i<=a.length;i++){
+      const next=[i];
+      for(let j=1;j<=b.length;j++)next[j]=Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:1));
+      row=next;
+    }
+    return row[b.length];
+  }
+  function suggest(value){
+    const text=clean(value),known=identify(value);
+    if(known)return known;
+    // Match a misspelled equipment word conservatively. Do not turn a named
+    // machine into a generic machine or guess from very short fragments.
+    if(!text||text.length>40||/\b(press|curl|extension|row|squat|pulldown)\b/.test(text))return null;
+    const aliases=[...types.map(x=>[clean(x),x]),['dumbbells','Dumbbell'],['barbells','Barbell'],['kettlebells','Kettlebell'],['band','Bands'],['resistance bands','Bands'],['treadmills','Treadmill'],['exercise bike','Bike']];
+    const candidates=aliases.map(([label,type])=>({type,d:distance(text,label),label})).filter(x=>x.label.length>=4&&x.d<=2&&x.d/Math.max(text.length,x.label.length)<=.27).sort((a,b)=>a.d-b.d);
+    return candidates[0]?.type||null;
+  }
   function matches(record,selection,other=''){
     const chosen=normalize(selection), entries=parseOther(other);
     if(!chosen.length&&!entries.length)return true;
@@ -56,7 +75,7 @@
     return records.map((record,index)=>({record,index,match:matches(record,preferences.equipment,preferences.equipmentOther)}))
       .sort((a,b)=>Number(b.match)-Number(a.match)||a.index-b.index).map(x=>x.record);
   }
-  const api={types,normalize,parseOther,identify,matches,prioritize};
+  const api={types,normalize,parseOther,identify,suggest,matches,prioritize};
   if(typeof module==='object'&&module.exports)module.exports=api;
   else root.RW_EQUIPMENT=api;
 })(typeof globalThis==='object'?globalThis:this);

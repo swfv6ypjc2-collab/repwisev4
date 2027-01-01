@@ -1,3 +1,21 @@
+## v79 staging checklist
+
+- [ ] Workout Details has no duplicate body viewer. Workout insights still opens the body viewer. Back does not return to Workout Complete.
+- [ ] Tap the current tab while scrolled and verify it scrolls to the top. Long-press labels and verify they do not select. Text fields remain editable.
+- [ ] Home shows centered REPWISE text only. With Viewport Colors open, the title and swipeable notices sit below the diagnostic panel.
+- [ ] Start an unplanned workout, add an exercise, and test Discard workout, Cancel and Confirm discard.
+- [ ] Create a routine, edit its day, add exercises and start it. For finish estimates, complete at least three sessions from that same workout day.
+- [ ] Open Treadmill Run in the exercise library, start cardio only, log minutes or distance, finish and review history.
+- [ ] Open strength and cardio exercise details and check performance history on the same page.
+- [ ] In Settings, turn off Any equipment, select multiple items and add a misspelling under Other. Check that suggestions appear only after Add or Enter.
+- [ ] Check duplicate suggestions, custom equipment removal and equipment prioritization.
+- [ ] Clear workouts from Previous Sessions and Settings. Verify confirmation and that other settings remain.
+- [ ] Reset data, check the confirmation notice and the reset button returning to its initial label. Use test data or export first.
+- [ ] Delete a workout opened from Home, then one from Previous Sessions. Verify each returns to its source.
+- [ ] Recheck v78 notification swipes, header clearance, navigation, rest timer and viewport diagnostics on the installed iPhone app.
+
+---
+
 ## v78 notification and header review ? staging only
 
 - Notices now follow upward swipes and dismiss upward. Downward drags do not move the notice.

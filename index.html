@@ -340,6 +340,7 @@ const base={now:null,past:[],notes:'',bw:'',goal:'',week:[0,1,2,3,4,5,-1],days:[
 {n:'Legs B',e:R('4,Deadlift,Hamstrings;3,Hack Squat,Quads;3,Hip Thrust,Glutes;3,Leg Extension,Quads;3,Seated Calf Raise,Calves;2,Leg Raise,Abs')}]};
 const LIB={Chest:'Bench Press,Incline Press,Incline Dumbbell Fly,Cable Fly,Chest Press Machine,Push Up',Shoulders:'Shoulder Press,Dumbbell Shoulder Press,Lateral Raise,Rear Delt Fly,Face Pull',Triceps:'Tricep Extension,Pushdown,Close Grip Dumbbell Press,Dips,Skull Crusher',Back:'Lat Pulldown,Barbell Row,Cable Row,Pull Up,Chest Supported Row',Biceps:'Barbell Curl,Hammer Curl,Incline Curl,Preacher Curl,Cable Curl',Quads:'Squat,Hack Squat,Leg Press,Leg Extension,Lunge',Hamstrings:'Deadlift,Romanian Deadlift,Leg Curl',Glutes:'Hip Thrust,Glute Bridge,Cable Kickback',Calves:'Calf Raise,Seated Calf Raise',Abs:'Cable Crunch,Leg Raise,Plank'};
 let pm='Chest',sel='';
+const rwFreshBase=JSON.parse(JSON.stringify(base));
 let rest=0,d=base,tab='Home',edit=null,month=new Date(),subScreen=null,isDark=true,units='kg';
 let repwiseSaveRevision=0;const repwiseDirtyFields=new Set();
 try{const s=JSON.parse(localStorage.getItem('wl'));if(s&&s.past){d={...base,...s};if(Array.isArray(d.now))d.now=null}}catch(e){}

@@ -16,3 +16,7 @@ assert.deepEqual(equipment.prioritize(records,{equipmentRestricted:true,equipmen
 assert.deepEqual(equipment.prioritize(records,{equipmentRestricted:false,equipment:['Dumbbell']}),records);
 assert.deepEqual(equipment.parseOther('dumbbells, bands\nleg press'),['dumbbells','bands','leg press']);
 console.log('PASS equipment selection, variations, specific machines and stable prioritization');
+
+assert.equal(equipment.suggest('dumbbel'),'Dumbbell');
+assert.equal(equipment.suggest('tredmill'),'Treadmill');
+assert.equal(equipment.suggest('leg press machine'),null);

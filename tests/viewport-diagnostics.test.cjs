@@ -5,7 +5,7 @@ const source = fs.readFileSync('viewport-diagnostics.js', 'utf8');
 function makeContext(pathname) {
   const elements = new Map(), classes = new Set();
   function element(tag) {
-    return { tag, style: {}, children: [], addEventListener(name, fn) { this[name] = fn; },
+    return { tag, style: { setProperty(k,v){this[k]=v;}, removeProperty(k){delete this[k];} }, children: [], addEventListener(name, fn) { this[name] = fn; },
       append(...items) { this.children.push(...items); for (const item of items) if (item.id) elements.set(item.id, item); },
       remove() { if (this.id) elements.delete(this.id); },
       getBoundingClientRect() { return { height: 844, top: 0, bottom: 844 }; } };
