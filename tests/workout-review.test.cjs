@@ -17,7 +17,7 @@ setsCtx.d.now.ex[0].sets[0].ok=false;assert.equal(setsCtx.rxFinalWorkoutSetDone(
 const chart={};vm.runInNewContext(cut(upgrade,'function rwSmoothPath(','function rwMiniChart(')+cut(upgrade,'function rwCompactRows(','rwStatsView=function()'),chart);
 const curve=chart.rwSmoothPath([1,4,2,5],320,112,12,1,4);assert.ok(curve.startsWith('M12 100'));assert.ok(curve.endsWith('308 12'));assert.ok(!curve.includes('NaN'));
 const compact=chart.rwCompactRows([1,2,3,4,5],x=>'<i>'+x+'</i>','items');assert.ok(compact.includes('See all items'));assert.equal((compact.match(/<details/g)||[]).length,1);
-const nodes={};for(const key of ['[data-rest-clock]','[data-rest-status]','[data-rx="rest-pause"]','.rw-rest-track'])nodes[key]={style:{},setAttribute(){},firstElementChild:{style:{}}};
+const nodes={};for(const key of ['[data-rest-clock]','[data-rest-status]','[data-rx="rest-pause"]','.rw-rest-track'])nodes[key]={style:{},dataset:{},setAttribute(){},firstElementChild:{style:{}}};
 const host={innerHTML:'old',querySelector(key){return this.innerHTML.includes('rw-rest-card')?nodes[key]:null;}};
 const timer={d:{now:{runningSince:1,ex:[{sets:[{ok:false}]}]}},tab:'Home',rxScreen:'',rest:Date.now()+15000,rwPausedRemaining:0,$:()=>host,rxClearRest(){timer.rest=0;timer.rwPausedRemaining=0;timer.d.restState=null;},save(){},rxHaptic(){},restLen:15};
 vm.runInNewContext(cut(app,'function rxFinalWorkoutSetDone()','function rxClearRest()'),timer);

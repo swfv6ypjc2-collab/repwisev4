@@ -15,7 +15,7 @@ system.apply('dark');system.change(false);assert.equal(system.root.dataset.theme
 system.apply('system');assert.equal(system.root.dataset.theme,'light');system.change(true);assert.equal(system.root.dataset.theme,'dark');
 const explicit=scenario('light',true);assert.equal(explicit.root.dataset.theme,'light');explicit.change(true);assert.equal(explicit.root.dataset.theme,'light');
 for(const feature of ['prefers-reduced-transparency: reduce','prefers-contrast: more','forced-colors: active','-webkit-backdrop-filter','backdrop-filter'])assert.ok(css.includes(feature),feature);
-assert.match(css,/blur\(12px\) saturate\(1.45\)/);
+assert.match(css,/blur\(8px\) saturate\(1.35\)/);
 assert.match(js,/elementsFromPoint/);
 assert.ok(sw.includes("'glass.css'")&&sw.includes("'glass.js'"));
 assert.ok(html.indexOf('src="rest-overlay.js"')<html.indexOf('src="glass.js"'));

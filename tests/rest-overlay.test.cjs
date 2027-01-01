@@ -6,12 +6,12 @@ const nav={style:{getPropertyValue:()=> '1'},querySelectorAll:()=>buttons};
 const body={setAttribute(k,v){this[k]=v}},mini={setAttribute(k,v){this[k]=v}},host={querySelector(s){return s==='.rw-rest-card'?card:s==='.rw-rest-body'?body:mini}};
 let card=null;
 const document={documentElement:root,getElementById:id=>({r:host,n:nav,'app-stage':{},v:{addEventListener(){}}})[id],addEventListener:(n,f)=>events[n]=f};
-const window={innerWidth:390,matchMedia:()=>({matches:true,addEventListener(){}}),addEventListener(){}};
+const window={innerWidth:390,matchMedia:()=>({matches:true,addEventListener(){}}),addEventListener(){},dispatchEvent(){}};
 class Observer{constructor(fn){this.fn=fn;}observe(el){observers.push([el,this.fn]);}}
-vm.runInNewContext(read('rest-overlay.js'),{document,window,MutationObserver:Observer,cancelAnimationFrame(){},performance:{now:()=>0}});
+vm.runInNewContext(read('rest-overlay.js'),{document,window,MutationObserver:Observer,cancelAnimationFrame(){},clearTimeout(){},Event,performance:{now:()=>0}});
 card={};observers[0][1]();
 assert.equal(root.dataset.restNav,'timer');assert.equal(props['--rw-rest-nav-width'],'58.00px');
-assert.equal(props['--rw-rest-nav-left'],'318.00px');
+assert.equal(props['--rw-rest-nav-left'],'14.00px');
 assert.equal(props['--rw-rest-timer-width'],'296.00px');assert.equal(buttons[0]['aria-label'],'Expand navigation');
 assert.equal(buttons[1].inert,true);assert.equal(mini.tabIndex,-1);
 let stopped=0;
@@ -23,6 +23,6 @@ click('[data-rest-mini]');assert.equal(root.dataset.restNav,'timer');assert.equa
 card=null;observers[0][1]();assert.equal(root.dataset.restNav,undefined);assert.equal(buttons[1].inert,false);
 const css=read('mobile.css'),app=read('enhancements.js');
 assert.match(css,/--rw-rest-timer-width/);assert.doesNotMatch(css,/#app-stage:has\(#r:not\(:empty\)\) #v/);
-assert.match(app,/data-rx="rest-adjust\|-30">−30<\/button>/);
+assert.match(app,/data-rx="rest-adjust\|-30"[^>]*>−30<\/button>/);
 assert.match(app,/data-rest-mini-clock/);assert.match(read('sw.js'),/'rest-overlay.js'/);
 console.log('PASS coordinated dock geometry, accessible toggle states, timer and cache coverage');

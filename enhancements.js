@@ -623,15 +623,26 @@ tick=function(){
  const label=Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
  let clock=host.querySelector('[data-rest-clock]');
  if(!clock){
-  host.innerHTML='<div class="c rw-rest-card"><div class="rw-rest-body"><div class="f"><span class="rw-rest-readout"><span class="rw-rest-prefix">Rest </span><b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30">−30</button><button data-rx="rest-adjust|30">+30</button><button data-rx="rest-pause"></button><button data-rx="rest-skip">Skip</button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><button type="button" class="rw-rest-mini" data-rest-mini aria-label="Expand rest timer" tabindex="-1"><b data-rest-mini-clock></b></button></div>';
+  host.innerHTML='<div class="c rw-rest-card"><div class="rw-rest-body"><div class="f"><span class="rw-rest-readout"><b data-rest-clock></b><small data-rest-status></small></span><div class="rw-rest-actions"><button data-rx="rest-adjust|-30" aria-label="Subtract 30 seconds">−30</button><button data-rx="rest-adjust|30" aria-label="Add 30 seconds">+30</button><button data-rx="rest-pause" aria-label="Pause rest timer"></button><button data-rx="rest-skip" aria-label="Skip rest timer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 10 7-10 7zM18 5v14"/></svg></button></div></div><div class="rw-rest-track" role="progressbar" aria-label="Rest remaining" aria-valuemin="0" aria-valuemax="100"><i></i></div></div><button type="button" class="rw-rest-mini" data-rest-mini aria-label="Expand rest timer" tabindex="-1"><b data-rest-mini-clock></b></button></div>';
   clock=host.querySelector('[data-rest-clock]');
  }
- clock.textContent=label;
- const mini=host.querySelector('[data-rest-mini-clock]');if(mini){mini.textContent=label;mini.parentElement?.setAttribute('aria-label','Expand rest timer, '+label+' remaining'+(running?'':', paused'));}
- host.querySelector('[data-rest-status]').textContent=running?'':' · Paused';
- host.querySelector('[data-rx="rest-pause"]').textContent=running?'Pause':'Resume';
+ if(clock.textContent!==label)clock.textContent=label;
+ const mini=host.querySelector('[data-rest-mini-clock]');if(mini&&mini.textContent!==label){mini.textContent=label;}
+ if(mini)mini.parentElement?.setAttribute('aria-label','Expand rest timer, '+label+' remaining'+(running?'':', paused'));
+ const status=host.querySelector('[data-rest-status]'),statusText=running?'':'Paused';
+ if(status.textContent!==statusText)status.textContent=statusText;
+ const pauseButton=host.querySelector('[data-rx="rest-pause"]');
+ const pauseMode=running?'pause':'play';
+ if(pauseButton.dataset.mode!==pauseMode){
+  pauseButton.dataset.mode=pauseMode;
+  pauseButton.setAttribute('aria-label',running?'Pause rest timer':'Resume rest timer');
+  pauseButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(running?'M8 5v14M16 5v14':'m8 5 11 7-11 7z')+'"/></svg>';
+ }
  const pct=restLen?Math.min(100,Math.max(0,left/restLen*100)):0;
- const track=host.querySelector('.rw-rest-track');track.setAttribute('aria-valuenow',String(Math.round(pct)));track.firstElementChild.style.width=pct+'%';
+ const track=host.querySelector('.rw-rest-track'),value=String(Math.round(pct));
+ if(track.getAttribute?.('aria-valuenow')!==value){
+  track.setAttribute('aria-valuenow',value);track.firstElementChild.style.transform='scaleX('+pct/100+')';
+ }
 };
 
 // Persist data migrations without clearing existing local records or inserting demo sessions.
@@ -827,10 +838,17 @@ document.addEventListener('pointerup',()=>{if(rxHoldTimer)clearTimeout(rxHoldTim
 document.addEventListener('pointercancel',()=>{if(rxHoldTimer)clearTimeout(rxHoldTimer);rxHoldTimer=null;});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rx-routine]');if(!b||!rxSuppressRoutineClick)return;e.preventDefault();e.stopImmediatePropagation();rxSuppressRoutineClick=false;},true);
 
-// Swipe from the left edge to go back, while leaving normal vertical scrolling alone.
-let rxTouchStart=null;
-document.addEventListener('touchstart',e=>{const t=e.touches?.[0];if(t&&t.clientX<24)rxTouchStart={x:t.clientX,y:t.clientY};},{passive:true});
-document.addEventListener('touchend',e=>{if(!rxTouchStart)return;const t=e.changedTouches?.[0],dx=t.clientX-rxTouchStart.x,dy=Math.abs(t.clientY-rxTouchStart.y);if(dx>85&&dy<55){rxBack();rxHaptic(8);}rxTouchStart=null;},{passive:true});
+// The interactive edge gesture uses these same navigation actions.
+window.RW_INTERACTIONS?.configure({
+  canBack:()=>!!(rxStack.length||rxEditingWorkout||rxCreateOpen||rxWeekModal||rxRoutineModal||rxRoutineMenu!=null||rxRoutineReview!=null||rxRoutineManaging||(rxScreen==='unified-insights'&&rxUnifiedGroup)||rwScreen||view||edit!=null),
+  back:()=>{
+    if(rxEditingWorkout||rxCreateOpen||rxWeekModal||rxRoutineModal||rxRoutineMenu!=null||rxStack.length){rxBack();return;}
+    if(rxRoutineReview!=null||rxRoutineManaging){rxSwitchSection('Training');return;}
+    if(rxScreen==='unified-insights'&&rxUnifiedGroup){rxSwitchSection('Insights');return;}
+    if(edit!=null){edit=null;draw();$('v').scrollTop=0;return;}
+    rxBack();
+  }
+});
 window.addEventListener('popstate',()=>{if(rxIgnorePop){rxIgnorePop=false;return;}if(rxHistoryEntries>0)rxHistoryEntries--;if(rxStack.length||rxScreen)rxBack(true);});
 $('v').addEventListener('scroll',()=>{rxScrolls[`${tab}:${view}:${rxScreen}`]=$('v').scrollTop;},{passive:true});
 
@@ -869,6 +887,8 @@ const rxDrawWithTransitions=draw;
 draw=function(){
  const page=[tab,rxScreen,view,rwScreen,subScreen,edit,rxSelectedExercise].join('|'),depth=rxStack.length;
  if(!rxScreen&&tab==='Home'&&!subScreen&&!rwScreen)rxScreen='dashboard';
+ const gestureKey=[tab,rxScreen,view,rwScreen,subScreen,edit,rxRoutineReview,rxRoutineManaging,rxRoutineStarting,rxUnifiedGroup,rxUnifiedHead,rxEditingWorkout,rxCreateOpen,rxWeekModal,rxRoutineModal,rxRoutineMenu,rxSelectedExercise].join('|');
+ window.RW_INTERACTIONS?.beforeRender(gestureKey,tab);
  rxDrawWithTransitions();
  if(!d.now?.runningSince)$('r').innerHTML='';
  const nav=$('n');
@@ -879,9 +899,9 @@ draw=function(){
  if(page!==rxLastPage){
   const previous=rxLastPage,direction=depth<rxLastDepth?-1:1;
   rxLastPage=page;rxLastDepth=depth;
-  if(previous&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&$('v')?.animate){
+  if(previous&&!window.RW_INTERACTIONS?.isCommitting()&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&$('v')?.animate){
    rxTransition?.cancel();
-   rxTransition=$('v').animate([{transform:'translateX('+direction*12+'px)',opacity:.72},{transform:'translateX(0)',opacity:1}],{duration:150,easing:'cubic-bezier(.2,.7,.2,1)'});
+   rxTransition=$('v').animate([{transform:'translate3d('+direction*18+'px,0,0)',opacity:.88},{transform:'translate3d(0,0,0)',opacity:1}],{duration:320,easing:'cubic-bezier(.22,.8,.25,1)'});
   }
  }
 };

@@ -27,6 +27,7 @@
   }
   function paint() {
     pending = 0;
+    if(root.dataset.restMoving)return;
     const light = root.dataset.theme === 'light';
     for (const el of [nav, host.querySelector('.rw-rest-card')]) {
       if (!el || el.hidden || getComputedStyle(el).visibility === 'hidden') continue;
@@ -43,12 +44,14 @@
     }
   }
   function schedule() {
+    if(root.dataset.restMoving)return;
     if (!pending) pending = setTimeout(() => requestAnimationFrame(paint), 100);
   }
   scroller.addEventListener('scroll', schedule, {passive:true});
   window.addEventListener('resize', schedule);
   window.addEventListener('pageshow', schedule);
   window.addEventListener('repwise:statechange', schedule);
+  window.addEventListener('repwise:dock-settled', schedule);
   new MutationObserver(schedule).observe(host, {childList:true});
   new MutationObserver(schedule).observe(root, {attributes:true, attributeFilter:['data-theme','data-rest-nav']});
   schedule();

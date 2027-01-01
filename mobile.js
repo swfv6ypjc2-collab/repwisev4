@@ -65,9 +65,76 @@
   }
   if (nav) {
     new MutationObserver(() => placeTabIndicator(true)).observe(nav, { childList: true });
-    if (window.ResizeObserver) new ResizeObserver(() => placeTabIndicator()).observe(nav);
+    if (window.ResizeObserver) new ResizeObserver(() => {
+      if(!root.dataset.restMoving)placeTabIndicator();
+    }).observe(nav);
+    window.addEventListener('repwise:dock-settled',()=>placeTabIndicator());
     window.addEventListener('resize', () => placeTabIndicator());
     placeTabIndicator();
+    let press=null, hold=0, suppressUntil=0, settleTimer=0;
+    const haptic=()=>{try{navigator.vibrate?.(8);}catch{}};
+    function moveGlass(x) {
+      if(!press?.held)return;
+      const box=nav.getBoundingClientRect(), buttons=Array.from(nav.querySelectorAll('button:not([inert])'));
+      if(!buttons.length)return;
+      const rects=buttons.map(b=>b.getBoundingClientRect()), width=rects[0].width;
+      const min=rects[0].left-box.left-nav.clientLeft;
+      const max=rects.at(-1).right-box.left-nav.clientLeft-width;
+      const left=Math.max(min,Math.min(max,x-box.left-nav.clientLeft-width/2));
+      const nearest=rects.reduce((best,r,i)=>Math.abs(r.left+r.width/2-x)<Math.abs(rects[best].left+rects[best].width/2-x)?i:best,0);
+      if(press.nearest!==nearest){press.nearest=nearest;haptic();}
+      nav.style.setProperty('--rw-drag-x',left+'px');
+      nav.style.setProperty('--rw-drag-stretch',String(1+Math.min(.07,Math.abs(x-press.lastX)/1800)));
+      press.lastX=x;
+    }
+    function finishPress(cancel) {
+      clearTimeout(hold);
+      if(!press)return;
+      const p=press;press=null;
+      if(!p.held)return;
+      suppressUntil=performance.now()+500;
+      const x=nav.style.getPropertyValue('--rw-drag-x');
+      nav.dataset.tabSnap='true';
+      nav.style.setProperty('--rw-tab-x',x);
+      delete nav.dataset.tabDrag;
+      getComputedStyle(nav,'::before').transform;
+      delete nav.dataset.tabSnap;
+      nav.dataset.tabSettle='true';
+      tabAnimatingUntil=performance.now()+350;
+      const buttons=Array.from(nav.querySelectorAll('button:not([inert])'));
+      const destination=buttons[p.nearest];
+      if(!cancel&&destination&&!destination.classList.contains('on'))destination.click();
+      placeTabIndicator(true);
+      // Cancelling or releasing on the same tab still settles the glass.
+      if(cancel||!destination||destination.classList.contains('on'))placeTabIndicator();
+      clearTimeout(settleTimer);
+      settleTimer=setTimeout(()=>{delete nav.dataset.tabSettle;},360);
+    }
+    nav.addEventListener('pointerdown',e=>{
+      if(e.button!==0||document.documentElement.dataset.restNav==='timer'||!e.target.closest('button'))return;
+      clearTimeout(hold);
+      press={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,held:false,nearest:0};
+      hold=setTimeout(()=>{
+        if(!press)return;
+        press.held=true;nav.dataset.tabDrag='true';
+        try{nav.setPointerCapture(press.id);}catch{}
+        haptic();moveGlass(press.lastX);
+      },320);
+    });
+    document.addEventListener('pointermove',e=>{
+      if(!press||e.pointerId!==press.id)return;
+      if(!press.held&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10){finishPress(true);return;}
+      if(press.held){if(e.cancelable)e.preventDefault();moveGlass(e.clientX);}
+    },{passive:false});
+    document.addEventListener('pointerup',e=>{if(press?.id===e.pointerId)finishPress(false);});
+    document.addEventListener('pointercancel',e=>{if(press?.id===e.pointerId)finishPress(true);});
+    nav.addEventListener('lostpointercapture',()=>{if(press)finishPress(true);});
+    nav.addEventListener('contextmenu',e=>{if(press?.held)e.preventDefault();});
+    document.addEventListener('click',e=>{
+      if(e.isTrusted&&performance.now()<suppressUntil&&nav.contains(e.target)){
+        e.preventDefault();e.stopImmediatePropagation();
+      }
+    },true);
   }
   scroller?.addEventListener('scroll', () => {
     if (!frame) frame = requestAnimationFrame(tick);

@@ -4,22 +4,22 @@
   const root=document.documentElement, stage=document.getElementById('app-stage');
   if(!host||!nav||!stage)return;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let active=false, mode='timer', presence=0, share=0, frame=0, ghost=null;
-  function paint(){
+  let active=false, mode='timer', presence=0, share=0, frame=0, finishTimer=0, ghost=null;
+  function paint(p=presence,s=share){
     const w=window.innerWidth, mobile=w<=600, circle=58, gap=8;
     const dock=Math.min(420,Math.max(0,w-28)), side=(w-dock)/2;
     const q=Math.max(0,Math.min(1,parseFloat(nav.style.getPropertyValue('--rw-nav-progress'))||0));
     const normalWidth=mobile?w-60+28*q:Math.min(390+30*q,w-60+24*q);
     const normalHeight=mobile?52+6*q:56+10*q;
-    const navTarget=circle+Math.max(0,dock-2*circle-gap)*share;
+    const navTarget=circle+Math.max(0,dock-2*circle-gap)*s;
     const timerTarget=Math.max(0,dock-gap-navTarget);
     const set=(key,value)=>root.style.setProperty(key,value.toFixed(2)+'px');
-    // The Home control travels to the right edge as the timer grows on the left.
-    set('--rw-rest-nav-left',((w-normalWidth)/2)*(1-presence)+(side+dock-navTarget)*presence);
-    set('--rw-rest-nav-width',normalWidth*(1-presence)+navTarget*presence);
-    set('--rw-rest-timer-width',timerTarget*presence);
+    // Navigation stays anchored on the left while the timer grows on the right.
+    set('--rw-rest-nav-left',((w-normalWidth)/2)*(1-p)+side*p);
+    set('--rw-rest-nav-width',normalWidth*(1-p)+navTarget*p);
+    set('--rw-rest-timer-width',timerTarget*p);
     set('--rw-rest-side',side);
-    set('--rw-rest-height',normalHeight*(1-presence)+circle*presence);
+    set('--rw-rest-height',normalHeight*(1-p)+circle*p);
     set('--rw-rest-content-width',Math.max(0,dock-circle-gap));
   }
   function controls(){
@@ -36,21 +36,30 @@
   }
   function animateTo(p,s){
     cancelAnimationFrame(frame);
-    const fromP=presence,fromS=share,start=performance.now();
-    root.dataset.restMotion='true';
+    clearTimeout(finishTimer);
+    const initial=!root.dataset.restMotion;
+    if(initial){
+      root.dataset.restInitial='true';
+      paint(0,0);
+      root.dataset.restMotion='true';
+      // Establish the starting geometry once. CSS handles the transition.
+      void nav.offsetWidth;
+      delete root.dataset.restInitial;
+    }
     function finish(){
-      presence=p;share=s;paint();frame=0;
+      frame=0;finishTimer=0;
+      delete root.dataset.restMoving;
       if(!active&&p===0){delete root.dataset.restNav;delete root.dataset.restMotion;delete root.dataset.restExiting;controls();ghost?.remove();ghost=null;}
+      window.dispatchEvent(new Event('repwise:dock-settled'));
     }
-    if(reduced.matches){finish();return;}
-    function step(now){
-      const t=Math.min(1,(now-start)/380);
-      // Critically damped spring, normalized to land exactly at the target.
-      const ease=(1-(1+7*t)*Math.exp(-7*t))/(1-8*Math.exp(-7));
-      presence=fromP+(p-fromP)*ease;share=fromS+(s-fromS)*ease;paint();
-      if(t<1)frame=requestAnimationFrame(step);else finish();
+    function target(){
+      presence=p;share=s;paint();frame=0;
+      if(reduced.matches){finish();return;}
+      finishTimer=setTimeout(finish,360);
     }
-    frame=requestAnimationFrame(step);
+    root.dataset.restMoving='true';
+    if(initial&&!reduced.matches)frame=requestAnimationFrame(target);
+    else target();
   }
   function setMode(next){
     if(!active||mode===next)return;
@@ -84,7 +93,6 @@
   new MutationObserver(sync).observe(host,{childList:true});
   new MutationObserver(controls).observe(nav,{childList:true});
   window.addEventListener('resize',()=>{if(root.dataset.restMotion)paint();});
-  document.getElementById('v')?.addEventListener('scroll',()=>{if(root.dataset.restMotion)paint();},{passive:true});
   reduced.addEventListener?.('change',()=>{if(reduced.matches&&root.dataset.restMotion)animateTo(active?1:0,active&&mode==='navigation'?1:0);});
   sync();
 })();

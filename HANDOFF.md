@@ -1,3 +1,14 @@
+## v69 interaction refinement (staging only)
+
+- Added compact, swipe-dismissable glass status notices. Update checks during a workout leave the session and timer alone. The interactive update approval dialog remains available when it is safe to update.
+- Edge swipes preview the previous view with proportional movement, parallax and cancellation. Existing back actions perform the actual navigation and restore the saved scroll position. Each tab retains its own preview trail. Browser-initiated back events clear the custom preview.
+- Press and hold a navigation tab to drag the glass highlight. Release to navigate, or cancel to restore the selection. Vibration is requested only when the browser exposes it.
+- Rest controls now place Home on the left and the timer on the right. The countdown is prominent, pause/resume and skip use icons, and the inset progress line uses a transform. Dock geometry transitions in CSS without per-frame JavaScript layout writes or glass sampling during the transition.
+- All 24 CI suites passed. Isolated Edge tests covered touch input, cancellation, navigation, scroll restoration, toast dismissal and 320/390px layouts. One headless dock sample recorded 40 frame intervals, p95 16.7ms, max 16.8ms, 28 layouts and 4.2ms total layout time over the sample. These measurements do not establish physical iPhone performance.
+- Native iOS haptics and system edge-gesture arbitration are not available to a PWA. Physical Safari/Home Screen behavior and touch feel remain unverified. Production and user data were unchanged.
+
+---
+
 ## v68 navigation motion (staging only)
 
 - Rest controls now grow on the left while the Home circle moves to the right. Both glass surfaces share the same height and bottom alignment. Expanded navigation remains on the right with the compact countdown on the left.

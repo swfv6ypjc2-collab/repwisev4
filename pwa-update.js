@@ -103,6 +103,11 @@
   function showFailure(message) {
     if (failureNoticeShown) return;
     failureNoticeShown = true;
+    if (window.REPWISE_TOAST) {
+      window.REPWISE_TOAST(message);
+      statusTimer = window.setTimeout(() => { failureNoticeShown = false; }, 2900);
+      return;
+    }
     document.getElementById('rw-pwa-update-status')?.remove();
     const status = document.createElement('div');
     status.id = 'rw-pwa-update-status';
@@ -323,7 +328,8 @@
     if (!waitingWorker || !waitingBuild) return;
     const current = safeState();
     if (!current.safe) {
-      showNotice(current.activeWorkout ? 'Finish your active workout before installing this update. Your saved session will remain here.' : 'Save your current changes before installing this update. Your data is still available.');
+      hidePanel();
+      showFailure(current.activeWorkout ? 'Finish your workout before updating.' : 'Save your changes before updating.');
       return;
     }
     const worker = waitingWorker;
@@ -451,6 +457,11 @@
   if (APP_PREFIX.endsWith('/staging/')) {
     window.checkRepwiseUpdate = async () => {
       clearFailure();
+      const current = safeState();
+      if (!current.safe) {
+        showFailure(current.activeWorkout ? 'Finish your workout before checking for updates.' : 'Save your changes before checking for updates.');
+        return;
+      }
       if (!registration || !navigator.onLine) {
         showFailure('Connect to the internet to check for updates.');
         return;

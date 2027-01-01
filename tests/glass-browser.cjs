@@ -38,7 +38,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   }
   await media([{name:'prefers-color-scheme',value:'dark'}]);
   check(await appearance()==='dark','system dark appearance');
-  let style=await navStyle();check(style[0].includes('blur(12px)')&&!!style[2],'blur and adaptive tint on navigation');
+  let style=await navStyle();check(style[0].includes('blur(8px)')&&!!style[2],'blur and adaptive tint on navigation');
   await ev("(()=>{const el=document.createElement('div');el.id='test-glass-backdrop';el.style.cssText='position:fixed;bottom:0;left:0;width:100%;height:150px;background:white;z-index:1';document.getElementById('v').appendChild(el)})()");
   await sleep(400);
   const brightTint=+(await navStyle())[2];
@@ -72,14 +72,14 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await click('[data-rx^="routine-review|"]');
   await click('[data-rx="start-day|0"]');
   await click('[data-rx="set-done|0,0"]');
-  check(await ev("(()=>{const s=getComputedStyle(document.querySelector('#r .rw-rest-card')),t=getComputedStyle(document.getElementById('n'));return s.backdropFilter.includes('blur(12px)')&&t.backdropFilter.includes('blur(12px)')})()"),'timer and circular navigation share glass');
+  check(await ev("(()=>{const s=getComputedStyle(document.querySelector('#r .rw-rest-card')),t=getComputedStyle(document.getElementById('n'));return s.backdropFilter.includes('blur(8px)')&&t.backdropFilter.includes('blur(8px)')})()"),'timer and circular navigation share glass');
   if(process.env.REPWISE_GLASS_SHOTS){
     fs.mkdirSync(process.env.REPWISE_GLASS_SHOTS,{recursive:true});await sleep(450);
     const shot=await send('Page.captureScreenshot',{format:'png'});
     fs.writeFileSync(path.join(process.env.REPWISE_GLASS_SHOTS,'rest-glass.png'),Buffer.from(shot.data,'base64'));
   }
   await click('#n [data-a="tab,Home"]');
-  check((await navStyle())[0].includes('blur(12px)'),'expanded navigation shares glass');
+  check((await navStyle())[0].includes('blur(8px)'),'expanded navigation shares glass');
   await click('[data-rest-mini]');
   await click('[data-rx="rest-skip"]');await sleep(450);
   for(let i=0;i<60 && await ev("!!document.documentElement.dataset.restNav");i++) await sleep(50);

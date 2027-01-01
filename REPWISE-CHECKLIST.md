@@ -1,3 +1,14 @@
+## v69 interaction refinement
+
+- [x] Compact glass notifications dismiss automatically and follow a downward swipe.
+- [x] Interactive edge-back preview tracks reversal and cancellation, with scroll restoration.
+- [x] Long-press tab dragging settles on release and restores on cancellation.
+- [x] Home left, timer right, icon controls, inset progress and coordinated CSS transitions.
+- [x] 24 regression suites and isolated Edge gesture, glass and performance checks passed.
+- [ ] Verify Safari edge gestures, animation feel and any available haptics on a physical iPhone.
+
+---
+
 ## v68 navigation motion
 
 - [x] Align timer and navigation surfaces at equal height, with Home on the right during rest.
