@@ -1,3 +1,13 @@
+## v78 notification and header review ? staging only
+
+- Notices now follow upward swipes and dismiss upward. Downward drags do not move the notice.
+- Increased the distance between notices and the status area. Mobile Home now centers the REPWISE name without the logo or subtitle; Settings remains accessible.
+- [ ] Trigger an update warning during a workout, swipe it up, and check that downward dragging does not move it.
+- [ ] Check the Home title and notice clearance on the installed iPhone app.
+- [ ] If colored viewport diagnostics are visible, select Exit colors to return to the normal background.
+
+---
+
 ## v77 equipment and mobile settings ? staging only
 
 - Available equipment supports multiple selections and custom entries. Turn off Any equipment to reveal the choices. Matching exercises appear first while the full library remains available.

@@ -11,12 +11,12 @@
     if(notice){notice.remove();clearTimeout(noticeTimer);}
     const el=document.createElement('div');notice=el;el.className='rw-glass-toast';el.setAttribute('role',kind==='warning'||kind==='error'?'alert':'status');
     el.dataset.kind=kind;el.textContent=String(message);document.body.appendChild(el);
-    let start=null,dy=0,previous=0,lastTime=0,velocity=0;
+    let start=null,pointer=null,dy=0,previous=0,lastTime=0,velocity=0;
     const schedule=()=>{clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>dismissNotice(el),Math.max(2600,Math.min(5000,String(message).length*45)));};
-    el.addEventListener('pointerdown',e=>{if(e.button!==0)return;start=e.clientY;previous=e.clientY;lastTime=performance.now();dy=0;velocity=0;clearTimeout(noticeTimer);try{el.setPointerCapture(e.pointerId);}catch{}el.classList.add('rw-toast-dragging');});
-    el.addEventListener('pointermove',e=>{if(start===null)return;const now=performance.now();velocity=(e.clientY-previous)/Math.max(1,now-lastTime);previous=e.clientY;lastTime=now;dy=Math.max(0,e.clientY-start);el.style.setProperty('--rw-toast-dy',dy+'px');});
-    function end(cancel){if(start===null)return;start=null;el.classList.remove('rw-toast-dragging');if(!cancel&&(dy > 42||(dy > 12&&velocity > .65&&performance.now()-lastTime<100))){dismissNotice(el);return;}el.style.setProperty('--rw-toast-dy','0px');schedule();}
-    el.addEventListener('pointerup',()=>end(false));el.addEventListener('pointercancel',()=>end(true));el.addEventListener('lostpointercapture',()=>end(true));
+    el.addEventListener('pointerdown',e=>{if(e.button!==0||start!==null)return;pointer=e.pointerId;start=e.clientY;previous=e.clientY;lastTime=performance.now();dy=0;velocity=0;clearTimeout(noticeTimer);try{el.setPointerCapture(e.pointerId);}catch{}el.classList.add('rw-toast-dragging');});
+    el.addEventListener('pointermove',e=>{if(start===null||e.pointerId!==pointer)return;const now=performance.now();velocity=(e.clientY-previous)/Math.max(1,now-lastTime);previous=e.clientY;lastTime=now;dy=Math.min(0,e.clientY-start);el.style.setProperty('--rw-toast-dy',dy+'px');});
+    function end(cancel,e){if(start===null||e.pointerId!==pointer)return;start=null;pointer=null;el.classList.remove('rw-toast-dragging');if(!cancel&&(dy < -36||(dy < -12&&velocity < -.65&&performance.now()-lastTime<100))){dismissNotice(el);return;}el.style.setProperty('--rw-toast-dy','0px');schedule();}
+    el.addEventListener('pointerup',e=>end(false,e));el.addEventListener('pointercancel',e=>end(true,e));el.addEventListener('lostpointercapture',e=>end(true,e));
     el.addEventListener('contextmenu',e=>e.preventDefault());
     el.tabIndex=0;el.setAttribute('aria-label',String(message)+'. Press Escape to dismiss.');
     el.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();dismissNotice(el);}});

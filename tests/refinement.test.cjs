@@ -6,9 +6,9 @@ assert.match(css,/padding-top:\s*calc\(env\(safe-area-inset-top, 0px\) \+ 12px\)
 assert.match(css,/rw-rest-duration-row[\s\S]*width: 12rem/);
 assert.match(settings,/name==='Appearance'\|\|name==='Units'/);
 assert.equal((settings.match(/textContent==='Data Mode'/g)||[]).length,0);
-assert.match(interactions,/dy=Math\.max\(0,e\.clientY-start\)/);
-assert.match(interactions,/dy > 42/);
+assert.match(interactions,/dy=Math\.min\(0,e\.clientY-start\)/);
+assert.match(interactions,/dy < -36/);
 assert.match(interactions,/adoptedStyleSheets/);
 assert.match(mobile,/requestAnimationFrame\(paintDrag\)/);
 assert.match(diag,/top:calc\(max\(8px,env\(safe-area-inset-top,0px\)\) \+ 8px\)/);
-console.log('PASS safe-area foreground, Settings deduplication, downward notices and animation paths');
+console.log('PASS safe-area foreground, Settings deduplication, upward notices and animation paths');

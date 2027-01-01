@@ -223,6 +223,7 @@
     backdrop-filter: blur(10px) saturate(1.25);
   }
 }
+
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
   :root[data-theme] #n, :root[data-theme] #r .rw-rest-card, .rw-material {
     -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
@@ -474,5 +475,24 @@
   }
   #v .rw-settings-group .rw-setting-row:has(.rw-appearance) .rw-setting-copy {
     flex: 0 0 auto; margin: 0;
+  }
+}
+
+/* Notices sit below the status area and dismiss upward. The status blur
+   remains decorative and never covers the notice. */
+.rw-glass-toast { top: calc(env(safe-area-inset-top, 0px) + 24px); }
+.rw-glass-toast.rw-toast-out {
+  transform: translate3d(-50%, calc(-100% - env(safe-area-inset-top, 0px) - 48px), 0);
+}
+@media (max-width: 600px) {
+  #v, .rx-keyboard #v { padding-top: calc(env(safe-area-inset-top, 0px) + 18px); }
+  #v .rx-compact-home .rx-compact-header {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  }
+  #v .rx-compact-home .rx-brand { grid-column: 2; grid-row: 1; justify-content: center; }
+  #v .rx-compact-home .rx-brand .rw-home-logo,
+  #v .rx-compact-home .rx-brand .m { display: none; }
+  #v .rx-compact-home .rx-compact-header > button {
+    grid-column: 3; grid-row: 1; justify-self: end;
   }
 }
