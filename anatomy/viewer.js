@@ -51,7 +51,7 @@ LABEL.glutes='Glutes';LABEL.teres_major='Teres Major';
 const groupOf=g=>g&&g!=='body_remainder'?PARENT[g]||g:null;
 // A repeat is eligible only after a clean tap on the same selected group.
 function tapIntent(selected,eligible,group,mode){
- return !group?'clear':selected===group&&eligible===group?'open-'+mode:'select';
+ return !group?'clear':mode==='trained'&&selected===group&&eligible===group?'open-'+mode:'select';
 }
 function gestureIsTap(dx,dy,elapsed,multiple){
  return !multiple&&Math.hypot(dx,dy)<=7&&elapsed<=700;
@@ -130,6 +130,22 @@ Object.values(HEAD_DETAIL).flat().forEach(h=>{if(h.label)LABEL[h.id]=h.label;});
 /* Viewer-only head keys. Mesh names, mesh IDs and the GLB are untouched. */
 const MERGED={};
 const keyOf=m=>m.head||MERGED[m.group]||m.group;
+// Home uses a closer-to-neutral arm pose. Apply the same continuous deformation
+// to every mesh, including the body remainder, so shared boundaries stay joined.
+function posePreview(m){
+ const positions=new Float32Array(m.positions),normals=new Float32Array(m.normals);
+ const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+ for(let i=0;i<positions.length;i+=3){
+  const x=m.positions[i],y=m.positions[i+1],sign=x<0?-1:1,ax=Math.abs(x);
+  const inner=.19+Math.max(0,Math.min(.20,(.50-y)*.32));
+  const weight=smooth(inner-.025,inner+.06,ax)*(1-smooth(.51,.65,y));
+  if(!weight)continue;
+  const angle=-sign*10*DEG*weight,c=Math.cos(angle),s=Math.sin(angle),dx=x-sign*.255,dy=y-.51;
+  positions[i]=sign*.255+c*dx-s*dy;positions[i+1]=.51+s*dx+c*dy;
+  const nx=normals[i],ny=normals[i+1];normals[i]=c*nx-s*ny;normals[i+1]=s*nx+c*ny;
+ }
+ return {...m,positions,normals};
+}
 /* The calf is one mesh: split a copy of its triangles down the middle of each calf. */
 function splitCalf(m){
  if(m.group!=='gastrocnemius')return [m];
@@ -200,19 +216,19 @@ function createRenderer(el,data,meshData,worked,onSelect,insights=null){
  const onContextLost=e=>{e.preventDefault();if(raf)cancelAnimationFrame(raf);if(inputFrame)cancelAnimationFrame(inputFrame);renderFallback(el,onSelect,worked);};
  canvas.addEventListener('webglcontextlost',onContextLost);
 const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;uniform mat3 uRot;uniform vec3 uTarget;uniform float uAspect;uniform float uZoom;varying vec3 vNormal;varying vec3 vColor;void main(){vec3 q=uRot*(aPosition-uTarget);vNormal=uRot*aNormal;vColor=aColor;/* Front anatomy is +Z in the supplied GLB. Map it to near depth. */gl_Position=vec4(q.x*uAspect*uZoom,q.y*uZoom,-q.z*.42,1.0);}`;
- const fs=`precision mediump float;varying vec3 vNormal;varying vec3 vColor;void main(){vec3 n=normalize(vNormal);vec3 light=normalize(vec3(.35,.68,.72));float diffuse=max(dot(n,light),0.0);float fill=max(dot(n,normalize(vec3(-.6,.18,.5))),0.0);float rim=pow(1.0-max(dot(n,vec3(0.0,0.0,1.0)),0.0),2.2);float shade=.55+.38*diffuse+.10*fill;vec3 color=vColor*shade+vec3(.035,.025,.055)*rim;color=pow(max(color,vec3(0.0)),vec3(.94));gl_FragColor=vec4(color,1.0);}`;
+const fs=`precision mediump float;uniform float uPreview;varying vec3 vNormal;varying vec3 vColor;void main(){vec3 n=normalize(vNormal);vec3 light=normalize(vec3(.35,.68,.72));float diffuse=max(dot(n,light),0.0);float fill=max(dot(n,normalize(vec3(-.6,.18,.5))),0.0);float rim=pow(1.0-max(dot(n,vec3(0.0,0.0,1.0)),0.0),2.2);float shade=.55+.38*diffuse+.10*fill;vec3 color=vColor*shade+vec3(.035,.025,.055)*rim;if(uPreview>.5){float spec=pow(max(dot(n,normalize(light+vec3(0.,0.,1.))),0.),18.);color=vColor*(.43+.51*diffuse+.09*fill)+vec3(.075)*spec+vec3(.025,.018,.04)*rim;}color=pow(max(color,vec3(0.0)),vec3(.94));gl_FragColor=vec4(color,1.0);}`;
  const compile=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh)||'Shader compile failed');return sh;};
  const program=gl.createProgram();gl.attachShader(program,compile(gl.VERTEX_SHADER,vs));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program)||'Shader link failed');gl.useProgram(program);
- const loc={p:gl.getAttribLocation(program,'aPosition'),n:gl.getAttribLocation(program,'aNormal'),c:gl.getAttribLocation(program,'aColor'),rot:gl.getUniformLocation(program,'uRot'),target:gl.getUniformLocation(program,'uTarget'),aspect:gl.getUniformLocation(program,'uAspect'),zoom:gl.getUniformLocation(program,'uZoom')};
+ const loc={p:gl.getAttribLocation(program,'aPosition'),n:gl.getAttribLocation(program,'aNormal'),c:gl.getAttribLocation(program,'aColor'),rot:gl.getUniformLocation(program,'uRot'),target:gl.getUniformLocation(program,'uTarget'),aspect:gl.getUniformLocation(program,'uAspect'),zoom:gl.getUniformLocation(program,'uZoom'),preview:gl.getUniformLocation(program,'uPreview')};
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.enable(gl.CULL_FACE);gl.cullFace(gl.BACK);gl.clearColor(0,0,0,0);
  /* Every view uses the same camera and head interaction behavior. */
  let detail=insights?insights.mode==="trained":true;
  const displayGroup=g=>{const id=groupOf(g);return insights?.allowedGroups?.includes('upper_back')&&!insights.allowedGroups.includes(id)&&['traps','infraspinatus'].includes(id)?'upper_back':id;};
  const headsOf=(meshes,id)=>meshes.filter(m=>displayGroup(m.group)===id);
  const headsFor=id=>detail?(id==='upper_back'?HEAD_DETAIL.traps:HEAD_DETAIL[id]):undefined;
- const gpu=meshData.meshes.flatMap(splitCalf).map(m=>{const color=new Float32Array(m.positions.length);for(let i=0;i<color.length;i+=3)color.set(BASE,i);const make=(target,arr)=>{const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,arr,gl.STATIC_DRAW);return b;};return {...m,color,pb:make(gl.ARRAY_BUFFER,m.positions),nb:make(gl.ARRAY_BUFFER,m.normals),cb:make(gl.ARRAY_BUFFER,color),ib:make(gl.ELEMENT_ARRAY_BUFFER,m.indices),count:m.indices.length,indexType:m.indices instanceof Uint32Array?gl.UNSIGNED_INT:m.indices instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE};});
+ const gpu=meshData.meshes.flatMap(splitCalf).map(source=>{const m=insights?.mode==='preview'?posePreview(source):source,color=new Float32Array(m.positions.length);for(let i=0;i<color.length;i+=3)color.set(BASE,i);const make=(target,arr)=>{const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,arr,gl.STATIC_DRAW);return b;};return {...m,color,pb:make(gl.ARRAY_BUFFER,m.positions),nb:make(gl.ARRAY_BUFFER,m.normals),cb:make(gl.ARRAY_BUFFER,color),ib:make(gl.ELEMENT_ARRAY_BUFFER,m.indices),count:m.indices.length,indexType:m.indices instanceof Uint32Array?gl.UNSIGNED_INT:m.indices instanceof Uint16Array?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE};});
  const uintExt=gl.getExtension('OES_element_index_uint');if(gpu.some(m=>m.indexType===gl.UNSIGNED_INT)&&!uintExt)throw Error('This browser does not support the model index format');
- const view={yaw:0,pitch:0,zoom:1,tx:0,ty:0,tz:0},tweens={};
+ const preview=insights?.mode==='preview',previewZoom=1.66,previewY=.355,view={yaw:0,pitch:0,zoom:preview?previewZoom:1,tx:0,ty:preview?previewY:0,tz:0},tweens={};
  let targetYaw=0,selected=null,repeatGroup=null,head=null,side=1,drag=null,dragged=false,raf=0,inputFrame=0,resizeObserver=null,resetButton=null;
  const setAttr=(m)=>{gl.bindBuffer(gl.ARRAY_BUFFER,m.pb);gl.enableVertexAttribArray(loc.p);gl.vertexAttribPointer(loc.p,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.nb);gl.enableVertexAttribArray(loc.n);gl.vertexAttribPointer(loc.n,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.enableVertexAttribArray(loc.c);gl.vertexAttribPointer(loc.c,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,m.ib);};
  let sizeDirty=true;
@@ -230,10 +246,10 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   gl.bindBuffer(gl.ARRAY_BUFFER,m.cb);gl.bufferSubData(gl.ARRAY_BUFFER,0,m.color);
  });}
  const aspectNow=()=>canvas.height/canvas.width*.96;
- function draw(){if(resetButton){const changed=Math.abs(Math.sin(view.yaw/2))>.012||Math.abs(view.pitch)>.012||Math.abs(view.zoom-1)>.012;if(resetButton.hidden===changed)resetButton.hidden=!changed;}resize();gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
+ function draw(){if(resetButton){const changed=Math.abs(Math.sin(view.yaw/2))>.012||Math.abs(view.pitch)>.012||Math.abs(view.zoom-(preview?previewZoom:1))>.012;if(resetButton.hidden===changed)resetButton.hidden=!changed;}resize();gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(program);
   const c=Math.cos(view.yaw),n=Math.sin(view.yaw),cp=Math.cos(view.pitch),sp=Math.sin(view.pitch);
   /* column-major pitch * yaw */
-  gl.uniformMatrix3fv(loc.rot,false,[c,sp*n,-cp*n,0,cp,sp,n,-sp*c,cp*c]);gl.uniform3f(loc.target,view.tx,view.ty,view.tz);gl.uniform1f(loc.aspect,aspectNow());gl.uniform1f(loc.zoom,view.zoom);
+  gl.uniformMatrix3fv(loc.rot,false,[c,sp*n,-cp*n,0,cp,sp,n,-sp*c,cp*c]);gl.uniform3f(loc.target,view.tx,view.ty,view.tz);gl.uniform1f(loc.aspect,aspectNow());gl.uniform1f(loc.zoom,view.zoom);gl.uniform1f(loc.preview,preview?1:0);
   // Keep the complete surface opaque. Scope selection separately in pointHit.
   gpu.forEach(m=>{setAttr(m);gl.drawElements(gl.TRIANGLES,m.count,m.indexType,0);});
  }
@@ -250,7 +266,7 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   if(!live&&pendingSelection){const id=pendingSelection.id;pendingSelection=null;insights?.onSettled?.(id);}}
  /* Where the camera should end up for the current selection. */
  function shot(){
-  if(!selected)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
+  if(!selected)return {yaw:targetYaw,pitch:0,zoom:preview?previewZoom:1,tx:0,ty:preview?previewY:0,tz:0};
   const parts=selected==='upper_back'&&insights?.mode==='recovery'?gpu.filter(m=>['traps','infraspinatus'].includes(displayGroup(m.group))):headsOf(gpu,selected),own=head?parts.filter(m=>matchesHead(keyOf(m))):[],focus=own.length?own:parts;
   if(!focus.length)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
   // Group framing and timing from the original 3281947 anatomy viewer.
@@ -383,5 +399,5 @@ const live=new Map();
 window.A3D={refreshColors(id){live.get(id)?.renderer?.refreshColors();},unmount(id){live.get(id)?.renderer?.destroy();live.delete(id);},selectGroup(id,group){live.get(id)?.renderer?.selectGroup(group);},setInsightsMode(id,mode,values){const x=live.get(id);if(x?.insights)x.insights.mode=mode;if(x)x.worked=values;x?.renderer?.setInsightsMode(mode,values);},focusHead(id,head){live.get(id)?.renderer?.focusHead(head);},prune(){for(const [id,inst] of live)if(!inst.el.isConnected){inst.renderer?.destroy();live.delete(id);}},mount(el,data,worked,onSelect,insights=null){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null,insights,worked};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
 getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,inst.worked,onSelect,insights);if(insights?.initialGroup)inst.renderer.selectGroup(insights.initialGroup);
 }).catch(()=>{if(el.isConnected&&live.get(el.id)===inst){inst.renderer=renderFallback(el,onSelect,worked,insights);if(insights?.initialGroup)inst.renderer.selectGroup(insights.initialGroup);}});}};
-window.REPWISE_ANATOMY_AUDIT={labels:LABEL,getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,statusColor,recoveryFor,meshTone,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,recoveryFraming,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
+window.REPWISE_ANATOMY_AUDIT={labels:LABEL,getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,statusColor,recoveryFor,meshTone,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,posePreview,framing,recoveryFraming,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
 })();

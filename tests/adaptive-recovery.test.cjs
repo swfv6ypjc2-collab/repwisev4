@@ -42,12 +42,15 @@ test('session readiness is a weaker signal only when a prior exposure exists',()
  assert.ok(run([session(2,3,1),session(24)]).multiplier>1);
  assert.ok(run([session(2,3,10),session(24)]).multiplier<1);
 });
-test('personalized language requires repeated feedback and multiple training dates',()=>{
+test('personalized language requires held-out improvement as well as repeated feedback',()=>{
  const sessions=[1,25,49,73,97].map(h=>session(h));
  const feedback=[0,24,48,72,96].map(h=>({time:now-h*HOUR,feeling:'slightly'}));
  assert.equal(run(sessions).confidence,'Learning');
  assert.equal(run(sessions,feedback.slice(0,2)).confidence,'Limited data');
- assert.equal(run(sessions,feedback).confidence,'More personalized estimate');
+ const result=run(sessions,feedback);
+ assert.equal(result.calibration.heldOut,4);
+ assert.equal(result.confidence,result.calibration.personalError<result.calibration.baselineError*.95?'Personalized from check-ins':'Limited data');
+ assert.equal(run(sessions,feedback).range[1]%6,0);
 });
 test('backup validation accepts legacy and feedback data and rejects invalid feedback',()=>{
  const {validate}=require('../data-backup.js');
@@ -56,4 +59,18 @@ test('backup validation accepts legacy and feedback data and rejects invalid fee
  const backup={...legacy,muscleRecoveryFeedback:[{muscle:'Chest',feeling:'fresh',date:new Date(now).toISOString()}]};
  assert.equal(validate(backup),backup);
  assert.throws(()=>validate({...legacy,muscleRecoveryFeedback:[{muscle:'Chest',feeling:'pain',date:'bad'}]}));
+});
+test('historical intensity references never use future or same-session performance',()=>{
+ const {priorBests}=require('../adaptive-recovery.js');
+ const rows=[{name:'Press',time:10,estimate:100},{name:'Press',time:20,estimate:120},{name:'Press',time:30,estimate:90}];
+ const best=priorBests(rows);
+ assert.equal(best('Press',10),0);assert.equal(best('Press',20),100);
+ assert.equal(best('Press',31),120);assert.equal(best('Other',31),0);
+ assert.ok(!('best' in rows[0]));
+});
+test('pain reports survive backup separately from soreness',()=>{
+ const {validate}=require('../data-backup.js');
+ const backup={past:[],musclePainReports:[{muscle:'Chest',kind:'injury',active:true,date:new Date(now).toISOString()}]};
+ assert.equal(validate(backup),backup);
+ assert.throws(()=>validate({...backup,musclePainReports:[{...backup.musclePainReports[0],kind:'fresh'}]}));
 });

@@ -17,6 +17,7 @@ function check(name, fn) {
 }
 
 const requiredAssets = [
+  'exercise-recognition.js',
   'adaptive-recovery.js', 'adaptive-recovery.css', 'workout-editor.js', 'workout-editor.css',
   'modal-scroll.js','modal-scroll.css','product.css',  'routine-builder.css', 'activity-chart.js', 'history-calendar.js', 'history-calendar.css', 'disclosures.css', 'disclosures.js', 'segments.css', 'segments.js', 'data-backup.js',
   './', 'index.html', 'release-notes.js', 'viewport-diagnostics.js', 'pwa-update.js', 'exercise-catalog.js', 'body.js', 'anatomy.js', 'anatomy/viewer.js', 'anatomy/model.glb',

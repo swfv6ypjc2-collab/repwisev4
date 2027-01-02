@@ -115,8 +115,15 @@ function review(name,category){
   refs.push(sources.deltoidReview);
  }
  const tertiary=['Back','Upper Back'].includes(category)&&/row/.test(n)&&!(/rowing machine|cardio/.test(n))&&!secondary.includes('Shoulders')?['Shoulders']:[];
- return {primary,secondary:[...new Set(secondary)].filter(x=>x!==primary),tertiary,
-  stabilizers:[...new Set(stabilizers)].filter(x=>x!==primary&&!secondary.includes(x)),
+ const primaries=[primary];
+ if(/squat|lunge|leg press|step up/.test(n)&&primary==='Quads')primaries.push('Glutes');
+ if(/deadlift|good morning|hip hinge|pull through/.test(n)&&!(/romanian|stiff leg|good morning|hip hinge/.test(n)))primaries.push('Hamstrings');
+ if(/romanian|stiff leg|good morning|hip hinge/.test(n)&&primary==='Hamstrings')primaries.push('Glutes');
+ if(/close grip.*press/.test(n)&&primary==='Triceps')primaries.push('Chest');
+ if(/chin up/.test(n)&&primary==='Lats')primaries.push('Biceps');
+ if(/glute ham raise/.test(n)&&primary==='Hamstrings')primaries.push('Glutes');
+ return {primary,primaries:[...new Set(primaries)],secondary:[...new Set(secondary)].filter(x=>!primaries.includes(x)),tertiary,
+  stabilizers:[...new Set(stabilizers)].filter(x=>!primaries.includes(x)&&!secondary.includes(x)),
   heads,refs:[...new Set(refs)],note};
 }
 module.exports={review};

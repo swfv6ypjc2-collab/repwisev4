@@ -3,7 +3,7 @@ const s=fs.readFileSync('enhancements.js','utf8'),slice=(a,b)=>{const i=s.indexO
 const now=Date.UTC(2027,0,2,12),ctx={rwWt:s=>+s.wt||0,Date:class extends Date{static now(){return now}},d:{past:[]},RA:{isStrength:x=>!x.activityType||x.activityType==='strength'},rxMuscleBase:{Chest:48},Math};
 vm.createContext(ctx);
 vm.runInContext(slice('function rxStimulus(','const rxGroupKeys=' )+slice('function rxRecoveryForMuscle(','let rxRecoveryCache='),ctx);
-const run=()=>vm.runInContext("rxRecoveryForMuscle('Chest', {best:new Map([['Press',100]]),getMeta:()=>({meta:{catalogRecord:true},weights:[{m:'Chest',w:1}]})})",ctx);
+const run=()=>vm.runInContext("rxRecoveryForMuscle('Chest', {bestBefore:()=>100,getMeta:()=>({meta:{catalogRecord:true},weights:[{m:'Chest',w:1}]})})",ctx);
 const set={ex:'Press',reps:8,wt:50,rir:2};
 const workout=(hours,sets=[set])=>({date:new Date(now-hours*3600000).toISOString(),sets});
 ctx.d.past=[workout(24)];
@@ -16,6 +16,6 @@ ctx.d.past=[workout(24,[{...set,warmup:true}])];assert.ok(run().p>first.p);
 ctx.d.past=[workout(24,[{...set,activityType:'cardio'}])];assert.equal(run().hasData,false);
 ctx.d.past=[];assert.equal(run().hasData,false);
 ctx.d.past=[workout(24)];ctx.fraction=.45;
-const secondary=vm.runInContext("rxRecoveryForMuscle('Chest',{best:new Map([['Press',100]]),getMeta:()=>({meta:{catalogRecord:true},weights:[{m:'Chest',w:fraction}]})})",ctx);
+const secondary=vm.runInContext("rxRecoveryForMuscle('Chest',{bestBefore:()=>100,getMeta:()=>({meta:{catalogRecord:true},weights:[{m:'Chest',w:fraction}]})})",ctx);
 assert.ok(secondary.p>first.p);
 console.log('RECOVERY_FORMULA passed 8');

@@ -8,7 +8,7 @@ assert.equal(groups.length,16);
 for(const mode of ['recovery','trained']){
  for(const group of groups){
   assert.equal(a.tapIntent(null,null,group,mode),'select',mode+' first '+group);
-  assert.equal(a.tapIntent(group,group,group,mode),'open-'+mode,mode+' repeat '+group);
+  assert.equal(a.tapIntent(group,group,group,mode),mode==='trained'?'open-trained':'select',mode+' repeat '+group);
   assert.equal(a.tapIntent(group,null,group,mode),'select',mode+' after drag '+group);
   for(const other of groups.filter(x=>x!==group))assert.equal(a.tapIntent(group,group,other,mode),'select',mode+' switch '+group+' to '+other);
   assert.equal(a.tapIntent(group,group,null,mode),'clear');

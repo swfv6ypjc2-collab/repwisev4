@@ -84,7 +84,7 @@
 .sv-log-set{border-block:1px solid var(--rw-border);padding:8px 0}
 .sv-log-set>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .sv-log-error{color:#ef4545;font-size:13px}
-.sv-home-recovery .sv-ring{--sv-tone:#a15cff;width:clamp(94px,28vw,132px)}
+.sv-home-recovery .sv-ring{width:clamp(66px,19vw,96px)}
 .sv-balance-row{display:grid;grid-template-columns:1fr auto;gap:5px;padding:10px 0;border-bottom:1px solid var(--rw-border)}
 .sv-balance-row span{font-size:13px;color:var(--rw-muted)}
 .sv-balance-row .sv-meter{grid-column:1/-1}
@@ -132,3 +132,85 @@ body:has(.sv-compact:not(.is-closing)) nav{visibility:hidden;pointer-events:none
 .sv-bodyweight .c{padding:14px 16px}
 @media(max-width:350px){.sv-compact-main{gap:6px}.sv-compact-main b{font-size:14px}.sv-bodyweight .rw-form-row{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.sv-compact,.sv-compact.is-closing,.sv-sheet[open]{animation:none}.sv-compact.is-changing{transition:none}}
+/* Solid surfaces keep the anatomy and data legible without layered blur. */
+#v .c,.sv-sheet,.sv-log-dialog{background-color:var(--rw-surface);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.sv-sheet,.sv-log-dialog{border-color:var(--rw-border)}
+/* Home preview is sized independently of the full Recovery canvas. */
+#v .sv-home-recovery{
+ aspect-ratio:1.56;min-height:min-content;display:flex;flex-direction:column;
+ padding:10px 14px 8px
+}
+#v .sv-home-recovery .sv-head{justify-content:space-between;margin:0 0 3px}
+#v .sv-home-recovery .sv-head .sv-badge{
+ display:flex;align-items:center;gap:4px;min-height:26px;padding:3px 8px;
+ background:rgba(139,92,246,.16)
+}
+.sv-badge svg{width:14px;height:14px}
+#v .sv-home-recovery .sv-home-anatomy-layout{
+ flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.99fr) minmax(0,1.41fr);
+ gap:8px;align-items:stretch
+}
+.sv-home-model{
+ position:relative;min-width:0;min-height:0;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 53%,rgba(125,67,205,.25),transparent 70%)
+}
+.sv-home-model .seg,.sv-home-model .rw-muscle-picker,.sv-home-model .muscle-detail{display:none!important}
+.sv-home-model .rw-anatomy-stage{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+#v .sv-home-model .rw-anatomy-canvas{
+ width:100%!important;height:100%!important;min-height:0!important;max-height:none!important
+}
+.sv-home-model .rw-anatomy-reset{width:32px;height:32px;padding:6px;border-radius:50%;background:var(--rw-raised);border:0;right:2px;top:3px}
+.sv-home-model .rw-anatomy-reset svg{width:18px;height:18px}
+.sv-home-data{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.sv-home-data .sv-home-summary{border:0;padding:0 0 3px;gap:7px;align-items:center}
+.sv-home-data .sv-home-summary>div:last-child{border-left:1px solid var(--rw-border);padding-left:8px;gap:3px}
+#v .sv-home-data .sv-ring{width:clamp(60px,23.5vw,96px)}
+#v .sv-home-data .sv-ring b{font-size:clamp(18px,6.3vw,28px);font-weight:700}
+#v .sv-home-data .sv-ring small{font-size:10px}
+.sv-home-data .sv-home-summary b{font-size:12px;line-height:1.2}
+#v .sv-home-data .sv-home-summary strong{font-size:clamp(14px,4.1vw,21px);color:var(--rw-lilac);line-height:1.18}
+.sv-home-data .sv-home-summary small{font-size:10px;line-height:1.2}
+#v .sv-home-data .sv-muscle-row{
+ display:flex;align-items:center;gap:6px;min-height:26px;padding:3px 7px;
+ background:var(--rw-raised);border:1px solid var(--rw-border);border-radius:14px;
+ color:var(--rw-text);text-align:left
+}
+.sv-home-data .sv-muscle-row b{flex:1;min-width:0;font-size:12px;line-height:1.2}
+.sv-home-data .sv-muscle-row strong{font-size:12px;line-height:1.2}
+.sv-home-data .sv-muscle-row svg{width:13px;height:13px}
+.sv-home-data .sv-dot{width:8px;height:8px}
+.sv-home-data .sv-muted{margin:0}
+@media(max-width:350px){
+ #v .sv-home-recovery{aspect-ratio:auto;padding:11px 10px}
+ #v .sv-home-recovery .sv-home-anatomy-layout{min-height:145px;grid-template-columns:minmax(0,.85fr) minmax(0,1.55fr);gap:5px}
+ #v .sv-home-data .sv-ring{width:54px}
+ #v .sv-home-data .sv-ring b{font-size:16px}
+ .sv-home-data .sv-home-summary{gap:4px}
+ .sv-home-data .sv-home-summary>div:last-child{padding-left:5px}
+ #v .sv-home-data .sv-muscle-row{padding:3px 5px;gap:4px}
+}
+@media(min-width:600px){
+ #v .sv-home-recovery{aspect-ratio:auto;height:280px}
+ #v .sv-home-recovery .sv-home-anatomy-layout{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
+.sv-match:empty{display:none}
+.sv-match,.sv-match-review{display:grid;gap:8px;min-width:0}
+.sv-match small{color:var(--rw-muted);line-height:1.4}
+.sv-match button{min-height:40px;text-align:left;border:1px solid var(--rw-border);background:var(--rw-raised);border-radius:10px;padding:8px 12px;color:var(--rw-text)}
+.sv-match-review{padding:12px;border:1px solid var(--rw-border);border-radius:12px}
+.sv-match-review label{display:flex;align-items:center;gap:8px;font-size:14px}
+.sv-match-review input{width:18px;height:18px;flex:none;accent-color:#8b5cf6}
+.sv-feedback-saved{font-size:13px;color:var(--rw-lilac);margin:8px 0;animation:sv-feedback-in 200ms ease-out}
+.sv-feelings button[aria-pressed=true]{animation:sv-feedback-in 180ms ease-out}
+@keyframes sv-feedback-in{from{transform:scale(.97)}to{transform:scale(1)}}
+.sv-pain-warning{border-top:1px solid var(--rw-border);margin-top:10px;padding:10px 0;font-size:14px}
+.sv-pain-warning p{line-height:1.45;color:var(--rw-muted)}
+.sv-pain-warning button{min-height:40px;padding:6px 10px;margin:2px;border:1px solid var(--rw-border);border-radius:10px;background:var(--rw-raised);color:var(--rw-text)}
+.sv-pain-warning[hidden],.sv-pain[hidden]{display:none}
+.sv-pain-alert{color:var(--rw-text);border-left:3px solid #ef4545;padding:6px 10px;font-size:14px}
+.sv-insight-row{display:flex;align-items:center;gap:9px;width:100%;min-height:40px;background:transparent;border:0;border-top:1px solid var(--rw-border);color:var(--rw-text);text-align:left;padding:6px 0}
+.sv-insight-row span{flex:1}.sv-insight-row svg{width:17px;height:17px;color:var(--rw-muted)}
+#v .sv-home-insight{padding:12px 16px}
+#v .sv-home-insight .sv-subhead button{display:flex;align-items:center;gap:4px}
+#v .sv-home-insight .sv-subhead button svg{width:14px;height:14px;flex:none}
+@media(prefers-reduced-motion:reduce){.sv-feedback-saved,.sv-feelings button[aria-pressed=true]{animation:none}}

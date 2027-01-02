@@ -51,12 +51,21 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await send('Page.navigate',{url:base+'/staging/'});
   if(process.env.REPWISE_BROWSER_DIAGNOSTIC){await sleep(2000);console.log('DIAGNOSTIC',errors,await ev("({title:document.title,body:document.body.innerText.slice(0,250),ready:document.readyState})"));}
   await until("!!document.querySelector('.sv-home-recovery')");
-  check(await ev("!document.querySelector('.setvu-home canvas,.setvu-home-carousel')"),'Home has no anatomy or carousel');
+  check(await ev("!!document.querySelector('.sv-home-recovery #a3d')&&!document.querySelector('.setvu-home-carousel')"),'Home has modular anatomy without carousel');
   check(await ev("!!document.querySelector('.sv-actions')&&!!document.querySelector('.sv-weight')"),'Home progression and quick actions');
   check(await ev("document.querySelectorAll('.setvu-home-days button').length===7"),'Weekly days');
   check(await ev("document.querySelector('.sv-home-recovery').textContent.includes('No training recorded')"),'No invented recovery');
   await ev("d.past=[{id:'fixture1',name:'Push test',date:new Date(Date.now()-12*3600000).toISOString(),sets:[{ex:'Bench Press',wt:50,reps:8,rir:1},{ex:'Bench Press',wt:50,reps:8,rir:1},{ex:'Incline Dumbbell Fly',wt:15,reps:12,rir:2},{ex:'Bench Press',wt:10,reps:10,rir:4,warmup:true}]},{id:'fixture2',name:'Pull test',date:new Date(Date.now()-36*3600000).toISOString(),sets:[{ex:'Dumbbell Curl',wt:12,reps:10,rir:2}]}];d.weightLogs=[{id:'a',value:70,date:new Date(Date.now()-86400000).toISOString()},{id:'b',value:71,date:new Date().toISOString()}];save();draw();true");
   check(await ev("(()=>{let p=[...document.querySelectorAll('.sv-home-recovery .sv-muscle-row strong')].map(e=>parseInt(e.textContent));return p.length>0&&p.length<=3&&p.every((v,i)=>!i||v>=p[i-1])})()"),'Real groups sorted');
+  await until("!!REPWISE_ANATOMY_AUDIT.state('a3d')");
+  check(await ev("(()=>{let c=document.querySelector('.sv-home-recovery').getBoundingClientRect();return c.height/c.width>=.60&&c.height/c.width<=.70})()"),'Home Recovery matches compact aspect ratio');
+  check(await ev("(()=>{let c=document.querySelector('.sv-home-model canvas').getBoundingClientRect(),s=document.querySelector('.sv-home-model .rw-anatomy-stage').getBoundingClientRect();return Math.abs(c.height-s.height)<2&&Math.abs(c.width-s.width)<2})()"),'Home canvas fits its actual viewport');
+  check(await ev("!document.querySelector('.sv-home-recovery .sv-meter')&&document.querySelectorAll('.sv-home-recovery .sv-muscle-row .sv-dot').length===3"),'Home uses status rows without bars');
+  if(process.env.REPWISE_HOME_VISUAL_ONLY){
+   await until("!!REPWISE_ANATOMY_AUDIT.state('a3d')");
+   console.log('HOME_GEOMETRY',await ev("(()=>{let q=s=>{let e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return {x:r.x,y:r.y,w:r.width,h:r.height,cssH:c.height,position:c.position}};return {state:REPWISE_ANATOMY_AUDIT.state('a3d'),card:q('.sv-home-recovery'),model:q('.sv-home-model'),stage:q('.sv-home-model .rw-anatomy-stage'),canvas:q('.sv-home-model canvas'),data:q('.sv-home-data')}})()"));
+   await shot('approved-home-dark');await ev("document.documentElement.dataset.theme='light'");await shot('approved-home-light');return;
+  }
   for(const theme of ['dark','light']){await ev("document.documentElement.dataset.theme='"+theme+"'");await shot('adaptive-home-'+theme);}
   await ev("document.documentElement.dataset.theme='dark'");
   await click('.sv-home-recovery .sv-muscle-row');await until("!!document.querySelector('.sv-compact:not(.is-closing)')");
@@ -66,6 +75,10 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await shot('adaptive-sheet-dark',true);
   await click('[data-sv-feel="slightly"]');
   check(await ev("JSON.parse(localStorage.getItem('wl')).muscleRecoveryFeedback.some(f=>f.feeling==='slightly')"),'Feedback persisted');
+  await click('[data-sv-pain]');await click('[data-sv-pain-kind="injury"]');
+  check(await ev("JSON.parse(localStorage.getItem('wl')).musclePainReports.some(r=>r.kind==='injury'&&r.active)&&!!document.querySelector('.sv-pain-warning [data-sv-pain-clear]')"),'Injury report stored separately');
+  await click('[data-sv-pain-clear]');
+  check(await ev("JSON.parse(localStorage.getItem('wl')).musclePainReports.every(r=>!r.active)&&JSON.parse(localStorage.getItem('wl')).muscleRecoveryFeedback.some(f=>f.feeling==='slightly')"),'Resolving report preserves soreness');
   await click('[data-sv-close]');await until("!document.querySelector('dialog.sv-sheet[open]')");
   await until("!!document.querySelector('.sv-anatomy canvas')");
   await ev("A3D.selectGroup('a3d',null);true");await until("!REPWISE_ANATOMY_AUDIT.state('a3d').busy");

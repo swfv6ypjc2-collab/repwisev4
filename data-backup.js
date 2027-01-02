@@ -12,6 +12,10 @@
   if(value.routines!=null&&(!Array.isArray(value.routines)||value.routines.some(r=>!r||!Array.isArray(r.days)||!Array.isArray(r.week))))throw Error('A routine is invalid.');
   if(value.routineDrafts!=null&&(typeof value.routineDrafts!=='object'||Array.isArray(value.routineDrafts)||Object.values(value.routineDrafts).some(x=>!x?.routine||!Array.isArray(x.routine.days)||!Array.isArray(x.routine.week))))throw Error('A routine draft is invalid.');
   if(value.muscleRecoveryFeedback!=null&&(!Array.isArray(value.muscleRecoveryFeedback)||value.muscleRecoveryFeedback.some(f=>!f||typeof f.muscle!=='string'||!f.muscle.trim()||!['fresh','slightly','very'].includes(f.feeling)||!Number.isFinite(Date.parse(f.date)))))throw Error('Muscle recovery feedback is invalid.');
+  if(value.musclePainReports!=null){
+   const invalid=r=>!r||typeof r.muscle!=='string'||!r.muscle.trim()||!['pain','injury'].includes(r.kind)||typeof r.active!=='boolean'||!Number.isFinite(Date.parse(r.date))||(r.resolvedAt&&!Number.isFinite(Date.parse(r.resolvedAt)));
+   if(!Array.isArray(value.musclePainReports)||value.musclePainReports.some(invalid))throw Error('Pain reports are invalid.');
+  }
   if(value.now||value.pendingCompletion)throw Error('Finish the workout before restoring a backup.');
   return value;
  }

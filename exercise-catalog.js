@@ -2662,8 +2662,8 @@ const records=[
         },
         {
           "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.55,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.chest_upper",
             "muscle.chest_mid",
@@ -2700,13 +2700,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Triceps"
+        "Triceps",
+        "Chest"
       ],
       "secondary": [
-        {
-          "m": "Chest",
-          "w": 0.55
-        },
         {
           "m": "Shoulders",
           "w": 0.2
@@ -6491,8 +6488,8 @@ const records=[
         },
         {
           "groupId": "group.chest",
-          "role": "secondary",
-          "weight": 0.55,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.chest_upper",
             "muscle.chest_mid",
@@ -6526,13 +6523,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Triceps"
+        "Triceps",
+        "Chest"
       ],
       "secondary": [
-        {
-          "m": "Chest",
-          "w": 0.55
-        },
         {
           "m": "Shoulders",
           "w": 0.2
@@ -9819,8 +9813,8 @@ const records=[
         },
         {
           "groupId": "group.biceps",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.biceps_long",
             "muscle.biceps_short"
@@ -9853,13 +9847,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Lats"
+        "Lats",
+        "Biceps"
       ],
       "secondary": [
-        {
-          "m": "Biceps",
-          "w": 0.48
-        },
         {
           "m": "Forearms",
           "w": 0.25
@@ -14698,8 +14689,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -14728,14 +14719,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -14791,8 +14778,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -14821,14 +14808,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -14884,8 +14867,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -14903,14 +14886,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15033,8 +15012,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15063,14 +15042,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15193,8 +15168,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15223,14 +15198,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15286,8 +15257,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15305,14 +15276,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15368,8 +15335,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15398,14 +15365,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15461,8 +15424,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15491,14 +15454,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15554,8 +15513,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15584,14 +15543,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15647,8 +15602,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15666,14 +15621,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15729,8 +15680,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15759,14 +15710,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15822,8 +15769,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15852,14 +15799,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -15915,8 +15858,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -15945,14 +15888,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16008,8 +15947,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16038,14 +15977,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16101,8 +16036,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16131,14 +16066,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16194,8 +16125,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16224,14 +16155,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16287,8 +16214,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16306,14 +16233,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16369,8 +16292,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16388,14 +16311,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16451,8 +16370,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16470,14 +16389,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16533,8 +16448,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16563,14 +16478,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16626,8 +16537,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16656,14 +16567,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16719,8 +16626,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16749,14 +16656,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16879,8 +16782,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -16909,14 +16812,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -16972,8 +16871,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17002,14 +16901,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17065,8 +16960,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17095,14 +16990,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17158,8 +17049,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17188,14 +17079,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17251,8 +17138,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17281,14 +17168,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17344,8 +17227,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17374,14 +17257,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17437,8 +17316,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17467,14 +17346,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17530,8 +17405,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.4,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17549,14 +17424,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.4
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17720,8 +17591,8 @@ const records=[
         },
         {
           "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.35,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.biceps_femoris",
             "muscle.semitendinosus",
@@ -17750,14 +17621,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Glutes"
+        "Glutes",
+        "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.35
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17788,8 +17655,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17817,14 +17684,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -17922,8 +17785,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -17951,14 +17814,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18056,8 +17915,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18085,14 +17944,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18148,8 +18003,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18166,14 +18021,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18338,8 +18189,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18367,14 +18218,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18539,8 +18386,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18568,14 +18415,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18606,8 +18449,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18635,14 +18478,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18673,8 +18512,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18702,14 +18541,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18765,8 +18600,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -18783,14 +18618,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -18887,8 +18718,8 @@ const records=[
         },
         {
           "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.35,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.biceps_femoris",
             "muscle.semitendinosus",
@@ -18917,14 +18748,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Glutes"
+        "Glutes",
+        "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.35
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -19089,8 +18916,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -19118,14 +18945,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -19156,8 +18979,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -19185,14 +19008,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -19223,8 +19042,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -19252,14 +19071,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -19290,8 +19105,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -19319,14 +19134,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -19357,8 +19168,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -19386,14 +19197,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -19424,8 +19231,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.48,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -19453,14 +19260,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Hamstrings"
+        "Hamstrings",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.48
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -20497,8 +20300,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.35,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -20527,14 +20330,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.35
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -20915,8 +20714,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.35,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -20945,14 +20744,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
-      "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.35
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -20982,8 +20777,8 @@ const records=[
         },
         {
           "groupId": "group.hamstrings",
-          "role": "secondary",
-          "weight": 0.3,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.biceps_femoris",
             "muscle.semitendinosus",
@@ -21012,14 +20807,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Glutes"
+        "Glutes",
+        "Hamstrings"
       ],
-      "secondary": [
-        {
-          "m": "Hamstrings",
-          "w": 0.3
-        }
-      ]
+      "secondary": []
     }
   },
   {
@@ -21075,8 +20866,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.35,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -21100,13 +20891,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
       "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.35
-        },
         {
           "m": "Adductors",
           "w": 0.35
@@ -25108,8 +24896,8 @@ const records=[
         },
         {
           "groupId": "group.glutes",
-          "role": "secondary",
-          "weight": 0.15,
+          "role": "primary",
+          "weight": 1,
           "anatomyCandidates": [
             "muscle.glute_max",
             "muscle.glute_med"
@@ -25144,13 +24932,10 @@ const records=[
     },
     "legacy": {
       "primary": [
-        "Quads"
+        "Quads",
+        "Glutes"
       ],
       "secondary": [
-        {
-          "m": "Glutes",
-          "w": 0.15
-        },
         {
           "m": "Adductors",
           "w": 0.35

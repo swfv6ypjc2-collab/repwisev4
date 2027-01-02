@@ -91,7 +91,7 @@ const families={
     const dx=int(-15,15),dy=int(-15,15),ms=int(0,1100),multi=random()<.12;
     assert.equal(gesture.gestureIsTap(dx,dy,ms,multi),!multi&&Math.hypot(dx,dy)<=7&&ms<=700);
     const group=pick(['Chest','Lats','Quads','Calves']),mode=pick(['trained','recovery']);
-    assert.equal(gesture.tapIntent(group,group,group,mode),'open-'+mode);
+    assert.equal(gesture.tapIntent(group,group,group,mode),mode==='trained'?'open-trained':'select');
     assert.equal(gesture.tapIntent(group,null,group,mode),'select');
   },
   headCounts(){
