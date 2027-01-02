@@ -41,7 +41,7 @@ const GROUPS=[
  ['FOREARM_EXTENSORS','forearm_extensors','Forearm Extensors'],
  ['BODY_REMAINDER','body_remainder','Other']
 ];
-const RECOVERY_ID={obliques:'obliques',teres_major:'teres_major',infraspinatus:'infraspinatus',glutes:'glutes',shoulders:'front_delts',biceps:'biceps',triceps:'triceps',forearms:'forearms',chest:'chest',abs:'abs',traps:'traps',lats:'lats',lower_back:'lower_back',quads:'quads',hamstrings:'hamstrings',calves:'calves_back'};
+const RECOVERY_ID={upper_back:'upper_back',obliques:'obliques',teres_major:'teres_major',infraspinatus:'infraspinatus',glutes:'glutes',shoulders:'front_delts',biceps:'biceps',triceps:'triceps',forearms:'forearms',chest:'chest',abs:'abs',traps:'traps',lats:'lats',lower_back:'lower_back',quads:'quads',hamstrings:'hamstrings',calves:'calves_back'};
 const LABEL={shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',chest:'Chest',abs:'Abs',traps:'Traps',lats:'Lats',lower_back:'Lower Back',quads:'Quads',hamstrings:'Hamstrings',calves:'Calves',body_remainder:'Other'};
 const PARENT={brachioradialis:'forearms',forearm_flexors:'forearms',forearm_extensors:'forearms',traps_upper:'traps',traps_middle:'traps',traps_lower:'traps',rectus_femoris:'quads',vastus_lateralis:'quads',vastus_medialis:'quads',biceps_femoris:'hamstrings',semitendinosus:'hamstrings',semimembranosus:'hamstrings',gastrocnemius:'calves',soleus:'calves',biceps_long:'biceps',biceps_short:'biceps',triceps_long:'triceps',triceps_lateral:'triceps',triceps_medial:'triceps',chest_upper:'chest',chest_mid:'chest',chest_lower:'chest',delt_anterior:'shoulders',delt_lateral:'shoulders',delt_posterior:'shoulders',glute_max:'glutes',glute_med:'glutes'};
 Object.assign(LABEL,{obliques:'Obliques',brachioradialis:'Brachioradialis',forearm_flexors:'Forearm Flexors',forearm_extensors:'Forearm Extensors',traps_upper:'Upper Trapezius',traps_middle:'Middle Trapezius',traps_lower:'Lower Trapezius',teres_major:'Teres Major',infraspinatus:'Infraspinatus',rectus_femoris:'Rectus Femoris',vastus_lateralis:'Vastus Lateralis',vastus_medialis:'Vastus Medialis',biceps_femoris:'Biceps Femoris',semitendinosus:'Semitendinosus',semimembranosus:'Semimembranosus',gastrocnemius:'Gastrocnemius',soleus:'Soleus',biceps_long:'Biceps Long Head',biceps_short:'Biceps Short Head',triceps_long:'Triceps Long Head',triceps_lateral:'Triceps Lateral Head',triceps_medial:'Triceps Medial Head',chest_upper:'Upper Chest',chest_mid:'Middle Chest',chest_lower:'Lower Chest',delt_anterior:'Front Deltoid',delt_lateral:'Side Deltoid',delt_posterior:'Rear Deltoid',glute_max:'Gluteus Maximus',glute_med:'Gluteus Medius'});
@@ -251,16 +251,13 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   if(!selected)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
   const parts=headsOf(gpu,selected),own=head?parts.filter(m=>matchesHead(keyOf(m))):[],focus=own.length?own:parts;
   if(!focus.length)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
-  if(!worked&&(!insights||insights.mode==='recovery')){
-   const yaw=facingYaw(gpu,selected,targetYaw),pitch=0,f=recoveryFraming(parts,meshData,aspectNow(),yaw,pitch,side);
-   return {yaw,pitch,zoom:f.zoom,tx:f.target[0],ty:f.target[1],tz:f.target[2]};
-  }
+  // Restore the group-focused camera used before the full-body-biased recovery view.
   const spec=own.length?(headsFor(selected)?.find(x=>x.id===head)?.shot||{turn:14,tilt:7}):{turn:isPaired(parts)?24:14,tilt:7};
   const yaw=shotYaw(facingYaw(own.length&&selected!=='triceps'?own:gpu,selected,targetYaw),side,spec.turn),pitch=spec.tilt*DEG;
-  const f=framing(focus,aspectNow(),yaw,pitch,side,own.length?3.5:2.7);
+  const f=framing(focus,aspectNow(),yaw,pitch,side,own.length?3.5:insights?.mode==='recovery'?1.55:2.7);
   return {yaw,pitch,zoom:f.zoom,tx:f.target[0],ty:f.target[1],tz:f.target[2]};
  }
- function go(ms=(!worked&&(!insights||insights.mode==='recovery'))?460:950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
+ function go(ms=950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
  function markView(back){el.querySelectorAll('[data-anatomy-view]').forEach(b=>{const on=(b.dataset.anatomyView==='back')===back;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
  function select(id){if(id&&!allowed(id))return;repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;}selected=id;head=null;if(id)targetYaw=facingYaw(gpu,id==='upper_back'?'traps':id,targetYaw);if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
  function focusHead(id){if(id&&(!headsFor(selected)?.some(h=>h.id===id)||(insights?.allowedHeads&&!insights.allowedHeads[selected]?.includes(id))))return;repeatGroup=null;head=id;insights?.onHead?.(id);paintColors();showInfo();go(800);markView(Math.cos(targetYaw)<0);}

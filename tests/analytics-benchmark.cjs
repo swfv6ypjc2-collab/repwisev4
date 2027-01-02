@@ -9,7 +9,7 @@ const muscles=['Chest','Shoulders','Triceps','Back','Biceps','Quads','Hamstrings
 const names=['Barbell Bench Press','Incline Dumbbell Press','Shoulder Press','Romanian Deadlift','Dumbbell Curl','Barbell Back Squat'];
 function fixture(n){return Array.from({length:n},(_,i)=>({id:'w'+i,date:new Date(2026,0,1+i%350,12).toISOString(),sets:Array.from({length:6},(_,j)=>({ex:names[(i+j)%names.length],wt:10+(i*7+j*3)%90,reps:5+(i+j)%12,rir:(i+j)%5,ok:true}))}));}
 function run(source,history){
- const d={past:history},context={d,M:muscles,RA,rxMuscleBase:{},window:{},rxWorking:s=>!s.w&&!s.warmup,
+ const d={past:history},context={rwWt:s=>+s.wt||0,d,M:muscles,RA,rxMuscleBase:{},window:{},rxWorking:s=>!s.w&&!s.warmup,
   rxMeta:n=>({catalogRecord:catalog.find(n)}),
   rxWeights:m=>(m.catalogRecord?.mapping.contributions||[]).map(c=>({m:catalog.groupNames[c.groupId],w:c.weight,role:c.role})).filter(x=>muscles.includes(x.m))};
  const start=performance.now();

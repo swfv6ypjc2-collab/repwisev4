@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const s=fs.readFileSync('enhancements.js','utf8'),slice=(a,b)=>{const i=s.indexOf(a),j=s.indexOf(b,i);assert.ok(i>=0&&j>i);return s.slice(i,j)};
-const now=Date.UTC(2027,0,2,12),ctx={Date:class extends Date{static now(){return now}},d:{past:[]},RA:{isStrength:x=>!x.activityType||x.activityType==='strength'},rxMuscleBase:{Chest:48},Math};
+const now=Date.UTC(2027,0,2,12),ctx={rwWt:s=>+s.wt||0,Date:class extends Date{static now(){return now}},d:{past:[]},RA:{isStrength:x=>!x.activityType||x.activityType==='strength'},rxMuscleBase:{Chest:48},Math};
 vm.createContext(ctx);
 vm.runInContext(slice('function rxStimulus(','const rxGroupKeys=' )+slice('function rxRecoveryForMuscle(','let rxRecoveryCache='),ctx);
 const run=()=>vm.runInContext("rxRecoveryForMuscle('Chest', {best:new Map([['Press',100]]),getMeta:()=>({meta:{catalogRecord:true},weights:[{m:'Chest',w:1}]})})",ctx);

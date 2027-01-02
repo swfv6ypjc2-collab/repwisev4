@@ -4,7 +4,7 @@ const a=source.indexOf('let rxRecoveryCache='),b=source.indexOf('recovery=rxReco
 assert.ok(a>=0&&b>a);
 let calls=0,now=60000;
 const ctx={d:{past:[]},M:['Chest','Back'],repwiseSaveRevision:0,Date:{now:()=>now},
- rxAttributionContext:()=>({}),rxRecoveryForMuscle:m=>({m,serial:++calls})};
+ svGroups:()=>['Chest','Back'],rxAttributionContext:()=>({}),rxRecoveryForMuscle:m=>({m,serial:++calls})};
 vm.createContext(ctx);vm.runInContext(source.slice(a,b),ctx);
 const get=()=>vm.runInContext('rxRecovery()',ctx);
 const first=get();assert.equal(calls,2);

@@ -77,7 +77,7 @@ function rxBuildCatalog(){
 }
 
 rxBuildCatalog();
-function rxMeta(name,group){const item=rxCatalog.find(x=>x.n.toLowerCase()===String(name).toLowerCase());if(item)return item;return {n:name,group:group||'Other',primary:[group||'Other'],secondary:[],custom:false};}
+function rxMeta(name,group){const item=rxCatalog.find(x=>x.n.toLowerCase()===String(name).toLowerCase());if(item)return item;const record=window.RepwiseExerciseCatalog?.find(name);if(record)return {n:record.name,group:record.category,...record.legacy,id:record.id,catalogRecord:record};return {n:name,group:group||'Other',primary:[group||'Other'],secondary:[],custom:false};}
 function rxWeights(meta){
  const catalog=window.RepwiseExerciseCatalog;
  if(meta.catalogRecord)return meta.catalogRecord.mapping.contributions.map(c=>({
@@ -92,7 +92,7 @@ function rxAttachExercise(ex){const meta=rxMeta(ex.n,ex.m);if(meta.activityType)
 function rxAttributionContext(){
  const best=new Map(),metadata=new Map();
  for(const workout of d.past||[])for(const set of workout.sets||[]){
-  const weight=+set.wt,reps=+set.reps;
+  const weight=rwWt(set),reps=+set.reps;
   if(weight>0&&reps>0)best.set(set.ex,Math.max(best.get(set.ex)||0,weight*(1+reps/30)));
  }
  const getMeta=(name,group)=>{
@@ -106,7 +106,7 @@ function rxStimulus(set,exercise,meta,currentWorkout,context){
  const warm=!!(set.w||set.warmup),rir=set.rir===''||set.rir==null?2:+set.rir;
   const effort=rir<=0?1.28:rir===1?1.15:rir===2?1:rir===3?.88:.66;
  const reps=Math.max(1,+set.reps||8),repFactor=.82+.18*Math.min(reps,15)/15;
- let loadFactor=1;const weight=+(set.wt||0);if(weight>0){const best=(context?.best||rxAttributionContext().best).get(exercise)||0;const est=weight*(1+reps/30);if(best>0)loadFactor=.86+.28*Math.min(1.15,est/best);}
+ let loadFactor=1;const weight=rwWt(set);if(weight>0){const best=(context?.best||rxAttributionContext().best).get(exercise)||0;const est=weight*(1+reps/30);if(best>0)loadFactor=.86+.28*Math.min(1.15,est/best);}
  const movementFactor=/nordic|romanian|stiff leg|good morning|deep stretch|deficit/i.test(exercise)?1.12:1;
  return (warm?.2:1)*effort*repFactor*loadFactor*movementFactor;
 }
@@ -262,15 +262,16 @@ function rxRecovery(){
  const revision=typeof repwiseSaveRevision==='number'?repwiseSaveRevision:null;
  const minute=Math.floor(Date.now()/60000),past=d.past;
  if(revision!==null&&rxRecoveryCache?.revision===revision&&rxRecoveryCache.minute===minute&&rxRecoveryCache.past===past)return rxRecoveryCache.rows.slice();
- const context=rxAttributionContext(),rows=M.map(m=>rxRecoveryForMuscle(m,context));
+ const context=rxAttributionContext(),rows=svGroups().map(m=>rxRecoveryForMuscle(m,context));
  if(revision!==null)rxRecoveryCache={revision,minute,past,rows};
  return rows.slice();
 }
 recovery=rxRecovery;
 window.RX_WEIGHTS=(n,m)=>rxWeights(rxMeta(n,m));
 window.RX_RECOVERY_FOR_ANATOMY=(id)=>{
- const map={chest:['Chest'],front_delts:['Shoulders'],side_delts:['Shoulders'],rear_delts:['Shoulders','Upper Back'],traps:['Trapezius'],obliques:['Obliques'],biceps:['Biceps'],triceps:['Triceps'],forearms:['Forearms'],abs:['Abs'],obliques:['Obliques'],quads:['Quads'],calves_front:['Calves'],mid_back:['Upper Back','Back'],lats:['Lats','Back'],lower_back:['Erectors'],glutes:['Glutes'],hamstrings:['Hamstrings'],calves_back:['Calves']};
- const groups=new Set(map[id]||[]),parts=rxRecovery().filter(x=>groups.has(x.m)&&x.hasData);if(!parts.length)return null;const stimulus=parts.reduce((a,x)=>a+x.stimulus,0),p=Math.round(parts.reduce((a,x)=>a+x.p,0)/parts.length),sessions=parts.flatMap(x=>x.sessions);sessions.sort((a,b)=>new Date(b.w.date)-new Date(a.w.date));return {p,h:Math.max(...parts.map(x=>x.h)),stimulus,weeklySets:parts.reduce((a,x)=>a+x.weeklySets,0),hits:sessions.map(x=>({w:x.w,s:x.s})),status:p>=85?'Recovered':p>=50?'Partially recovered':'Needs recovery'};
+ const map={upper_back:['Upper Back','Back'],teres_major:['Lats'],infraspinatus:['Rotator Cuff'],chest:['Chest'],front_delts:['Shoulders'],side_delts:['Shoulders'],rear_delts:['Shoulders','Upper Back'],traps:['Trapezius'],obliques:['Obliques'],biceps:['Biceps'],triceps:['Triceps'],forearms:['Forearms'],abs:['Abs'],obliques:['Obliques'],quads:['Quads'],calves_front:['Calves'],mid_back:['Upper Back','Back'],lats:['Lats','Back'],lower_back:['Erectors'],glutes:['Glutes'],hamstrings:['Hamstrings'],calves_back:['Calves']};
+ const rows=rxRecovery(),group=(map[id]||[]).map(name=>rows.find(x=>x.m===name&&x.hasData)).find(Boolean);if(!group)return null;
+ return {p:group.p,h:group.h,stimulus:group.stimulus,weeklySets:group.weeklySets,hits:group.sessions.map(x=>({w:x.w,s:x.s})),status:group.status};
 };
 function rxRangeButtons(){return `<div class="chips rw-periods">${rxRangeLabels.map(([v,l])=>`<button class="${rxRange===v?'on':''}" data-rx="range|${v}">${l}</button>`).join('')}</div>`;}
 function rxChart(values,label,suffix='',color='#8B5CF6'){
@@ -411,7 +412,7 @@ function rxCompactTraining(){
  '<button class="rw-shortcut" data-rx="open|library"><b>Exercise library &#8250;</b></button>'+
  (!d.now?'<button class="rw-secondary-action" data-rx="unplanned-start">Start unplanned workout</button>':'')+'</div>';
 }
-const rxAnatomyNames={upper_back:'Upper Back',chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',traps:'Trapezius',lats:'Lats',lower_back:'Erectors',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',teres_major:'Teres major',infraspinatus:'Infraspinatus'};
+const rxAnatomyNames={upper_back:'Upper Back',chest:'Chest',shoulders:'Shoulders',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',abs:'Abs',obliques:'Obliques',traps:'Trapezius',lats:'Lats',lower_back:'Erectors',quads:'Quads',hamstrings:'Hamstrings',glutes:'Glutes',calves:'Calves',teres_major:'Lats',infraspinatus:'Rotator Cuff'};
 function rxAnatomyName(group){return rxAnatomyNames[group]||String(group||'').replaceAll('_',' ');}
 function rxAnatomyReturn(mode){return '<button class="rw-secondary-action" data-rx="anatomy-return|'+mode+'">‹ Back to full anatomy</button>';}
 
@@ -940,6 +941,8 @@ draw=function(){
  if(!rxScreen)return rxDrawOriginal();
  let html='';
  if(rxScreen==='routine-builder')html=window.RepwiseRoutineBuilder.render(); else if(rxScreen==='muscle-analytics')html=rxProductMuscles(); else if(rxScreen==='plan-day')html=edit!=null?rxDayEditor():rxProductDayView(); else if(rxScreen==='training-notes')html=rwHeader('Training notes')+rxHomeNotes(); else if(rxScreen==='unified-insights')html=rxUnifiedView(); else if(rxScreen==='muscle-head')html=rxHeadView(rxSelectedExercise); else if(rxScreen==='dashboard')html=rxHomeCompact(); else if(rxScreen==='recovery-muscle')html=rxMuscleDetail(rxAnatomyName(rxSelectedExercise)); else if(rxScreen==='trained-muscle')html=rxTrainedMuscleView(rxSelectedExercise)+rxHeadLinks(rxSelectedExercise,'trained'); else if(rxScreen==='recovery')html=rxRecoveryView();
+ else if(rxScreen==='recovery-history')html=svRecoveryHistory();
+ else if(rxScreen==='muscle-balance')html=svMuscleBalance();
  else if(rxScreen==='most-trained')html=rxMostTrainedView();
  else if(rxScreen==='muscle-detail')html=rxMuscleDetail(rxSelectedExercise);
  else if(rxScreen==='sets')html=rxSetsView();
@@ -969,13 +972,17 @@ draw=function(){
  if(rxScreen==='unified-insights'||rxScreen==='muscle-analytics'){rxMountUnified();} else if(rxScreen==='workout-insights'){rxMountWorkoutInsights();} else if($('a3d')){
   let worked=null,select=null;
   if(rxScreen==='dashboard')select=rxHomeRecoverySelection;
-  if(rxScreen==='recovery')select=group=>rxHomeRecoverySelection(group,'rx-recovery-muscle-summary');
+  if(rxScreen==='recovery')select=group=>{if(group&&rxAnatomyNames[group])svOpenSheet(rxAnatomyName(group));};
   if(rxScreen==='most-trained'){
    const rows=rxTrainingDistribution(rxTrainingPeriod),max=rows[0]?.stimulus||1;worked={};
    for(const r of rows)if(r.group)worked[r.group]={sets:r.sets.toFixed(1),ratio:r.stimulus/max,name:r.name};
    select=group=>{const node=$('rx-trained-selection'),row=rows.find(r=>r.group===group);if(node)node.textContent=group?(row?row.name+': '+row.stimulus.toFixed(1)+' estimated contribution':'No mapped training for this group.'):'';};
   }
-  if($('a3d')!==existingHomeMap){if(rxScreen==='dashboard'){$('a3d')._rwRecoveryKey=homeRecoveryKey;$('a3d')._rwPast=d.past;}if(rxScreen==='recovery-muscle')A3D.mount($('a3d'),d,null,null,{mode:'recovery',initialGroup:rxSelectedExercise,onOpen:g=>{rxSelectedExercise=g;draw();}});else A3D.mount($('a3d'),d,worked,select);}
+  if($('a3d')!==existingHomeMap){if(rxScreen==='dashboard'){$('a3d')._rwRecoveryKey=homeRecoveryKey;$('a3d')._rwPast=d.past;}if(rxScreen==='recovery'){
+   const initial=svPendingGroup;let initializing=!!initial;svPendingGroup=null;
+   const selectGroup=g=>{if(initializing&&g===initial){initializing=false;return;}if(g&&rxAnatomyNames[g])svOpenSheet(rxAnatomyName(g));};
+   A3D.mount($('a3d'),d,null,selectGroup,{mode:'recovery',initialGroup:initial,onOpen:selectGroup});
+  }else if(rxScreen==='recovery-muscle')A3D.mount($('a3d'),d,null,null,{mode:'recovery',initialGroup:rxSelectedExercise,onOpen:g=>{rxSelectedExercise=g;draw();}});else A3D.mount($('a3d'),d,worked,select);}
   else {
    if(existingHomeMap._rwRecoveryKey!==homeRecoveryKey||existingHomeMap._rwPast!==d.past){
     existingHomeMap._rwRecoveryKey=homeRecoveryKey;existingHomeMap._rwPast=d.past;A3D.refreshColors('a3d');
@@ -1964,6 +1971,291 @@ document.addEventListener('click',e=>{
   requestAnimationFrame(()=>document.querySelector('.rw-rb-week')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
  }
 });
+
+// Attribute each working set once for all muscle groups in this analytics pass.
+function svRecoveryInputs(context){
+ if(context.recoveryInputs)return context.recoveryInputs;
+ const now=Date.now(),groups=new Map();
+ for(const w of d.past||[]){
+  const time=Date.parse(w.date);if(!Number.isFinite(time)||time>now)continue;
+  const byGroup=new Map();
+  for(const s of w.sets||[]){
+   if(!rxWorking(s)||s.ok===false)continue;
+   const a=context.getMeta(s.ex,s.m),weights=a.meta.catalogRecord?a.weights:Array.isArray(s.muscles)&&s.muscles.length?s.muscles:a.weights;
+   const base=rxStimulus(s,s.ex,a.meta,w,context),seen=new Set();
+   for(const target of weights){
+    const muscle=typeof target==='string'?target:target.m;if(!muscle||seen.has(muscle))continue;seen.add(muscle);
+    const weight=typeof target==='string'?.45:(+target.w||.4),stimulus=base*weight;
+    if(stimulus>0){if(!byGroup.has(muscle))byGroup.set(muscle,[]);byGroup.get(muscle).push({set:s,stimulus,role:typeof target==='string'?'secondary':target.role||'secondary',weight});}
+   }
+  }
+  for(const [muscle,entries] of byGroup){if(!groups.has(muscle))groups.set(muscle,[]);groups.get(muscle).push({w,time,entries,sets:entries,rating:w.recoveryRating,feel:w.feel,lowEnergy:w.lowEnergy});}
+ }
+ context.recoveryInputs=groups;return groups;
+}
+// Central recovery adapter. Only completed working sets contribute.
+rxRecoveryForMuscle=function(muscle,context=rxAttributionContext()){
+ const now=Date.now(),sessions=svRecoveryInputs(context).get(muscle)||[];
+ const feedback=(d.muscleRecoveryFeedback||[]).filter(f=>f.muscle===muscle).map(f=>({...f,time:Date.parse(f.date)}));
+ const result=SETVU_RECOVERY.estimate({sessions,feedback,baseHours:rxMuscleBase[muscle]||42,now});
+ const parts=result.parts.sort((a,b)=>b.time-a.time),last=parts[0]?.w||null;
+ const weeklySets=parts.filter(s=>now-s.time<=168*36e5).reduce((n,s)=>n+s.entries.reduce((a,e)=>a+e.weight,0),0);
+ return {m:muscle,p:result.p??100,h:result.hours,remainingHours:result.hours,range:result.range,confidence:result.confidence,
+  hasData:result.p!==null,last,weeklySets:Math.round(weeklySets*10)/10,stimulus:Math.round(parts.reduce((n,s)=>n+s.stimulus,0)*100)/100,
+  fatigue:result.fatigue,sessions:parts.map(s=>({...s,s:s.entries.map(e=>e.set)})),
+  status:result.p===null?'No data':result.p>=85?'Estimated ready':result.p>=50?'Partial recovery':'Needs rest'};
+};
+rxRecoveryCache=null;
+rxRecoveryImpactRows=function(m,x=rxRecoveryForMuscle(m)){
+ const rows=new Map();
+ for(const session of x.sessions)for(const e of session.entries){
+  const s=e.set,key=s.exerciseId||String(s.ex).trim().toLowerCase(),row=rows.get(key)||{name:s.ex,role:e.role,sets:0,score:0};
+  row.sets++;row.score+=e.stimulus/3*Math.exp(-(Date.now()-session.time)/36e5/session.tau);
+  if(e.role==='primary')row.role='primary';rows.set(key,row);
+ }
+ return SETVU_RECOVERY.normalize([...rows.values()]);
+};
+const svTone=p=>p==null?'unknown':p>=85?'ready':p>=50?'partial':'rest';
+const svStatus=p=>p==null?'No data':p>=85?'Ready':p>=50?'Partial recovery':'Needs rest';
+const svRange=r=>!r?'Insufficient data to estimate':r[1]===0?'No additional time estimated':'Approximately '+r[0]+'–'+r[1]+' hours';
+function svGroups(){
+ return [...new Set([...M,...Object.values(window.RepwiseExerciseCatalog?.groupNames||{}),...Object.values(rxAnatomyNames)])]
+  .filter(m=>m&&m!=='Cardio').sort((a,b)=>a.localeCompare(b));
+}
+homeWeekCard=function(routine,week){
+ const logged=week.slots.reduce((n,s)=>n+s.actual.length,0);
+ return '<section class="c setvu-home-week"><div class="setvu-home-card-head"><h2>This Week</h2><span aria-label="'+logged+' logged workouts, '+week.planned+' scheduled">'+logged+' / '+week.planned+' workouts</span><button class="setvu-home-chevron" data-home-week aria-label="Open weekly schedule">'+homeIcon('chevron')+'</button></div>'+
+ '<div class="setvu-home-days">'+week.slots.map((s,i)=>{
+  const state=s.scheduled?'scheduled':s.actual.length?'other':s.day?(s.future||s.today?'pending':'missed'):'rest';
+  const label={scheduled:'Scheduled workout completed',other:'Other workout completed',pending:'Scheduled workout',missed:'Scheduled workout missed',rest:'Rest day'}[state];
+  return '<button type="button" data-week-day="'+i+'" class="'+state+(s.today?' today':'')+'" aria-label="'+rxEsc(s.date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+', '+label)+'"><small>'+['M','T','W','T','F','S','S'][i]+'</small><i>'+homeIcon(state==='scheduled'||state==='other'?'check':state==='rest'?'rest':'circle')+'</i></button>';
+ }).join('')+'</div></section>';
+};
+function svSummary(){
+ const rows=rxRecovery().filter(x=>x.hasData&&x.m!=='Cardio');
+ const p=rows.length?Math.round(rows.reduce((a,x)=>a+x.p,0)/rows.length):null;
+ const ranges=rows.filter(x=>x.range).map(x=>x.range);
+ return {rows,p,range:ranges.length?[Math.max(...ranges.map(r=>r[0])),Math.max(...ranges.map(r=>r[1]))]:null};
+}
+function svRing(p){
+ const len=2*Math.PI*45;
+ return '<div class="sv-ring '+svTone(p)+'" role="img" aria-label="'+(p==null?'No recovery data':p+' percent estimated recovery')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="sv-track" cx="50" cy="50" r="45"/>'+(p>0?'<circle class="sv-fill" cx="50" cy="50" r="45" transform="rotate(-90 50 50)" stroke-dasharray="'+len*p/100+' '+len+'"/>':'')+'</svg><span><b>'+(p==null?'—':p+'%')+'</b><small>Estimated</small></span></div>';
+}
+function svMuscleRows(rows){
+ return rows.map(x=>'<button class="sv-muscle-row" data-sv-muscle="'+rxEsc(x.m)+'"><b>'+rxEsc(x.m)+'</b><i class="sv-meter '+svTone(x.p)+'"><em style="width:'+x.p+'%"></em></i><strong>'+x.p+'%</strong>'+homeIcon('chevron')+'</button>').join('');
+}
+homeRecoveryCard=function(){
+ const {rows,p,range}=svSummary(),needs=rows.sort((a,b)=>a.p-b.p||a.m.localeCompare(b.m)).slice(0,3);
+ return '<section class="c sv-home-recovery"><div class="sv-head"><h2>Recovery</h2><span class="sv-badge">Adaptive estimate</span><button data-rx="open|recovery" aria-label="Open Recovery">'+homeIcon('chevron')+'</button></div>'+
+ '<div class="sv-home-summary">'+svRing(p)+'<div><b>Overall recovery</b><strong>'+rxEsc(svRange(range))+'</strong><small>Estimated time for trained groups</small></div></div>'+
+ '<div class="sv-subhead"><h3>Muscle recovery</h3><button data-rx="open|recovery">View all</button></div>'+
+ (needs.length?svMuscleRows(needs):'<p class="sv-muted">No training recorded yet.</p>')+'</section>';
+};
+function svWeightPreview(){
+ const factor=units==='lb'?2.20462:1,logs=(d.weightLogs||[]).filter(x=>Number.isFinite(+x.value)&&+x.value>0&&Number.isFinite(Date.parse(x.date)))
+  .slice().sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+ const recent=logs.filter(x=>Date.now()-Date.parse(x.date)<=7*864e5),last=logs.at(-1),first=recent[0],value=last?+last.value*factor:null,delta=last&&first&&recent.length>1?(last.value-first.value)*factor:null;
+ const vals=recent.map(x=>+x.value),lo=Math.min(...vals),hi=Math.max(...vals);
+ const points=vals.map((v,i)=>(4+92*i/Math.max(1,vals.length-1))+','+(28-22*(v-lo)/Math.max(.001,hi-lo))).join(' ');
+ return '<section class="c sv-weight"><div class="sv-subhead"><h2>Body weight</h2><button data-rx="open|bodyweight">Last 7 days ›</button></div>'+
+ '<div class="sv-weight-body"><div><b>'+(value==null?'—':value.toFixed(1)+' '+units)+'</b><small>'+(delta==null?'No change data':(delta>0?'+':'')+delta.toFixed(1)+' '+units+' in 7 days')+'</small></div>'+
+ (vals.length>1?'<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-label="Body weight trend"><polyline points="'+points+'" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>':'')+'</div></section>';
+}
+const svHomeBase=rxHomeCompact;
+rxHomeCompact=function(){
+ const html=svHomeBase().replace(/<button class="setvu-home-unplanned"[^]*?[/]button>/,'');
+ const actions=[['unplanned','Start unplanned','▷'],['log','Log workout','＋'],['weight','Update weight','↗'],['note','Add note','▤']];
+ const extra=svWeightPreview()+'<section class="c sv-actions"><h2>Quick actions</h2><div>'+actions.map(([id,label,icon])=>
+  '<button data-sv-action="'+id+'"><span aria-hidden="true">'+icon+'</span>'+label+'</button>').join('')+'</div></section>';
+ return html.slice(0,-6)+extra+'</div>';
+};
+function svRecoveryView(){
+ const {p,range,rows}=svSummary(),needs=rows.filter(x=>x.p<85).sort((a,b)=>a.p-b.p);
+ return '<div class="rw-page-head"><button class="rw-back" data-rx="back" aria-label="Back">‹</button><h1>Recovery</h1></div>'+
+ '<section class="c sv-recovery-summary">'+svRing(p)+'<div><b>Overall estimated recovery</b><strong>'+rxEsc(svRange(range))+'</strong><small>For trained muscle groups</small></div></section>'+
+ '<section class="c rw-recovery-anatomy sv-anatomy"><div id="a3d" class="rw-recovery-view" aria-label="Interactive muscle recovery"></div>'+rxRecoveryLegend()+'</section>'+
+ '<section class="c sv-recovery-list"><h2>Muscle recovery</h2>'+
+ (needs.length?svMuscleRows(needs):'<p class="sv-muted">'+(p==null?'No training recorded yet.':'No groups below the estimated recovery threshold.')+'</p>')+'</section>'+
+ '<section class="c sv-recovery-list"><button class="sv-history-row" data-rx="open|recovery-history"><b>Recovery history &amp; feedback</b>'+homeIcon('chevron')+'</button>'+
+ '<details class="sv-method"><summary>How estimates work</summary><p>Logged working sets, exercise involvement, effort and elapsed time inform a training-load estimate. Feedback gradually adjusts the baseline. Estimates are informational, not medical measurements or guarantees that training is safe.</p></details></section>';
+}
+rxRecoveryView=svRecoveryView;
+let svLastTones='';
+function svRefreshVisible(){
+ if(document.hidden||svDialog?.open||!['dashboard','recovery'].includes(rxScreen))return;
+ const tones=rxRecovery().map(x=>x.m+':'+(x.hasData?svTone(x.p):'unknown')).join('|');
+ if(rxScreen==='dashboard'){
+  const old=document.querySelector('.sv-home-recovery');if(!old||old.contains(document.activeElement))return;
+  const box=document.createElement('div');box.innerHTML=homeRecoveryCard();const next=box.firstElementChild;
+  if(next&&old.outerHTML!==next.outerHTML)old.replaceWith(next);
+ }else{
+  const box=document.createElement('div');box.innerHTML=svRecoveryView();
+  for(const selector of ['.sv-recovery-summary','.sv-recovery-list']){
+   const current=[...document.querySelectorAll('#v '+selector)],next=[...box.querySelectorAll(selector)];
+   current.forEach((el,i)=>{if(next[i]&&!el.contains(document.activeElement)&&!el.querySelector('details[open]')&&el.outerHTML!==next[i].outerHTML)el.replaceWith(next[i]);});
+  }
+  if(tones!==svLastTones)A3D.refreshColors('a3d');
+ }
+ svLastTones=tones;
+}
+setInterval(svRefreshVisible,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)svRefreshVisible();});
+function svRecoveryHistory(){
+ const context=rxAttributionContext(),inputs=svRecoveryInputs(context),all=[...inputs.values()].flat();
+ const dates=[...new Set(all.map(s=>RW_WEEK.dateKey(s.time)))].sort().slice(-8);
+ const points=dates.map(date=>{
+  const end=Math.min(Date.now(),new Date(date+'T23:59:59.999').getTime()),values=[];
+  for(const [muscle,sessions] of inputs){
+   const result=SETVU_RECOVERY.estimate({sessions:sessions.filter(s=>s.time<=end),feedback:(d.muscleRecoveryFeedback||[]).filter(f=>f.muscle===muscle).map(f=>({...f,time:Date.parse(f.date)})),baseHours:rxMuscleBase[muscle]||42,now:end});
+   if(result.p!==null)values.push(result.p);
+  }
+  return {date,v:values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):null};
+ }).filter(p=>p.v!==null);
+ return rwHeader('Recovery history')+'<section class="c sv-recovery-list"><h2>Estimated recovery trend</h2><p class="sv-muted">End-of-day estimates for trained groups on recorded training dates.</p>'+
+ (points.length>1?rxChart(points,'Estimated recovery','%'):'<p class="sv-muted">More training dates are needed for a trend.</p>')+'</section>'+
+ '<section class="c sv-recovery-list"><h2>Feedback history</h2>'+
+ ((d.muscleRecoveryFeedback||[]).length?(d.muscleRecoveryFeedback||[]).slice().sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).map(f=>'<button class="sv-history-row" data-sv-muscle="'+rxEsc(f.muscle)+'"><b>'+rxEsc(f.muscle)+'</b><span>'+rxEsc(f.feeling)+' · '+rxEsc(rxFmtDate(f.date))+'</span></button>').join(''):'<p class="sv-muted">Optional muscle feedback will appear here.</p>')+
+ '<p class="sv-muted">These estimates are informational and do not measure physiological recovery.</p></section>';
+}
+function svMuscleBalance(){
+ const rows=rxTrainingDistribution('30'),max=rows[0]?.stimulus||1;
+ return rwHeader('Muscle balance')+'<section class="c sv-recovery-list"><h2>Training distribution</h2><p class="sv-muted">Last 30 days · estimated involvement from working sets.</p>'+
+ (rows.length?rows.map(r=>'<div class="sv-balance-row"><b>'+rxEsc(r.name)+'</b><span>'+r.sessions+' sessions</span><i class="sv-meter"><em style="width:'+Math.round(r.stimulus/max*100)+'%"></em></i></div>').join(''):'<p class="sv-muted">No mapped training in this period.</p>')+
+ '<button class="sv-history-row" data-rx="open|recovery"><b>Open Recovery</b>'+homeIcon('chevron')+'</button></section>';
+}
+let svSelected=null,svDialog=null,svNeedsRefresh=false,svPendingGroup=null;
+function svPersist(){
+ try{localStorage.setItem('wl',JSON.stringify(d));save();rxRecoveryCache=null;return true;}catch{return false;}
+}
+function svSheetContent(m){
+ const x=rxRecoveryForMuscle(m),rows=rxRecoveryImpactRows(m,x),last=x.last,elapsed=last?Math.max(0,(Date.now()-Date.parse(last.date))/36e5):0;
+ const feel=(d.muscleRecoveryFeedback||[]).filter(f=>f.muscle===m).at(-1);
+ return '<div class="sv-sheet-head"><div><h2>'+rxEsc(m)+'</h2><small>Muscle recovery</small></div><button data-sv-close aria-label="Close recovery details">×</button></div>'+
+ '<label class="sv-group-select">Muscle group <select data-sv-select>'+svGroups().map(g=>'<option '+(g===m?'selected':'')+'>'+rxEsc(g)+'</option>').join('')+'</select></label>'+
+ '<div class="sv-sheet-summary">'+svRing(x.hasData?x.p:null)+'<div><span class="sv-status '+svTone(x.hasData?x.p:null)+'">'+svStatus(x.hasData?x.p:null)+'</span><small>Estimated time remaining</small><strong>'+rxEsc(svRange(x.range))+'</strong><small>'+rxEsc(x.confidence)+' · '+(x.hasData?'Based on logged training':'No attributed sets')+'</small></div></div>'+
+ '<div class="sv-facts"><div><small>Last trained</small><b>'+(last?rxEsc(rxFmtDate(last.date)):'No data')+'</b><small>'+(last?(elapsed<1?'Less than an hour ago':elapsed<24?Math.floor(elapsed)+' hours ago':Math.floor(elapsed/24)+' days ago'):'')+'</small></div>'+
+ '<div><small>Recorded working sets</small><b>'+x.sessions.reduce((n,s)=>n+s.entries.length,0)+'</b></div></div>'+
+ '<h3>Exercise contribution</h3><p class="sv-muted">Share of current estimated training impact on '+rxEsc(m.toLowerCase())+'.</p>'+
+ (rows.length?rows.map(r=>'<button class="sv-impact-row" data-sv-exercise="'+rxEsc(r.name)+'"><span><b>'+rxEsc(r.name)+'</b><small>'+(r.role==='primary'?'Primary':'Secondary')+' · '+r.sets+' working sets</small><i class="sv-meter partial"><em style="width:'+r.percent+'%"></em></i></span><strong>'+r.percent+'%</strong></button>').join('')+
+ '<div class="sv-total">Total contribution <b>100%</b></div>':'<p class="sv-muted">No attributable working sets to compare.</p>')+
+ '<h3>How does your '+rxEsc(m.toLowerCase())+' feel?</h3><div class="sv-feelings">'+[['fresh','Fresh'],['slightly','Slightly sore'],['very','Very sore']].map(([id,label])=>
+ '<button data-sv-feel="'+id+'" aria-pressed="'+(feel?.feeling===id)+'">'+label+'</button>').join('')+'</div>'+
+ (feel?'<p class="sv-muted">Last feedback '+rxEsc(rxFmtDate(feel.date))+'</p>':'')+
+ '<button class="sv-pain" data-sv-pain>Experiencing pain or an injury?</button>'+
+ '<p class="sv-muted">Estimates are informational and cannot measure recovery or guarantee safe training.</p>';
+}
+function svOpenSheet(m){
+ if(!svGroups().includes(m))return;
+ const same=svSelected===m;
+ svSelected=m;
+ if(svDialog?.open){const scroll=svDialog.querySelector('.sv-sheet-scroll'),top=scroll.scrollTop,focus=document.activeElement?.dataset.svFeel;scroll.innerHTML=svSheetContent(m);scroll.scrollTop=same?top:0;if(same&&focus)scroll.querySelector('[data-sv-feel="'+focus+'"]')?.focus({preventScroll:true});return;}
+ const dialog=document.createElement('dialog');dialog.className='sv-sheet';dialog.setAttribute('aria-label','Muscle recovery details');
+ dialog.innerHTML='<div class="sv-sheet-handle"><button data-sv-expand aria-label="Expand or collapse sheet" aria-expanded="false"><i></i></button></div><div class="sv-sheet-scroll">'+svSheetContent(m)+'</div>';
+ document.body.append(dialog);svDialog=dialog;
+ let start=null,dragged=false,height=0,expanded=false;const handle=dialog.querySelector('[data-sv-expand]');
+ const expand=on=>{dialog.classList.toggle('is-expanded',on);handle.setAttribute('aria-expanded',String(on));};
+ handle.onclick=()=>{if(!dragged)expand(!dialog.classList.contains('is-expanded'));dragged=false;};
+ handle.addEventListener('pointerdown',e=>{start=e.clientY;height=dialog.getBoundingClientRect().height;expanded=dialog.classList.contains('is-expanded');dragged=false;handle.setPointerCapture(e.pointerId);});
+ handle.addEventListener('pointermove',e=>{if(start==null)return;const dy=e.clientY-start;if(Math.abs(dy)<5&&!dragged)return;
+  dragged=true;dialog.classList.add('is-dragging');const max=window.innerHeight*.90;
+  dialog.style.height=Math.min(max,Math.max(height-dy,expanded?window.innerHeight*.50:height))+'px';
+  dialog.style.transform=!expanded&&dy>0?'translateY('+dy+'px)':'';
+ });
+ const settle=e=>{if(start==null)return;const dy=e.clientY-start;start=null;dialog.classList.remove('is-dragging');dialog.style.height='';dialog.style.transform='';
+  if(!dragged||e.type==='pointercancel')return;
+  if(dy>55&&!expanded)svCloseSheet();else if(Math.abs(dy)>24)expand(dy<0);
+ };
+ handle.addEventListener('pointerup',settle);handle.addEventListener('pointercancel',settle);
+ dialog.addEventListener('click',e=>{if(e.target===dialog)svCloseSheet();});
+ dialog.addEventListener('cancel',e=>{e.preventDefault();svCloseSheet();});
+ dialog.addEventListener('close',()=>{dialog.remove();svDialog=null;if(svNeedsRefresh){svNeedsRefresh=false;const top=$('v').scrollTop;svPendingGroup=Object.keys(rxAnatomyNames).find(g=>rxAnatomyNames[g]===svSelected)||null;draw();$('v').scrollTop=top;}},{once:true});
+ RW_MODAL_SCROLL.open(dialog);dialog.tabIndex=-1;dialog.focus({preventScroll:true});
+}
+function svCloseSheet(){
+ const dialog=svDialog;if(!dialog?.open||dialog.classList.contains('is-closing'))return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){dialog.close();return;}
+ dialog.classList.add('is-closing');setTimeout(()=>{if(dialog.open)dialog.close();},230);
+}
+function svGoRecovery(m){
+ const group=Object.keys(rxAnatomyNames).find(g=>rxAnatomyNames[g]===m)||null;
+ const open=()=>{if(!m)return;if(group)A3D.selectGroup('a3d',group);svOpenSheet(m);};
+ if(rxScreen!=='recovery'){
+  svPendingGroup=group;rxNavigate('recovery');
+  if(m)requestAnimationFrame(()=>{if(rxScreen!=='recovery')return;const v=$('v'),model=$('a3d');if(v&&model)v.scrollTop+=model.getBoundingClientRect().top-v.getBoundingClientRect().top-14;open();});
+ }else open();
+}
+document.addEventListener('change',e=>{if(e.target.matches('[data-sv-select]')){const m=e.target.value,g=Object.keys(rxAnatomyNames).find(k=>rxAnatomyNames[k]===m);if(g)A3D.selectGroup('a3d',g);svOpenSheet(m);}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-sv-muscle],[data-sv-close],[data-sv-feel],[data-sv-pain],[data-sv-action],[data-sv-exercise]');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(b.hasAttribute('data-sv-muscle')){svGoRecovery(b.dataset.svMuscle);return;}
+ if(b.hasAttribute('data-sv-close')){svCloseSheet();return;}
+ if(b.hasAttribute('data-sv-exercise')){const name=b.dataset.svExercise;svDialog?.close();rxNavigate('exercise-detail');rxSelectedExercise=name;draw();return;}
+ if(b.hasAttribute('data-sv-feel')){
+  const feeling=b.dataset.svFeel,date=new Date().toISOString(),day=RW_WEEK.dateKey(new Date());
+  const previous=d.muscleRecoveryFeedback;
+  d.muscleRecoveryFeedback=(Array.isArray(previous)?previous:[]).filter(f=>!(f.muscle===svSelected&&RW_WEEK.dateKey(f.date)===day));
+  d.muscleRecoveryFeedback.push({muscle:svSelected,feeling,date});
+  if(!svPersist()){d.muscleRecoveryFeedback=previous;window.REPWISE_TOAST?.('Feedback could not be saved on this device.','warning');return;}
+  svNeedsRefresh=true;svOpenSheet(svSelected);return;
+ }
+ if(b.hasAttribute('data-sv-pain')){b.textContent='Pain is separate from soreness. Stop the activity and seek appropriate medical advice if needed.';b.disabled=true;return;}
+ const action=b.dataset.svAction;
+ if(action==='unplanned')rxStartStandalone();
+ if(action==='weight'){rxNavigate('bodyweight');requestAnimationFrame(()=>$('rx-weight')?.focus());}
+ if(action==='note'){rxNoteEditing='new';rxNoteDraft='';rxNavigate('training-notes');}
+ if(action==='log')svOpenLog();
+},true);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-rx^="muscle|"],[data-rx="open|recovery"],[data-rx="open|muscle-analytics"]');if(!b)return;
+ const raw=b.dataset.rx;
+ if(raw==='open|recovery'||raw==='open|muscle-analytics'){svPendingGroup=null;if(raw==='open|muscle-analytics'){e.preventDefault();e.stopImmediatePropagation();rxNavigate('recovery');}return;}
+ const m=raw.slice(7);if(!svGroups().includes(m))return;
+ e.preventDefault();e.stopImmediatePropagation();svGoRecovery(m);
+},true);
+document.addEventListener('repwise-muscle-repeat',e=>{
+ if(e.detail?.mode!=='recovery'||!rxAnatomyNames[e.detail.group])return;
+ e.stopImmediatePropagation();svGoRecovery(rxAnatomyName(e.detail.group));
+},true);
+const svInsightsBase=rxUnifiedView;
+rxUnifiedView=function(){
+ return svInsightsBase().replace('data-rx="open|muscle-analytics"','data-rx="open|recovery"').replace('>Muscle analytics<','>Recovery<')+
+ '<div class="rw-product-insight-links">'+[['muscle-balance','Muscle balance'],['recovery-history','Recovery history & feedback']].map(([id,label])=>'<button class="c rw-product-insight-link" data-rx="open|'+id+'"><span class="rw-product-link-icon">'+rxProductIcon('muscle')+'</span><b>'+label+'</b><span>'+rxProductIcon('chevron')+'</span></button>').join('')+'</div>';
+};
+function svOpenLog(){
+ const dialog=document.createElement('dialog');dialog.className='sv-log-dialog';
+ const today=RW_WEEK.dateKey(new Date());
+ dialog.innerHTML='<form><div class="sv-sheet-head"><h2>Log workout</h2><button type="button" data-log-close aria-label="Close">×</button></div>'+
+ '<label>Workout name<input name="name" required maxlength="100"></label>'+
+ '<label>Date<input name="date" type="date" value="'+today+'" max="'+today+'" required></label>'+
+ '<p class="sv-muted">Add completed strength sets from a previous workout.</p><div class="sv-log-sets"></div>'+
+ '<button type="button" data-log-add>Add set</button><datalist id="sv-exercise-options">'+rxCatalog.filter(x=>RA.isStrength({ex:x.n,activityType:x.activityType})).map(x=>'<option value="'+rxEsc(x.n)+'"></option>').join('')+'</datalist>'+
+ '<label>Session notes<textarea name="notes" rows="2"></textarea></label><p class="sv-log-error" role="status"></p><button class="go" type="submit">Save workout</button></form>';
+ const sets=dialog.querySelector('.sv-log-sets');
+ const add=()=>{const row=document.createElement('div');row.className='sv-log-set';row.innerHTML='<label>Exercise<input name="exercise" list="sv-exercise-options" required></label>'+
+ '<div><label>Weight ('+units+')<input name="weight" type="number" min="0" step="any" inputmode="decimal"></label>'+
+ '<label>Reps<input name="reps" type="number" min="1" step="1" inputmode="numeric" required></label>'+
+ '<label>RIR<select name="rir">'+[0,1,2,3,4,5].map(n=>'<option '+(n===2?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+ '<button type="button" data-log-remove>Remove set</button>';sets.append(row);};
+ add();document.body.append(dialog);
+ dialog.querySelector('[data-log-close]').onclick=()=>dialog.close();dialog.querySelector('[data-log-add]').onclick=add;
+ sets.addEventListener('click',e=>{if(e.target.closest('[data-log-remove]')&&sets.children.length>1)e.target.closest('.sv-log-set').remove();});
+ dialog.querySelector('form').onsubmit=e=>{
+  e.preventDefault();const f=e.currentTarget,err=dialog.querySelector('.sv-log-error'),records=[];
+  for(const row of sets.children){
+   const name=row.querySelector('[name=exercise]').value.trim(),meta=rxMeta(name);
+   if(!rxCatalog.some(x=>x.n===name)||!RA.isStrength({ex:name,activityType:meta.activityType})){err.textContent='Choose a strength exercise from the library for each set.';return;}
+   records.push({id:'set-'+Date.now()+'-'+records.length,ex:name,m:meta.group,exerciseId:meta.id||null,wt:+row.querySelector('[name=weight]').value||0,
+    reps:+row.querySelector('[name=reps]').value,rir:+row.querySelector('[name=rir]').value,unit:units,w:false,warmup:false,
+    primaryMuscles:meta.primary,secondaryMuscles:meta.secondary||[],muscles:rxWeights(meta)});
+  }
+  const date=f.elements.date.value===today?new Date():new Date(f.elements.date.value+'T12:00:00');if(!Number.isFinite(date.getTime())||f.elements.date.value>today){err.textContent='Choose a valid date through today.';return;}
+  const id=rxNewWorkoutId();d.past.push({id,name:f.elements.name.value.trim()||'Workout',date:date.toISOString(),sets:records,notes:f.elements.notes.value,feel:'',recoveryRating:null});
+  if(!svPersist()){d.past.pop();err.textContent='Workout could not be saved on this device. Your history is unchanged.';return;}
+  dialog.close();rxOpenWorkout(id);
+ };
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});RW_MODAL_SCROLL.open(dialog);
+}
 
 if(d.pendingCompletion)rxScreen='completion';
 save();
