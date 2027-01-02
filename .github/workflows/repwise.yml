@@ -78,6 +78,8 @@ jobs:
           run_check tests/recovery-cache.test.cjs
           run_check tests/recovery-card.test.cjs
           run_check tests/recovery-formula.test.cjs
+          run_check tests/recovery-impact.test.cjs
+          run_check tests/recovery-framing.test.cjs
 
           exit "$failed"
       - name: Check navigation geometry and visual baselines
@@ -100,6 +102,12 @@ jobs:
         env:
           REPWISE_BROWSER: google-chrome
         run: node tests/anatomy-browser.cjs
+      - name: Verify compact Home and recovery swipes
+        env:
+          REPWISE_BROWSER: google-chrome
+        run: node tests/home-overview-browser.cjs
+      - name: Test workout editor interactions
+        run: node tests/workout-editor-browser.cjs
 
       - name: Verify product layouts and interactions in browser
         env:

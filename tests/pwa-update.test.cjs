@@ -17,6 +17,7 @@ function check(name, fn) {
 }
 
 const requiredAssets = [
+  'workout-editor.js', 'workout-editor.css',
   'modal-scroll.js','modal-scroll.css','product.css',  'routine-builder.css', 'activity-chart.js', 'history-calendar.js', 'history-calendar.css', 'disclosures.css', 'disclosures.js', 'segments.css', 'segments.js', 'data-backup.js',
   './', 'index.html', 'release-notes.js', 'viewport-diagnostics.js', 'pwa-update.js', 'exercise-catalog.js', 'body.js', 'anatomy.js', 'anatomy/viewer.js', 'anatomy/model.glb',
   'repwise_grouped_muscles.glb', 'extra.js', 'upgrade.js', 'week-tracker.js', 'week-tracker-ui.js', 'refinements.css', 'update-ui.css', 'mobile.css', 'glass.css', 'motion-settings.css', 'glass-settings.js', 'equipment.js', 'responsive-preview.html', 'mobile.js', 'glass.js', 'interactions.js', 'rest-overlay.js', 'activity-types.js', 'session-report.js', 'performance.js', 'head-targeting.js', 'enhancements.js',

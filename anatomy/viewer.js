@@ -69,6 +69,18 @@ function framing(parts,aspect,yaw,pitch,side,maxZoom){
  const mid=lo.map((v,k)=>(v+hi[k])/2),zoom=Math.max(1,Math.min(maxZoom,.8/((hi[0]-lo[0])/2*aspect),.78/((hi[1]-lo[1])/2)));
  return {zoom,target:toModel(mid,yaw,pitch)};
 }
+// Preserve the complete body while biasing the camera toward the selected group.
+function recoveryFraming(parts,bounds,aspect,yaw,pitch,side){
+ const focus=framing(parts,aspect,yaw,pitch,side,1.12),corners=[];
+ for(const x of [bounds.min[0],bounds.max[0]])for(const y of [bounds.min[1],bounds.max[1]])for(const z of [bounds.min[2],bounds.max[2]])corners.push(toView([x,y,z],yaw,pitch));
+ const lo=[0,1,2].map(k=>Math.min(...corners.map(p=>p[k]))),hi=[0,1,2].map(k=>Math.max(...corners.map(p=>p[k])));
+ const wanted=toView(focus.target,yaw,pitch),upper=wanted[1]>.15;
+ const zoom=Math.max(1,Math.min(upper?1.4:1.12,1.96/((hi[0]-lo[0])*aspect),upper?1.4:1.96/(hi[1]-lo[1])));
+ const lx=.98/(aspect*zoom),ly=.98/zoom;
+ wanted[0]=Math.max(hi[0]-lx,Math.min(lo[0]+lx,wanted[0]));
+ wanted[1]=upper?Math.max(hi[1]-ly,Math.min(hi[1]-.3,wanted[1])):Math.max(hi[1]-ly,Math.min(lo[1]+ly,wanted[1]));
+ return {zoom,target:toModel(wanted,yaw,pitch)};
+}
 /* Turn away from straight-on towards the tapped side, so that side comes forward. */
 const shotYaw=(face,side,turn)=>face-Math.sign(Math.cos(face)||1)*side*turn*DEG;
 /* The one table of detailed groups. deep: listed in the panel, no surface drawn. shot: close-up in
@@ -239,12 +251,16 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
   if(!selected)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
   const parts=headsOf(gpu,selected),own=head?parts.filter(m=>matchesHead(keyOf(m))):[],focus=own.length?own:parts;
   if(!focus.length)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
+  if(!worked&&(!insights||insights.mode==='recovery')){
+   const yaw=facingYaw(gpu,selected,targetYaw),pitch=0,f=recoveryFraming(parts,meshData,aspectNow(),yaw,pitch,side);
+   return {yaw,pitch,zoom:f.zoom,tx:f.target[0],ty:f.target[1],tz:f.target[2]};
+  }
   const spec=own.length?(headsFor(selected)?.find(x=>x.id===head)?.shot||{turn:14,tilt:7}):{turn:isPaired(parts)?24:14,tilt:7};
   const yaw=shotYaw(facingYaw(own.length&&selected!=='triceps'?own:gpu,selected,targetYaw),side,spec.turn),pitch=spec.tilt*DEG;
   const f=framing(focus,aspectNow(),yaw,pitch,side,own.length?3.5:2.7);
   return {yaw,pitch,zoom:f.zoom,tx:f.target[0],ty:f.target[1],tz:f.target[2]};
  }
- function go(ms=950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
+ function go(ms=(!worked&&(!insights||insights.mode==='recovery'))?460:950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
  function markView(back){el.querySelectorAll('[data-anatomy-view]').forEach(b=>{const on=(b.dataset.anatomyView==='back')===back;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
  function select(id){if(id&&!allowed(id))return;repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;}selected=id;head=null;if(id)targetYaw=facingYaw(gpu,id==='upper_back'?'traps':id,targetYaw);if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
  function focusHead(id){if(id&&(!headsFor(selected)?.some(h=>h.id===id)||(insights?.allowedHeads&&!insights.allowedHeads[selected]?.includes(id))))return;repeatGroup=null;head=id;insights?.onHead?.(id);paintColors();showInfo();go(800);markView(Math.cos(targetYaw)<0);}
@@ -319,7 +335,7 @@ canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRigh
  el.innerHTML='<div class="seg" role="group" aria-label="Anatomy view"><button type="button" data-anatomy-view="front" class="on" aria-pressed="true">Front</button><button type="button" data-anatomy-view="back" aria-pressed="false">Back</button></div>';
  const stage=document.createElement('div');stage.className='rw-anatomy-stage';
  resetButton=document.createElement('button');resetButton.type='button';resetButton.className='rw-anatomy-reset';resetButton.hidden=true;resetButton.setAttribute('aria-label','Reset to full body, front view');resetButton.title='Reset view';
- resetButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M9 12h6"/></svg>';
+ resetButton.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M7.5 10.5h6m2 5 5 5"/></svg>';
  resetButton.onclick=()=>{repeatGroup=null;targetYaw=2*Math.PI*Math.round(targetYaw/(2*Math.PI));markView(false);select(null);go(450);};
  stage.append(canvas,resetButton);
  const pickerDetails=document.createElement('details');pickerDetails.className='rw-muscle-picker';
@@ -365,5 +381,5 @@ const live=new Map();
 window.A3D={refreshColors(id){live.get(id)?.renderer?.refreshColors();},unmount(id){live.get(id)?.renderer?.destroy();live.delete(id);},selectGroup(id,group){live.get(id)?.renderer?.selectGroup(group);},setInsightsMode(id,mode,values){const x=live.get(id);if(x?.insights)x.insights.mode=mode;if(x)x.worked=values;x?.renderer?.setInsightsMode(mode,values);},focusHead(id,head){live.get(id)?.renderer?.focusHead(head);},prune(){for(const [id,inst] of live)if(!inst.el.isConnected){inst.renderer?.destroy();live.delete(id);}},mount(el,data,worked,onSelect,insights=null){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null,insights,worked};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
 getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,inst.worked,onSelect,insights);if(insights?.initialGroup)inst.renderer.selectGroup(insights.initialGroup);
 }).catch(()=>{if(el.isConnected&&live.get(el.id)===inst)renderFallback(el,onSelect,worked);});}};
-window.REPWISE_ANATOMY_AUDIT={labels:LABEL,getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,statusColor,recoveryFor,meshTone,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
+window.REPWISE_ANATOMY_AUDIT={labels:LABEL,getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,statusColor,recoveryFor,meshTone,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,recoveryFraming,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
 })();

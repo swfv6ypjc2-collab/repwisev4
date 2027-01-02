@@ -365,7 +365,7 @@ window.RepwiseUpdateBridge={
  state:()=>{let persisted=null,storageReadable=true;try{persisted=JSON.parse(localStorage.getItem('wl')||'null')}catch(e){storageReadable=false}
  const activeWorkout=!!d.now||!!(persisted?.now&&typeof persisted.now==='object'&&!Array.isArray(persisted.now));
  const a=document.activeElement,focusedField=!!a&&(a.matches?.('input,textarea,select,[contenteditable="true"]')||a.isContentEditable);
- repwisePruneDirty();const unsavedChanges=repwiseDirtyFields.size>0;
+ repwisePruneDirty();const unsavedChanges=repwiseDirtyFields.size>0||!!window.SetvuWorkoutEditor?.isDirty();
  return{safe:storageReadable&&!activeWorkout&&!unsavedChanges,activeWorkout,unsavedChanges,focusedField,storageReadable};}
 };
 const day=t=>new Date(t).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
@@ -503,6 +503,7 @@ draw();
 <script src="release-notes.js"></script>
 <script src="history-calendar.js"></script>
 <script src="activity-chart.js"></script>
+<script src="workout-editor.js"></script>
 <script src="enhancements.js"></script>
 <script src="v17.js"></script>
 <script src="equipment.js"></script>
@@ -560,3 +561,4 @@ body .rx-add>.rx-search-box>b{display:none}
 <link rel="stylesheet" href="disclosures.css">
 <link rel="stylesheet" href="segments.css">
 <link rel="stylesheet" href="routine-builder.css">
+<link rel="stylesheet" href="workout-editor.css">

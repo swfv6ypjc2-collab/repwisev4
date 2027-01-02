@@ -67,11 +67,11 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
     await click('[data-rx="session-pause"]');await ev("d.now=null;save();draw();tick();true");
    },
    anatomy:async()=>{
-    await tab('Home');await until("!!document.querySelector('.rw-muscle-picker')");
+    await tab('Home');await until("!!document.querySelector('[data-rx=\"open|recovery\"]')");await click('[data-rx="open|recovery"]');await until("!!document.querySelector('.rw-recovery-anatomy .rw-muscle-picker')");
     const view=rand(2)?'front':'back';await click('[data-anatomy-view="'+view+'"]');
     await ev("document.querySelector('.rw-muscle-picker').open=true;true");
     const groups=await ev("[...document.querySelectorAll('.rw-muscle-list button')].map(b=>b.dataset.group)");
-    await click('.rw-muscle-list button[data-group="'+groups[rand(groups.length)]+'"]');check(await ev("!document.querySelector('#rw-home-recovery-selection').hidden"),'muscle selection');
+    await click('.rw-muscle-list button[data-group="'+groups[rand(groups.length)]+'"]');check(await ev("!document.querySelector('#rx-recovery-muscle-summary').hidden"),'muscle selection');
     // A selected muscle can have a front-facing full-body view. Force a changed
     // orientation before asserting that the contextual reset is available.
     await click('[data-anatomy-view="back"]');
@@ -85,7 +85,7 @@ function publish(){if(reportFile)fs.writeFileSync(reportFile,JSON.stringify(repo
     check(await ev("document.querySelectorAll('#rx-lib-results .rw-library-card').length>0"),'library results');
    },
    updates:async()=>{await tab('Home');await click('[data-a="settings"]');await until("!!document.querySelector('[data-release-action=check]')");await ev("window.checkRepwiseUpdate()");const status=await ev("document.querySelector('.rw-update-inline-status')?.textContent");check(status?.includes('up to date'),'inline update result: '+status);await tab('Home');},
-   history:async()=>{await tab('History');check(await ev("document.querySelector('#v h1')?.textContent==='History'"),'history root');await tab('Insights');check(await ev("document.querySelectorAll('.rw-product-insight-link').length===4"),'insights links');},
+   history:async()=>{await tab('History');check(await ev("document.querySelector('#v h1')?.textContent==='History'"),'history root');await tab('Insights');check(await ev("document.querySelectorAll('.rw-product-insight-link').length===6"),'insights links');},
    calendar:async()=>{
     await fixture();await tab('History');
     await ev("sel='';d.past=[{id:'calendar-a',name:'First',date:new Date().toISOString(),sets:[]},{id:'calendar-b',name:'Second',date:new Date().toISOString(),sets:[]}];draw();true");
