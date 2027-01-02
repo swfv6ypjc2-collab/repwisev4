@@ -1,0 +1,25 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const channel=process.argv[2];if(!['beta','production'].includes(channel))throw Error('Choose beta or production');
+const root=path.resolve(__dirname,'..'),out=path.resolve(process.argv[3]||path.join(root,'dist-setvu',channel));
+if(out===root||out.startsWith(root+path.sep)&&!out.startsWith(path.join(root,'dist-setvu')+path.sep))throw Error('Invalid output');
+fs.mkdirSync(out,{recursive:true});
+const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
+const assets=vm.runInNewContext(sw.match(/const ASSETS=(\[[^\n]+?\]);/)[1]);
+for(const asset of [...assets,'sw.js']){if(asset==='./')continue;let src=asset,dst=asset;
+ if(asset==='repwise-logo.svg'){src='branding/setvu-logo.svg';dst='setvu-logo.svg';}
+ if(/^icon-(180|192|512)\.png$/.test(asset))src='branding/'+channel+'/'+asset;
+ if(asset==='manifest.json')src='branding/'+channel+'/manifest.json';
+ let data=fs.readFileSync(path.join(root,src));
+ if(/\.(html|js|css|json|svg)$/.test(dst)&&dst!=='body.js'){
+  let s=data.toString('utf8').replace(/REPWISE\b/g,'SETVU').replaceAll('repwise-logo.svg','setvu-logo.svg');
+  if(dst==='sw.js')s=s.replace(/const BUILD='[^']+'/,"const BUILD='v96'").replaceAll('repwise-staging-','setvu-'+channel+'-');
+  if(dst==='release-notes.js'){
+   s=s.replace(/function channelForPath\(path\) \{[^\n]+\}/,"function channelForPath(path) { return '"+(channel==='beta'?'staging':'production')+"'; }");
+   if(channel==='beta')s=s.replace('    staging: [',"    staging: [{version:'v96',date:'2027-01-02',summary:'Introducing SETVU Beta.',changes:{features:[],visual:['New SETVU branding.'],performance:[],fixes:[]}},");
+  }
+  if(dst==='product.css')s+='\n.rw-product-home-head h1{display:inline-block}.rw-product-home-head h1::after{content:"";display:block;width:42%;height:3px;border-radius:3px;background:#8B5CF6;margin-top:3px}\n';
+  data=Buffer.from(s);
+ }
+ const target=path.join(out,dst);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,data);
+}
+console.log('Built SETVU '+channel+' at '+out);
