@@ -43,6 +43,7 @@ jobs:
           run_check tests/rir-options.cjs
           run_check tests/stats-date-key.cjs
           run_check tests/pwa-update.test.cjs
+          run_check tests/setvu-navigation.test.cjs
           run_check tests/release-notes.test.cjs
           run_check tests/settings-pwa.test.cjs
           run_check tests/exercise-catalog.test.cjs
