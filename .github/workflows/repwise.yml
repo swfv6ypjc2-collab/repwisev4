@@ -76,6 +76,8 @@ jobs:
           run_check tests/equipment.test.cjs
           run_check tests/quality-simulation.cjs
           run_check tests/recovery-cache.test.cjs
+          run_check tests/recovery-card.test.cjs
+          run_check tests/recovery-formula.test.cjs
 
           exit "$failed"
       - name: Check navigation geometry and visual baselines

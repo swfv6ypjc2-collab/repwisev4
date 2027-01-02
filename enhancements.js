@@ -726,8 +726,8 @@ function rxReportDetail(id){
  '<section class="c"><h2>Session performance</h2>'+(cmp?'<p class="m">Compared across '+cmp.shared+' shared exercises with '+rxEsc(cmp.previous.name||'previous session')+' · '+rxFmtDate(cmp.previous.date)+'</p><div class="rw-overview-grid">'+[['Volume',delta(weight(cmp.volumeKg))+' '+units],['Repetitions',delta(cmp.reps)],['Max weight',delta(weight(cmp.weightKg))+' '+units]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')+'</div>':'<p class="m">No comparable earlier session available.</p>')+
  (prs.length?'<h3>Personal records</h3>'+prs.map(p=>'<p>'+rxEsc(p.exercise)+' · '+rxEsc(p.kind)+'</p>').join(''):'')+
  '<h3>Recorded RIR</h3><p class="m">'+(Object.entries(s.rir).length?Object.entries(s.rir).sort((a,b)=>+a[0]-+b[0]).map(([k,n])=>(+k===5?'4+':k)+' RIR · '+n).join(' | '):'No RIR recorded.')+'</p></section>'+
- '<section class="c rw-session-anatomy"><div class="rw-section-head"><h2>Muscles trained</h2><button data-session-expand aria-expanded="false">Expand</button></div>'+
- (muscles.size?'<div id="session-a3d" class="rw-session-model"></div><p class="m">Dark purple · Primary &nbsp; Light purple · Secondary</p><div id="session-muscle-panel"></div>':'<p class="m">No mapped strength muscles in this session.</p>')+'</section>'+
+ '<section class="c rw-session-anatomy"><div class="rw-session-anatomy-heading"><h2>Muscles trained</h2></div>'+
+ (muscles.size?'<div id="session-a3d" class="rw-session-model"></div><div class="rw-session-legend" aria-label="Muscle role legend"><span><i class="primary"></i>Primary</span><span><i class="secondary"></i>Secondary</span></div><div id="session-muscle-panel"></div>':'<p class="m">No mapped strength muscles in this session.</p>')+'</section>'+
  '<h2>Exercise breakdown</h2>'+[...groups.values()].map(rows=>{const x=rows[0],type=RA.classify(x);return '<details class="c rw-report-exercise"><summary><b>'+rxEsc(x.ex)+'</b><small>'+rows.length+' '+(type==='strength'?'sets':'entries')+' · '+rxEsc(type)+'</small></summary>'+
  rows.map((r,i)=>type==='strength'?'<div class="rw-set-row"><span>Set '+(i+1)+'</span><span>'+rxEsc(r.wt||'—')+' '+rxEsc(r.unit||units)+'</span><span>'+rxEsc(r.reps||'—')+' reps</span><span>'+(r.rir==null||r.rir===''?'—':rxRirLabel(r.rir))+' RIR</span></div>'+(r.note?'<p class="m">'+rxEsc(r.note)+'</p>':''):'<div class="rw-activity-result">'+rxActivitySummary(r)+'</div>').join('')+
  (w.exerciseNotes||[]).filter(n=>n.ex===x.ex).map(n=>'<p class="m">'+rxEsc(n.note)+'</p>').join('')+
@@ -751,8 +751,7 @@ function rxMountSessionReport(){
  A3D.mount(el,d,worked,select,{mode:'trained',sessionRoles:true,allowedGroups:[...rows.keys()],onOpen:select,initialGroup:rxSessionMuscle});panel();
 }
 document.addEventListener('click',e=>{
- const expand=e.target.closest('[data-session-expand]'),muscle=e.target.closest('[data-session-muscle]');
- if(expand){const box=expand.closest('.rw-session-anatomy'),on=box.classList.toggle('expanded');expand.textContent=on?'Collapse':'Expand';expand.setAttribute('aria-expanded',String(on));}
+ const muscle=e.target.closest('[data-session-muscle]');
  if(muscle){rxSessionMuscle=muscle.dataset.sessionMuscle;A3D.selectGroup('session-a3d',rxSessionMuscle);const rows=RS.muscles((d.past||[]).find(x=>(x.id||x.date)===rxSelectedExercise));const row=rows.get(rxSessionMuscle),node=$('session-muscle-panel');if(row&&node)node.innerHTML='<b>'+rxEsc(rxAnatomyName(row.id))+'</b>'+[...row.exercises.values()].map(x=>'<p class="m">'+rxEsc(x.name)+' · '+rxEsc(x.role)+' · '+x.sets+' sets · '+Math.round(units==='lb'?x.volumeKg/0.45359237:x.volumeKg)+' '+units+' attributed</p>').join('');}
 });
 setInterval(()=>{document.querySelectorAll('[data-activity-clock]').forEach(el=>{
@@ -959,7 +958,7 @@ draw=function(){
  if(rxScreen==='unified-insights'||rxScreen==='muscle-analytics'){rxMountUnified();} else if(rxScreen==='workout-insights'){rxMountWorkoutInsights();} else if($('a3d')){
   let worked=null,select=null;
   if(rxScreen==='dashboard')select=rxHomeRecoverySelection;
-  if(rxScreen==='recovery')select=group=>{const summary=$('rx-recovery-muscle-summary');if(summary)summary.innerHTML=rxRecoverySummary(group);};
+  if(rxScreen==='recovery')select=group=>rxHomeRecoverySelection(group,'rx-recovery-muscle-summary');
   if(rxScreen==='most-trained'){
    const rows=rxTrainingDistribution(rxTrainingPeriod),max=rows[0]?.stimulus||1;worked={};
    for(const r of rows)if(r.group)worked[r.group]={sets:r.sets.toFixed(1),ratio:r.stimulus/max,name:r.name};
@@ -1299,12 +1298,18 @@ window.RW_WEEK_UI.configure({get:()=>({routine:(d.routines||[]).find(r=>r.id===d
   if(d.now){window.REPWISE_TOAST('Finish your current workout before starting another.','warning');return;}
   rxRoutineReview=d.rid;rxNewSessionFromDay(index);
 },view:id=>rxOpenWorkout(id)});
-function rxHomeRecoverySelection(group){
- const panel=$('rw-home-recovery-selection');if(!panel)return;
+document.addEventListener('click',e=>{const b=e.target.closest('button.rw-recovery-info');if(!b)return;const p=$(b.getAttribute('aria-controls'));if(!p)return;p.hidden=!p.hidden;b.setAttribute('aria-expanded',String(!p.hidden));});
+function rxRecoveryLegend(){return '<div class="rw-recovery-legend"><span><i class="ready"></i>Ready</span><span><i class="partial"></i>Partial</span><span><i class="rest"></i>Needs rest</span><span><i class="unknown"></i>No data</span></div><p class="rw-recovery-hint">Drag to rotate · Tap a muscle to inspect</p>';}
+function rxHomeRecoverySelection(group,panelId='rw-home-recovery-selection'){
+ const panel=$(panelId);if(!panel)return;
  if(!group){panel.replaceChildren();panel.hidden=true;return;}
  const name=rxAnatomyName(group),x=rxRecoveryForMuscle(name);
- const status=!x.hasData?'No recorded training':x.p>=85?'Estimated ready':x.p>=50?'Partially recovered':'Needs recovery';
- panel.innerHTML='<div><b>'+rxEsc(name)+'</b><small>'+status+(x.hasData?' · '+x.p+'%':'')+'</small></div><button class="rw-secondary-action" data-rx="muscle|'+rxEsc(name)+'">Details &#8250;</button>';
+ const status=!x.hasData?'No training recorded':x.p>=85?'Estimated ready':x.p>=50?'Partially recovered':'Needs recovery';
+ const tone=!x.hasData?'unknown':x.p>=85?'ready':x.p>=50?'partial':'rest';
+ let row=panel.querySelector('button');
+ if(!row){row=document.createElement('button');row.type='button';row.className='rw-home-muscle-detail';panel.replaceChildren(row);}
+ row.dataset.rx='muscle|'+name;
+ row.innerHTML='<span class="rw-home-muscle-copy"><b>'+rxEsc(name)+'</b><small><i class="'+tone+'" aria-hidden="true"></i>'+status+(x.hasData?' · '+x.p+'%':'')+'</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
  panel.hidden=false;
 }
 const rwRecoveryViewWithSummary=rxRecoveryView;
@@ -1324,7 +1329,7 @@ rxHomeCompact=function(){
  '<section class="rw-home-action"><button class="go rx-start" data-rx="'+(d.now?'continue-session':'home-start')+'">'+(d.now?'Continue workout':'Start workout')+'</button>'+
  (!d.now?'<button class="rw-secondary-action" data-rx="unplanned-start">Start unplanned workout</button>':'')+'</section>'+
  '<section class="rw-home-last"><h2>Last session</h2>'+(latest?'<button class="rw-history-session" data-rx="workout|'+rxEsc(latest.id||latest.date)+'"><span><b>'+rxEsc(latest.name||'Workout')+'</b><small>'+rxFmtDate(latest.date)+' · '+RA.clock((latest.durationMs||(+latest.mins||0)*60000)/1000)+' · '+(latest.sets||[]).filter(rxWorking).length+' strength sets · '+new Set((latest.sets||[]).map(RS.key)).size+' exercises</small></span><span>&#8250;</span></button>':'<div class="c"><p class="m">Your completed workouts will appear here.</p></div>')+'</section>'+
- '<section class="c rw-home-map"><div class="rw-map-heading"><h2>Muscle Recovery</h2><button class="rw-map-expand" data-rx="open|recovery" aria-label="Expand muscle recovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div><div id="a3d" class="rw-3d rw-home-anatomy" aria-label="Interactive muscle recovery"></div><div class="rw-recovery-legend" aria-label="Recovery estimate colours"><span><i class="ready"></i>Ready</span><span><i class="partial"></i>Partial</span><span><i class="rest"></i>Needs rest</span><span><i class="unknown"></i>No data</span></div><div id="rw-home-recovery-selection" hidden></div></section>'+
+ '<section class="c rw-home-map"><div class="rw-map-heading"><h2>Muscle Recovery</h2><button class="rw-map-expand" data-rx="open|recovery" aria-label="Expand muscle recovery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6m0 6 7-7"/></svg></button></div><div id="a3d" class="rw-3d rw-home-anatomy rw-recovery-view" aria-label="Interactive muscle recovery"></div><div class="rw-recovery-legend" aria-label="Recovery estimate colours"><span><i class="ready"></i>Ready</span><span><i class="partial"></i>Partial</span><span><i class="rest"></i>Needs rest</span><span><i class="unknown"></i>No data</span></div><div id="rw-home-recovery-selection" class="rw-recovery-selection" hidden></div></section>'+
  rxHomeNotes()+'</div>';
 };
 window.addEventListener('click',e=>{
@@ -1390,9 +1395,9 @@ rxHomeCompact=function(){
  return '<div class="rw-product-home"><header class="rw-product-home-head"><div><h1>REPWISE</h1><p>'+rxEsc(now.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))+'</p></div><button class="rw-product-icon" data-a="settings" aria-label="Settings">'+rxProductIcon('settings')+'</button></header>'+
  '<section class="c rw-product-today"><div class="rw-product-eyebrow">Today’s workout</div><h2>'+rxEsc(d.now?d.now.name||'Active workout':day?.n||'Rest day')+'</h2><p class="m">'+rxEsc(routine?.n||'No active routine')+(day?' · '+(day.e||[]).length+' exercises':'')+'</p>'+action+'</section>'+
  rxWeekOverview()+
- '<section class="c rw-home-map"><div class="rw-map-heading"><div><h2>Muscle recovery</h2><small class="m">Estimated recovery · '+avg+'</small></div><button class="rw-map-expand" data-rx="open|recovery" aria-label="Expand muscle recovery">'+rxProductIcon('chevron')+'</button></div>'+
- '<div id="a3d" class="rw-3d rw-home-anatomy" aria-label="Interactive muscle recovery"></div><div class="rw-recovery-legend"><span><i class="ready"></i>Ready</span><span><i class="partial"></i>Partial</span><span><i class="rest"></i>Needs rest</span><span><i class="unknown"></i>No data</span></div>'+
- '<p class="rw-product-caption">Recovery is an estimate from logged training, not a medical measurement.</p><div id="rw-home-recovery-selection" hidden></div></section>'+
+ '<section class="c rw-home-map"><div class="rw-map-heading"><div class="rw-map-title"><h2>Muscle recovery</h2><p class="rw-map-estimate"><span>Estimated recovery</span><strong>'+avg+'</strong></p></div><button class="rw-map-expand" data-rx="open|recovery" aria-label="Expand muscle recovery">'+rxProductIcon('chevron')+'</button></div>'+
+ '<div id="a3d" class="rw-3d rw-home-anatomy rw-recovery-view" aria-label="Interactive muscle recovery"></div>'+rxRecoveryLegend()+
+ '<p class="rw-product-caption">Recovery estimates are based on logged training and are not medical measurements.</p><div id="rw-home-recovery-selection" class="rw-recovery-selection" hidden></div></section>'+
  '<section class="rw-product-last"><div class="rw-section-head"><h2>Last session</h2><button class="rw-product-text-action" data-rx="open|sessions">All sessions</button></div>'+rxProductLast(latest)+'</section></div>';
 };
 rxCompactTraining=function(){
@@ -1552,11 +1557,11 @@ window.addEventListener('click',e=>{
 rxRecoveryView=function(){
  const rows=rxRecovery(),known=rows.filter(r=>r.hasData),avg=known.length?Math.round(known.reduce((n,r)=>n+r.p,0)/known.length):null;
  const needs=known.filter(r=>r.p<85).sort((a,b)=>a.p-b.p);
- const row=r=>'<button class="rw-muscle-stat" data-rx="muscle|'+rxEsc(r.m)+'"><span>'+rxEsc(r.m)+'</span><span>'+(r.hasData?r.p+'%':'No data')+' ›</span></button>';
+ const row=r=>'<button class="rw-muscle-stat rw-recovery-row" data-rx="muscle|'+rxEsc(r.m)+'"><span class="rw-recovery-row-main"><b>'+rxEsc(r.m)+'</b>'+(r.hasData?'<span class="rw-recovery-track" aria-hidden="true"><i class="'+(r.p>=85?'ready':r.p>=50?'partial':'rest')+'" style="width:'+r.p+'%"></i></span>':'')+'</span><span class="rw-recovery-row-end">'+(r.hasData?r.p+'%':'No data')+'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></button>';
  return '<div class="rw-page-head"><button class="rw-back" data-rx="back" aria-label="Back">‹</button><h1>Muscle recovery</h1></div>'+
  '<section class="c rw-detail-hero"><div class="rw-detail-value">'+(avg===null?'—':avg+'%')+' <small>estimated recovery</small></div><p class="m">A training-planning estimate from logged activity. Your symptoms and need for rest take priority.</p></section>'+
- '<section class="c rw-recovery-anatomy"><div id="a3d"></div><div id="rx-recovery-muscle-summary" aria-live="polite"></div></section>'+
- '<section class="c rw-recovery-activity"><h2>Muscles needing recovery</h2>'+(needs.length?needs.map(row).join(''):'<p class="m">'+(known.length?'No muscles currently below the estimated recovery threshold.':'No logged training available for an estimate.')+'</p>')+'</section>'+
+ '<section class="c rw-recovery-anatomy"><div id="a3d" class="rw-recovery-view"></div>'+rxRecoveryLegend()+'<div id="rx-recovery-muscle-summary" class="rw-recovery-selection" aria-live="polite" hidden></div></section>'+
+ '<section class="c rw-recovery-activity"><div class="rw-recovery-activity-head"><h2>Muscles needing recovery</h2><button class="rw-recovery-info" type="button" aria-label="About recovery estimates" aria-expanded="false" aria-controls="rw-recovery-explanation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1" stroke-linecap="round"/></svg></button><p id="rw-recovery-explanation" class="rw-recovery-explanation" hidden>Recovery is a training-load estimate, not a physiological measurement. Each strength session contributes fatigue based on attributed sets, effort, repetitions and relative load. Contributions decay over time and add together. The percentage is 100 ÷ (1 + total estimated fatigue), rounded. Green is 85% or higher, amber 50–84%, and red below 50%. Grey means no attributed training. The overall figure averages muscles with recorded data.</p></div>'+(needs.length?needs.map(row).join(''):'<p class="m">'+(known.length?'No muscles currently below the estimated recovery threshold.':'No logged training available for an estimate.')+'</p>')+'</section>'+
  '<details class="c"><summary>All muscle estimates</summary>'+rows.map(row).join('')+'</details>';
 };
 rxMuscleDetail=function(m){

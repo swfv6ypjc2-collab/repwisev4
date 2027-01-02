@@ -222,9 +222,17 @@
 .rw-report-exercise summary:after{content:'›';font-size:1.4rem;color:var(--muted,#aaa)}
 .rw-report-exercise[open] summary:after{transform:rotate(90deg)}
 .rw-report-exercise summary small{margin-left:auto;opacity:.7}
-.rw-session-model .rw-anatomy-canvas{height:180px!important;max-height:180px!important}
-.rw-session-anatomy:not(.expanded) .rw-anatomy-canvas{pointer-events:none;touch-action:pan-y}
-.rw-session-anatomy.expanded .rw-anatomy-canvas{height:clamp(310px,75vw,440px)!important;max-height:440px!important}
+.rw-session-model .rw-anatomy-canvas{height:clamp(320px,92vw,460px)!important;max-height:460px!important;pointer-events:auto;touch-action:pan-y}
+.rw-session-anatomy{display:grid;gap:12px;min-width:0}
+.rw-session-anatomy-heading{text-align:center}
+#v .rw-session-anatomy-heading h2{margin:0;font-size:22px;font-weight:650;letter-spacing:-.035em;line-height:1.2}
+#v .rw-session-model .seg{width:min(100%,200px);margin:0 auto}
+#v .rw-session-model .rw-anatomy-reset{width:44px;height:44px;right:2px;top:2px;border:0;background:transparent;color:var(--rw-muted);box-shadow:none}
+#v .rw-session-model .rw-anatomy-reset svg{width:19px;height:19px}
+.rw-session-legend{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--rw-muted);font-size:12px;font-weight:500;line-height:1.35}
+.rw-session-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.rw-session-legend i{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.rw-session-legend .primary{background:rgb(130,66,209)}.rw-session-legend .secondary{background:rgb(194,158,250)}
 #session-muscle-panel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #session-muscle-panel p,#session-muscle-panel b{flex-basis:100%;margin:0}
 #session-muscle-panel button{min-height:44px}
@@ -269,18 +277,18 @@
 .rw-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #v .rw-map-expand{display:grid;place-items:center;min-width:40px;min-height:40px;padding:8px;border:1px solid var(--rw-border);border-radius:13px;background:transparent;color:var(--rw-muted)}
 .rw-map-expand svg{width:19px;height:19px}
-#v .rw-home-anatomy .seg{width:min(100%,200px);margin:0 auto}
-#v .rw-home-anatomy .rw-anatomy-canvas{height:clamp(300px,86vw,360px)!important;max-height:360px!important;touch-action:pan-y}
+#v .rw-recovery-view .seg{width:min(100%,200px);margin:0 auto}
+#v .rw-recovery-view .rw-anatomy-canvas{height:clamp(340px,100vw,500px)!important;max-height:500px!important;touch-action:pan-y pinch-zoom}
 #v .rw-home-anatomy .rw-turns{display:none}
-#v .rw-home-anatomy .rw-muscle-picker{margin:0;font-size:13px;color:var(--rw-muted)}
-#v .rw-home-anatomy .rw-muscle-picker summary{min-height:36px;padding:8px 0;cursor:pointer}
+#v .rw-recovery-view .rw-muscle-picker{margin:0;font-size:13px;color:var(--rw-muted)}
+#v .rw-recovery-view .rw-muscle-picker summary{min-height:36px;padding:8px 0;cursor:pointer}
 .rw-recovery-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;color:var(--rw-muted);font-size:12px}
 .rw-recovery-legend span{display:flex;align-items:center;gap:5px}
 .rw-recovery-legend i{width:8px;height:8px;border-radius:50%;background:#7d7d8c}
 .rw-recovery-legend .ready{background:#21c45f}.rw-recovery-legend .partial{background:#f59e0a}.rw-recovery-legend .rest{background:#ef4545}
 #rw-home-recovery-selection:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--rw-border);padding-top:12px}
 #rw-home-recovery-selection small{display:block;color:var(--rw-muted);margin-top:3px}
-.rw-recovery-anatomy .rw-anatomy-canvas{height:clamp(340px,100vw,500px)!important;max-height:500px!important}
+
 .rw-anatomy-fallback-note{color:var(--rw-muted);font-size:14px}
 #v .rw-training-day{gap:12px;min-height:0;padding:14px 16px}
 #v .rw-training-day>div:first-child{min-width:0}

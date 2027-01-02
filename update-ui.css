@@ -96,3 +96,12 @@ html[data-repwise-update-available] .rw-update-dot{display:block}
   #rw-pwa-update-layer.is-entering #rw-pwa-update-card { animation:none; }
   .rw-release-row.is-checking .rw-update-spinner { animation:none; }
 }
+
+/* Mobile update review shares the sheet geometry and safe-area spacing. */
+@media(max-width:540px){
+ #rw-pwa-update-layer[data-mode="confirm"],#rw-pwa-update-layer[data-mode="installed"],#rw-pwa-update-layer[data-mode="history"]{padding:0;align-items:flex-end}
+ #rw-pwa-update-layer[data-mode="confirm"] #rw-pwa-update-card,#rw-pwa-update-layer[data-mode="installed"] #rw-pwa-update-card,#rw-pwa-update-layer[data-mode="history"] #rw-pwa-update-card{
+  width:100%;max-height:calc(100dvh - env(safe-area-inset-top,0px) - 12px);border-radius:var(--rw-sheet-radius,24px) var(--rw-sheet-radius,24px) 0 0;
+  padding:var(--rw-sheet-pad,20px) var(--rw-sheet-pad,20px) calc(12px + env(safe-area-inset-bottom,0px));
+ }
+}

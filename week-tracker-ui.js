@@ -58,15 +58,15 @@
     active=slot;ensureDialog();previousFocus=document.activeElement;
     const date=slot.date.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
     const plan=slot.day,ex=plan?.e||[];
-    const planned=plan?'<section class="rw-sheet-section"><div class="rw-sheet-label">Scheduled workout</div><b>'+esc(plan.n||'Workout')+'</b><p>'+esc(stateLabel[slot.state])+'</p>'+
+    const planned=plan?'<section class="rw-sheet-section"><div class="rw-sheet-label">Scheduled workout</div><b>'+esc(plan.n||'Workout')+'</b><p class="rw-sheet-status"><i class="'+esc(slot.state)+'" aria-hidden="true"></i>'+esc(stateLabel[slot.state])+'</p>'+
       '<details><summary>Preview workout</summary><ul>'+ex.map(x=>'<li>'+esc(x.n||'Exercise')+'</li>').join('')+'</ul></details>'+
-      (!slot.future&&!slot.scheduled?'<button type="button" data-week-action="start">Start scheduled workout</button>':'')+'</section>':
+      (!slot.future&&!slot.scheduled?'<button type="button" class="go rw-sheet-primary" data-week-action="start">Start scheduled workout</button>':'')+'</section>':
       '<section class="rw-sheet-section"><div class="rw-sheet-label">Schedule</div><b>Rest day</b></section>';
     const actual='<section class="rw-sheet-section"><div class="rw-sheet-label">Completed workouts</div>'+
       (slot.actual.length?slot.actual.map((w,i)=>'<article class="rw-sheet-workout"><b>'+esc(w.name||'Workout')+'</b><p>'+esc(summary(w))+'</p>'+
       (w.id!=null?'<button type="button" data-week-action="view" data-index="'+i+'">View workout details</button>':'')+'</article>').join(''):
       '<p>'+ (slot.future?'No workouts yet.':'No completed workouts on this date.')+'</p>')+'</section>';
-    dialog.innerHTML='<div class="rw-sheet-grab" aria-hidden="true"></div><header><div><div class="rw-sheet-label">This week</div><h2 id="rw-week-sheet-title">'+esc(date)+'</h2></div><button type="button" class="rw-sheet-close" data-week-action="close" aria-label="Close">×</button></header>'+planned+actual;
+    dialog.innerHTML='<div class="rw-sheet-grab" aria-hidden="true"></div><header><div><div class="rw-sheet-label">This week</div><h2 id="rw-week-sheet-title" tabindex="-1" autofocus>'+esc(date)+'</h2></div><button type="button" class="rw-sheet-close" data-week-action="close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button></header>'+planned+actual;
     RW_MODAL_SCROLL.open(dialog);
   }
   document.addEventListener('click',e=>{const b=e.target.closest('[data-week-day]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();open(+b.dataset.weekDay);},true);

@@ -30,6 +30,7 @@
   }
   function open(dialog){
     if(dialog.open)return;
+    dialog.classList.add('rw-modal-surface');
     const focus=document.activeElement,release=lock(dialog),nativeClose=dialog.close;
     const observer=new MutationObserver(()=>{if(!dialog.isConnected)finish();});
     const finish=()=>{

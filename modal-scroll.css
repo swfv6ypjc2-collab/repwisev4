@@ -13,3 +13,39 @@ html.rw-modal-locked #rw-pwa-update-card {
   overscroll-behavior:contain;
   -webkit-overflow-scrolling:touch;
 }
+
+/* Shared surfaces for dialogs and bottom sheets. Scroll locking remains in RW_MODAL_SCROLL. */
+:root{--rw-sheet-radius:24px;--rw-sheet-pad:20px;--rw-sheet-line:var(--rw-border,rgba(128,128,145,.22));--rw-sheet-muted:var(--rw-muted,#a1a1aa);--rw-sheet-close-bg:rgba(128,128,145,.14)}
+dialog.rw-modal-surface{border-radius:var(--rw-sheet-radius);color:var(--rw-text,inherit)}
+dialog.rw-modal-surface :focus-visible{outline:2px solid var(--rw-lilac,#a78bfa);outline-offset:2px}
+dialog.rw-modal-surface h2[tabindex="-1"]:focus{outline:none}
+dialog.rw-week-sheet.rw-modal-surface,dialog.rw-hc-dialog.rw-modal-surface{
+ border-radius:var(--rw-sheet-radius) var(--rw-sheet-radius) 0 0;
+ overscroll-behavior:contain;scrollbar-width:thin;
+}
+dialog.rw-week-sheet.rw-modal-surface{padding:12px var(--rw-sheet-pad) calc(12px + env(safe-area-inset-bottom,0px));}
+dialog.rw-hc-dialog.rw-modal-surface .rw-hc-sheet{padding:var(--rw-sheet-pad) var(--rw-sheet-pad) calc(12px + env(safe-area-inset-bottom,0px));}
+.rw-week-sheet .rw-sheet-grab{margin:0 auto 12px}
+.rw-week-sheet header,.rw-hc-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rw-week-sheet header>div,.rw-hc-sheet-head h2{min-width:0}
+.rw-week-sheet header h2{font-size:clamp(19px,5.3vw,22px);line-height:1.25;letter-spacing:-.035em;font-weight:650;margin:4px 0 0}
+.rw-week-sheet .rw-sheet-close,.rw-hc-sheet-head [data-hc="close"]{
+ display:grid;place-items:center;position:relative;flex:0 0 44px;width:44px;height:44px;min-width:44px;min-height:44px;
+ border:0!important;background:transparent!important;border-radius:50%;padding:0;box-shadow:none!important;color:var(--rw-sheet-muted);font-size:0;
+}
+.rw-week-sheet .rw-sheet-close::before,.rw-hc-sheet-head [data-hc="close"]::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--rw-sheet-close-bg)}
+.rw-week-sheet .rw-sheet-close svg,.rw-hc-sheet-head [data-hc="close"] svg{position:relative;display:block;width:16px;height:16px;margin:0}
+.rw-week-sheet .rw-sheet-close:focus:not(:focus-visible),.rw-hc-sheet-head [data-hc="close"]:focus:not(:focus-visible){outline:none}
+.rw-week-sheet .rw-sheet-section{gap:8px;margin-top:14px;padding-top:14px;border-color:var(--rw-sheet-line)}
+.rw-week-sheet .rw-sheet-label{font-size:11px;letter-spacing:.07em;line-height:1.3}
+.rw-week-sheet .rw-sheet-section>b,.rw-week-sheet .rw-sheet-workout>b{font-size:17px;line-height:1.3;font-weight:650}
+.rw-week-sheet .rw-sheet-section p{font-size:13px;line-height:1.45;color:var(--rw-sheet-muted)}
+.rw-week-sheet .rw-sheet-status{display:flex;align-items:center;gap:7px}
+.rw-sheet-status i{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--rw-sheet-muted)}
+.rw-sheet-status i.scheduled{background:#22c55e}.rw-sheet-status i.other,.rw-sheet-status i.pending{background:var(--rw-purple,#8b5cf6)}
+.rw-week-sheet .rw-sheet-section details>summary{display:flex!important;align-items:center;min-height:44px;padding:8px 2px;gap:8px;font-size:15px;font-weight:600;list-style:none}
+.rw-week-sheet .rw-sheet-section details>summary::after{width:7px;height:7px;margin-left:auto;margin-right:6px;flex:0 0 7px}
+.rw-week-sheet .rw-sheet-section .rw-sheet-primary{width:100%;min-height:48px;justify-self:stretch;margin:2px 0 0;padding:12px 16px;border-radius:15px;background:linear-gradient(105deg,var(--rw-purple,#8b5cf6),var(--rw-purple-deep,#6d28d9));color:white;font-weight:700;box-shadow:0 6px 18px #6d28d92b}
+.rw-week-sheet .rw-sheet-workout{gap:6px;padding:8px 0}
+@media(max-width:360px){:root{--rw-sheet-pad:16px}}
+@media(prefers-reduced-motion:reduce){.rw-week-sheet[open],.rw-hc-dialog[open]{animation:none!important;transition:none!important}}

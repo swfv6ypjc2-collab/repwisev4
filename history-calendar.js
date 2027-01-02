@@ -95,7 +95,7 @@
   }
   function drawPicker() {
     const grid = calendarMonth(cursorYear,cursorMonth), selected = dayKey(sel), today = dayKey(new Date());
-    dialog.innerHTML = '<div class="rw-hc-sheet"><div class="rw-hc-sheet-head"><h2>Select date</h2>'+nav('close','Close date selector','close','')+'</div>'+
+    dialog.innerHTML = '<div class="rw-hc-sheet"><div class="rw-hc-sheet-head"><h2 tabindex="-1" autofocus>Select date</h2>'+nav('close','Close date selector','close','')+'</div>'+
       '<div class="rw-hc-calendar-head">'+nav('month-prev','Previous month','left','')+'<b>'+escape(monthName(cursorYear,cursorMonth)+' '+cursorYear)+'</b>'+nav('month-next','Next month','right','')+'</div>'+
       '<div class="rw-hc-picker-grid">'+['M','T','W','T','F','S','S'].map(d=>'<span>'+d+'</span>').join('')+
       '<i></i>'.repeat(grid.offset)+grid.days.map(day=>'<button type="button" data-hc="pick" data-value="'+day+'" class="'+(day===selected?'is-selected ':'')+(day===today?'is-today':'')+'" aria-label="'+escape(fullDate(day))+'" aria-pressed="'+(day===selected)+'">'+Number(day.slice(-2))+'</button>').join('')+
