@@ -939,6 +939,7 @@ home=function(){return rxHome();};
 const rxDrawOriginal=draw;
 draw=function(){
  if(!rxScreen)return rxDrawOriginal();
+ if(rxScreen!=='recovery'&&svCompact){svSelected=null;svRemoveCompact();}
  let html='';
  if(rxScreen==='routine-builder')html=window.RepwiseRoutineBuilder.render(); else if(rxScreen==='muscle-analytics')html=rxProductMuscles(); else if(rxScreen==='plan-day')html=edit!=null?rxDayEditor():rxProductDayView(); else if(rxScreen==='training-notes')html=rwHeader('Training notes')+rxHomeNotes(); else if(rxScreen==='unified-insights')html=rxUnifiedView(); else if(rxScreen==='muscle-head')html=rxHeadView(rxSelectedExercise); else if(rxScreen==='dashboard')html=rxHomeCompact(); else if(rxScreen==='recovery-muscle')html=rxMuscleDetail(rxAnatomyName(rxSelectedExercise)); else if(rxScreen==='trained-muscle')html=rxTrainedMuscleView(rxSelectedExercise)+rxHeadLinks(rxSelectedExercise,'trained'); else if(rxScreen==='recovery')html=rxRecoveryView();
  else if(rxScreen==='recovery-history')html=svRecoveryHistory();
@@ -972,16 +973,15 @@ draw=function(){
  if(rxScreen==='unified-insights'||rxScreen==='muscle-analytics'){rxMountUnified();} else if(rxScreen==='workout-insights'){rxMountWorkoutInsights();} else if($('a3d')){
   let worked=null,select=null;
   if(rxScreen==='dashboard')select=rxHomeRecoverySelection;
-  if(rxScreen==='recovery')select=group=>{if(group&&rxAnatomyNames[group])svOpenSheet(rxAnatomyName(group));};
+  if(rxScreen==='recovery')select=group=>svSelectMuscle(group);
   if(rxScreen==='most-trained'){
    const rows=rxTrainingDistribution(rxTrainingPeriod),max=rows[0]?.stimulus||1;worked={};
    for(const r of rows)if(r.group)worked[r.group]={sets:r.sets.toFixed(1),ratio:r.stimulus/max,name:r.name};
    select=group=>{const node=$('rx-trained-selection'),row=rows.find(r=>r.group===group);if(node)node.textContent=group?(row?row.name+': '+row.stimulus.toFixed(1)+' estimated contribution':'No mapped training for this group.'):'';};
   }
   if($('a3d')!==existingHomeMap){if(rxScreen==='dashboard'){$('a3d')._rwRecoveryKey=homeRecoveryKey;$('a3d')._rwPast=d.past;}if(rxScreen==='recovery'){
-   const initial=svPendingGroup;let initializing=!!initial;svPendingGroup=null;
-   const selectGroup=g=>{if(initializing&&g===initial){initializing=false;return;}if(g&&rxAnatomyNames[g])svOpenSheet(rxAnatomyName(g));};
-   A3D.mount($('a3d'),d,null,selectGroup,{mode:'recovery',initialGroup:initial,onOpen:selectGroup});
+   const initial=svPendingGroup;svPendingGroup=null;
+   A3D.mount($('a3d'),d,null,svSelectMuscle,{mode:'recovery',initialGroup:initial,onOpen:svSelectMuscle,onSettled:svMuscleSettled});
   }else if(rxScreen==='recovery-muscle')A3D.mount($('a3d'),d,null,null,{mode:'recovery',initialGroup:rxSelectedExercise,onOpen:g=>{rxSelectedExercise=g;draw();}});else A3D.mount($('a3d'),d,worked,select);}
   else {
    if(existingHomeMap._rwRecoveryKey!==homeRecoveryKey||existingHomeMap._rwPast!==d.past){
@@ -2017,7 +2017,7 @@ rxRecoveryImpactRows=function(m,x=rxRecoveryForMuscle(m)){
 };
 const svTone=p=>p==null?'unknown':p>=85?'ready':p>=50?'partial':'rest';
 const svStatus=p=>p==null?'No data':p>=85?'Ready':p>=50?'Partial recovery':'Needs rest';
-const svRange=r=>!r?'Insufficient data to estimate':r[1]===0?'No additional time estimated':'Approximately '+r[0]+'–'+r[1]+' hours';
+const svRange=r=>!r?'Insufficient data to estimate':r[1]===0?'No additional time estimated':'~'+r[0]+'–'+r[1]+' hours';
 function svGroups(){
  return [...new Set([...M,...Object.values(window.RepwiseExerciseCatalog?.groupNames||{}),...Object.values(rxAnatomyNames)])]
   .filter(m=>m&&m!=='Cardio').sort((a,b)=>a.localeCompare(b));
@@ -2070,14 +2070,20 @@ rxHomeCompact=function(){
  return html.slice(0,-6)+extra+'</div>';
 };
 function svRecoveryView(){
- const {p,range,rows}=svSummary(),needs=rows.filter(x=>x.p<85).sort((a,b)=>a.p-b.p);
+ const {p,range}=svSummary();
  return '<div class="rw-page-head"><button class="rw-back" data-rx="back" aria-label="Back">‹</button><h1>Recovery</h1></div>'+
  '<section class="c sv-recovery-summary">'+svRing(p)+'<div><b>Overall estimated recovery</b><strong>'+rxEsc(svRange(range))+'</strong><small>For trained muscle groups</small></div></section>'+
  '<section class="c rw-recovery-anatomy sv-anatomy"><div id="a3d" class="rw-recovery-view" aria-label="Interactive muscle recovery"></div>'+rxRecoveryLegend()+'</section>'+
- '<section class="c sv-recovery-list"><h2>Muscle recovery</h2>'+
- (needs.length?svMuscleRows(needs):'<p class="sv-muted">'+(p==null?'No training recorded yet.':'No groups below the estimated recovery threshold.')+'</p>')+'</section>'+
- '<section class="c sv-recovery-list"><button class="sv-history-row" data-rx="open|recovery-history"><b>Recovery history &amp; feedback</b>'+homeIcon('chevron')+'</button>'+
+ '<section class="c sv-recovery-list"><details class="sv-muscle-picker"><summary>Muscle groups</summary><div class="sv-list-tools"><input type="search" data-sv-search placeholder="Search muscles" aria-label="Search muscle groups"><select data-sv-sort aria-label="Sort muscle groups"><option value="recovery">Lowest recovery</option><option value="name">Name</option></select></div><div class="sv-group-list">'+svGroupRows()+'</div></details></section>'+
+ '<section class="c sv-recovery-list"><button class="sv-history-row" data-rx="open|recovery-history"><span>'+homeIcon('clock')+'<b>Recovery history &amp; feedback</b></span>'+homeIcon('chevron')+'</button>'+
  '<details class="sv-method"><summary>How estimates work</summary><p>Logged working sets, exercise involvement, effort and elapsed time inform a training-load estimate. Feedback gradually adjusts the baseline. Estimates are informational, not medical measurements or guarantees that training is safe.</p></details></section>';
+}
+function svGroupRows(query='',sort='recovery'){
+ const context=rxAttributionContext();
+ const groups=[...new Set([...Object.values(rxAnatomyNames),...svSummary().rows.map(x=>x.m)])].map(m=>rxRecoveryForMuscle(m,context))
+  .filter(x=>x.m.toLowerCase().includes(query.trim().toLowerCase()))
+  .sort((a,b)=>sort==='name'?a.m.localeCompare(b.m):(a.hasData?a.p:Infinity)-(b.hasData?b.p:Infinity)||a.m.localeCompare(b.m));
+ return groups.length?groups.map(x=>'<button class="sv-group-row" data-sv-pick="'+rxEsc(x.m)+'"><i class="sv-dot '+svTone(x.hasData?x.p:null)+'"></i><span><b>'+rxEsc(x.m)+'</b><small>'+rxEsc(svRange(x.range))+'</small></span><strong>'+(x.hasData?x.p+'%':'—')+'</strong>'+homeIcon('chevron')+'</button>').join(''):'<p class="sv-muted">No matching muscle groups.</p>';
 }
 rxRecoveryView=svRecoveryView;
 let svLastTones='';
@@ -2123,7 +2129,7 @@ function svMuscleBalance(){
  (rows.length?rows.map(r=>'<div class="sv-balance-row"><b>'+rxEsc(r.name)+'</b><span>'+r.sessions+' sessions</span><i class="sv-meter"><em style="width:'+Math.round(r.stimulus/max*100)+'%"></em></i></div>').join(''):'<p class="sv-muted">No mapped training in this period.</p>')+
  '<button class="sv-history-row" data-rx="open|recovery"><b>Open Recovery</b>'+homeIcon('chevron')+'</button></section>';
 }
-let svSelected=null,svDialog=null,svNeedsRefresh=false,svPendingGroup=null;
+let svSelected=null,svDialog=null,svNeedsRefresh=false,svPendingGroup=null,svCompact=null;
 function svPersist(){
  try{localStorage.setItem('wl',JSON.stringify(d));save();rxRecoveryCache=null;return true;}catch{return false;}
 }
@@ -2131,12 +2137,11 @@ function svSheetContent(m){
  const x=rxRecoveryForMuscle(m),rows=rxRecoveryImpactRows(m,x),last=x.last,elapsed=last?Math.max(0,(Date.now()-Date.parse(last.date))/36e5):0;
  const feel=(d.muscleRecoveryFeedback||[]).filter(f=>f.muscle===m).at(-1);
  return '<div class="sv-sheet-head"><div><h2>'+rxEsc(m)+'</h2><small>Muscle recovery</small></div><button data-sv-close aria-label="Close recovery details">×</button></div>'+
- '<label class="sv-group-select">Muscle group <select data-sv-select>'+svGroups().map(g=>'<option '+(g===m?'selected':'')+'>'+rxEsc(g)+'</option>').join('')+'</select></label>'+
- '<div class="sv-sheet-summary">'+svRing(x.hasData?x.p:null)+'<div><span class="sv-status '+svTone(x.hasData?x.p:null)+'">'+svStatus(x.hasData?x.p:null)+'</span><small>Estimated time remaining</small><strong>'+rxEsc(svRange(x.range))+'</strong><small>'+rxEsc(x.confidence)+' · '+(x.hasData?'Based on logged training':'No attributed sets')+'</small></div></div>'+
- '<div class="sv-facts"><div><small>Last trained</small><b>'+(last?rxEsc(rxFmtDate(last.date)):'No data')+'</b><small>'+(last?(elapsed<1?'Less than an hour ago':elapsed<24?Math.floor(elapsed)+' hours ago':Math.floor(elapsed/24)+' days ago'):'')+'</small></div>'+
+ '<div class="sv-sheet-summary">'+svRing(x.hasData?x.p:null)+'<div><span class="sv-status '+svTone(x.hasData?x.p:null)+'">'+svStatus(x.hasData?x.p:null)+'</span><small>Estimated time remaining</small><strong>'+rxEsc(svRange(x.range))+'</strong><small>'+rxEsc(x.confidence==='Learning'?'Learning from your training':x.confidence)+' · '+(x.hasData?'Based on logged training':'No attributed sets')+'</small></div></div>'+
+ '<div class="sv-facts"><div><small>Last trained</small><b>'+(last?rxEsc(rxFmtDate(last.date)):'No data')+'</b><small>'+(last?svElapsed(elapsed):'')+'</small></div>'+
  '<div><small>Recorded working sets</small><b>'+x.sessions.reduce((n,s)=>n+s.entries.length,0)+'</b></div></div>'+
  '<h3>Exercise contribution</h3><p class="sv-muted">Share of current estimated training impact on '+rxEsc(m.toLowerCase())+'.</p>'+
- (rows.length?rows.map(r=>'<button class="sv-impact-row" data-sv-exercise="'+rxEsc(r.name)+'"><span><b>'+rxEsc(r.name)+'</b><small>'+(r.role==='primary'?'Primary':'Secondary')+' · '+r.sets+' working sets</small><i class="sv-meter partial"><em style="width:'+r.percent+'%"></em></i></span><strong>'+r.percent+'%</strong></button>').join('')+
+ (rows.length?rows.map(r=>'<button class="sv-impact-row" data-sv-exercise="'+rxEsc(r.name)+'"><span><b>'+rxEsc(r.name)+'</b><small>'+(r.role==='primary'?'Primary':'Secondary')+' · '+r.sets+' working sets</small><i class="sv-meter"><em style="width:'+r.percent+'%"></em></i></span><strong>'+r.percent+'%</strong></button>').join('')+
  '<div class="sv-total">Total contribution <b>100%</b></div>':'<p class="sv-muted">No attributable working sets to compare.</p>')+
  '<h3>How does your '+rxEsc(m.toLowerCase())+' feel?</h3><div class="sv-feelings">'+[['fresh','Fresh'],['slightly','Slightly sore'],['very','Very sore']].map(([id,label])=>
  '<button data-sv-feel="'+id+'" aria-pressed="'+(feel?.feeling===id)+'">'+label+'</button>').join('')+'</div>'+
@@ -2144,31 +2149,71 @@ function svSheetContent(m){
  '<button class="sv-pain" data-sv-pain>Experiencing pain or an injury?</button>'+
  '<p class="sv-muted">Estimates are informational and cannot measure recovery or guarantee safe training.</p>';
 }
+function svElapsed(hours){
+ if(hours<1)return 'Less than an hour ago';
+ const n=Math.floor(hours<24?hours:hours/24),unit=hours<24?'hour':'day';
+ return n+' '+unit+(n===1?'':'s')+' ago';
+}
+function svSelectMuscle(group){
+ if(!group||!rxAnatomyNames[group]){svSelected=null;svRemoveCompact();return;}
+ const m=rxAnatomyName(group);
+ if(svSelected!==m&&svCompact)svCompact.classList.add('is-changing');
+ svSelected=m;
+}
+function svRemoveCompact(){
+ if(!svCompact)return;
+ const old=svCompact;svCompact=null;old.classList.add('is-closing');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)old.remove();
+ else setTimeout(()=>old.remove(),220);
+}
+function svMuscleSettled(group){
+ if(rxScreen!=='recovery'||!group||!rxAnatomyNames[group]||svSelected!==rxAnatomyName(group))return;
+ svPresentSummary(svSelected);
+}
+function svPresentSummary(m){
+ const x=rxRecoveryForMuscle(m),p=x.hasData?x.p:null;
+ if(!svCompact){
+  svCompact=document.createElement('aside');svCompact.className='sv-compact';svCompact.setAttribute('aria-label','Selected muscle summary');
+  document.body.append(svCompact);
+ }
+ svCompact.innerHTML='<div class="sv-compact-handle" aria-hidden="true"></div><button class="sv-compact-main" data-sv-details><span><b>'+rxEsc(m)+'</b><small><i class="sv-dot '+svTone(p)+'"></i>'+(p==null?'No training recorded':p+'% estimated · '+svStatus(p))+'</small></span><span><small>Estimated time remaining</small><b>'+rxEsc(svRange(x.range))+'</b></span>'+homeIcon('chevron')+'</button><button class="sv-compact-close" data-sv-reset aria-label="Dismiss summary and reset anatomy">×</button>';
+ svCompact.classList.remove('is-changing');
+ svBindCompactDrag(svCompact,()=>svOpenSheet(m),()=>A3D.selectGroup('a3d',null));
+}
+function svBindCompactDrag(el,up,down){
+ // Delegate a single gesture listener per element even when the summary changes.
+ if(el._svDragBound)return;el._svDragBound=true;
+ el.addEventListener('touchstart',e=>{el._svStart=[e.touches[0].clientX,e.touches[0].clientY];},{passive:true});
+ el.addEventListener('touchend',e=>{if(!el._svStart)return;const [sx,sy]=el._svStart,t=e.changedTouches[0],dy=t.clientY-sy;el._svStart=null;if(Math.abs(dy)>38&&Math.abs(dy)>Math.abs(t.clientX-sx)){if(dy<0)svOpenSheet(svSelected);else A3D.selectGroup('a3d',null);}},{passive:true});
+}
 function svOpenSheet(m){
- if(!svGroups().includes(m))return;
+ if(!svGroups().includes(m)&&!svSummary().rows.some(x=>x.m===m))return;
  const same=svSelected===m;
  svSelected=m;
  if(svDialog?.open){const scroll=svDialog.querySelector('.sv-sheet-scroll'),top=scroll.scrollTop,focus=document.activeElement?.dataset.svFeel;scroll.innerHTML=svSheetContent(m);scroll.scrollTop=same?top:0;if(same&&focus)scroll.querySelector('[data-sv-feel="'+focus+'"]')?.focus({preventScroll:true});return;}
  const dialog=document.createElement('dialog');dialog.className='sv-sheet';dialog.setAttribute('aria-label','Muscle recovery details');
- dialog.innerHTML='<div class="sv-sheet-handle"><button data-sv-expand aria-label="Expand or collapse sheet" aria-expanded="false"><i></i></button></div><div class="sv-sheet-scroll">'+svSheetContent(m)+'</div>';
+ dialog.classList.add('is-expanded');
+ dialog.innerHTML='<div class="sv-sheet-handle"><button data-sv-expand aria-label="Collapse recovery details" aria-expanded="true"><i></i></button></div><div class="sv-sheet-scroll">'+svSheetContent(m)+'</div>';
  document.body.append(dialog);svDialog=dialog;
  let start=null,dragged=false,height=0,expanded=false;const handle=dialog.querySelector('[data-sv-expand]');
- const expand=on=>{dialog.classList.toggle('is-expanded',on);handle.setAttribute('aria-expanded',String(on));};
- handle.onclick=()=>{if(!dragged)expand(!dialog.classList.contains('is-expanded'));dragged=false;};
+ handle.onclick=()=>{if(!dragged)svCloseSheet();dragged=false;};
  handle.addEventListener('pointerdown',e=>{start=e.clientY;height=dialog.getBoundingClientRect().height;expanded=dialog.classList.contains('is-expanded');dragged=false;handle.setPointerCapture(e.pointerId);});
  handle.addEventListener('pointermove',e=>{if(start==null)return;const dy=e.clientY-start;if(Math.abs(dy)<5&&!dragged)return;
   dragged=true;dialog.classList.add('is-dragging');const max=window.innerHeight*.90;
-  dialog.style.height=Math.min(max,Math.max(height-dy,expanded?window.innerHeight*.50:height))+'px';
-  dialog.style.transform=!expanded&&dy>0?'translateY('+dy+'px)':'';
+  dialog.style.height=Math.min(max,height)+'px';
+  dialog.style.transform=dy>0?'translateY('+dy+'px)':'';
  });
  const settle=e=>{if(start==null)return;const dy=e.clientY-start;start=null;dialog.classList.remove('is-dragging');dialog.style.height='';dialog.style.transform='';
   if(!dragged||e.type==='pointercancel')return;
-  if(dy>55&&!expanded)svCloseSheet();else if(Math.abs(dy)>24)expand(dy<0);
+  if(dy>35)svCloseSheet();
  };
  handle.addEventListener('pointerup',settle);handle.addEventListener('pointercancel',settle);
+ const scroll=dialog.querySelector('.sv-sheet-scroll');let touch=null;
+ scroll.addEventListener('touchstart',e=>{touch=scroll.scrollTop<=0?[e.touches[0].clientX,e.touches[0].clientY]:null;},{passive:true});
+ scroll.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dy=t.clientY-touch[1];if(dy>75&&dy>Math.abs(t.clientX-touch[0])&&scroll.scrollTop<=0)svCloseSheet();touch=null;},{passive:true});
  dialog.addEventListener('click',e=>{if(e.target===dialog)svCloseSheet();});
  dialog.addEventListener('cancel',e=>{e.preventDefault();svCloseSheet();});
- dialog.addEventListener('close',()=>{dialog.remove();svDialog=null;if(svNeedsRefresh){svNeedsRefresh=false;const top=$('v').scrollTop;svPendingGroup=Object.keys(rxAnatomyNames).find(g=>rxAnatomyNames[g]===svSelected)||null;draw();$('v').scrollTop=top;}},{once:true});
+ dialog.addEventListener('close',()=>{dialog.remove();svDialog=null;if(svNeedsRefresh){svNeedsRefresh=false;A3D.refreshColors('a3d');if(svCompact)svMuscleSettled(Object.keys(rxAnatomyNames).find(g=>rxAnatomyNames[g]===svSelected));}},{once:true});
  RW_MODAL_SCROLL.open(dialog);dialog.tabIndex=-1;dialog.focus({preventScroll:true});
 }
 function svCloseSheet(){
@@ -2177,17 +2222,19 @@ function svCloseSheet(){
  dialog.classList.add('is-closing');setTimeout(()=>{if(dialog.open)dialog.close();},230);
 }
 function svGoRecovery(m){
- const group=Object.keys(rxAnatomyNames).find(g=>rxAnatomyNames[g]===m)||null;
- const open=()=>{if(!m)return;if(group)A3D.selectGroup('a3d',group);svOpenSheet(m);};
- if(rxScreen!=='recovery'){
-  svPendingGroup=group;rxNavigate('recovery');
-  if(m)requestAnimationFrame(()=>{if(rxScreen!=='recovery')return;const v=$('v'),model=$('a3d');if(v&&model)v.scrollTop+=model.getBoundingClientRect().top-v.getBoundingClientRect().top-14;open();});
- }else open();
+ const group=Object.keys(rxAnatomyNames).find(g=>g===m.toLowerCase().replaceAll(' ','_')&&rxAnatomyNames[g]===m)||Object.keys(rxAnatomyNames).find(g=>rxAnatomyNames[g]===m)||null;
+ if(rxScreen!=='recovery'){svPendingGroup=group;rxNavigate('recovery');}
+ else if(group)A3D.selectGroup('a3d',group);
+ if(!group&&(svGroups().includes(m)||svSummary().rows.some(x=>x.m===m))){A3D.selectGroup('a3d',null);svSelected=m;svPresentSummary(m);}
 }
-document.addEventListener('change',e=>{if(e.target.matches('[data-sv-select]')){const m=e.target.value,g=Object.keys(rxAnatomyNames).find(k=>rxAnatomyNames[k]===m);if(g)A3D.selectGroup('a3d',g);svOpenSheet(m);}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-sv-search]')){const root=e.target.closest('.sv-muscle-picker');root.querySelector('.sv-group-list').innerHTML=svGroupRows(e.target.value,root.querySelector('[data-sv-sort]').value);}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-sv-sort]')){const root=e.target.closest('.sv-muscle-picker');root.querySelector('.sv-group-list').innerHTML=svGroupRows(root.querySelector('[data-sv-search]').value,e.target.value);}});
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-sv-muscle],[data-sv-close],[data-sv-feel],[data-sv-pain],[data-sv-action],[data-sv-exercise]');if(!b)return;
+ const b=e.target.closest('[data-sv-muscle],[data-sv-pick],[data-sv-details],[data-sv-reset],[data-sv-close],[data-sv-feel],[data-sv-pain],[data-sv-action],[data-sv-exercise]');if(!b)return;
  e.preventDefault();e.stopImmediatePropagation();
+ if(b.hasAttribute('data-sv-pick')){svGoRecovery(b.dataset.svPick);return;}
+ if(b.hasAttribute('data-sv-details')){if(svSelected)svOpenSheet(svSelected);return;}
+ if(b.hasAttribute('data-sv-reset')){A3D.selectGroup('a3d',null);return;}
  if(b.hasAttribute('data-sv-muscle')){svGoRecovery(b.dataset.svMuscle);return;}
  if(b.hasAttribute('data-sv-close')){svCloseSheet();return;}
  if(b.hasAttribute('data-sv-exercise')){const name=b.dataset.svExercise;svDialog?.close();rxNavigate('exercise-detail');rxSelectedExercise=name;draw();return;}
@@ -2257,6 +2304,28 @@ function svOpenLog(){
  dialog.addEventListener('close',()=>dialog.remove(),{once:true});RW_MODAL_SCROLL.open(dialog);
 }
 
+const svBodyweightBase=rxBodyweightView;
+rxBodyweightView=function(){
+ return '<div class="sv-bodyweight">'+svBodyweightBase().replace(/(<button[^>]+data-rx="delete-weight\|([^"]+)"[^>]*>)/g,(_,button,id)=>'<button class="rw-secondary-action" data-sv-weight-edit="'+id+'">Edit</button>'+button)+'</div>';
+};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-sv-weight-edit]');if(!b)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const row=(d.weightLogs||[]).find(x=>String(x.id)===b.dataset.svWeightEdit);if(!row)return;
+ const dialog=document.createElement('dialog');dialog.className='sv-log-dialog';dialog.setAttribute('aria-label','Edit weigh-in');
+ const factor=units==='lb'?2.20462:1;
+ dialog.innerHTML='<form><h2>Edit weigh-in</h2><label>Weight ('+units+')<input name="weight" type="number" min="0.1" step="0.1" required value="'+(+row.value*factor).toFixed(1)+'"></label><label>Date<input name="date" type="date" required value="'+rxEsc(RW_WEEK.dateKey(row.date))+'"></label><p class="sv-log-error" role="alert"></p><button class="go" type="submit">Save changes</button><button type="button" data-weight-cancel>Cancel</button></form>';
+ document.body.append(dialog);
+ dialog.querySelector('[data-weight-cancel]').onclick=()=>dialog.close();
+ dialog.querySelector('form').onsubmit=ev=>{
+  ev.preventDefault();const f=ev.currentTarget,v=+f.elements.weight.value,date=f.elements.date.value;
+  if(!(v>0)||!date)return;
+  const old={...row};row.value=v/factor;row.date=date;
+  if(!svPersist()){Object.assign(row,old);dialog.querySelector('[role=alert]').textContent='Could not save this weigh-in on this device.';return;}
+  d.weightLogs.sort((a,b)=>new Date(a.date)-new Date(b.date));dialog.close();const top=$('v').scrollTop;draw();$('v').scrollTop=top;
+ };
+ dialog.addEventListener('close',()=>dialog.remove(),{once:true});RW_MODAL_SCROLL.open(dialog);
+},true);
 if(d.pendingCompletion)rxScreen='completion';
 save();
 draw();

@@ -32,7 +32,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   await send('Runtime.enable');await send('Page.enable');await send('Page.bringToFront');
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
   await send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
-  const until=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timed out '+expression);};
+  const until=async expression=>{for(let i=0;i<150;i++){try{if(await ev(expression))return;}catch{}await sleep(200);}throw Error('Timed out '+expression+' Browser errors: '+errors.join('; '));};
   const capture=async(name,selector)=>{
     if(!process.env.REPWISE_CAPTURE_DIR)return;
     const box=await ev("(()=>{let e=document.querySelector("+JSON.stringify(selector)+");e.scrollIntoView({block:'center'});let r=e.getBoundingClientRect();return {x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}})()");
@@ -48,7 +48,9 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
    fs.writeFileSync(path.join(process.env.REPWISE_CAPTURE_DIR,name+'.png'),Buffer.from(r.data,'base64'));
   };
 
-  await send('Page.navigate',{url:base+'/staging/'});await until("!!document.querySelector('.sv-home-recovery')");
+  await send('Page.navigate',{url:base+'/staging/'});
+  if(process.env.REPWISE_BROWSER_DIAGNOSTIC){await sleep(2000);console.log('DIAGNOSTIC',errors,await ev("({title:document.title,body:document.body.innerText.slice(0,250),ready:document.readyState})"));}
+  await until("!!document.querySelector('.sv-home-recovery')");
   check(await ev("!document.querySelector('.setvu-home canvas,.setvu-home-carousel')"),'Home has no anatomy or carousel');
   check(await ev("!!document.querySelector('.sv-actions')&&!!document.querySelector('.sv-weight')"),'Home progression and quick actions');
   check(await ev("document.querySelectorAll('.setvu-home-days button').length===7"),'Weekly days');
@@ -57,24 +59,52 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   check(await ev("(()=>{let p=[...document.querySelectorAll('.sv-home-recovery .sv-muscle-row strong')].map(e=>parseInt(e.textContent));return p.length>0&&p.length<=3&&p.every((v,i)=>!i||v>=p[i-1])})()"),'Real groups sorted');
   for(const theme of ['dark','light']){await ev("document.documentElement.dataset.theme='"+theme+"'");await shot('adaptive-home-'+theme);}
   await ev("document.documentElement.dataset.theme='dark'");
-  await click('.sv-home-recovery .sv-muscle-row');await until("!!document.querySelector('dialog.sv-sheet[open]')");
-  check(await ev("!!document.querySelector('.sv-anatomy')&&document.querySelectorAll('dialog.sv-sheet[open]').length===1"),'Home muscle opens shared Recovery and one sheet');
+  await click('.sv-home-recovery .sv-muscle-row');await until("!!document.querySelector('.sv-compact:not(.is-closing)')");
+  check(await ev("!!document.querySelector('.sv-anatomy')&&!document.querySelector('dialog.sv-sheet[open]')"),'Home muscle opens shared Recovery with compact summary');
+  await click('[data-sv-details]');await until("!!document.querySelector('dialog.sv-sheet[open]')");
   check(await ev("(()=>{let t=document.querySelector('.sv-total');return !t||t.textContent.includes('100%')})()"),'Contribution total');
   await shot('adaptive-sheet-dark',true);
   await click('[data-sv-feel="slightly"]');
   check(await ev("JSON.parse(localStorage.getItem('wl')).muscleRecoveryFeedback.some(f=>f.feeling==='slightly')"),'Feedback persisted');
   await click('[data-sv-close]');await until("!document.querySelector('dialog.sv-sheet[open]')");
   await until("!!document.querySelector('.sv-anatomy canvas')");
+  await ev("A3D.selectGroup('a3d',null);true");await until("!REPWISE_ANATOMY_AUDIT.state('a3d').busy");
+  await ev("document.querySelector('.sv-anatomy').scrollIntoView({block:'center'});true");
+  const beforeScroll=await ev("document.querySelector('#v').scrollTop");
+  await ev("A3D.selectGroup('a3d','chest');true");
+  check(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').busy&&!document.querySelector('.sv-compact:not(.is-closing)')"),'Camera starts before summary');
+  await until("document.querySelector('.sv-compact-main b')?.textContent==='Chest'");
+  check(await ev("!REPWISE_ANATOMY_AUDIT.state('a3d').busy"),'Summary waits for camera completion');
+  check(Math.abs((await ev("document.querySelector('#v').scrollTop"))-beforeScroll)<2,'Selection does not scroll page');
+  await shot('adaptive-compact-dark',true);
+  await click('[data-sv-reset]');await until("!REPWISE_ANATOMY_AUDIT.state('a3d').busy");
+  for(const [width,height] of [[375,812],[430,932]]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:true});
+   for(const group of ['shoulders','lats','quads']){
+    await ev("A3D.selectGroup('a3d',"+JSON.stringify(group)+");true");
+    await until("!REPWISE_ANATOMY_AUDIT.state('a3d').busy");
+    check(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').selected==="+JSON.stringify(group)),'Focused '+group+' at '+width);
+   }
+  }
+  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await click('[data-sv-reset]');await until("!REPWISE_ANATOMY_AUDIT.state('a3d').busy");
   check(await ev("!!document.querySelector('.sv-anatomy [data-anatomy-view=back]')"),'Recovery front and back');
   await click('.sv-anatomy [data-anatomy-view=back]');
   await click('.sv-anatomy .rw-anatomy-reset, .sv-anatomy .rw-anatomy-reset-button, .sv-anatomy [aria-label*=reset i], .sv-anatomy [aria-label*=zoom i]').catch(()=>{});
   await shot('adaptive-recovery-dark');
-  await ev("A3D.selectGroup('a3d','chest');true");await until("!!document.querySelector('dialog.sv-sheet[open]')");
-  check(await ev("document.querySelector('.sv-sheet-head h2').textContent==='Chest'"),'Model selection opens chest');
-  await ev("(()=>{let s=document.querySelector('[data-sv-select]');s.value='Biceps';s.dispatchEvent(new Event('change',{bubbles:true}));})()");
-  check(await ev("document.querySelector('.sv-sheet-head h2').textContent==='Biceps'&&document.querySelectorAll('dialog.sv-sheet[open]').length===1"),'Group changes reuse sheet');
-  await click('[data-sv-expand]');check(await ev("document.querySelector('.sv-sheet').classList.contains('is-expanded')"),'Sheet expands');
-  await click('[data-sv-close]');await until("!document.querySelector('dialog.sv-sheet[open]')");
+  await until("!!document.querySelector('.sv-anatomy canvas')");
+  await ev("A3D.selectGroup('a3d','chest');true");await until("document.querySelector('.sv-compact-main b')?.textContent==='Chest'");
+  check(await ev("!document.querySelector('dialog.sv-sheet[open]')"),'Selection does not expand automatically');
+  await ev("A3D.selectGroup('a3d','biceps');true");await until("document.querySelector('.sv-compact-main b')?.textContent==='Biceps'");
+  check(await ev("document.querySelectorAll('.sv-compact:not(.is-closing)').length===1"),'Group changes reuse compact summary');
+  await click('[data-sv-details]');check(await ev("document.querySelector('.sv-sheet').classList.contains('is-expanded')&&!document.querySelector('[data-sv-select]')"),'Details expand without redundant selector');
+  await click('[data-sv-expand]');await until("!document.querySelector('dialog.sv-sheet[open]')");
+  check(await ev("!!document.querySelector('.sv-compact-main')&&REPWISE_ANATOMY_AUDIT.state('a3d').selected==='biceps'"),'Collapse preserves camera selection');
+  await click('[data-sv-reset]');await until("!document.querySelector('.sv-compact:not(.is-closing)')");
+  check(await ev("REPWISE_ANATOMY_AUDIT.state('a3d').selected===null"),'Dismiss resets anatomy');
+  await click('.sv-muscle-picker summary');await ev("(()=>{let s=document.querySelector('[data-sv-search]');s.value='chest';s.dispatchEvent(new Event('input',{bubbles:true}));})()");
+  check(await ev("document.querySelectorAll('.sv-group-row').length===1"),'Muscle list search');
+  await click('[data-sv-pick="Chest"]');await until("document.querySelector('.sv-compact-main b')?.textContent==='Chest'");
   await send('Page.reload');await until("!!document.querySelector('.sv-home-recovery')");
   check(await ev("JSON.parse(localStorage.getItem('wl')).muscleRecoveryFeedback.length===1&&d.past.length===2"),'Reload preserves feedback and workouts');
   await click('[data-sv-action="log"]');await until("!!document.querySelector('.sv-log-dialog[open]')");

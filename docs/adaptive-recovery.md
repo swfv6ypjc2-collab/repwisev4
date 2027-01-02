@@ -21,3 +21,13 @@ The display says Learning until two relevant feedback days exist, Limited data u
 Exercise contribution is the sum of each exercise's current decayed impact divided by total group impact. Largest-remainder rounding makes displayed percentages sum to 100. A zero-impact group has no contribution breakdown. Contribution percentages describe shares of estimated impact and are distinct from recovery percentages.
 
 Workouts are read from current history on each revision, so edits and deletions recalculate estimates. Feedback is included in the existing JSON backup and restore format. Older backups without feedback remain supported.
+
+## Camera and selection
+
+The recovery group focus uses the framing, turn and pitch rules and 950 ms cubic transition from Git revision `3281947` of `anatomy/viewer.js`. The later recovery-specific 1.55 zoom cap was removed. The renderer emits a completion event after all camera properties settle. The compact summary appears on that event, and the detailed sheet opens only on request. Collapsing details retains the selection and camera. Reset returns to the full-body view. Reduced-motion preferences make the transition immediate.
+
+The supplied recording shows close muscle focus and rotation. Its exact build revision cannot be established from the recording alone. The restored source is the earlier implementation in Git.
+
+## Why ranges can match
+
+The group baseline, attributed stimulus, elapsed time and bounded feedback adjustment influence the range. Its bounds are rounded outward to six-hour blocks, with a wider margin while the system is learning. Different inputs can therefore produce the same displayed range. For example, with synthetic inputs, a chest baseline of 48 hours, stimulus 3 and 12 elapsed hours produces 12–42 hours. A hamstring baseline of 60 hours, stimulus 5 and the same elapsed time produces 30–84 hours. These are test examples only. No variation is added for display.

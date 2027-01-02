@@ -241,25 +241,27 @@ const vs=`attribute vec3 aPosition;attribute vec3 aNormal;attribute vec3 aColor;
  const still=()=>window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
  const easeInOut=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,easeOut=t=>1-Math.pow(1-t,3);
  function move(goal,ms,ease=easeInOut){const t0=performance.now(),travel='tx' in goal?Math.hypot(goal.tx-view.tx,goal.ty-view.ty,goal.tz-view.tz):0,lift=view.zoom>1.5&&goal.zoom>1.5&&travel>.25?Math.min(1.2,travel*1.4):0;for(const [key,to] of Object.entries(goal)){if(Math.abs(view[key]-to)<.0001){delete tweens[key];continue;}tweens[key]={from:view[key],to,t0,ms:still()?0:ms,ease,lift:key==='zoom'?lift:0};}if(!raf)tick();}
+ let pendingSelection=null;
  function tick(){const now=performance.now();let live=false;
   for(const [key,w] of Object.entries(tweens)){const t=w.ms?Math.min(1,(now-w.t0)/w.ms):1,k=w.ease(t);
    view[key]=key==='zoom'?Math.max(1,w.from*Math.pow(w.to/w.from,k)/(1+w.lift*Math.sin(Math.PI*k))):w.from+(w.to-w.from)*k;
    if(t<1)live=true;else{view[key]=w.to;delete tweens[key];}}
-  draw();raf=live?requestAnimationFrame(tick):0;}
+  draw();raf=live?requestAnimationFrame(tick):0;
+  if(!live&&pendingSelection){const id=pendingSelection.id;pendingSelection=null;insights?.onSettled?.(id);}}
  /* Where the camera should end up for the current selection. */
  function shot(){
   if(!selected)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
-  const parts=headsOf(gpu,selected),own=head?parts.filter(m=>matchesHead(keyOf(m))):[],focus=own.length?own:parts;
+  const parts=selected==='upper_back'&&insights?.mode==='recovery'?gpu.filter(m=>['traps','infraspinatus'].includes(displayGroup(m.group))):headsOf(gpu,selected),own=head?parts.filter(m=>matchesHead(keyOf(m))):[],focus=own.length?own:parts;
   if(!focus.length)return {yaw:targetYaw,pitch:0,zoom:1,tx:0,ty:0,tz:0};
-  // Restore the group-focused camera used before the full-body-biased recovery view.
+  // Group framing and timing from the original 3281947 anatomy viewer.
   const spec=own.length?(headsFor(selected)?.find(x=>x.id===head)?.shot||{turn:14,tilt:7}):{turn:isPaired(parts)?24:14,tilt:7};
   const yaw=shotYaw(facingYaw(own.length&&selected!=='triceps'?own:gpu,selected,targetYaw),side,spec.turn),pitch=spec.tilt*DEG;
-  const f=framing(focus,aspectNow(),yaw,pitch,side,own.length?3.5:insights?.mode==='recovery'?1.55:2.7);
+  const f=framing(focus,aspectNow(),yaw,pitch,side,own.length?3.5:2.7);
   return {yaw,pitch,zoom:f.zoom,tx:f.target[0],ty:f.target[1],tz:f.target[2]};
  }
  function go(ms=950){const goal=shot();targetYaw=goal.yaw;move(goal,ms);}
  function markView(back){el.querySelectorAll('[data-anatomy-view]').forEach(b=>{const on=(b.dataset.anatomyView==='back')===back;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
- function select(id){if(id&&!allowed(id))return;repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;}selected=id;head=null;if(id)targetYaw=facingYaw(gpu,id==='upper_back'?'traps':id,targetYaw);if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();go();if(id)markView(Math.cos(targetYaw)<0);onSelect?.(id);}
+ function select(id){if(id&&!allowed(id))return;repeatGroup=null;if(!id&&selected){const face=Math.round(targetYaw/Math.PI)*Math.PI;if(Math.abs(targetYaw-face)<.9)targetYaw=face;}selected=id;head=null;if(id)targetYaw=facingYaw(gpu,id==='upper_back'?'traps':id,targetYaw);if(musclePicker){musclePicker.value=id||'';pickerList.querySelectorAll('button').forEach(b=>{const active=b.dataset.group===id;b.classList.toggle('on',active);b.setAttribute('aria-pressed',String(active));});}paintColors();showInfo();pendingSelection={id};onSelect?.(id);go();if(id)markView(Math.cos(targetYaw)<0);}
  function focusHead(id){if(id&&(!headsFor(selected)?.some(h=>h.id===id)||(insights?.allowedHeads&&!insights.allowedHeads[selected]?.includes(id))))return;repeatGroup=null;head=id;insights?.onHead?.(id);paintColors();showInfo();go(800);markView(Math.cos(targetYaw)<0);}
  function setView(back){const b0=back?Math.PI:0;targetYaw=b0+Math.PI*2*Math.round((targetYaw-b0)/(Math.PI*2));markView(back);select(null);}
  function pointHit(clientX,clientY){const rect=canvas.getBoundingClientRect(),x=(clientX-rect.left)/rect.width*2-1,y=1-(clientY-rect.top)/rect.height*2;return pickHit(gpu.filter(m=>allowed(displayGroup(m.group))||m.group==='body_remainder'),x/view.zoom,y/view.zoom,aspectNow(),view.yaw,view.pitch,[view.tx,view.ty,view.tz]);}
@@ -356,27 +358,30 @@ canvas.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRigh
  /* canvas position (0-1) of a model-space point under the current camera, for tests */
  project:p=>{const v=toView([p[0]-view.tx,p[1]-view.ty,p[2]-view.tz],view.yaw,view.pitch);return [(v[0]*aspectNow()*view.zoom+1)/2,(1-v[1]*view.zoom)/2];},destroy(){canvas.removeEventListener('webglcontextlost',onContextLost);if(raf)cancelAnimationFrame(raf);if(inputFrame)cancelAnimationFrame(inputFrame);resizeObserver?.disconnect();gpu.forEach(m=>{gl.deleteBuffer(m.pb);gl.deleteBuffer(m.nb);gl.deleteBuffer(m.cb);gl.deleteBuffer(m.ib);});gl.getExtension('WEBGL_lose_context')?.loseContext();}};
 }
-function renderFallback(el,onSelect,worked){
+function renderFallback(el,onSelect,worked,insights){
   el.replaceChildren();
   const note=document.createElement('p');note.className='rw-anatomy-fallback-note';note.textContent='Explore recovery by muscle.';el.append(note);
   const list=document.createElement('div');list.className='rw-muscle-list';list.setAttribute('role','group');list.setAttribute('aria-label','Muscle groups');
   const groups=[...new Set(GROUPS.map(x=>groupOf(x[1])).filter(Boolean))].sort((a,b)=>(LABEL[a]||a).localeCompare(LABEL[b]||b));
   let selected=null;
+  function select(group){
+    selected=group;
+    for(const item of list.children){const active=item.dataset.group===group;item.classList.toggle('on',active);item.setAttribute('aria-pressed',String(active));}
+    detail.hidden=!group;detail.textContent='Open '+(LABEL[group]||group||'')+' details';
+    onSelect?.(group);insights?.onSettled?.(group);
+  }
   for(const group of groups){
     const b=document.createElement('button');b.type='button';b.dataset.group=group;b.textContent=LABEL[group]||group;b.setAttribute('aria-pressed','false');
-    b.addEventListener('click',()=>{
-      selected=group;for(const item of list.children){item.classList.toggle('on',item===b);item.setAttribute('aria-pressed',String(item===b));}
-      onSelect?.(group);
-      detail.hidden=false;detail.textContent='Open '+(LABEL[group]||group)+' details';
-    });list.append(b);
+    b.addEventListener('click',()=>select(group));list.append(b);
   }
   const detail=document.createElement('button');detail.type='button';detail.className='rw-secondary-action';detail.hidden=true;
-  detail.addEventListener('click',()=>{if(selected)el.dispatchEvent(new CustomEvent('repwise-muscle-repeat',{bubbles:true,detail:{group:selected,mode:worked?'trained':'recovery'}}));});
+  detail.addEventListener('click',()=>{if(selected){if(insights)insights.onOpen?.(selected);else el.dispatchEvent(new CustomEvent('repwise-muscle-repeat',{bubbles:true,detail:{group:selected,mode:worked?'trained':'recovery'}}));}});
   el.append(list,detail);
+  return {selectGroup:select,refreshColors(){},destroy(){}};
 }
 const live=new Map();
 window.A3D={refreshColors(id){live.get(id)?.renderer?.refreshColors();},unmount(id){live.get(id)?.renderer?.destroy();live.delete(id);},selectGroup(id,group){live.get(id)?.renderer?.selectGroup(group);},setInsightsMode(id,mode,values){const x=live.get(id);if(x?.insights)x.insights.mode=mode;if(x)x.worked=values;x?.renderer?.setInsightsMode(mode,values);},focusHead(id,head){live.get(id)?.renderer?.focusHead(head);},prune(){for(const [id,inst] of live)if(!inst.el.isConnected){inst.renderer?.destroy();live.delete(id);}},mount(el,data,worked,onSelect,insights=null){live.get(el.id)?.renderer?.destroy();const inst={el,renderer:null,insights,worked};live.set(el.id,inst);el.innerHTML='<p class="m">Loading 3D model…</p>';
 getModel().then(mesh=>{if(!el.isConnected||live.get(el.id)!==inst)return;inst.renderer=createRenderer(el,data,mesh,inst.worked,onSelect,insights);if(insights?.initialGroup)inst.renderer.selectGroup(insights.initialGroup);
-}).catch(()=>{if(el.isConnected&&live.get(el.id)===inst)renderFallback(el,onSelect,worked);});}};
+}).catch(()=>{if(el.isConnected&&live.get(el.id)===inst){inst.renderer=renderFallback(el,onSelect,worked,insights);if(insights?.initialGroup)inst.renderer.selectGroup(insights.initialGroup);}});}};
 window.REPWISE_ANATOMY_AUDIT={labels:LABEL,getModel:()=>getModel().then(m=>({meshCount:m.meshes.length,triangleCount:m.totalTriangles,groups:m.meshes.map(x=>x.name),bounds:{min:m.min,max:m.max}})),isNearerDepth,settleYaw,pickProjectedMesh,pickHit,parseGLB,groupOf,statusColor,recoveryFor,meshTone,tapIntent,gestureIsTap,HEAD_DETAIL,keyOf,splitCalf,framing,recoveryFraming,facingYaw,toView,toModel,state:id=>live.get(id)?.renderer?.state(),project:(id,p)=>live.get(id)?.renderer?.project(p)};
 })();
