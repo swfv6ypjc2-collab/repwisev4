@@ -1,7 +1,8 @@
 name: Publish approved SETVU production release
 on:
   push:
-    tags: ['setvu-production-v*']
+    branches: [main]
+    paths: ['releases/production.json']
 permissions:
   contents: read
 concurrency:
@@ -21,7 +22,7 @@ jobs:
           node tests/setvu-navigation.test.cjs
           node tests/pwa-update.test.cjs
           node tests/backup-drafts.test.cjs
-          node -e "const fs=require('fs');const tag=process.env.GITHUB_REF_NAME;const sw=fs.readFileSync('dist-setvu/production/sw.js','utf8');const v=sw.match(/const BUILD='([^']+)'/)[1];if(tag!=='setvu-production-'+v||!require('./release-notes.js').find('production',v))process.exit(1)"
+          node -e "const fs=require('fs');const approval=JSON.parse(fs.readFileSync('releases/production.json','utf8'));const sw=fs.readFileSync('dist-setvu/production/sw.js','utf8');const v=sw.match(/const BUILD='([^']+)'/)[1];if(approval.version!==v||approval.approved!==true||!require('./release-notes.js').find('production',v))process.exit(1)"
   publish:
     needs: verify
     runs-on: ubuntu-latest
