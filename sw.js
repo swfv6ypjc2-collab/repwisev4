@@ -94,7 +94,9 @@ self.addEventListener('fetch',event=>{
   if(appNavigation||knownAsset){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);
-      const key=appNavigation?new URL('index.html',APP_SCOPE):request;
+      // Use the canonical scope URL: some hosts redirect index.html, and a redirected
+      // cached response cannot satisfy a navigation request with redirect mode manual.
+      const key=appNavigation?new URL('./',APP_SCOPE):request;
       const cached=await cache.match(key,{ignoreSearch:request.mode==='navigate'});
       if(cached)return cached;
       if(knownAsset||request.mode==='navigate')return Response.error();
