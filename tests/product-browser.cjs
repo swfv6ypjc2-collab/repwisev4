@@ -41,6 +41,7 @@ const sleep=n=>new Promise(r=>setTimeout(r,n));
   const base='http://127.0.0.1:'+server.address().port;
   await send('Page.navigate',{url:base+'/staging/'});
   await until("!!document.querySelector('.rw-product-home')");
+  check(await ev("(()=>{const b=document.querySelector('.rw-product-home-head [data-a=settings]'),s=b?.querySelector('svg');if(!s)return false;const a=b.getBoundingClientRect(),r=s.getBoundingClientRect(),c=getComputedStyle(s);return b.getAttribute('aria-label')==='Settings'&&Math.abs(r.x+r.width/2-a.x-a.width/2)<1&&Math.abs(r.y+r.height/2-a.y-a.height/2)<1&&r.width===21&&r.height===21&&c.stroke===getComputedStyle(b).color&&parseFloat(c.strokeWidth)===1.8})()"),'Home settings outline size, color and alignment');
   check(await ev("!!document.querySelector('.rw-product-today .go,.rw-product-today .rw-product-text-action')"),'today action');
   check(await ev("!!document.querySelector('.rw-product-home .rw-home-map')&&!document.querySelector('.rw-product-home .rw-home-notes')"),'home hierarchy');
   await until("!!window.REPWISE_ANATOMY_AUDIT.state('a3d')");

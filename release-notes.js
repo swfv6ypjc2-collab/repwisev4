@@ -8,6 +8,11 @@
   const channels = {
     staging: [
       {
+        version: 'v95', date: '2027-01-01',
+        summary: 'Refined the Home Settings icon.',
+        changes: { features: [], visual: ['Replaced the Home Settings gear with a clear outlined icon.'], performance: [], fixes: [] }
+      },
+      {
         version: 'v94', date: '2027-01-01',
         summary: 'More reliable scrolling in sheets and dialogs.',
         changes: { features: [], visual: [], performance: [], fixes: ['Keep the background fixed while a sheet is open and restore its position on dismissal.'] }

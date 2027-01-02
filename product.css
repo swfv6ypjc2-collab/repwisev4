@@ -14,6 +14,7 @@
 .rw-product-home-head,.rw-product-insight-head,.rw-product-library,.rw-product-routine{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .rw-product-home-head p{margin:4px 0 0;color:var(--muted,#a6a7b1);font-size:15px}
 .rw-product-icon,.rw-product-library>button{width:44px;height:44px;min-width:44px;display:grid;place-items:center;border-radius:14px;background:var(--card2,#23252f);color:inherit;border:1px solid var(--line,rgba(128,128,145,.22))}
+.rw-product-home-head .rw-product-icon{padding:0}
 .rw-product-icon svg,.rw-product-library svg,.rw-product-menu svg,.rw-product-link-icon svg,.rw-history-session svg,.rw-product-insight-link svg,.rw-map-expand svg{width:21px;height:21px;display:block}
 #v .rw-product-today{padding:20px;display:grid;gap:8px}
 #v .rw-product-today h2{font-size:26px;margin:0}

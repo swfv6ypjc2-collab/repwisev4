@@ -1367,7 +1367,7 @@ window.addEventListener('click',e=>{
 let rxProductDay=0;
 const rxProductIcon=kind=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+({
  calendar:'M4 6h16v15H4zM8 3v6m8-6v6M4 11h16',plus:'M12 5v14M5 12h14',
- settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0-5 2 3 3-.2 1.4 2.6 2.6 1.5-.3 3 1.3 2.2-2.3 2-1.1 2.8-3-.2L12 21l-2.3-2.3-3 .2-1.1-2.8-2.3-2 1.3-2.2-.3-3L7 7.4l1.4-2.6 3 .2z',
+ settings:'M9.671 4.136a2.34 2.34 0 0 1 4.658 0 2.34 2.34 0 0 0 3.318 1.916 2.34 2.34 0 0 1 2.329 4.033 2.34 2.34 0 0 0 0 3.83 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.317 1.916 2.34 2.34 0 0 1-4.658 0 2.34 2.34 0 0 0-3.318-1.916 2.34 2.34 0 0 1-2.329-4.033 2.34 2.34 0 0 0 0-3.83 2.34 2.34 0 0 1 2.33-4.033 2.34 2.34 0 0 0 3.317-1.916zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
  more:'M5 12h.1m6.9 0h.1m6.9 0h.1',chevron:'m9 6 6 6-6 6',strength:'M3 9v6m4-9v12m0-6h10m0-6v12m4-9v6',
  exercise:'M5 5h14v14H5zM8 9h8m-8 4h6',muscle:'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-5 3-8 8-8s8 3 8 8',
  cardio:'M3 12h4l3-7 4 14 3-7h4'
