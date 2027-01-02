@@ -16,7 +16,7 @@ check('staging build and worker assets include release metadata',()=>{
   const build=/const BUILD='([^']+)'/.exec(sw)[1];assert.ok(releases.find('staging',build));
   assert.equal(releases.entries('staging')[0].version,build);
   assert.ok(sw.includes("importScripts('./release-notes.js')"));assert.ok(sw.includes("'release-notes.js'"));
-  assert.ok(workflow.includes('staging-source/release-notes.js'));
+  assert.ok(fs.readFileSync('.github/workflows/deploy-setvu-production.yml','utf8').includes('build-setvu.cjs production'));
 });
 check('channel histories are independent',()=>{
   assert.equal(releases.channelForPath('/repwisev4/staging/'),'staging');

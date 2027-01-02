@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 const swSource = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
 const updateSource = fs.readFileSync(path.join(root, 'pwa-update.js'), 'utf8');
 const indexSource = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const workflowSource = fs.readFileSync(path.join(root, '.github/workflows/repwise.yml'), 'utf8');
+const workflowSource = fs.readFileSync(path.join(root, '.github/workflows/deploy-setvu-production.yml'), 'utf8');
 const artifactWaitSource = fs.readFileSync(path.join(root, 'scripts/wait-for-pages-artifact.cjs'), 'utf8');
 
 let passed = 0;
@@ -125,7 +125,7 @@ check('Pages deployment waits for one unique artifact', () => {
   assert.match(workflowSource, /name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
   assert.match(workflowSource, /artifact_name: repwise-pages-\$\{\{ github\.run_attempt \}\}/);
   assert.match(workflowSource, /wait-for-pages-artifact\.cjs/);
-  assert.match(workflowSource, /node staging-source\/scripts\/wait-for-pages-artifact\.cjs/);
+  assert.match(workflowSource, /node scripts\/wait-for-pages-artifact\.cjs/);
   assert.match(artifactWaitSource, /actions\/runs\/\$\{runId\}\/artifacts/);
   assert.match(artifactWaitSource, /item\.name === expectedName/);
   assert.match(artifactWaitSource, /const attempts = 30/);

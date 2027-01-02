@@ -1,0 +1,64 @@
+name: Publish approved SETVU production release
+on:
+  push:
+    tags: ['setvu-production-v*']
+permissions:
+  contents: read
+concurrency:
+  group: setvu-production-pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - name: Verify approved version and release checks
+        run: |
+          node scripts/build-setvu.cjs production
+          node tests/setvu-navigation.test.cjs
+          node tests/pwa-update.test.cjs
+          node tests/backup-drafts.test.cjs
+          node -e "const fs=require('fs');const tag=process.env.GITHUB_REF_NAME;const sw=fs.readFileSync('dist-setvu/production/sw.js','utf8');const v=sw.match(/const BUILD='([^']+)'/)[1];if(tag!=='setvu-production-'+v||!require('./release-notes.js').find('production',v))process.exit(1)"
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: https://swfv6ypjc2-collab.github.io/repwisev4/
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - uses: actions/checkout@v6
+        with:
+          ref: staging
+          path: legacy-staging
+      - name: Build production and preserve legacy staging
+        run: |
+          node scripts/build-setvu.cjs production "$RUNNER_TEMP/setvu-production"
+          mkdir -p site/staging
+          cp -R "$RUNNER_TEMP/setvu-production/." site/
+          cp -R legacy-staging/anatomy site/staging/
+          cp legacy-staging/modal-scroll.js legacy-staging/modal-scroll.css legacy-staging/routine-builder.css legacy-staging/activity-chart.js legacy-staging/history-calendar.js legacy-staging/history-calendar.css legacy-staging/segments.css legacy-staging/segments.js legacy-staging/product.css legacy-staging/disclosures.css legacy-staging/disclosures.js legacy-staging/data-backup.js legacy-staging/update-ui.css legacy-staging/activity-types.js legacy-staging/session-report.js legacy-staging/week-tracker.js legacy-staging/week-tracker-ui.js legacy-staging/refinements.css legacy-staging/index.html legacy-staging/body.js legacy-staging/anatomy.js legacy-staging/mobile.css legacy-staging/glass.css legacy-staging/motion-settings.css legacy-staging/glass-settings.js legacy-staging/equipment.js legacy-staging/responsive-preview.html legacy-staging/mobile.js legacy-staging/glass.js legacy-staging/interactions.js legacy-staging/rest-overlay.js legacy-staging/viewport-diagnostics.js legacy-staging/performance.js legacy-staging/head-targeting.js legacy-staging/enhancements.js legacy-staging/extra.js legacy-staging/upgrade.js legacy-staging/v17.js legacy-staging/release-notes.js legacy-staging/pwa-update.js legacy-staging/exercise-catalog.js legacy-staging/manifest.json legacy-staging/repwise-logo.svg legacy-staging/icon-180.png legacy-staging/icon-192.png legacy-staging/icon-512.png legacy-staging/repwise_grouped_muscles.glb legacy-staging/sw.js site/staging/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+          name: repwise-pages-${{ github.run_attempt }}
+      - name: Wait for Pages artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT_NAME: repwise-pages-${{ github.run_attempt }}
+        run: node scripts/wait-for-pages-artifact.cjs
+      - uses: actions/deploy-pages@v4
+        with:
+          artifact_name: repwise-pages-${{ github.run_attempt }}

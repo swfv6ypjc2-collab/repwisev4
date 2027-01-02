@@ -11,7 +11,7 @@ for(const asset of [...assets,'sw.js']){if(asset==='./')continue;let src=asset,d
  if(asset==='manifest.json')src='branding/'+channel+'/manifest.json';
  let data=fs.readFileSync(path.join(root,src));
  if(/\.(html|js|css|json|svg)$/.test(dst)&&dst!=='body.js'){
-  let s=data.toString('utf8').replace(/REPWISE\b/g,'SETVU').replaceAll('repwise-logo.svg','setvu-logo.svg');
+  let s=data.toString('utf8').replace(/REPWISE\b/g,'SETVU').replaceAll('repwise-logo.svg','setvu-logo.svg').replaceAll('repwise-data.json','setvu-data.json');
   if(dst==='sw.js')s=s.replace(/const BUILD='[^']+'/,"const BUILD='v97'").replaceAll('repwise-staging-','setvu-'+channel+'-');
   if(dst==='release-notes.js'){
    s=s.replace(/function channelForPath\(path\) \{[^\n]+\}/,"function channelForPath(path) { return '"+(channel==='beta'?'staging':'production')+"'; }");

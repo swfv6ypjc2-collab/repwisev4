@@ -79,7 +79,7 @@
       }
     ],
     // Production releases are maintained independently when explicitly published.
-    production: []
+    production: [{version:'v97',date:'2027-01-02',summary:'Introducing SETVU.',changes:{features:[],visual:['New SETVU name and app icon.'],performance:[],fixes:['Corrected app reloads on hosted installations.']}}]
   };
   const REMINDER_KEY = 'repwise.update.reminders.v1';
   const DAY = 24 * 60 * 60 * 1000;
